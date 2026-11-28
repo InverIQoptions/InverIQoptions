@@ -1658,6 +1658,7 @@
             <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" fill="none" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             Enviar mensaje
           </button>
+          <p id="form-status" role="status" style="display:none; margin-top:14px; padding:12px 14px; border-radius:10px; background:#e8f5ee; color:#1d5c33; font-size:15px; line-height:1.5;"></p>
         </form>
       </div>
     </div>
@@ -2089,11 +2090,14 @@
   }
 
   // ── Formulario ──────────────────────────────────────────────────
-  // Sin backend: el lead se envía por WhatsApp (wa.me) y por correo
-  // (mailto). Ambos se abren desde el clic del visitante, así que no
-  // hay ningún servicio externo ni clave. El envío real depende de
-  // que el visitante confirme en WhatsApp / su cliente de correo, y
-  // de que el navegador no bloquee la ventana emergente.
+  // Sin backend propio: el lead se envía por WhatsApp (wa.me) y por
+  // correo con FormSubmit (servicio gratuito, sin cuenta ni clave):
+  // el navegador manda los datos a FormSubmit y FormSubmit manda el
+  // correo a inveriqoptionsspv@gmail.com. La primera vez FormSubmit
+  // pide confirmar esa dirección con un enlace que llega a ese correo.
+  // WhatsApp sigue igual: se abre con el mensaje listo y el visitante
+  // presiona Enviar ahí. Si el envío por correo falla, se abre el
+  // correo del visitante (mailto) como antes.
   function handleSubmit(e) {
     e.preventDefault();
     const form = e.target;
@@ -2117,24 +2121,45 @@
       mensaje
     ].join('\n');
     const waUrl = 'https://wa.me/525539595584?text=' + encodeURIComponent(lines);
-    const mailUrl = 'mailto:inveriqoptionsspv@gmail.com'
-      + '?subject=' + encodeURIComponent('Nuevo lead — INVERIQ (' + nombre + ' — ' + servicio + ')')
-      + '&body=' + encodeURIComponent(lines);
     window.open(waUrl, '_blank');
-    window.location.href = mailUrl;
+    const status = document.getElementById('form-status');
     const btn = form.querySelector('.form-submit');
     const original = btn.innerHTML;
-    btn.textContent = 'Gracias, tu mensaje se está enviando por WhatsApp y correo';
-    btn.style.background = '#2a7a4f';
-    btn.style.color = '#fff';
     btn.disabled = true;
-    setTimeout(() => {
-      btn.innerHTML = original;
-      btn.style.background = '';
-      btn.style.color = '';
-      btn.disabled = false;
-      form.reset();
-    }, 3500);
+    btn.textContent = 'Enviando…';
+    fetch('https://formsubmit.co/ajax/inveriqoptionsspv@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        nombre: nombre,
+        empresa: empresa || '—',
+        email: email,
+        telefono: telefono || '—',
+        servicio: servicio,
+        mensaje: mensaje,
+        _subject: 'Nuevo lead — INVERIQ (' + nombre + ' — ' + servicio + ')',
+        _template: 'table',
+        _captcha: 'false'
+      })
+    })
+      .then(r => r.json())
+      .then(data => {
+        if (!data || !data.success) throw new Error('sin confirmación');
+        status.textContent = 'Gracias, ' + nombre + '. Tu mensaje fue enviado por correo a INVERIQ y también se abrió WhatsApp con tus datos — ahí solo falta que presiones Enviar. Te contactaremos pronto.';
+        status.style.display = 'block';
+        form.reset();
+      })
+      .catch(() => {
+        window.location.href = 'mailto:inveriqoptionsspv@gmail.com'
+          + '?subject=' + encodeURIComponent('Nuevo lead — INVERIQ (' + nombre + ' — ' + servicio + ')')
+          + '&body=' + encodeURIComponent(lines);
+        status.textContent = 'El envío automático por correo falló, así que se abrió tu app de correo con el mensaje listo — presiona Enviar ahí. WhatsApp también se abrió con tus datos.';
+        status.style.display = 'block';
+      })
+      .finally(() => {
+        btn.innerHTML = original;
+        btn.disabled = false;
+      });
   }
 
   // ── Animación de entrada al scroll ──────────────────────────────
