@@ -3024,7 +3024,7 @@ es: {
   'dcf.cardNetDebt':'Deuda neta','dcf.cardEquity':'Valor del capital','dcf.cardFcfShare':'FCF base por acción',
   'dcf.upside':'Subida de {v} vs precio actual de ${p}','dcf.downside':'Bajada de {v} vs precio actual de ${p}','dcf.atPrice':'Igual al precio actual',
   'dcf.noPrice':'Escribe un precio actual para ver subida/bajada.',
-  'dcf.srcManual':'Fuente: valores escritos a mano (ejemplo Apple AAPL, FY2026, 10-K presentado 3 nov 2026) · Calculado en tu navegador el {d}.',
+  'dcf.srcManual':'Fuente: valores escritos a mano (ejemplo Apple AAPL, FY2026, 10-K presentado 3 nov 2026) · Calculado en tu navegador el {d}.','dcf.srcManualTicker':'Fuente: valores escritos a mano para {t} · Calculado en tu navegador el {d}.',
   'dcf.srcSec':'Fuente: SEC EDGAR, 10-K de {name} presentado el {filed} (accession {accn}) · Datos cargados desde data.sec.gov el {d}.',
   'dcf.thYear':'Año','dcf.thFcf':'FCF (USD M)','dcf.thFactor':'Factor de descuento','dcf.thPv':'VP del FCF (USD M)',
   'dcf.rowTv':'Valor terminal (Gordon)','dcf.rowPvTv':'VP del valor terminal','dcf.rowPvExp':'VP del FCF explícito','dcf.rowEv':'Valor de empresa (EV)',
@@ -3102,7 +3102,7 @@ en: {
   'dcf.cardNetDebt':'Net debt','dcf.cardEquity':'Equity value','dcf.cardFcfShare':'Base FCF per share',
   'dcf.upside':'Upside of {v} vs current price of ${p}','dcf.downside':'Downside of {v} vs current price of ${p}','dcf.atPrice':'Equal to the current price',
   'dcf.noPrice':'Type a current price to see upside/downside.',
-  'dcf.srcManual':'Source: hand-entered values (Apple AAPL example, FY2026, 10-K filed 3 Nov 2026) · Calculated in your browser on {d}.',
+  'dcf.srcManual':'Source: hand-entered values (Apple AAPL example, FY2026, 10-K filed 3 Nov 2026) · Calculated in your browser on {d}.','dcf.srcManualTicker':'Source: hand-entered values for {t} · Calculated in your browser on {d}.',
   'dcf.srcSec':'Source: SEC EDGAR, {name} 10-K filed {filed} (accession {accn}) · Data loaded from data.sec.gov on {d}.',
   'dcf.thYear':'Year','dcf.thFcf':'FCF (USD M)','dcf.thFactor':'Discount factor','dcf.thPv':'PV of FCF (USD M)',
   'dcf.rowTv':'Terminal value (Gordon)','dcf.rowPvTv':'PV of terminal value','dcf.rowPvExp':'PV of explicit FCF','dcf.rowEv':'Enterprise value (EV)',
@@ -3180,7 +3180,7 @@ fr: {
   'dcf.cardNetDebt':'Dette nette','dcf.cardEquity':'Valeur des capitaux propres','dcf.cardFcfShare':'FCF de base par action',
   'dcf.upside':'Hausse de {v} par rapport au cours actuel de {p} $','dcf.downside':'Baisse de {v} par rapport au cours actuel de {p} $','dcf.atPrice':'Égal au cours actuel',
   'dcf.noPrice':'Saisissez un cours actuel pour voir la hausse/baisse.',
-  'dcf.srcManual':'Source : valeurs saisies à la main (exemple Apple AAPL, exercice 2026, 10-K déposé le 3 nov. 2026) · Calculé dans votre navigateur le {d}.',
+  'dcf.srcManual':'Source : valeurs saisies à la main (exemple Apple AAPL, exercice 2026, 10-K déposé le 3 nov. 2026) · Calculé dans votre navigateur le {d}.','dcf.srcManualTicker':'Source : valeurs saisies à la main pour {t} · Calculé dans votre navigateur le {d}.',
   'dcf.srcSec':'Source : SEC EDGAR, 10-K de {name} déposé le {filed} (accession {accn}) · Données chargées depuis data.sec.gov le {d}.',
   'dcf.thYear':'Année','dcf.thFcf':'FCF (M USD)','dcf.thFactor':'Facteur d\u2019actualisation','dcf.thPv':'VA du FCF (M USD)',
   'dcf.rowTv':'Valeur terminale (Gordon)','dcf.rowPvTv':'VA de la valeur terminale','dcf.rowPvExp':'VA des FCF explicites','dcf.rowEv':'Valeur d\u2019entreprise (EV)',
@@ -3334,6 +3334,8 @@ function dcfCalcular() {
   var src = document.getElementById('dcfSource');
   if (__dcfSourceKind === 'sec' && __dcfLast.secMeta) {
     src.textContent = dcfT('dcf.srcSec', { name: __dcfLast.secMeta.name, filed: __dcfLast.secMeta.filed, accn: __dcfLast.secMeta.accn, d: today });
+  } else if (inp.ticker && inp.ticker !== 'AAPL') {
+    src.textContent = dcfT('dcf.srcManualTicker', { t: inp.ticker, d: today });
   } else {
     src.textContent = dcfT('dcf.srcManual', { d: today });
   }
@@ -3416,7 +3418,20 @@ async function dcfLoadSEC() {
       if (!resp.ok) { if (keys[k] === 'cp') { results.cp = null; continue; } throw new Error('HTTP ' + resp.status + ' ' + tag); }
       var unit = keys[k] === 'shares' ? 'shares' : 'USD';
       results[keys[k]] = dcfPickLatestFY(await resp.json(), unit);
-      if (!results[keys[k]] && keys[k] !== 'cp') throw new Error('no FY 10-K point for ' + tag);
+      if (!results[keys[k]] && keys[k] !== 'cp' && keys[k] !== 'capex') throw new Error('no FY 10-K point for ' + tag);
+      if (keys[k] === 'capex') {
+        /* Algunas empresas (p. ej. NVDA) reportan el capex como
+           PaymentsToAcquireProductiveAssets y el tag estándar queda
+           desactualizado (NVDA: último 10-K 2012). Se usa el más reciente de los dos. */
+        try {
+          var altResp = await fetch(base + 'PaymentsToAcquireProductiveAssets.json');
+          if (altResp.ok) {
+            var alt = dcfPickLatestFY(await altResp.json(), 'USD');
+            if (alt && (!results.capex || alt.end > results.capex.end)) results.capex = alt;
+          }
+        } catch (eAlt) {}
+        if (!results.capex) throw new Error('no FY 10-K point for capex');
+      }
     }
     var stbVal = 0;
     try {
@@ -3519,7 +3534,7 @@ function dcfBuildXlsx() {
   var today = new Date().toISOString().slice(0, 10);
   var srcTxt = __dcfSourceKind === 'sec' && d.secMeta
     ? ('SEC EDGAR 10-K ' + d.secMeta.name + ' filed ' + d.secMeta.filed + ' accn ' + d.secMeta.accn)
-    : 'Valores escritos a mano — ejemplo Apple (AAPL) FY2026, 10-K 3 nov 2026';
+    : (inp.ticker && inp.ticker !== 'AAPL' ? ('Valores escritos a mano — ' + inp.ticker) : 'Valores escritos a mano — ejemplo Apple (AAPL) FY2026, 10-K 3 nov 2026');
   function rowsXml() {
     var rows = [];
     function row(n, cells, h) { rows.push('<row r="' + n + '"' + (h ? ' ht="' + h + '" customHeight="1"' : '') + '>' + cells.join('') + '</row>'); }
@@ -3668,7 +3683,16 @@ if (typeof module !== 'undefined' && module.exports) {
 }
 (function dcfInit() {
   if (typeof document === 'undefined') return; /* node: solo exporta dcfCompute/dcfBuildXlsx */
-  function run() { initLang(); dcfCalcular(); }
+  function run() {
+    initLang();
+    /* Al cambiar el ticker, autocompletar el CIK si está en la lista incluida. */
+    var tk = document.getElementById('dcfTicker'), ck = document.getElementById('dcfCik');
+    if (tk && ck) tk.addEventListener('change', function() {
+      var t = (tk.value || '').trim().toUpperCase();
+      if (t && DCF_TICKERS[t]) ck.value = String(DCF_TICKERS[t]).padStart(10, '0');
+    });
+    dcfCalcular();
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
 
