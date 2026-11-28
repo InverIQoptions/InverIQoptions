@@ -1041,6 +1041,74 @@
       .sim-cards { grid-template-columns: 1fr; }
       .sim-horizon-tabs { flex-wrap: wrap; }
     }
+    /* ════ SELECTOR DE IDIOMA ════ */
+    .lang-switch { display: flex; align-items: center; gap: 2px; margin-left: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 50px; padding: 3px; }
+    .lang-btn { background: transparent; border: none; color: rgba(255,255,255,.65); font-family: 'Inter', sans-serif; font-size: .78rem; font-weight: 600; padding: 5px 10px; border-radius: 50px; cursor: pointer; transition: var(--transition); }
+    .lang-btn:hover { color: var(--gold-light); }
+    .lang-btn.active { background: var(--gold); color: var(--navy); }
+    @media (max-width: 768px) { .lang-switch { margin: 10px 0 4px; align-self: flex-start; } }
+
+    /* ════ CALCULADORA DCF ════ */
+    #dcf { background: var(--navy); }
+    #dcf .section-title { color: var(--white); }
+    #dcf .section-subtitle { color: rgba(255,255,255,.65); max-width: 680px; }
+    .dcf-shell { display: grid; grid-template-columns: 380px 1fr; gap: 32px; align-items: flex-start; }
+    .dcf-form-card { background: rgba(255,255,255,.05); border: 1px solid rgba(201,168,76,.2); border-radius: 16px; padding: 32px 28px; display: flex; flex-direction: column; gap: 18px; }
+    .dcf-group-title { font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-top: 6px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.08); }
+    .dcf-group-title:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+    .dcf-field label { display: block; font-size: .82rem; font-weight: 500; color: rgba(255,255,255,.75); margin-bottom: 6px; }
+    .dcf-field .dcf-hint { font-size: .72rem; color: rgba(255,255,255,.35); margin-top: 5px; line-height: 1.5; }
+    .dcf-input { width: 100%; padding: 10px 14px; background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.12); border-radius: 8px; color: var(--white); font-family: 'Inter', sans-serif; font-size: .92rem; outline: none; transition: border-color var(--transition); }
+    .dcf-input:focus { border-color: var(--gold); background: rgba(201,168,76,.06); }
+    .dcf-input::placeholder { color: rgba(255,255,255,.25); }
+    .dcf-input[readonly] { opacity: .85; }
+    .dcf-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .dcf-grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .dcf-grid5 .dcf-input { padding: 10px 6px; text-align: center; }
+    .dcf-grid5 label { text-align: center; font-size: .72rem; }
+    .dcf-btn-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .dcf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: .9rem; font-weight: 700; border: none; cursor: pointer; transition: var(--transition); text-decoration: none; }
+    .dcf-btn-gold { background: var(--gold); color: var(--navy); flex: 1; }
+    .dcf-btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .dcf-btn-ghost { background: transparent; color: var(--gold-light); border: 1.5px solid rgba(201,168,76,.5); }
+    .dcf-btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+    .dcf-btn-green { background: #1a7a3d; color: #fff; }
+    .dcf-btn-green:hover { background: #218a47; transform: translateY(-2px); }
+    .dcf-status { font-size: .83rem; line-height: 1.65; border-radius: 10px; padding: 14px 16px; display: none; }
+    .dcf-status.show { display: block; }
+    .dcf-status.info { background: rgba(201,168,76,.1); border: 1px solid rgba(201,168,76,.35); color: rgba(255,255,255,.8); }
+    .dcf-status.warn { background: rgba(255,180,60,.1); border: 1px solid rgba(255,180,60,.4); color: #ffd9a0; }
+    .dcf-status.ok { background: rgba(74,222,128,.1); border: 1px solid rgba(74,222,128,.4); color: #b9f5cd; }
+    .dcf-status a { color: var(--gold-light); }
+    .dcf-status ul { margin: 8px 0 0 18px; }
+    .dcf-results { display: flex; flex-direction: column; gap: 24px; }
+    .dcf-verdict { background: rgba(201,168,76,.1); border: 1px solid var(--gold); border-radius: 14px; padding: 28px 30px; text-align: center; }
+    .dcf-verdict-label { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 8px; }
+    .dcf-verdict-value { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 700; color: var(--gold); line-height: 1.1; }
+    .dcf-verdict-sub { font-size: .88rem; color: rgba(255,255,255,.6); margin-top: 8px; }
+    .dcf-verdict-sub.negative { color: #ff9d9d; }
+    .dcf-verdict-sub.positive { color: #7be495; }
+    .dcf-source { font-size: .78rem; color: rgba(255,255,255,.45); line-height: 1.6; }
+    .dcf-source a { color: var(--gold-light); }
+    /* Bloque bloqueado (Pro) */
+    .dcf-locked { position: relative; border: 1px solid rgba(201,168,76,.3); border-radius: 14px; overflow: hidden; background: rgba(255,255,255,.03); }
+    .dcf-locked-inner { padding: 24px; filter: blur(3px); opacity: .45; pointer-events: none; user-select: none; }
+    .dcf-locked-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 24px; background: rgba(13,31,60,.55); }
+    .dcf-locked-overlay .lock-icon { font-size: 1.8rem; }
+    .dcf-locked-overlay h4 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--white); }
+    .dcf-locked-overlay p { font-size: .88rem; color: rgba(255,255,255,.7); max-width: 460px; line-height: 1.6; }
+    .dcf-locked-overlay p strong { color: var(--gold-light); }
+    .dcf-sens-table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+    .dcf-sens-table th, .dcf-sens-table td { padding: 8px 10px; text-align: center; border-bottom: 1px solid rgba(255,255,255,.06); color: rgba(255,255,255,.7); }
+    .dcf-sens-table th { color: var(--gold); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; }
+    .dcf-presets { display: flex; gap: 10px; flex-wrap: wrap; }
+    .dcf-preset { padding: 10px 18px; border-radius: 8px; border: 1.5px solid rgba(255,255,255,.15); background: rgba(255,255,255,.04); color: rgba(255,255,255,.6); font-family: 'Inter', sans-serif; font-size: .85rem; font-weight: 600; cursor: not-allowed; }
+    @media (max-width: 1024px) { .dcf-shell { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .dcf-grid5 { grid-template-columns: repeat(5, 1fr); gap: 5px; } }
+
+    /* ════ PLANTILLAS: DISTINTIVO GRATUITO ════ */
+    .tpl-free { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #1a7a3d; background: #e6f4ea; border: 1px solid #b7e2c2; border-radius: 50px; padding: 4px 12px; margin-top: 18px; }
+
   </style>
 </head>
 <body>
@@ -1053,18 +1121,24 @@
         <img src="images/logo.png.png" alt="InveriQOptions" class="logo-img" />
       </a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#hero"       data-section="hero">Inicio</a></li>
-        <li><a href="#servicios"  data-section="servicios">Servicios</a></li>
-        <li><a href="#precios"    data-section="precios">Precios</a></li>
-        <li><a href="#nosotros"   data-section="nosotros">Nosotros</a></li>
-        <li><a href="#aliado"     data-section="aliado">AMIB</a></li>
-        <li><a href="#blog"       data-section="blog">Blog</a></li>
-        <li><a href="#perfilamiento" data-section="perfilamiento">Perfil</a></li>
-        <li><a href="#simulador"  data-section="simulador">Simulador</a></li>
-        <li><a href="#estudiar-gratis" data-section="estudiar-gratis">Estudiar gratis</a></li>
-        <li><a href="#plantillas" data-section="plantillas">Plantillas gratis</a></li>
-        <li><a href="#contacto"   data-section="contacto" class="btn btn-primary">Contacto</a></li>
+        <li><a href="#hero"       data-section="hero" data-i18n="nav.home">Inicio</a></li>
+        <li><a href="#servicios"  data-section="servicios" data-i18n="nav.services">Servicios</a></li>
+        <li><a href="#precios"    data-section="precios" data-i18n="nav.prices">Precios</a></li>
+        <li><a href="#nosotros"   data-section="nosotros" data-i18n="nav.about">Nosotros</a></li>
+        <li><a href="#aliado"     data-section="aliado" data-i18n="nav.amib">AMIB</a></li>
+        <li><a href="#blog"       data-section="blog" data-i18n="nav.blog">Blog</a></li>
+        <li><a href="#perfilamiento" data-section="perfilamiento" data-i18n="nav.profile">Perfil</a></li>
+        <li><a href="#simulador"  data-section="simulador" data-i18n="nav.simulator">Simulador</a></li>
+        <li><a href="#estudiar-gratis" data-section="estudiar-gratis" data-i18n="nav.study">Estudiar gratis</a></li>
+        <li><a href="#plantillas" data-section="plantillas" data-i18n="nav.templates">Plantillas gratis</a></li>
+        <li><a href="#dcf" data-section="dcf" data-i18n="nav.dcf">Calculadora DCF</a></li>
+        <li><a href="#contacto"   data-section="contacto" class="btn btn-primary" data-i18n="nav.contact">Contacto</a></li>
       </ul>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language / Langue">
+        <button class="lang-btn active" data-lang="es" onclick="setLang('es')" aria-pressed="true">ES</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')" aria-pressed="false">EN</button>
+        <button class="lang-btn" data-lang="fr" onclick="setLang('fr')" aria-pressed="false">FR</button>
+      </div>
       <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menú">
         <span></span><span></span><span></span>
       </button>
@@ -1077,35 +1151,35 @@
   <div class="hero-geo"></div>
   <div class="container">
     <div class="hero-content">
-      <div class="hero-badge"><span></span> Consultoría Especializada para PYMES</div>
-      <h1 class="hero-title">
+      <div class="hero-badge"><span></span><span data-i18n="hero.badge">Consultoría Especializada para PYMES</span></div>
+      <h1 class="hero-title" data-i18n-html="hero.title">
         Decisiones financieras<br>
         que impulsan el<br>
         <em>crecimiento real</em>
       </h1>
-      <p class="hero-desc">
+      <p class="hero-desc" data-i18n="hero.desc">
         Transformamos la contabilidad y las finanzas de tu empresa en ventajas competitivas.
         Asesoría estratégica, precisión contable y herramientas Excel de alto impacto.
       </p>
       <div class="hero-actions">
         <a href="#contacto" class="btn btn-primary">
           <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.22 1.18 2 2 0 012.22 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-          Solicitar consultoría
+          <span data-i18n="hero.cta1">Solicitar consultoría</span>
         </a>
-        <a href="#servicios" class="btn btn-outline">Ver servicios</a>
+        <a href="#servicios" class="btn btn-outline" data-i18n="hero.cta2">Ver servicios</a>
       </div>
       <div class="hero-stats">
         <div>
           <div class="stat-num" data-target="200" data-suffix="+">0</div>
-          <div class="stat-label">Clientes PYMES</div>
+          <div class="stat-label" data-i18n="hero.stat1">Clientes PYMES</div>
         </div>
         <div>
           <div class="stat-num" data-target="10" data-suffix="+">0</div>
-          <div class="stat-label">Años de experiencia</div>
+          <div class="stat-label" data-i18n="hero.stat2">Años de experiencia</div>
         </div>
         <div>
           <div class="stat-num" data-target="98" data-suffix="%">0</div>
-          <div class="stat-label">Satisfacción</div>
+          <div class="stat-label" data-i18n="hero.stat3">Satisfacción</div>
         </div>
       </div>
     </div>
@@ -1116,17 +1190,17 @@
 <section id="servicios" class="section">
   <div class="container">
     <div class="section-header">
-      <span class="section-tag">Nuestros servicios</span>
-      <h2 class="section-title">Soluciones financieras<br>integrales para tu negocio</h2>
-      <p class="section-subtitle">Diseñamos estrategias personalizadas que se adaptan a las necesidades específicas de cada empresa.</p>
+      <span class="section-tag" data-i18n="serv.tag">Nuestros servicios</span>
+      <h2 class="section-title" data-i18n-html="serv.title">Soluciones financieras<br>integrales para tu negocio</h2>
+      <p class="section-subtitle" data-i18n="serv.sub">Diseñamos estrategias personalizadas que se adaptan a las necesidades específicas de cada empresa.</p>
     </div>
     <div class="services-grid">
       <div class="service-card">
         <div class="service-icon">
           <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M7 8h2v5H7zM11 6h2v7h-2zM15 9h2v4h-2z"/></svg>
         </div>
-        <h3 class="service-name">Consultoría Contable</h3>
-        <p class="service-desc">Optimizamos la salud financiera de tu empresa con servicios de contabilidad general, declaraciones fiscales, nómina y cumplimiento regulatorio. Precisión, orden y tranquilidad para que te enfoques en hacer crecer tu negocio.</p>
+        <h3 class="service-name" data-i18n="serv1.name">Consultoría Contable</h3>
+        <p class="service-desc" data-i18n="serv1.desc">Optimizamos la salud financiera de tu empresa con servicios de contabilidad general, declaraciones fiscales, nómina y cumplimiento regulatorio. Precisión, orden y tranquilidad para que te enfoques en hacer crecer tu negocio.</p>
         <ul class="service-features">
           <li>Contabilidad general y fiscal</li>
           <li>Declaraciones ante el SAT</li>
@@ -1139,8 +1213,8 @@
         <div class="service-icon">
           <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
         </div>
-        <h3 class="service-name">Administración y Control en Remodelaciones</h3>
-        <p class="service-desc">Controlamos el presupuesto, proveedores y flujos de efectivo de tu proyecto de remodelación o construcción. Evitamos sobrecostos y te damos visibilidad total del dinero en cada etapa de la obra.</p>
+        <h3 class="service-name" data-i18n="serv2.name">Administración y Control en Remodelaciones</h3>
+        <p class="service-desc" data-i18n="serv2.desc">Controlamos el presupuesto, proveedores y flujos de efectivo de tu proyecto de remodelación o construcción. Evitamos sobrecostos y te damos visibilidad total del dinero en cada etapa de la obra.</p>
         <ul class="service-features">
           <li>Presupuesto y control de obra</li>
           <li>Gestión de proveedores y pagos</li>
@@ -1153,8 +1227,8 @@
         <div class="service-icon">
           <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         </div>
-        <h3 class="service-name">Plantillas Excel — Finanzas Personales</h3>
-        <p class="service-desc">80 plantillas profesionales para tomar control de tu dinero. Desde control de gastos hasta planificación de inversiones — herramientas prácticas para mejorar tu situación financiera sin ser experto.</p>
+        <h3 class="service-name" data-i18n="serv3.name">Plantillas Excel — Finanzas Personales</h3>
+        <p class="service-desc" data-i18n="serv3.desc">80 plantillas profesionales para tomar control de tu dinero. Desde control de gastos hasta planificación de inversiones — herramientas prácticas para mejorar tu situación financiera sin ser experto.</p>
         <ul class="service-features">
           <li>Control de gastos mensuales</li>
           <li>Reducción de deudas</li>
@@ -1572,14 +1646,14 @@
 <!-- ══════════════════════════════════════ CTA -->
 <section id="cta">
   <div class="container">
-    <h2>¿Listo para llevar las finanzas<br>de tu empresa al siguiente nivel?</h2>
-    <p>Una consultoría inicial sin costo. Diagnóstico real, plan de acción concreto.</p>
+    <h2 data-i18n-html="cta.title">¿Listo para llevar las finanzas<br>de tu empresa al siguiente nivel?</h2>
+    <p data-i18n="cta.sub">Una consultoría inicial sin costo. Diagnóstico real, plan de acción concreto.</p>
     <div class="cta-actions">
       <a href="#contacto" class="btn btn-primary">
         <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-        Agendar consultoría gratuita
+        <span data-i18n="cta.cta1">Agendar consultoría gratuita</span>
       </a>
-      <a href="#servicios" class="btn btn-outline">Explorar servicios</a>
+      <a href="#servicios" class="btn btn-outline" data-i18n="cta.cta2">Explorar servicios</a>
     </div>
   </div>
 </section>
@@ -1588,34 +1662,34 @@
 <section id="contacto" class="section">
   <div class="container">
     <div class="section-header">
-      <span class="section-tag">Contacto</span>
-      <h2 class="section-title">Hablemos de tu empresa</h2>
-      <p class="section-subtitle">Completa el formulario y un asesor se comunicará contigo en menos de 24 horas.</p>
+      <span class="section-tag" data-i18n="contact.tag">Contacto</span>
+      <h2 class="section-title" data-i18n="contact.title">Hablemos de tu empresa</h2>
+      <p class="section-subtitle" data-i18n="contact.sub">Completa el formulario y un asesor se comunicará contigo en menos de 24 horas.</p>
     </div>
     <div class="contact-layout">
       <div class="contact-info">
-        <h3>Estamos para ayudarte</h3>
-        <p>Atendemos empresas en toda la región. Consultas presenciales, virtuales o telefónicas según tu preferencia.</p>
+        <h3 data-i18n="contact.h3">Estamos para ayudarte</h3>
+        <p data-i18n="contact.p">Atendemos empresas en toda la región. Consultas presenciales, virtuales o telefónicas según tu preferencia.</p>
         <div class="contact-items">
           <div class="contact-item">
             <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
-            <div class="contact-item-body"><div class="label">Teléfono</div><div class="value">55 2685 5030</div></div>
+            <div class="contact-item-body"><div class="label" data-i18n="contact.phone">Teléfono</div><div class="value">55 2685 5030</div></div>
           </div>
           <div class="contact-item">
             <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-            <div class="contact-item-body"><div class="label">Correo</div><div class="value">inveriqoptionsspv@gmail.com</div></div>
+            <div class="contact-item-body"><div class="label" data-i18n="contact.email">Correo</div><div class="value">inveriqoptionsspv@gmail.com</div></div>
           </div>
           <div class="contact-item">
             <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-            <div class="contact-item-body"><div class="label">Oficina</div><div class="value">Lago Gran Oso 234, Miguel Hidalgo, CDMX 11430</div></div>
+            <div class="contact-item-body"><div class="label" data-i18n="contact.office">Oficina</div><div class="value">Lago Gran Oso 234, Miguel Hidalgo, CDMX 11430</div></div>
           </div>
           <div class="contact-item">
             <div class="contact-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
-            <div class="contact-item-body"><div class="label">Horario</div><div class="value">Lun–Vie: 8:00 AM – 6:00 PM</div></div>
+            <div class="contact-item-body"><div class="label" data-i18n="contact.hours">Horario</div><div class="value">Lun–Vie: 8:00 AM – 6:00 PM</div></div>
           </div>
           <div class="contact-item">
             <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
-            <div class="contact-item-body"><div class="label">WhatsApp</div><div class="value"><a href="https://wa.me/525539595584" target="_blank" style="color:inherit">55 3959 5584</a> · <a href="https://wa.me/525526855030" target="_blank" style="color:inherit">55 2685 5030</a></div></div>
+            <div class="contact-item-body"><div class="label" data-i18n="contact.whatsapp">WhatsApp</div><div class="value"><a href="https://wa.me/525539595584" target="_blank" style="color:inherit">55 3959 5584</a> · <a href="https://wa.me/525526855030" target="_blank" style="color:inherit">55 2685 5030</a></div></div>
           </div>
         </div>
       </div>
@@ -1623,26 +1697,26 @@
         <form onsubmit="handleSubmit(event)">
           <div class="form-row">
             <div class="form-group">
-              <label for="nombre">Nombre completo *</label>
+              <label for="nombre" data-i18n="f.name">Nombre completo *</label>
               <input type="text" id="nombre" placeholder="Ej. Ana García" required />
             </div>
             <div class="form-group">
-              <label for="empresa">Empresa</label>
+              <label for="empresa" data-i18n="f.company">Empresa</label>
               <input type="text" id="empresa" placeholder="Nombre de tu empresa" />
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label for="email">Correo electrónico *</label>
+              <label for="email" data-i18n="f.email">Correo electrónico *</label>
               <input type="email" id="email" placeholder="tu@empresa.com" required />
             </div>
             <div class="form-group">
-              <label for="telefono">Teléfono</label>
+              <label for="telefono" data-i18n="f.phone">Teléfono</label>
               <input type="tel" id="telefono" placeholder="55 3959 5584" />
             </div>
           </div>
           <div class="form-group">
-            <label for="servicio">Servicio de interés *</label>
+            <label for="servicio" data-i18n="f.service">Servicio de interés *</label>
             <select id="servicio" required>
               <option value="" disabled selected>Selecciona un servicio</option>
               <option>Consultoría Contable</option>
@@ -1652,12 +1726,12 @@
             </select>
           </div>
           <div class="form-group">
-            <label for="mensaje">Cuéntanos sobre tu empresa *</label>
+            <label for="mensaje" data-i18n="f.message">Cuéntanos sobre tu empresa *</label>
             <textarea id="mensaje" placeholder="Describe brevemente tu empresa y qué necesitas..." required></textarea>
           </div>
           <button type="submit" class="btn btn-primary form-submit">
             <svg viewBox="0 0 24 24" width="17" height="17" stroke="currentColor" fill="none" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-            Enviar mensaje
+            <span data-i18n="f.submit">Enviar mensaje</span>
           </button>
           <p id="form-status" role="status" style="display:none; margin-top:14px; padding:12px 14px; border-radius:10px; background:#e8f5ee; color:#1d5c33; font-size:15px; line-height:1.5;"></p>
         </form>
@@ -1830,19 +1904,19 @@
 <section id="estudiar-gratis" class="section" style="background:var(--navy);">
   <div class="container">
     <div class="section-header">
-      <span class="section-tag">Curso CFA gratis</span>
-      <h2 class="section-title" style="color:var(--white)">Estudia gratis con INVERIQ</h2>
-      <p class="section-subtitle" style="color:rgba(255,255,255,.75)">
+      <span class="section-tag" data-i18n="study.tag">Curso CFA gratis</span>
+      <h2 class="section-title" style="color:var(--white)" data-i18n="study.title">Estudia gratis con INVERIQ</h2>
+      <p class="section-subtitle" style="color:rgba(255,255,255,.75)" data-i18n="study.sub">
         El curso CFA gratis de INVERIQ: 168 conceptos, uno por uno, en inglés, español y francés,
         desde Ética hasta Portfolio Management, publicados a diario en Instagram.
         Gratis, sin costo, con preguntas de estudio originales inspiradas en el temario del CFA.
       </p>
     </div>
     <div class="cta-actions" style="justify-content:center;">
-      <a href="https://www.instagram.com/inver_iq_options" target="_blank" class="btn btn-primary">Ver el curso en Instagram</a>
-      <a href="https://www.instagram.com/inver_iq_options" target="_blank" class="btn btn-outline">Empezar por el post 001</a>
+      <a href="https://www.instagram.com/inver_iq_options" target="_blank" class="btn btn-primary" data-i18n="study.cta1">Ver el curso en Instagram</a>
+      <a href="https://www.instagram.com/inver_iq_options" target="_blank" class="btn btn-outline" data-i18n="study.cta2">Empezar por el post 001</a>
     </div>
-    <p class="sim-disclaimer" style="text-align:center;margin-top:18px;">
+    <p class="sim-disclaimer" style="text-align:center;margin-top:18px;" data-i18n="study.note">
       Contenido educativo gratuito. No es asesoría personalizada de inversión.
     </p>
   </div>
@@ -1852,54 +1926,234 @@
 <section id="plantillas" class="section">
   <div class="container">
     <div class="section-header">
-      <span class="section-tag">Descargas gratuitas</span>
-      <h2 class="section-title">Plantillas Excel gratis<br>para tu PYME</h2>
-      <p class="section-subtitle">Tres plantillas listas para usar, con fórmulas y hoja de instrucciones incluida. Descárgalas gratis, sin registro. Si quieres una adaptada a tu empresa, escríbenos.</p>
+      <span class="section-tag" data-i18n="tpl.tag">Descargas gratuitas</span>
+      <h2 class="section-title" data-i18n-html="tpl.title">Plantillas Excel gratis<br>para tu PYME</h2>
+      <p class="section-subtitle" data-i18n="tpl.sub">Cuatro plantillas listas para usar, con fórmulas y hoja de instrucciones incluida. Descárgalas gratis, sin registro. Si quieres una adaptada a tu empresa, escríbenos.</p>
     </div>
     <div class="services-grid">
       <div class="service-card">
         <div class="service-icon">
           <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M7 8h2v5H7zM11 6h2v7h-2zM15 9h2v4h-2z"/></svg>
         </div>
-        <h3 class="service-name">Presupuesto mensual PYME</h3>
-        <p class="service-desc">Ingresos, costos fijos y variables con subtotales automáticos, diferencia contra lo planeado y resumen de utilidad y margen del mes.</p>
+        <h3 class="service-name" data-i18n="tpl.card1">Presupuesto mensual PYME</h3>
+        <p class="service-desc" data-i18n="tpl.card1d">Ingresos, costos fijos y variables con subtotales automáticos, diferencia contra lo planeado y resumen de utilidad y margen del mes.</p>
         <ul class="service-features">
           <li>Subtotales y utilidad calculados solos</li>
           <li>Alerta cuando una partida pasa del 100%</li>
           <li>Hoja de instrucciones incluida</li>
         </ul>
-        <a href="templates/presupuesto-mensual-pyme.xlsx" download class="service-link">Descargar gratis <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="templates/presupuesto-mensual-pyme.xlsx" download class="service-link"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
       </div>
       <div class="service-card">
         <div class="service-icon">
           <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
         </div>
-        <h3 class="service-name">Flujo de caja — 12 meses</h3>
-        <p class="service-desc">Entradas y salidas mes a mes, con el saldo final que se arrastra solo al mes siguiente y resumen anual con meses en negativo.</p>
+        <h3 class="service-name" data-i18n="tpl.card2">Flujo de caja — 12 meses</h3>
+        <p class="service-desc" data-i18n="tpl.card2d">Entradas y salidas mes a mes, con el saldo final que se arrastra solo al mes siguiente y resumen anual con meses en negativo.</p>
         <ul class="service-features">
           <li>Saldo final automático mes a mes</li>
           <li>Meses con saldo negativo en rojo</li>
           <li>Resumen anual: entradas, salidas y saldo final</li>
         </ul>
-        <a href="templates/flujo-de-caja.xlsx" download class="service-link">Descargar gratis <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="templates/flujo-de-caja.xlsx" download class="service-link"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
       </div>
       <div class="service-card">
         <div class="service-icon">
           <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         </div>
-        <h3 class="service-name">Control de gastos de remodelación</h3>
-        <p class="service-desc">Presupuesto por partida, costo real, desviación, pagado y por pagar, con registro de pagos y estado de avance de cada partida.</p>
+        <h3 class="service-name" data-i18n="tpl.card3">Control de gastos de remodelación</h3>
+        <p class="service-desc" data-i18n="tpl.card3d">Presupuesto por partida, costo real, desviación, pagado y por pagar, con registro de pagos y estado de avance de cada partida.</p>
         <ul class="service-features">
           <li>Desviación y por pagar calculados solos</li>
           <li>Registro de pagos con folio y proveedor</li>
           <li>Estado de cada partida: pendiente, en curso o terminado</li>
         </ul>
-        <a href="templates/control-gastos-remodelacion.xlsx" download class="service-link">Descargar gratis <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="templates/control-gastos-remodelacion.xlsx" download class="service-link"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <h3 class="service-name" data-i18n="tpl.card4">Finanzas personales</h3>
+        <p class="service-desc" data-i18n="tpl.card4d">Presupuesto personal mensual y registro de gastos: ingresos, gastos fijos y variables con fórmulas, ahorro y resumen del mes. Incluye hoja de gastos con totales por categoría.</p>
+        <ul class="service-features">
+          <li>Presupuesto mensual con ahorro y disponible</li>
+          <li>Registro de gastos con totales por categoría</li>
+          <li>Hoja de instrucciones incluida</li>
+        </ul>
+        <a href="templates/finanzas-personales.xlsx" download class="service-link"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
       </div>
     </div>
-    <p class="sim-disclaimer" style="text-align:center;margin-top:18px;">
-      Plantillas de uso libre para tu negocio. ¿Necesitas una adaptada a tu empresa? Escríbenos por WhatsApp al 55 3959 5584.
+    <p class="sim-disclaimer" style="text-align:center;margin-top:18px;" data-i18n="tpl.note">
+      Plantillas de uso libre para tu negocio y para uso personal y académico. ¿Necesitas una adaptada a tu empresa? Escríbenos por WhatsApp al 55 3959 5584.
     </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ CALCULADORA DCF -->
+<section id="dcf" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" data-i18n="dcf.tag">Herramienta gratuita · Valoración</span>
+      <h2 class="section-title" data-i18n="dcf.title">Calculadora DCF</h2>
+      <p class="section-subtitle" data-i18n="dcf.subtitle">Valora una empresa por flujo de caja descontado (DCF) en dos etapas: proyección explícita a 5 años y valor terminal por crecimiento de Gordon. Gratis, sin registro. Los datos se calculan en tu navegador y no salen de esta página.</p>
+    </div>
+
+    <div class="dcf-shell">
+      <!-- FORMULARIO -->
+      <div class="dcf-form-card">
+        <div class="dcf-group-title" data-i18n="dcf.g1">1 · Empresa y datos de la SEC (EDGAR)</div>
+        <div class="dcf-field">
+          <label for="dcfTicker" data-i18n="dcf.ticker">Ticker (EE. UU.)</label>
+          <input class="dcf-input" type="text" id="dcfTicker" value="AAPL" maxlength="12" placeholder="AAPL" autocomplete="off" />
+          <p class="dcf-hint" data-i18n="dcf.tickerHint">Solo empresas que reportan ante la SEC de EE. UU. Las empresas solo de la BMV no tienen filing en EDGAR: usa la entrada manual.</p>
+        </div>
+        <div class="dcf-field">
+          <label for="dcfCik" data-i18n="dcf.cik">CIK (opcional, si conoces el de la empresa)</label>
+          <input class="dcf-input" type="text" id="dcfCik" value="0000320193" maxlength="10" placeholder="0000320193" autocomplete="off" />
+        </div>
+        <div class="dcf-btn-row">
+          <button class="dcf-btn dcf-btn-ghost" type="button" onclick="dcfLoadSEC()" data-i18n="dcf.loadSec">Cargar datos de la SEC (EDGAR)</button>
+        </div>
+        <div class="dcf-status info" id="dcfSecStatus" role="status"></div>
+
+        <div class="dcf-group-title" data-i18n="dcf.g2">2 · Flujo de caja libre base (USD millones)</div>
+        <div class="dcf-grid2">
+          <div class="dcf-field">
+            <label for="dcfOcf" data-i18n="dcf.ocf">Flujo operativo (OCF)</label>
+            <input class="dcf-input" type="number" id="dcfOcf" value="145097" min="0" step="1" oninput="dcfSyncFCF()" />
+          </div>
+          <div class="dcf-field">
+            <label for="dcfCapex" data-i18n="dcf.capex">Capex</label>
+            <input class="dcf-input" type="number" id="dcfCapex" value="9041" min="0" step="1" oninput="dcfSyncFCF()" />
+          </div>
+        </div>
+        <div class="dcf-field">
+          <label for="dcfBaseFcf" data-i18n="dcf.baseFcf">FCF base (OCF − capex) — editable</label>
+          <input class="dcf-input" type="number" id="dcfBaseFcf" value="136056" min="0" step="1" />
+          <p class="dcf-hint" data-i18n="dcf.baseFcfHint">Si cambias OCF o capex, el FCF base se recalcula solo. También puedes escribir el FCF directamente.</p>
+        </div>
+
+        <div class="dcf-group-title" data-i18n="dcf.g3">3 · Proyección a 5 años — crecimiento del FCF (%)</div>
+        <div class="dcf-grid5">
+          <div class="dcf-field"><label for="dcfG1">Año 1</label><input class="dcf-input" type="number" id="dcfG1" value="8" step="0.1" /></div>
+          <div class="dcf-field"><label for="dcfG2">Año 2</label><input class="dcf-input" type="number" id="dcfG2" value="7" step="0.1" /></div>
+          <div class="dcf-field"><label for="dcfG3">Año 3</label><input class="dcf-input" type="number" id="dcfG3" value="6" step="0.1" /></div>
+          <div class="dcf-field"><label for="dcfG4">Año 4</label><input class="dcf-input" type="number" id="dcfG4" value="5" step="0.1" /></div>
+          <div class="dcf-field"><label for="dcfG5">Año 5</label><input class="dcf-input" type="number" id="dcfG5" value="5" step="0.1" /></div>
+        </div>
+
+        <div class="dcf-group-title" data-i18n="dcf.g4">4 · Descuento y valor terminal</div>
+        <div class="dcf-grid2">
+          <div class="dcf-field">
+            <label for="dcfWacc" data-i18n="dcf.wacc">WACC / tasa de descuento (%)</label>
+            <input class="dcf-input" type="number" id="dcfWacc" value="9" min="0.1" step="0.1" />
+          </div>
+          <div class="dcf-field">
+            <label for="dcfTermGrowth" data-i18n="dcf.termGrowth">Crecimiento terminal (%)</label>
+            <input class="dcf-input" type="number" id="dcfTermGrowth" value="3" step="0.1" />
+          </div>
+        </div>
+
+        <div class="dcf-group-title" data-i18n="dcf.g5">5 · De la empresa al valor por acción</div>
+        <div class="dcf-grid2">
+          <div class="dcf-field">
+            <label for="dcfCash" data-i18n="dcf.cash">Efectivo y equivalentes (USD M)</label>
+            <input class="dcf-input" type="number" id="dcfCash" value="36305" min="0" step="1" oninput="dcfSyncNetDebt()" />
+          </div>
+          <div class="dcf-field">
+            <label for="dcfDebt" data-i18n="dcf.debt">Deuda total (USD M)</label>
+            <input class="dcf-input" type="number" id="dcfDebt" value="80111" min="0" step="1" oninput="dcfSyncNetDebt()" />
+            <p class="dcf-hint" data-i18n="dcf.debtHint">Deuda a largo plazo (ya incluye vencimientos corrientes) + papel comercial / deuda a corto plazo. No sumes dos veces los vencimientos corrientes.</p>
+          </div>
+        </div>
+        <div class="dcf-grid2">
+          <div class="dcf-field">
+            <label for="dcfNetDebt" data-i18n="dcf.netDebt">Deuda neta (USD M) — editable</label>
+            <input class="dcf-input" type="number" id="dcfNetDebt" value="43806" step="1" />
+          </div>
+          <div class="dcf-field">
+            <label for="dcfShares" data-i18n="dcf.shares">Acciones diluidas (millones)</label>
+            <input class="dcf-input" type="number" id="dcfShares" value="14720.306" min="0.001" step="0.001" />
+          </div>
+        </div>
+        <div class="dcf-field">
+          <label for="dcfPrice" data-i18n="dcf.price">Precio actual por acción (USD, opcional)</label>
+          <input class="dcf-input" type="number" id="dcfPrice" value="358.54" min="0" step="0.01" placeholder="358.54" />
+          <p class="dcf-hint" data-i18n="dcf.priceHint">Si lo dejas en blanco no se muestra subida/bajada. El precio se escribe a mano: no hay fuente gratuita de precio en vivo que funcione desde el navegador.</p>
+        </div>
+
+        <button class="dcf-btn dcf-btn-gold" type="button" onclick="dcfCalcular()" data-i18n="dcf.calc">Calcular valor intrínseco</button>
+        <button class="dcf-btn dcf-btn-green" type="button" id="dcfDownloadBtn" onclick="dcfDescargar()" data-i18n="dcf.download">Descargar mi DCF gratis (.xlsx)</button>
+        <p class="dcf-source" data-i18n="dcf.exampleNote">Ejemplo cargado: Apple (AAPL), año fiscal 2026, 10-K presentado el 3 nov 2026. OCF $145,097M · capex $9,041M · FCF $136,056M · efectivo $36,305M · deuda total $80,111M · deuda neta $43,806M · acciones diluidas 14,720.306M · precio $358.54 (28 nov 2026).</p>
+      </div>
+
+      <!-- RESULTADOS -->
+      <div class="dcf-results">
+        <div id="dcfResults">
+          <div class="dcf-verdict">
+            <div class="dcf-verdict-label" data-i18n="dcf.intrinsicLabel">Valor intrínseco por acción</div>
+            <div class="dcf-verdict-value" id="dcfIntrinsic">—</div>
+            <div class="dcf-verdict-sub" id="dcfUpside">—</div>
+          </div>
+          <div style="height:20px"></div>
+          <div class="sim-cards" id="dcfCards"></div>
+          <div style="height:20px"></div>
+          <div class="sim-chart-wrap">
+            <div class="sim-chart-title" data-i18n="dcf.tableTitle">Proyección del flujo de caja libre y valor terminal</div>
+            <div class="sim-table-scroll">
+              <table class="sim-table" id="dcfTable"></table>
+            </div>
+          </div>
+          <p class="dcf-source" id="dcfSource" style="margin-top:16px"></p>
+        </div>
+
+        <!-- SENSIBILIDAD — BLOQUEADA (Profesional / Empresa) -->
+        <div class="dcf-locked" id="dcfSensBlock">
+          <div class="dcf-locked-inner" aria-hidden="true">
+            <div class="sim-chart-title" data-i18n="dcf.sensTitle">Análisis de sensibilidad — valor intrínseco por acción</div>
+            <table class="dcf-sens-table">
+              <tr><th>WACC \ g terminal</th><th>1.0%</th><th>2.0%</th><th>3.0%</th><th>4.0%</th><th>5.0%</th></tr>
+              <tr><th>7%</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><th>8%</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><th>9%</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><th>10%</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+              <tr><th>11%</th><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+            </table>
+          </div>
+          <div class="dcf-locked-overlay">
+            <div class="lock-icon">🔒</div>
+            <h4 data-i18n="dcf.lockTitle">Análisis de sensibilidad y escenarios — Plan Profesional</h4>
+            <p data-i18n-html="dcf.lockText">La tabla de sensibilidad (WACC × crecimiento terminal) y los escenarios guardados (conservador / base / optimista) con comparación lado a lado están incluidos en los planes <strong>Profesional ($299/mes)</strong> y <strong>Empresa ($549/mes)</strong>, revisados por Fer. Lo gratis calcula; lo pagado interpreta.</p>
+            <a class="dcf-btn dcf-btn-gold" href="https://wa.me/525539595584?text=Hola%20INVERIQ%2C%20quiero%20desbloquear%20el%20an%C3%A1lisis%20de%20sensibilidad%20y%20los%20escenarios%20del%20DCF%20(Plan%20Profesional)." target="_blank" rel="noopener" data-i18n="dcf.lockCta">Quiero desbloquearlo por WhatsApp</a>
+          </div>
+        </div>
+
+        <!-- EDITOR DE SUPUESTOS / ESCENARIOS — BLOQUEADO -->
+        <div class="dcf-locked">
+          <div class="dcf-locked-inner" aria-hidden="true">
+            <div class="sim-chart-title" data-i18n="dcf.scenTitle">Escenarios guardados</div>
+            <div class="dcf-presets">
+              <button class="dcf-preset" type="button" disabled>Conservador</button>
+              <button class="dcf-preset" type="button" disabled>Base</button>
+              <button class="dcf-preset" type="button" disabled>Optimista</button>
+            </div>
+          </div>
+          <div class="dcf-locked-overlay">
+            <div class="lock-icon">🔒</div>
+            <h4 data-i18n="dcf.scenLockTitle">Escenarios guardados — Plan Profesional</h4>
+            <p data-i18n-html="dcf.scenLockText">Guarda tus supuestos por escenario, compáralos lado a lado y llévate la bitácora de cambios. Incluido en <strong>Profesional ($299/mes)</strong> y <strong>Empresa ($549/mes)</strong>. En Empresa, además, INVERIQ construye y actualiza el DCF de tu negocio dentro del encargo.</p>
+            <a class="dcf-btn dcf-btn-gold" href="https://wa.me/525539595584?text=Hola%20INVERIQ%2C%20quiero%20los%20escenarios%20guardados%20del%20DCF%20(Plan%20Profesional%20o%20Empresa)." target="_blank" rel="noopener" data-i18n="dcf.lockCta">Quiero desbloquearlo por WhatsApp</a>
+          </div>
+        </div>
+
+        <p class="sim-disclaimer" data-i18n="dcf.disclaimer">Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta. Los valores provienen del 10-K de la empresa en SEC EDGAR o los escribiste tú a mano. Revisa siempre los supuestos: un cambio pequeño en el WACC o en el crecimiento terminal cambia mucho el resultado. / Educational content. This is not investment advice or a buy/sell recommendation. / Contenu éducatif. Ceci n'est pas un conseil en investissement ni une recommandation d'achat ou de vente.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1911,7 +2165,7 @@
         <a href="#" class="logo">
           <img src="images/logo.png.png" alt="InveriQOptions" class="logo-img" style="max-width:130px;" />
         </a>
-        <p>Firma especializada en consultoría contable, asesoría financiera y herramientas de gestión para PYMES. Tu éxito es nuestra misión.</p>
+        <p data-i18n="footer.brand">Firma especializada en consultoría contable, asesoría financiera y herramientas de gestión para PYMES. Tu éxito es nuestra misión.</p>
         <div class="footer-socials">
           <a href="#" class="social-btn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
           <a href="#" class="social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
@@ -1920,7 +2174,7 @@
         </div>
       </div>
       <div class="footer-col">
-        <h5>Servicios</h5>
+        <h5 data-i18n="footer.services">Servicios</h5>
         <ul class="footer-links">
           <li><a href="#servicios">Consultoría Contable</a></li>
           <li><a href="#servicios">Asesoría Financiera</a></li>
@@ -1930,7 +2184,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h5>Empresa</h5>
+        <h5 data-i18n="footer.company">Empresa</h5>
         <ul class="footer-links">
           <li><a href="#nosotros">Quiénes somos</a></li>
           <li><a href="#testimonios">Testimonios</a></li>
@@ -1940,7 +2194,7 @@
         </ul>
       </div>
       <div class="footer-col">
-        <h5>Contacto</h5>
+        <h5 data-i18n="footer.contact">Contacto</h5>
         <ul class="footer-contact-list">
           <li><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><span>55 2685 5030</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>inveriqoptionsspv@gmail.com</span></li>
@@ -1950,7 +2204,7 @@
     </div>
     <div class="footer-bottom">
       <span>© 2025 InveriQOptions. Todos los derechos reservados.</span>
-      <span>Diseñado para <a href="#">PYMES que crecen</a></span>
+      <span data-i18n-html="footer.designed">Diseñado para <a href="#">PYMES que crecen</a></span>
     </div>
   </div>
 </footer>
@@ -2698,6 +2952,728 @@
     pfRender('forward');
   })();
 </script>
+<script>
+/* ══════════════════════════════════════════════════════════════
+   INVERIQ — Calculadora DCF + selector de idioma (ES/EN/FR)
+   Arquitectura verificada en dcf-sources-research.md (28 nov 2026):
+   - SEC EDGAR companyconcept/companyfacts NO envían CORS: fetch()
+     desde el navegador será bloqueado (lo esperado). La entrada
+     manual es la UX principal; "Cargar datos de la SEC" lo intenta
+     y, al fallar, muestra el enlace a EDGAR + qué copiar.
+   - Tag correcto de OCF: NetCashProvidedByUsedInOperatingActivities
+     (el nombre corto da 404). LongTermDebt YA incluye los
+     vencimientos corrientes: no se suman dos veces.
+   - Sin claves API en el JS público, sin proxy CORS, sin Thomson
+     Reuters (no existe endpoint público gratuito).
+   - Todo el cálculo es local; nada sale de la página.
+   ══════════════════════════════════════════════════════════════ */
+
+/* ---------- i18n: diccionario ES/EN/FR ---------- */
+var I18N = {
+es: {
+  'nav.home':'Inicio','nav.services':'Servicios','nav.prices':'Precios','nav.about':'Nosotros','nav.amib':'AMIB','nav.blog':'Blog','nav.profile':'Perfil','nav.simulator':'Simulador','nav.study':'Estudiar gratis','nav.templates':'Plantillas gratis','nav.dcf':'Calculadora DCF','nav.contact':'Contacto',
+  'hero.badge':'Consultoría Especializada para PYMES',
+  'hero.title':'Decisiones financieras<br>que impulsan el<br><em>crecimiento real</em>',
+  'hero.desc':'Transformamos la contabilidad y las finanzas de tu empresa en ventajas competitivas. Asesoría estratégica, precisión contable y herramientas Excel de alto impacto.',
+  'hero.cta1':'Solicitar consultoría','hero.cta2':'Ver servicios',
+  'hero.stat1':'Clientes PYMES','hero.stat2':'Años de experiencia','hero.stat3':'Satisfacción',
+  'serv.tag':'Nuestros servicios','serv.title':'Soluciones financieras<br>integrales para tu negocio',
+  'serv.sub':'Diseñamos estrategias personalizadas que se adaptan a las necesidades específicas de cada empresa.',
+  'serv1.name':'Consultoría Contable','serv1.desc':'Optimizamos la salud financiera de tu empresa con servicios de contabilidad general, declaraciones fiscales, nómina y cumplimiento regulatorio. Precisión, orden y tranquilidad para que te enfoques en hacer crecer tu negocio.',
+  'serv2.name':'Administración y Control en Remodelaciones','serv2.desc':'Controlamos el presupuesto, proveedores y flujos de efectivo de tu proyecto de remodelación o construcción. Evitamos sobrecostos y te damos visibilidad total del dinero en cada etapa de la obra.',
+  'serv3.name':'Plantillas Excel — Finanzas Personales','serv3.desc':'80 plantillas profesionales para tomar control de tu dinero. Desde control de gastos hasta planificación de inversiones — herramientas prácticas para mejorar tu situación financiera sin ser experto.',
+  'study.tag':'Curso CFA gratis','study.title':'Estudia gratis con INVERIQ',
+  'study.sub':'El curso CFA gratis de INVERIQ: 168 conceptos, uno por uno, en inglés, español y francés, desde Ética hasta Portfolio Management, publicados a diario en Instagram. Gratis, sin costo, con preguntas de estudio originales inspiradas en el temario del CFA.',
+  'study.cta1':'Ver el curso en Instagram','study.cta2':'Empezar por el post 001',
+  'study.note':'Contenido educativo gratuito. No es asesoría personalizada de inversión.',
+  'tpl.tag':'Descargas gratuitas','tpl.title':'Plantillas Excel gratis<br>para tu PYME',
+  'tpl.sub':'Cuatro plantillas listas para usar, con fórmulas y hoja de instrucciones incluida. Descárgalas gratis, sin registro. Si quieres una adaptada a tu empresa, escríbenos.',
+  'tpl.free':'Gratis para uso académico y personal','tpl.dl':'Descargar gratis',
+  'tpl.card1':'Presupuesto mensual PYME','tpl.card1d':'Ingresos, costos fijos y variables con subtotales automáticos, diferencia contra lo planeado y resumen de utilidad y margen del mes.',
+  'tpl.card2':'Flujo de caja — 12 meses','tpl.card2d':'Entradas y salidas mes a mes, con el saldo final que se arrastra solo al mes siguiente y resumen anual con meses en negativo.',
+  'tpl.card3':'Control de gastos de remodelación','tpl.card3d':'Presupuesto por partida, costo real, desviación, pagado y por pagar, con registro de pagos y estado de avance de cada partida.',
+  'tpl.card4':'Finanzas personales','tpl.card4d':'Presupuesto personal mensual y registro de gastos: ingresos, gastos fijos y variables con fórmulas, ahorro y resumen del mes. Incluye hoja de gastos con totales por categoría.',
+  'tpl.note':'Plantillas de uso libre para tu negocio y para uso personal y académico. ¿Necesitas una adaptada a tu empresa? Escríbenos por WhatsApp al 55 3959 5584.',
+  'cta.title':'¿Listo para llevar las finanzas<br>de tu empresa al siguiente nivel?',
+  'cta.sub':'Una consultoría inicial sin costo. Diagnóstico real, plan de acción concreto.',
+  'cta.cta1':'Agendar consultoría gratuita','cta.cta2':'Explorar servicios',
+  'contact.tag':'Contacto','contact.title':'Hablemos de tu empresa',
+  'contact.sub':'Completa el formulario y un asesor se comunicará contigo en menos de 24 horas.',
+  'contact.h3':'Estamos para ayudarte','contact.p':'Atendemos empresas en toda la región. Consultas presenciales, virtuales o telefónicas según tu preferencia.',
+  'contact.phone':'Teléfono','contact.email':'Correo','contact.office':'Oficina','contact.hours':'Horario','contact.whatsapp':'WhatsApp',
+  'f.name':'Nombre completo *','f.company':'Empresa','f.email':'Correo electrónico *','f.phone':'Teléfono','f.service':'Servicio de interés *','f.message':'Cuéntanos sobre tu empresa *','f.submit':'Enviar mensaje',
+  'footer.brand':'Firma especializada en consultoría contable, asesoría financiera y herramientas de gestión para PYMES. Tu éxito es nuestra misión.',
+  'footer.services':'Servicios','footer.company':'Empresa','footer.contact':'Contacto','footer.designed':'Diseñado para <a href="#">PYMES que crecen</a>',
+  'dcf.tag':'Herramienta gratuita · Valoración','dcf.title':'Calculadora DCF',
+  'dcf.subtitle':'Valora una empresa por flujo de caja descontado (DCF) en dos etapas: proyección explícita a 5 años y valor terminal por crecimiento de Gordon. Gratis, sin registro. Los datos se calculan en tu navegador y no salen de esta página.',
+  'dcf.g1':'1 · Empresa y datos de la SEC (EDGAR)','dcf.ticker':'Ticker (EE. UU.)',
+  'dcf.tickerHint':'Solo empresas que reportan ante la SEC de EE. UU. Las empresas solo de la BMV no tienen filing en EDGAR: usa la entrada manual.',
+  'dcf.cik':'CIK (opcional, si conoces el de la empresa)','dcf.loadSec':'Cargar datos de la SEC (EDGAR)',
+  'dcf.g2':'2 · Flujo de caja libre base (USD millones)','dcf.ocf':'Flujo operativo (OCF)','dcf.capex':'Capex',
+  'dcf.baseFcf':'FCF base (OCF − capex) — editable','dcf.baseFcfHint':'Si cambias OCF o capex, el FCF base se recalcula solo. También puedes escribir el FCF directamente.',
+  'dcf.g3':'3 · Proyección a 5 años — crecimiento del FCF (%)','dcf.g4':'4 · Descuento y valor terminal',
+  'dcf.wacc':'WACC / tasa de descuento (%)','dcf.termGrowth':'Crecimiento terminal (%)',
+  'dcf.g5':'5 · De la empresa al valor por acción','dcf.cash':'Efectivo y equivalentes (USD M)',
+  'dcf.debt':'Deuda total (USD M)','dcf.debtHint':'Deuda a largo plazo (ya incluye vencimientos corrientes) + papel comercial / deuda a corto plazo. No sumes dos veces los vencimientos corrientes.',
+  'dcf.netDebt':'Deuda neta (USD M) — editable','dcf.shares':'Acciones diluidas (millones)',
+  'dcf.price':'Precio actual por acción (USD, opcional)','dcf.priceHint':'Si lo dejas en blanco no se muestra subida/bajada. El precio se escribe a mano: no hay fuente gratuita de precio en vivo que funcione desde el navegador.',
+  'dcf.calc':'Calcular valor intrínseco','dcf.download':'Descargar mi DCF gratis (.xlsx)',
+  'dcf.exampleNote':'Ejemplo cargado: Apple (AAPL), año fiscal 2026, 10-K presentado el 3 nov 2026. OCF $145,097M · capex $9,041M · FCF $136,056M · efectivo $36,305M · deuda total $80,111M · deuda neta $43,806M · acciones diluidas 14,720.306M · precio $358.54 (28 nov 2026).',
+  'dcf.intrinsicLabel':'Valor intrínseco por acción','dcf.tableTitle':'Proyección del flujo de caja libre y valor terminal',
+  'dcf.cardPv':'VP del FCF explícito (5 años)','dcf.cardTv':'VP del valor terminal','dcf.cardEv':'Valor de empresa (EV)',
+  'dcf.cardNetDebt':'Deuda neta','dcf.cardEquity':'Valor del capital','dcf.cardFcfShare':'FCF base por acción',
+  'dcf.upside':'Subida de {v} vs precio actual de ${p}','dcf.downside':'Bajada de {v} vs precio actual de ${p}','dcf.atPrice':'Igual al precio actual',
+  'dcf.noPrice':'Escribe un precio actual para ver subida/bajada.',
+  'dcf.srcManual':'Fuente: valores escritos a mano (ejemplo Apple AAPL, FY2026, 10-K presentado 3 nov 2026) · Calculado en tu navegador el {d}.',
+  'dcf.srcSec':'Fuente: SEC EDGAR, 10-K de {name} presentado el {filed} (accession {accn}) · Datos cargados desde data.sec.gov el {d}.',
+  'dcf.thYear':'Año','dcf.thFcf':'FCF (USD M)','dcf.thFactor':'Factor de descuento','dcf.thPv':'VP del FCF (USD M)',
+  'dcf.rowTv':'Valor terminal (Gordon)','dcf.rowPvTv':'VP del valor terminal','dcf.rowPvExp':'VP del FCF explícito','dcf.rowEv':'Valor de empresa (EV)',
+  'dcf.rowNetDebt':'Menos: deuda neta','dcf.rowEquity':'Valor del capital','dcf.rowIntrinsic':'Valor intrínseco por acción',
+  'dcf.sensTitle':'Análisis de sensibilidad — valor intrínseco por acción',
+  'dcf.lockTitle':'Análisis de sensibilidad y escenarios — Plan Profesional',
+  'dcf.lockText':'La tabla de sensibilidad (WACC × crecimiento terminal) y los escenarios guardados (conservador / base / optimista) con comparación lado a lado están incluidos en los planes <strong>Profesional ($299/mes)</strong> y <strong>Empresa ($549/mes)</strong>, revisados por Fer. Lo gratis calcula; lo pagado interpreta.',
+  'dcf.lockCta':'Quiero desbloquearlo por WhatsApp',
+  'dcf.scenTitle':'Escenarios guardados','dcf.scenLockTitle':'Escenarios guardados — Plan Profesional',
+  'dcf.scenLockText':'Guarda tus supuestos por escenario, compáralos lado a lado y llévate la bitácora de cambios. Incluido en <strong>Profesional ($299/mes)</strong> y <strong>Empresa ($549/mes)</strong>. En Empresa, además, INVERIQ construye y actualiza el DCF de tu negocio dentro del encargo.',
+  'dcf.disclaimer':'Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta. Los valores provienen del 10-K de la empresa en SEC EDGAR o los escribiste tú a mano. Revisa siempre los supuestos: un cambio pequeño en el WACC o en el crecimiento terminal cambia mucho el resultado. / Educational content. This is not investment advice or a buy/sell recommendation. / Contenu éducatif. Ceci n\u2019est pas un conseil en investissement ni une recommandation d\u2019achat ou de vente.',
+  'dcf.secTrying':'Intentando cargar los datos desde SEC EDGAR (data.sec.gov)…',
+  'dcf.secNoCik':'No encontré ese ticker en la lista incluida. Escribe el CIK de la empresa (10 dígitos) en el campo CIK e inténtalo de nuevo, o usa la entrada manual.',
+  'dcf.secOk':'Datos cargados desde SEC EDGAR: {name}, 10-K presentado el {filed}. Revisa los valores en el formulario antes de calcular.',
+  'dcf.secBlocked':'El navegador bloqueó la lectura directa de los datos de la SEC (EDGAR). Esto es lo esperado: los endpoints XBRL de la SEC no envían el permiso CORS que el navegador exige, aunque los datos son públicos y gratuitos. No es un error de la página. Copia los valores del 10-K más reciente y pégalos en el formulario:',
+  'dcf.secCopyList':'<li><b>Flujo operativo (OCF)</b> y <b>capex</b> — del estado de flujos de efectivo del 10-K (OCF menos capex = FCF base).</li><li><b>Efectivo y equivalentes</b> y <b>deuda a largo plazo</b> — del balance general (la deuda a largo plazo ya incluye los vencimientos corrientes; súmale el papel comercial si lo hay).</li><li><b>Acciones diluidas promedio ponderadas</b> — de la portada / notas del 10-K.</li>',
+  'dcf.secLinks':'Ver el 10-K en EDGAR:',
+  'dcf.secCached':'Datos cargados desde la copia guardada en este navegador (SEC EDGAR, 10-K presentado el {filed}).',
+  'dcf.errWacc':'El WACC debe ser mayor que el crecimiento terminal.',
+  'dcf.errInputs':'Revisa los valores: FCF base, WACC, acciones y deuda neta deben ser números válidos y las acciones mayores que cero.',
+  'dcf.dlOk':'Tu DCF se descargó como archivo .xlsx (con fórmulas vivas: puedes cambiar los supuestos en Excel y se recalcula solo).',
+  'dcf.dlCsv':'No se pudo generar el .xlsx en este navegador; se descargó un CSV con los mismos valores.'
+},
+en: {
+  'nav.home':'Home','nav.services':'Services','nav.prices':'Pricing','nav.about':'About','nav.amib':'AMIB','nav.blog':'Blog','nav.profile':'Profile','nav.simulator':'Simulator','nav.study':'Study free','nav.templates':'Free templates','nav.dcf':'DCF Calculator','nav.contact':'Contact',
+  'hero.badge':'Specialized Consulting for SMEs',
+  'hero.title':'Financial decisions<br>that drive<br><em>real growth</em>',
+  'hero.desc':'We turn your company\u2019s accounting and finance into competitive advantages. Strategic advice, accounting precision and high-impact Excel tools.',
+  'hero.cta1':'Request consulting','hero.cta2':'View services',
+  'hero.stat1':'SME clients','hero.stat2':'Years of experience','hero.stat3':'Satisfaction',
+  'serv.tag':'Our services','serv.title':'Comprehensive financial solutions<br>for your business',
+  'serv.sub':'We design personalized strategies that adapt to each company\u2019s specific needs.',
+  'serv1.name':'Accounting Consulting','serv1.desc':'We optimize your company\u2019s financial health with general accounting, tax filings, payroll and regulatory compliance. Precision, order and peace of mind so you can focus on growing your business.',
+  'serv2.name':'Remodeling Administration and Control','serv2.desc':'We control the budget, suppliers and cash flows of your remodeling or construction project. We avoid cost overruns and give you full visibility of money at every stage of the work.',
+  'serv3.name':'Excel Templates — Personal Finance','serv3.desc':'80 professional templates to take control of your money. From expense tracking to investment planning — practical tools to improve your finances without being an expert.',
+  'study.tag':'Free CFA course','study.title':'Study free with INVERIQ',
+  'study.sub':'INVERIQ\u2019s free CFA course: 168 concepts, one by one, in English, Spanish and French, from Ethics to Portfolio Management, published daily on Instagram. Free, at no cost, with original study questions inspired by the CFA curriculum.',
+  'study.cta1':'See the course on Instagram','study.cta2':'Start with post 001',
+  'study.note':'Free educational content. Not personalized investment advice.',
+  'tpl.tag':'Free downloads','tpl.title':'Free Excel templates<br>for your SME',
+  'tpl.sub':'Four ready-to-use templates, with formulas and an instructions sheet included. Download them free, no sign-up. If you want one adapted to your company, write to us.',
+  'tpl.free':'Free for academic and personal use','tpl.dl':'Download free',
+  'tpl.card1':'Monthly SME budget','tpl.card1d':'Income, fixed and variable costs with automatic subtotals, variance vs plan, and a monthly profit and margin summary.',
+  'tpl.card2':'Cash flow — 12 months','tpl.card2d':'Monthly inflows and outflows, with the closing balance carried forward automatically and an annual summary with months in the red.',
+  'tpl.card3':'Remodeling expense control','tpl.card3d':'Budget per item, actual cost, variance, paid and payable, with a payment log and progress status per item.',
+  'tpl.card4':'Personal finance','tpl.card4d':'Monthly personal budget and expense log: income, fixed and variable expenses with formulas, savings and a monthly summary. Includes an expense sheet with totals by category.',
+  'tpl.note':'Templates free to use for your business and for personal and academic use. Need one adapted to your company? Message us on WhatsApp at 55 3959 5584.',
+  'cta.title':'Ready to take your company\u2019s finances<br>to the next level?',
+  'cta.sub':'An initial consultation at no cost. A real diagnosis, a concrete action plan.',
+  'cta.cta1':'Book a free consultation','cta.cta2':'Explore services',
+  'contact.tag':'Contact','contact.title':'Let\u2019s talk about your company',
+  'contact.sub':'Fill out the form and an advisor will contact you within 24 hours.',
+  'contact.h3':'We\u2019re here to help','contact.p':'We serve companies across the region. In-person, virtual or phone consultations, as you prefer.',
+  'contact.phone':'Phone','contact.email':'Email','contact.office':'Office','contact.hours':'Hours','contact.whatsapp':'WhatsApp',
+  'f.name':'Full name *','f.company':'Company','f.email':'Email address *','f.phone':'Phone','f.service':'Service of interest *','f.message':'Tell us about your company *','f.submit':'Send message',
+  'footer.brand':'A firm specialized in accounting consulting, financial advice and management tools for SMEs. Your success is our mission.',
+  'footer.services':'Services','footer.company':'Company','footer.contact':'Contact','footer.designed':'Designed for <a href="#">growing SMEs</a>',
+  'dcf.tag':'Free tool · Valuation','dcf.title':'DCF Calculator',
+  'dcf.subtitle':'Value a company with a two-stage discounted cash flow (DCF): an explicit 5-year forecast and a terminal value using Gordon growth. Free, no sign-up. The numbers are calculated in your browser and never leave this page.',
+  'dcf.g1':'1 · Company and SEC (EDGAR) data','dcf.ticker':'Ticker (US)',
+  'dcf.tickerHint':'Only companies that file with the US SEC. Companies listed only on the BMV have no EDGAR filing: use manual entry.',
+  'dcf.cik':'CIK (optional, if you know the company\u2019s)','dcf.loadSec':'Load data from the SEC (EDGAR)',
+  'dcf.g2':'2 · Base free cash flow (USD millions)','dcf.ocf':'Operating cash flow (OCF)','dcf.capex':'Capex',
+  'dcf.baseFcf':'Base FCF (OCF − capex) — editable','dcf.baseFcfHint':'If you change OCF or capex, base FCF is recalculated automatically. You can also type FCF directly.',
+  'dcf.g3':'3 · 5-year forecast — FCF growth (%)','dcf.g4':'4 · Discount rate and terminal value',
+  'dcf.wacc':'WACC / discount rate (%)','dcf.termGrowth':'Terminal growth (%)',
+  'dcf.g5':'5 · From enterprise to value per share','dcf.cash':'Cash and equivalents (USD M)',
+  'dcf.debt':'Total debt (USD M)','dcf.debtHint':'Long-term debt (already includes current maturities) + commercial paper / short-term debt. Do not add current maturities twice.',
+  'dcf.netDebt':'Net debt (USD M) — editable','dcf.shares':'Diluted shares (millions)',
+  'dcf.price':'Current price per share (USD, optional)','dcf.priceHint':'Leave it blank to hide upside/downside. Price is typed by hand: there is no free live price source that works from the browser.',
+  'dcf.calc':'Calculate intrinsic value','dcf.download':'Download my DCF free (.xlsx)',
+  'dcf.exampleNote':'Loaded example: Apple (AAPL), fiscal year 2026, 10-K filed 3 Nov 2026. OCF $145,097M · capex $9,041M · FCF $136,056M · cash $36,305M · total debt $80,111M · net debt $43,806M · diluted shares 14,720.306M · price $358.54 (28 Nov 2026).',
+  'dcf.intrinsicLabel':'Intrinsic value per share','dcf.tableTitle':'Free cash flow forecast and terminal value',
+  'dcf.cardPv':'PV of explicit FCF (5 years)','dcf.cardTv':'PV of terminal value','dcf.cardEv':'Enterprise value (EV)',
+  'dcf.cardNetDebt':'Net debt','dcf.cardEquity':'Equity value','dcf.cardFcfShare':'Base FCF per share',
+  'dcf.upside':'Upside of {v} vs current price of ${p}','dcf.downside':'Downside of {v} vs current price of ${p}','dcf.atPrice':'Equal to the current price',
+  'dcf.noPrice':'Type a current price to see upside/downside.',
+  'dcf.srcManual':'Source: hand-entered values (Apple AAPL example, FY2026, 10-K filed 3 Nov 2026) · Calculated in your browser on {d}.',
+  'dcf.srcSec':'Source: SEC EDGAR, {name} 10-K filed {filed} (accession {accn}) · Data loaded from data.sec.gov on {d}.',
+  'dcf.thYear':'Year','dcf.thFcf':'FCF (USD M)','dcf.thFactor':'Discount factor','dcf.thPv':'PV of FCF (USD M)',
+  'dcf.rowTv':'Terminal value (Gordon)','dcf.rowPvTv':'PV of terminal value','dcf.rowPvExp':'PV of explicit FCF','dcf.rowEv':'Enterprise value (EV)',
+  'dcf.rowNetDebt':'Less: net debt','dcf.rowEquity':'Equity value','dcf.rowIntrinsic':'Intrinsic value per share',
+  'dcf.sensTitle':'Sensitivity analysis — intrinsic value per share',
+  'dcf.lockTitle':'Sensitivity analysis and scenarios — Professional plan',
+  'dcf.lockText':'The sensitivity table (WACC × terminal growth) and saved scenarios (conservative / base / optimistic) with side-by-side comparison are included in the <strong>Professional ($299/month)</strong> and <strong>Empresa ($549/month)</strong> plans, reviewed by Fer. Free calculates; paid interprets.',
+  'dcf.lockCta':'I want to unlock it on WhatsApp',
+  'dcf.scenTitle':'Saved scenarios','dcf.scenLockTitle':'Saved scenarios — Professional plan',
+  'dcf.scenLockText':'Save your assumptions per scenario, compare them side by side and keep a change log. Included in <strong>Professional ($299/month)</strong> and <strong>Empresa ($549/month)</strong>. With Empresa, INVERIQ also builds and updates your business\u2019s DCF as part of the engagement.',
+  'dcf.disclaimer':'Educational content. This is not investment advice or a buy/sell recommendation. Values come from the company\u2019s 10-K on SEC EDGAR or were typed by you. Always check the assumptions: a small change in WACC or terminal growth changes the result a lot. / Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta. / Contenu éducatif. Ceci n\u2019est pas un conseil en investissement ni une recommandation d\u2019achat ou de vente.',
+  'dcf.secTrying':'Trying to load data from SEC EDGAR (data.sec.gov)…',
+  'dcf.secNoCik':'I could not find that ticker in the included list. Type the company\u2019s CIK (10 digits) in the CIK field and try again, or use manual entry.',
+  'dcf.secOk':'Data loaded from SEC EDGAR: {name}, 10-K filed {filed}. Check the values in the form before calculating.',
+  'dcf.secBlocked':'The browser blocked direct reading of SEC (EDGAR) data. This is expected: the SEC\u2019s XBRL endpoints do not send the CORS permission the browser requires, even though the data is public and free. This is not a page error. Copy the values from the latest 10-K and paste them into the form:',
+  'dcf.secCopyList':'<li><b>Operating cash flow (OCF)</b> and <b>capex</b> — from the 10-K cash-flow statement (OCF minus capex = base FCF).</li><li><b>Cash and equivalents</b> and <b>long-term debt</b> — from the balance sheet (long-term debt already includes current maturities; add commercial paper if any).</li><li><b>Weighted-average diluted shares</b> — from the 10-K cover / notes.</li>',
+  'dcf.secLinks':'See the 10-K on EDGAR:',
+  'dcf.secCached':'Data loaded from the copy saved in this browser (SEC EDGAR, 10-K filed {filed}).',
+  'dcf.errWacc':'WACC must be greater than terminal growth.',
+  'dcf.errInputs':'Check the values: base FCF, WACC, shares and net debt must be valid numbers and shares must be greater than zero.',
+  'dcf.dlOk':'Your DCF was downloaded as an .xlsx file (with live formulas: change the assumptions in Excel and it recalculates).',
+  'dcf.dlCsv':'The .xlsx could not be generated in this browser; a CSV with the same values was downloaded instead.'
+},
+fr: {
+  'nav.home':'Accueil','nav.services':'Services','nav.prices':'Tarifs','nav.about':'À propos','nav.amib':'AMIB','nav.blog':'Blog','nav.profile':'Profil','nav.simulator':'Simulateur','nav.study':'Étudier gratuitement','nav.templates':'Modèles gratuits','nav.dcf':'Calculatrice DCF','nav.contact':'Contact',
+  'hero.badge':'Conseil spécialisé pour les PME',
+  'hero.title':'Des décisions financières<br>qui stimulent<br><em>la croissance réelle</em>',
+  'hero.desc':'Nous transformons la comptabilité et les finances de votre entreprise en avantages concurrentiels. Conseil stratégique, précision comptable et outils Excel à fort impact.',
+  'hero.cta1':'Demander un conseil','hero.cta2':'Voir les services',
+  'hero.stat1':'Clients PME','hero.stat2':'Années d\u2019expérience','hero.stat3':'Satisfaction',
+  'serv.tag':'Nos services','serv.title':'Des solutions financières<br>complètes pour votre entreprise',
+  'serv.sub':'Nous concevons des stratégies personnalisées qui s\u2019adaptent aux besoins spécifiques de chaque entreprise.',
+  'serv1.name':'Conseil comptable','serv1.desc':'Nous optimisons la santé financière de votre entreprise avec la comptabilité générale, les déclarations fiscales, la paie et la conformité réglementaire. Précision, ordre et tranquillité pour vous concentrer sur la croissance de votre entreprise.',
+  'serv2.name':'Administration et contrôle des rénovations','serv2.desc':'Nous contrôlons le budget, les fournisseurs et les flux de trésorerie de votre projet de rénovation ou de construction. Nous évitons les dépassements de coûts et vous donnons une visibilité totale sur l\u2019argent à chaque étape du chantier.',
+  'serv3.name':'Modèles Excel — Finances personnelles','serv3.desc':'80 modèles professionnels pour prendre le contrôle de votre argent. Du suivi des dépenses à la planification des investissements — des outils pratiques pour améliorer vos finances sans être expert.',
+  'study.tag':'Cours CFA gratuit','study.title':'Étudiez gratuitement avec INVERIQ',
+  'study.sub':'Le cours CFA gratuit d\u2019INVERIQ : 168 concepts, un par un, en anglais, espagnol et français, de l\u2019Éthique à la gestion de portefeuille, publiés chaque jour sur Instagram. Gratuit, sans frais, avec des questions d\u2019étude originales inspirées du programme du CFA.',
+  'study.cta1':'Voir le cours sur Instagram','study.cta2':'Commencer par le post 001',
+  'study.note':'Contenu éducatif gratuit. Pas un conseil personnalisé en investissement.',
+  'tpl.tag':'Téléchargements gratuits','tpl.title':'Modèles Excel gratuits<br>pour votre PME',
+  'tpl.sub':'Quatre modèles prêts à l\u2019emploi, avec formules et feuille d\u2019instructions incluses. Téléchargez-les gratuitement, sans inscription. Si vous en voulez un adapté à votre entreprise, écrivez-nous.',
+  'tpl.free':'Gratuit pour un usage académique et personnel','tpl.dl':'Télécharger gratuitement',
+  'tpl.card1':'Budget mensuel PME','tpl.card1d':'Revenus, coûts fixes et variables avec sous-totaux automatiques, écart par rapport au plan et résumé du bénéfice et de la marge du mois.',
+  'tpl.card2':'Flux de trésorerie — 12 mois','tpl.card2d':'Entrées et sorties mois par mois, avec le solde final reporté automatiquement au mois suivant et un résumé annuel avec les mois négatifs.',
+  'tpl.card3':'Contrôle des dépenses de rénovation','tpl.card3d':'Budget par poste, coût réel, écart, payé et à payer, avec un registre des paiements et l\u2019état d\u2019avancement de chaque poste.',
+  'tpl.card4':'Finances personnelles','tpl.card4d':'Budget personnel mensuel et registre des dépenses : revenus, dépenses fixes et variables avec formules, épargne et résumé du mois. Comprend une feuille de dépenses avec totaux par catégorie.',
+  'tpl.note':'Modèles gratuits pour votre entreprise et pour un usage personnel et académique. Besoin d\u2019un modèle adapté à votre entreprise ? Écrivez-nous sur WhatsApp au 55 3959 5584.',
+  'cta.title':'Prêt à faire passer les finances<br>de votre entreprise au niveau supérieur ?',
+  'cta.sub':'Une première consultation sans frais. Un vrai diagnostic, un plan d\u2019action concret.',
+  'cta.cta1':'Réserver une consultation gratuite','cta.cta2':'Explorer les services',
+  'contact.tag':'Contact','contact.title':'Parlons de votre entreprise',
+  'contact.sub':'Remplissez le formulaire et un conseiller vous contactera en moins de 24 heures.',
+  'contact.h3':'Nous sommes là pour vous aider','contact.p':'Nous accompagnons des entreprises dans toute la région. Consultations en personne, virtuelles ou téléphoniques, selon votre préférence.',
+  'contact.phone':'Téléphone','contact.email':'E-mail','contact.office':'Bureau','contact.hours':'Horaires','contact.whatsapp':'WhatsApp',
+  'f.name':'Nom complet *','f.company':'Entreprise','f.email':'Adresse e-mail *','f.phone':'Téléphone','f.service':'Service souhaité *','f.message':'Parlez-nous de votre entreprise *','f.submit':'Envoyer le message',
+  'footer.brand':'Cabinet spécialisé en conseil comptable, conseil financier et outils de gestion pour les PME. Votre réussite est notre mission.',
+  'footer.services':'Services','footer.company':'Entreprise','footer.contact':'Contact','footer.designed':'Conçu pour les <a href="#">PME en croissance</a>',
+  'dcf.tag':'Outil gratuit · Valorisation','dcf.title':'Calculatrice DCF',
+  'dcf.subtitle':'Valorisez une entreprise par les flux de trésorerie actualisés (DCF) en deux étapes : une prévision explicite sur 5 ans et une valeur terminale selon la croissance de Gordon. Gratuit, sans inscription. Les calculs se font dans votre navigateur et ne quittent jamais cette page.',
+  'dcf.g1':'1 · Entreprise et données de la SEC (EDGAR)','dcf.ticker':'Ticker (É.-U.)',
+  'dcf.tickerHint':'Seules les entreprises qui déclarent auprès de la SEC des É.-U. Les entreprises cotées uniquement à la BMV n\u2019ont pas de filing EDGAR : utilisez la saisie manuelle.',
+  'dcf.cik':'CIK (facultatif, si vous connaissez celui de l\u2019entreprise)','dcf.loadSec':'Charger les données de la SEC (EDGAR)',
+  'dcf.g2':'2 · Flux de trésorerie libre de base (millions USD)','dcf.ocf':'Flux opérationnel (OCF)','dcf.capex':'Capex',
+  'dcf.baseFcf':'FCF de base (OCF − capex) — modifiable','dcf.baseFcfHint':'Si vous changez l\u2019OCF ou le capex, le FCF de base est recalculé automatiquement. Vous pouvez aussi saisir le FCF directement.',
+  'dcf.g3':'3 · Prévision sur 5 ans — croissance du FCF (%)','dcf.g4':'4 · Taux d\u2019actualisation et valeur terminale',
+  'dcf.wacc':'WACC / taux d\u2019actualisation (%)','dcf.termGrowth':'Croissance terminale (%)',
+  'dcf.g5':'5 · De l\u2019entreprise à la valeur par action','dcf.cash':'Trésorerie et équivalents (M USD)',
+  'dcf.debt':'Dette totale (M USD)','dcf.debtHint':'Dette à long terme (inclut déjà les échéances courantes) + papier commercial / dette à court terme. N\u2019ajoutez pas les échéances courantes deux fois.',
+  'dcf.netDebt':'Dette nette (M USD) — modifiable','dcf.shares':'Actions diluées (millions)',
+  'dcf.price':'Cours actuel par action (USD, facultatif)','dcf.priceHint':'Laissez vide pour masquer la hausse/baisse. Le cours se saisit à la main : il n\u2019existe pas de source gratuite de cours en direct qui fonctionne depuis le navigateur.',
+  'dcf.calc':'Calculer la valeur intrinsèque','dcf.download':'Télécharger mon DCF gratuitement (.xlsx)',
+  'dcf.exampleNote':'Exemple chargé : Apple (AAPL), exercice 2026, 10-K déposé le 3 nov. 2026. OCF 145 097 M$ · capex 9 041 M$ · FCF 136 056 M$ · trésorerie 36 305 M$ · dette totale 80 111 M$ · dette nette 43 806 M$ · actions diluées 14 720,306 M · cours 358,54 $ (28 nov. 2026).',
+  'dcf.intrinsicLabel':'Valeur intrinsèque par action','dcf.tableTitle':'Prévision des flux de trésorerie libres et valeur terminale',
+  'dcf.cardPv':'VA des FCF explicites (5 ans)','dcf.cardTv':'VA de la valeur terminale','dcf.cardEv':'Valeur d\u2019entreprise (EV)',
+  'dcf.cardNetDebt':'Dette nette','dcf.cardEquity':'Valeur des capitaux propres','dcf.cardFcfShare':'FCF de base par action',
+  'dcf.upside':'Hausse de {v} par rapport au cours actuel de {p} $','dcf.downside':'Baisse de {v} par rapport au cours actuel de {p} $','dcf.atPrice':'Égal au cours actuel',
+  'dcf.noPrice':'Saisissez un cours actuel pour voir la hausse/baisse.',
+  'dcf.srcManual':'Source : valeurs saisies à la main (exemple Apple AAPL, exercice 2026, 10-K déposé le 3 nov. 2026) · Calculé dans votre navigateur le {d}.',
+  'dcf.srcSec':'Source : SEC EDGAR, 10-K de {name} déposé le {filed} (accession {accn}) · Données chargées depuis data.sec.gov le {d}.',
+  'dcf.thYear':'Année','dcf.thFcf':'FCF (M USD)','dcf.thFactor':'Facteur d\u2019actualisation','dcf.thPv':'VA du FCF (M USD)',
+  'dcf.rowTv':'Valeur terminale (Gordon)','dcf.rowPvTv':'VA de la valeur terminale','dcf.rowPvExp':'VA des FCF explicites','dcf.rowEv':'Valeur d\u2019entreprise (EV)',
+  'dcf.rowNetDebt':'Moins : dette nette','dcf.rowEquity':'Valeur des capitaux propres','dcf.rowIntrinsic':'Valeur intrinsèque par action',
+  'dcf.sensTitle':'Analyse de sensibilité — valeur intrinsèque par action',
+  'dcf.lockTitle':'Analyse de sensibilité et scénarios — Forfait Professionnel',
+  'dcf.lockText':'Le tableau de sensibilité (WACC × croissance terminale) et les scénarios enregistrés (prudent / de base / optimiste) avec comparaison côte à côte sont inclus dans les forfaits <strong>Professionnel (299 $/mois)</strong> et <strong>Empresa (549 $/mois)</strong>, révisés par Fer. Le gratuit calcule ; le payant interprète.',
+  'dcf.lockCta':'Je veux le débloquer sur WhatsApp',
+  'dcf.scenTitle':'Scénarios enregistrés','dcf.scenLockTitle':'Scénarios enregistrés — Forfait Professionnel',
+  'dcf.scenLockText':'Enregistrez vos hypothèses par scénario, comparez-les côte à côte et gardez un journal des modifications. Inclus dans <strong>Professionnel (299 $/mois)</strong> et <strong>Empresa (549 $/mois)</strong>. Avec Empresa, INVERIQ construit et met aussi à jour le DCF de votre entreprise dans le cadre de la mission.',
+  'dcf.disclaimer':'Contenu éducatif. Ceci n\u2019est pas un conseil en investissement ni une recommandation d\u2019achat ou de vente. Les valeurs proviennent du 10-K de l\u2019entreprise sur SEC EDGAR ou ont été saisies par vous. Vérifiez toujours les hypothèses : un petit changement du WACC ou de la croissance terminale change beaucoup le résultat. / Educational content. This is not investment advice or a buy/sell recommendation. / Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta.',
+  'dcf.secTrying':'Tentative de chargement des données depuis SEC EDGAR (data.sec.gov)…',
+  'dcf.secNoCik':'Je n\u2019ai pas trouvé ce ticker dans la liste incluse. Saisissez le CIK de l\u2019entreprise (10 chiffres) dans le champ CIK et réessayez, ou utilisez la saisie manuelle.',
+  'dcf.secOk':'Données chargées depuis SEC EDGAR : {name}, 10-K déposé le {filed}. Vérifiez les valeurs dans le formulaire avant de calculer.',
+  'dcf.secBlocked':'Le navigateur a bloqué la lecture directe des données de la SEC (EDGAR). C\u2019est le comportement attendu : les endpoints XBRL de la SEC n\u2019envoient pas l\u2019autorisation CORS exigée par le navigateur, même si les données sont publiques et gratuites. Ce n\u2019est pas une erreur de la page. Copiez les valeurs du dernier 10-K et collez-les dans le formulaire :',
+  'dcf.secCopyList':'<li><b>Flux opérationnel (OCF)</b> et <b>capex</b> — dans le tableau des flux de trésorerie du 10-K (OCF moins capex = FCF de base).</li><li><b>Trésorerie et équivalents</b> et <b>dette à long terme</b> — dans le bilan (la dette à long terme inclut déjà les échéances courantes ; ajoutez le papier commercial le cas échéant).</li><li><b>Actions diluées moyennes pondérées</b> — sur la page de garde / dans les notes du 10-K.</li>',
+  'dcf.secLinks':'Voir le 10-K sur EDGAR :',
+  'dcf.secCached':'Données chargées depuis la copie enregistrée dans ce navigateur (SEC EDGAR, 10-K déposé le {filed}).',
+  'dcf.errWacc':'Le WACC doit être supérieur à la croissance terminale.',
+  'dcf.errInputs':'Vérifiez les valeurs : le FCF de base, le WACC, les actions et la dette nette doivent être des nombres valides et les actions supérieures à zéro.',
+  'dcf.dlOk':'Votre DCF a été téléchargé en fichier .xlsx (avec des formules actives : changez les hypothèses dans Excel et il se recalcule).',
+  'dcf.dlCsv':'Le fichier .xlsx n\u2019a pas pu être généré dans ce navigateur ; un CSV avec les mêmes valeurs a été téléchargé à la place.'
+}
+};
+
+var INVERIQ_LANG = 'es';
+function dcfT(key, vars) {
+  var s = (I18N[INVERIQ_LANG] && I18N[INVERIQ_LANG][key]) || I18N.es[key] || key;
+  if (vars) Object.keys(vars).forEach(function(k){ s = s.split('{' + k + '}').join(vars[k]); });
+  return s;
+}
+function setLang(lang) {
+  if (!I18N[lang]) lang = 'es';
+  INVERIQ_LANG = lang;
+  try { localStorage.setItem('inveriq-lang', lang); } catch (e) {}
+  document.documentElement.setAttribute('lang', lang);
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var v = dcfT(el.getAttribute('data-i18n')); if (v) el.textContent = v;
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+    var v = dcfT(el.getAttribute('data-i18n-html')); if (v) el.innerHTML = v;
+  });
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+    b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+  });
+  if (window.__dcfDone) dcfCalcular();
+}
+function initLang() {
+  var saved = 'es';
+  try { saved = localStorage.getItem('inveriq-lang') || 'es'; } catch (e) {}
+  setLang(saved);
+}
+
+/* ---------- DCF: matemática pura (testeable en node) ---------- */
+function dcfCompute(inp) {
+  var fcf = [], v = inp.baseFcf;
+  for (var i = 0; i < 5; i++) { v = v * (1 + inp.growth[i] / 100); fcf.push(v); }
+  var pv = [], pvExplicit = 0;
+  for (var j = 0; j < 5; j++) {
+    var f = 1 / Math.pow(1 + inp.wacc / 100, j + 1);
+    pv.push(f); pvExplicit += fcf[j] * f;
+  }
+  var tv = fcf[4] * (1 + inp.termGrowth / 100) / ((inp.wacc - inp.termGrowth) / 100);
+  var pvTv = tv / Math.pow(1 + inp.wacc / 100, 5);
+  var ev = pvExplicit + pvTv;
+  var equity = ev - inp.netDebt;
+  var intrinsic = equity / inp.shares; /* USD M / millones de acciones = USD/acción */
+  return { fcf: fcf, factors: pv, pvExplicit: pvExplicit, tv: tv, pvTv: pvTv,
+           ev: ev, equity: equity, intrinsic: intrinsic,
+           fcfPerShare: inp.baseFcf / inp.shares,
+           upside: inp.price > 0 ? (intrinsic / inp.price - 1) : null };
+}
+function dcfReadInputs() {
+  var num = function(id){ var el = document.getElementById(id); return el ? parseFloat(el.value) : NaN; };
+  return {
+    ticker: (document.getElementById('dcfTicker').value || '').trim().toUpperCase(),
+    baseFcf: num('dcfBaseFcf'),
+    growth: [num('dcfG1'), num('dcfG2'), num('dcfG3'), num('dcfG4'), num('dcfG5')],
+    wacc: num('dcfWacc'), termGrowth: num('dcfTermGrowth'),
+    netDebt: num('dcfNetDebt'), shares: num('dcfShares'),
+    price: num('dcfPrice') || 0,
+    ocf: num('dcfOcf'), capex: num('dcfCapex'),
+    cash: num('dcfCash'), debt: num('dcfDebt')
+  };
+}
+function dcfFmtM(x) { return '$' + Math.round(x).toLocaleString('en-US') + ' M'; }
+function dcfFmtUsd(x) { return '$' + x.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function dcfFmtPct(x) { return (x * 100).toFixed(1) + '%'; }
+
+function dcfSyncFCF() {
+  var ocf = parseFloat(document.getElementById('dcfOcf').value);
+  var cx = parseFloat(document.getElementById('dcfCapex').value);
+  if (isFinite(ocf) && isFinite(cx)) document.getElementById('dcfBaseFcf').value = Math.round((ocf - cx) * 100) / 100;
+}
+function dcfSyncNetDebt() {
+  var cash = parseFloat(document.getElementById('dcfCash').value);
+  var debt = parseFloat(document.getElementById('dcfDebt').value);
+  if (isFinite(cash) && isFinite(debt)) document.getElementById('dcfNetDebt').value = Math.round((debt - cash) * 100) / 100;
+}
+
+var __dcfLast = null, __dcfSourceKind = 'manual';
+function dcfCalcular() {
+  var inp = dcfReadInputs();
+  var status = document.getElementById('dcfSecStatus');
+  if (!isFinite(inp.baseFcf) || !isFinite(inp.wacc) || !isFinite(inp.shares) || inp.shares <= 0 ||
+      !inp.growth.every(isFinite) || !isFinite(inp.termGrowth) || !isFinite(inp.netDebt)) {
+    if (status) { status.className = 'dcf-status warn show'; status.textContent = dcfT('dcf.errInputs'); }
+    return null;
+  }
+  if (inp.wacc <= inp.termGrowth) {
+    if (status) { status.className = 'dcf-status warn show'; status.textContent = dcfT('dcf.errWacc'); }
+    return null;
+  }
+  var r = dcfCompute(inp);
+  __dcfLast = { inp: inp, r: r };
+  window.__dcfDone = true;
+  document.getElementById('dcfIntrinsic').textContent = dcfFmtUsd(r.intrinsic);
+  var up = document.getElementById('dcfUpside');
+  if (inp.price > 0 && r.upside !== null) {
+    var pct = Math.abs(r.upside * 100).toFixed(1) + '%';
+    up.textContent = r.upside > 0.001 ? dcfT('dcf.upside', { v: pct, p: inp.price.toLocaleString('en-US') })
+      : r.upside < -0.001 ? dcfT('dcf.downside', { v: pct, p: inp.price.toLocaleString('en-US') })
+      : dcfT('dcf.atPrice');
+    up.className = 'dcf-verdict-sub ' + (r.upside > 0 ? 'positive' : r.upside < 0 ? 'negative' : '');
+  } else { up.textContent = dcfT('dcf.noPrice'); up.className = 'dcf-verdict-sub'; }
+  var cards = [
+    [dcfT('dcf.cardPv'), dcfFmtM(r.pvExplicit), 'USD M'],
+    [dcfT('dcf.cardTv'), dcfFmtM(r.pvTv), 'USD M'],
+    [dcfT('dcf.cardEv'), dcfFmtM(r.ev), 'USD M'],
+    [dcfT('dcf.cardNetDebt'), dcfFmtM(inp.netDebt), 'USD M'],
+    [dcfT('dcf.cardEquity'), dcfFmtM(r.equity), 'USD M'],
+    [dcfT('dcf.cardFcfShare'), dcfFmtUsd(r.fcfPerShare), 'USD / acción']
+  ];
+  document.getElementById('dcfCards').innerHTML = cards.map(function(c){
+    return '<div class="sim-card"><div class="sim-card-label">' + c[0] + '</div><div class="sim-card-value">' + c[1] + '</div><div class="sim-card-sub">' + c[2] + '</div></div>';
+  }).join('');
+  var rows = '<tr><th>' + dcfT('dcf.thYear') + '</th><th>' + dcfT('dcf.thFcf') + '</th><th>' + dcfT('dcf.thFactor') + '</th><th>' + dcfT('dcf.thPv') + '</th></tr>';
+  for (var i = 0; i < 5; i++) {
+    rows += '<tr><td>' + (i + 1) + '</td><td>' + dcfFmtM(r.fcf[i]) + '</td><td>' + r.factors[i].toFixed(4) + '</td><td>' + dcfFmtM(r.fcf[i] * r.factors[i]) + '</td></tr>';
+  }
+  rows += '<tr><td colspan="3">' + dcfT('dcf.rowTv') + '</td><td>' + dcfFmtM(r.tv) + '</td></tr>';
+  rows += '<tr><td colspan="3">' + dcfT('dcf.rowPvTv') + '</td><td>' + dcfFmtM(r.pvTv) + '</td></tr>';
+  rows += '<tr><td colspan="3">' + dcfT('dcf.rowPvExp') + '</td><td>' + dcfFmtM(r.pvExplicit) + '</td></tr>';
+  rows += '<tr><td colspan="3">' + dcfT('dcf.rowEv') + '</td><td>' + dcfFmtM(r.ev) + '</td></tr>';
+  rows += '<tr><td colspan="3">' + dcfT('dcf.rowNetDebt') + '</td><td>' + dcfFmtM(inp.netDebt) + '</td></tr>';
+  rows += '<tr><td colspan="3">' + dcfT('dcf.rowEquity') + '</td><td>' + dcfFmtM(r.equity) + '</td></tr>';
+  rows += '<tr><td colspan="3">' + dcfT('dcf.rowIntrinsic') + '</td><td>' + dcfFmtUsd(r.intrinsic) + '</td></tr>';
+  document.getElementById('dcfTable').innerHTML = rows;
+  var today = new Date().toLocaleDateString(INVERIQ_LANG === 'en' ? 'en-US' : INVERIQ_LANG === 'fr' ? 'fr-FR' : 'es-MX');
+  var src = document.getElementById('dcfSource');
+  if (__dcfSourceKind === 'sec' && __dcfLast.secMeta) {
+    src.textContent = dcfT('dcf.srcSec', { name: __dcfLast.secMeta.name, filed: __dcfLast.secMeta.filed, accn: __dcfLast.secMeta.accn, d: today });
+  } else {
+    src.textContent = dcfT('dcf.srcManual', { d: today });
+  }
+  return r;
+}
+
+/* ---------- SEC EDGAR: intento + fallback honesto ---------- */
+/* Lista incluida en el repo (la SEC no permite descargarla desde el
+   navegador: company_tickers.json tampoco envía CORS). */
+var DCF_TICKERS = { AAPL:320193, MSFT:789019, NVDA:1045810, AMZN:1018724, GOOGL:1652044, GOOG:1652044, META:1326801, TSLA:1318605, JPM:19617, V:1403161, MA:1141391, UNH:731766, HD:354950, PG:80424, JNJ:200406, XOM:34088, CVX:93410, BAC:70858, WMT:104169, DIS:1744489, NFLX:1065280, AMD:2488, INTC:50863, CRM:1108524, ORCL:1341439, ABBV:1551152, KO:21344, PEP:77476, COST:909832, AVGO:1730168 };
+var DCF_TAGS = {
+  ocf: 'NetCashProvidedByUsedInOperatingActivities',
+  capex: 'PaymentsToAcquirePropertyPlantAndEquipment',
+  cash: 'CashAndCashEquivalentsAtCarryingValue',
+  debt: 'LongTermDebt',
+  cp: 'CommercialPaper',
+  stb: 'ShortTermBorrowings',
+  shares: 'WeightedAverageNumberOfDilutedSharesOutstanding'
+};
+function dcfPickLatestFY(json, unitKey) {
+  if (!json || !json.units || !json.units[unitKey]) return null;
+  var pts = json.units[unitKey].filter(function(p){ return p.fp === 'FY' && p.form === '10-K'; });
+  if (!pts.length) return null;
+  var byEnd = {};
+  pts.forEach(function(p){ if (!byEnd[p.end] || p.filed > byEnd[p.end].filed) byEnd[p.end] = p; });
+  var ends = Object.keys(byEnd).sort();
+  var last = byEnd[ends[ends.length - 1]];
+  return { val: last.val, end: last.end, filed: last.filed, accn: last.accn, form: last.form };
+}
+function dcfSecFallback(cik, ticker, tenKLink) {
+  var st = document.getElementById('dcfSecStatus');
+  var browse = 'https://www.sec.gov/edgar/browse/?CIK=' + cik + '&owner=exclude';
+  var list = 'https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=' + encodeURIComponent(ticker) + '&type=10-K&dateb=&owner=include&count=10';
+  st.className = 'dcf-status warn show';
+  st.innerHTML = '<b>' + dcfT('dcf.secBlocked') + '</b><ul>' + dcfT('dcf.secCopyList') + '</ul><p style="margin-top:10px">' + dcfT('dcf.secLinks') +
+    ' <a href="' + browse + '" target="_blank" rel="noopener">EDGAR — filing index</a> · ' +
+    '<a href="' + list + '" target="_blank" rel="noopener">EDGAR — 10-K list</a>' +
+    (tenKLink ? ' · <a href="' + tenKLink + '" target="_blank" rel="noopener">10-K (último)</a>' : '') + '</p>';
+}
+async function dcfLoadSEC() {
+  var st = document.getElementById('dcfSecStatus');
+  var ticker = (document.getElementById('dcfTicker').value || '').trim().toUpperCase();
+  var cikRaw = (document.getElementById('dcfCik').value || '').trim();
+  var cikNum = cikRaw ? parseInt(cikRaw, 10) : DCF_TICKERS[ticker];
+  if (!cikNum || isNaN(cikNum)) {
+    st.className = 'dcf-status warn show'; st.textContent = dcfT('dcf.secNoCik'); return;
+  }
+  var cik = String(cikNum).padStart(10, '0');
+  st.className = 'dcf-status info show'; st.textContent = dcfT('dcf.secTrying');
+  /* Copia guardada de una carga anterior (si existe) */
+  try {
+    var cached = JSON.parse(localStorage.getItem('inveriq-dcf-' + cik) || 'null');
+    if (cached && cached.values) { dcfFillFromSec(cached.values, cached.meta, true); return; }
+  } catch (e) {}
+  var tenKLink = null, meta10k = null;
+  try {
+    var sub = await fetch('https://data.sec.gov/submissions/CIK' + cik + '.json');
+    if (sub.ok) {
+      var sj = await sub.json();
+      var f = sj.filings && sj.filings.recent;
+      if (f) {
+        for (var i = 0; i < f.form.length; i++) {
+          if (f.form[i] === '10-K') {
+            var accn = f.accessionNumber[i].replace(/-/g, '');
+            tenKLink = 'https://www.sec.gov/Archives/edgar/data/' + cikNum + '/' + f.accessionNumber[i].replace(/-/g, '') + '/' + f.primaryDocument[i];
+            meta10k = { name: sj.name, filed: f.filingDate[i], accn: f.accessionNumber[i] };
+            break;
+          }
+        }
+      }
+    }
+  } catch (e) { /* submissions también puede fallar: se sigue al fallback */ }
+  try {
+    var base = 'https://data.sec.gov/api/xbrl/companyconcept/CIK' + cik + '/us-gaap/';
+    var keys = ['ocf', 'capex', 'cash', 'debt', 'cp', 'shares'];
+    var results = {};
+    for (var k = 0; k < keys.length; k++) {
+      var tag = DCF_TAGS[keys[k]];
+      var resp = await fetch(base + tag + '.json');
+      if (!resp.ok) { if (keys[k] === 'cp') { results.cp = null; continue; } throw new Error('HTTP ' + resp.status + ' ' + tag); }
+      var unit = keys[k] === 'shares' ? 'shares' : 'USD';
+      results[keys[k]] = dcfPickLatestFY(await resp.json(), unit);
+      if (!results[keys[k]] && keys[k] !== 'cp') throw new Error('no FY 10-K point for ' + tag);
+    }
+    var stbVal = 0;
+    try {
+      var stbResp = await fetch(base + DCF_TAGS.stb + '.json');
+      if (stbResp.ok) { var stb = dcfPickLatestFY(await stbResp.json(), 'USD'); if (stb) stbVal = stb.val; }
+    } catch (e2) {}
+    var debtTotal = results.debt.val + (results.cp ? results.cp.val : stbVal);
+    var values = {
+      ocf: results.ocf.val / 1e6, capex: results.capex.val / 1e6,
+      cash: results.cash.val / 1e6, debt: debtTotal / 1e6,
+      shares: results.shares.val / 1e6, filed: results.ocf.filed
+    };
+    var meta = meta10k || { name: ticker, filed: results.ocf.filed, accn: results.ocf.accn };
+    try { localStorage.setItem('inveriq-dcf-' + cik, JSON.stringify({ values: values, meta: meta })); } catch (e3) {}
+    dcfFillFromSec(values, meta, false);
+  } catch (err) {
+    dcfSecFallback(cik, ticker, tenKLink);
+  }
+}
+function dcfFillFromSec(values, meta, fromCache) {
+  document.getElementById('dcfOcf').value = Math.round(values.ocf);
+  document.getElementById('dcfCapex').value = Math.round(values.capex);
+  document.getElementById('dcfBaseFcf').value = Math.round(values.ocf - values.capex);
+  document.getElementById('dcfCash').value = Math.round(values.cash);
+  document.getElementById('dcfDebt').value = Math.round(values.debt);
+  document.getElementById('dcfNetDebt').value = Math.round(values.debt - values.cash);
+  document.getElementById('dcfShares').value = Math.round(values.shares * 1000) / 1000;
+  __dcfSourceKind = 'sec';
+  __dcfLast = __dcfLast || {};
+  var st = document.getElementById('dcfSecStatus');
+  st.className = 'dcf-status ok show';
+  st.textContent = fromCache ? dcfT('dcf.secCached', { filed: meta.filed })
+    : dcfT('dcf.secOk', { name: meta.name, filed: meta.filed });
+  dcfCalcular();
+  if (__dcfLast) __dcfLast.secMeta = meta;
+  /* dcfCalcular ya reescribió la línea de fuente con secMeta */
+  if (__dcfLast && __dcfLast.secMeta) {
+    var today = new Date().toLocaleDateString(INVERIQ_LANG === 'en' ? 'en-US' : INVERIQ_LANG === 'fr' ? 'fr-FR' : 'es-MX');
+    document.getElementById('dcfSource').textContent = dcfT('dcf.srcSec', { name: meta.name, filed: meta.filed, accn: meta.accn, d: today });
+  }
+}
+
+/* ---------- Descarga .xlsx real (escritor XLSX mínimo, sin servicios externos) ---------- */
+/* ZIP "stored" (sin compresión) + XML de Excel. Las celdas de resultado
+   llevan fórmulas vivas de Excel y su valor calculado como caché. */
+function dcfCrc32(buf) {
+  var table = dcfCrc32._t;
+  if (!table) {
+    table = dcfCrc32._t = new Int32Array(256);
+    for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1); table[n] = c; }
+  }
+  var crc = 0xFFFFFFFF;
+  for (var i = 0; i < buf.length; i++) crc = table[(crc ^ buf[i]) & 0xFF] ^ (crc >>> 8);
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function dcfZip(entries) {
+  var enc = new TextEncoder();
+  var parts = [], central = [], offset = 0;
+  entries.forEach(function(en) {
+    var data = typeof en.data === 'string' ? enc.encode(en.data) : en.data;
+    var name = enc.encode(en.name);
+    var crc = dcfCrc32(data);
+    var lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0, true);
+    lh.setUint16(8, 0, true); lh.setUint16(10, 0, true); lh.setUint16(12, 0, true);
+    lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true);
+    lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+    parts.push(new Uint8Array(lh.buffer), name, data);
+    var ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
+    ch.setUint16(8, 0, true); ch.setUint16(10, 0, true); ch.setUint16(12, 0, true); ch.setUint16(14, 0, true);
+    ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true);
+    ch.setUint16(28, name.length, true); ch.setUint16(30, 0, true); ch.setUint16(32, 0, true);
+    ch.setUint16(34, 0, true); ch.setUint16(36, 0, true); ch.setUint32(38, 0, true); ch.setUint32(42, offset, true);
+    central.push(new Uint8Array(ch.buffer), name);
+    offset += 30 + name.length + data.length;
+  });
+  var cdStart = offset, cdSize = 0;
+  central.forEach(function(p){ cdSize += p.length; });
+  var end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, entries.length, true); end.setUint16(10, entries.length, true);
+  end.setUint32(12, cdSize, true); end.setUint32(16, cdStart, true);
+  var all = parts.concat(central, [new Uint8Array(end.buffer)]);
+  var total = 0; all.forEach(function(p){ total += p.length; });
+  var out = new Uint8Array(total), pos = 0;
+  all.forEach(function(p){ out.set(p, pos); pos += p.length; });
+  return out;
+}
+function dcfXmlEsc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function dcfCell(ref, kind, val, style, formula) {
+  var s = style ? ' s="' + style + '"' : '';
+  if (kind === 'str') return '<c r="' + ref + '"' + s + ' t="inlineStr"><is><t>' + dcfXmlEsc(val) + '</t></is></c>';
+  if (formula) return '<c r="' + ref + '"' + s + '><f>' + formula + '</f><v>' + val + '</v></c>';
+  return '<c r="' + ref + '"' + s + '><v>' + val + '</v></c>';
+}
+function dcfBuildXlsx() {
+  var d = __dcfLast; if (!d) dcfCalcular(); d = __dcfLast;
+  if (!d) return null;
+  var inp = d.inp, r = d.r;
+  var today = new Date().toISOString().slice(0, 10);
+  var srcTxt = __dcfSourceKind === 'sec' && d.secMeta
+    ? ('SEC EDGAR 10-K ' + d.secMeta.name + ' filed ' + d.secMeta.filed + ' accn ' + d.secMeta.accn)
+    : 'Valores escritos a mano — ejemplo Apple (AAPL) FY2026, 10-K 3 nov 2026';
+  function rowsXml() {
+    var rows = [];
+    function row(n, cells, h) { rows.push('<row r="' + n + '"' + (h ? ' ht="' + h + '" customHeight="1"' : '') + '>' + cells.join('') + '</row>'); }
+    row(1, [dcfCell('A1', 'str', 'INVERIQ — Calculadora DCF (flujo de caja descontado)', 1)], 22);
+    row(2, [dcfCell('A2', 'str', 'Fuente: ' + srcTxt + ' · Calculado: ' + today + ' · Contenido educativo, no es asesoría de inversión.', 0)]);
+    row(3, [dcfCell('A3', 'str', 'Empresa (ticker)', 2), dcfCell('B3', 'str', inp.ticker || '—', 0)]);
+    row(4, [dcfCell('A4', 'str', 'FCF base (USD millones)', 2), dcfCell('B4', 'num', inp.baseFcf, 3)]);
+    row(5, [dcfCell('A5', 'str', 'Crecimiento FCF año 1', 2), dcfCell('B5', 'num', inp.growth[0] / 100, 4)]);
+    row(6, [dcfCell('A6', 'str', 'Crecimiento FCF año 2', 2), dcfCell('B6', 'num', inp.growth[1] / 100, 4)]);
+    row(7, [dcfCell('A7', 'str', 'Crecimiento FCF año 3', 2), dcfCell('B7', 'num', inp.growth[2] / 100, 4)]);
+    row(8, [dcfCell('A8', 'str', 'Crecimiento FCF año 4', 2), dcfCell('B8', 'num', inp.growth[3] / 100, 4)]);
+    row(9, [dcfCell('A9', 'str', 'Crecimiento FCF año 5', 2), dcfCell('B9', 'num', inp.growth[4] / 100, 4)]);
+    row(10, [dcfCell('A10', 'str', 'WACC', 2), dcfCell('B10', 'num', inp.wacc / 100, 4)]);
+    row(11, [dcfCell('A11', 'str', 'Crecimiento terminal', 2), dcfCell('B11', 'num', inp.termGrowth / 100, 4)]);
+    row(12, [dcfCell('A12', 'str', 'Deuda neta (USD millones)', 2), dcfCell('B12', 'num', inp.netDebt, 3)]);
+    row(13, [dcfCell('A13', 'str', 'Acciones diluidas (millones)', 2), dcfCell('B13', 'num', inp.shares, 3)]);
+    row(14, [dcfCell('A14', 'str', 'Precio actual (USD)', 2), dcfCell('B14', 'num', inp.price || 0, 5)]);
+    row(16, [dcfCell('A16', 'str', 'Año', 6), dcfCell('B16', 'str', 'FCF (USD M)', 6), dcfCell('C16', 'str', 'Factor de descuento', 6), dcfCell('D16', 'str', 'VP del FCF (USD M)', 6)]);
+    var fPrev = '$B$4';
+    for (var i = 0; i < 5; i++) {
+      var rr = 17 + i;
+      var fmla = i === 0 ? '$B$4*(1+B$5)' : 'B' + (rr - 1) + '*(1+B$' + (5 + i) + ')';
+      row(rr, [
+        dcfCell('A' + rr, 'num', i + 1, 0),
+        dcfCell('B' + rr, 'num', Math.round(r.fcf[i] * 100) / 100, 3, fmla),
+        dcfCell('C' + rr, 'num', Math.round(r.factors[i] * 10000) / 10000, 7, '1/POWER(1+$B$10,A' + rr + ')'),
+        dcfCell('D' + rr, 'num', Math.round(r.fcf[i] * r.factors[i] * 100) / 100, 3, 'B' + rr + '*C' + rr)
+      ]);
+      fPrev = 'B' + rr;
+    }
+    row(22, [dcfCell('A22', 'str', 'Valor terminal (Gordon)', 2), dcfCell('B22', 'num', Math.round(r.tv * 100) / 100, 3, 'B21*(1+$B$11)/($B$10-$B$11)')]);
+    row(23, [dcfCell('A23', 'str', 'VP del valor terminal', 2), dcfCell('B23', 'num', Math.round(r.pvTv * 100) / 100, 3, 'B22/POWER(1+$B$10,5)')]);
+    row(24, [dcfCell('A24', 'str', 'VP del FCF explícito (años 1–5)', 2), dcfCell('B24', 'num', Math.round(r.pvExplicit * 100) / 100, 3, 'SUM(D17:D21)')]);
+    row(25, [dcfCell('A25', 'str', 'Valor de empresa (EV)', 2), dcfCell('B25', 'num', Math.round(r.ev * 100) / 100, 3, 'B24+B23')]);
+    row(26, [dcfCell('A26', 'str', 'Menos: deuda neta', 2), dcfCell('B26', 'num', inp.netDebt, 3, 'B12')]);
+    row(27, [dcfCell('A27', 'str', 'Valor del capital', 2), dcfCell('B27', 'num', Math.round(r.equity * 100) / 100, 3, 'B25-B26')]);
+    row(28, [dcfCell('A28', 'str', 'Acciones diluidas (millones)', 2), dcfCell('B28', 'num', inp.shares, 3, 'B13')]);
+    row(29, [dcfCell('A29', 'str', 'Valor intrínseco por acción (USD)', 2), dcfCell('B29', 'num', Math.round(r.intrinsic * 100) / 100, 5, 'B27/B28')]);
+    row(30, [dcfCell('A30', 'str', 'Precio actual (USD)', 2), dcfCell('B30', 'num', inp.price || 0, 5, 'B14')]);
+    if (inp.price > 0) {
+      row(31, [dcfCell('A31', 'str', 'Subida / (bajada) vs precio actual', 2), dcfCell('B31', 'num', Math.round(r.upside * 10000) / 10000, 4, 'B29/B14-1')]);
+    } else {
+      row(31, [dcfCell('A31', 'str', 'Subida / (bajada) vs precio actual', 2), dcfCell('B31', 'str', '— (sin precio actual)', 0)]);
+    }
+    row(33, [dcfCell('A33', 'str', 'Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta. / Educational content. This is not investment advice. / Contenu éducatif. Ceci n\u2019est pas un conseil en investissement.', 0)]);
+    return rows.join('');
+  }
+  var sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<dimension ref="A1:D33"/><sheetViews><sheetView workbookViewId="0"/></sheetViews>' +
+    '<cols><col min="1" max="1" width="42"/><col min="2" max="2" width="22"/><col min="3" max="3" width="20"/><col min="4" max="4" width="22"/></cols>' +
+    '<sheetData>' + rowsXml() + '</sheetData>' +
+    '<mergeCells count="2"><mergeCell ref="A1:D1"/><mergeCell ref="A2:D2"/><mergeCell ref="A33:D33"/></mergeCells></worksheet>';
+  var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<numFmts count="4"><numFmt numFmtId="165" formatCode="#,##0.00"/><numFmt numFmtId="166" formatCode="0.0%"/><numFmt numFmtId="167" formatCode="$#,##0.0000"/><numFmt numFmtId="168" formatCode="0.0000"/></numFmts>' +
+    '<fonts count="3"><font><name val="Calibri"/><sz val="11"/></font><font><name val="Calibri"/><sz val="13"/><b/><color rgb="FFFFFFFF"/></font><font><name val="Calibri"/><sz val="11"/><b/></font></fonts>' +
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F2A44"/><bgColor rgb="FF0F2A44"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEAF0F6"/><bgColor rgb="FFEAF0F6"/></patternFill></fill></fills>' +
+    '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="8">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="1" borderId="0" applyFont="1" applyFill="1"/>' +
+    '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" applyFont="1"/>' +
+    '<xf numFmtId="165" fontId="0" fillId="0" borderId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="166" fontId="0" fillId="0" borderId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="167" fontId="0" fillId="0" borderId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="1" borderId="0" applyFont="1" applyFill="1"/>' +
+    '<xf numFmtId="168" fontId="0" fillId="0" borderId="0" applyNumberFormat="1"/>' +
+    '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+    '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+    '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>' +
+    '<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/></Types>';
+  var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>' +
+    '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>';
+  var wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  var workbook = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+    '<sheets><sheet name="DCF" sheetId="1" r:id="rId1"/></sheets></workbook>';
+  var core = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
+    '<dc:title>INVERIQ — Calculadora DCF</dc:title><dc:creator>INVERIQ</dc:creator><dc:description>Valoración por flujo de caja descontado (DCF) en dos etapas. Contenido educativo, no es asesoría de inversión.</dc:description></cp:coreProperties>';
+  var app = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>INVERIQ DCF</Application></Properties>';
+  return dcfZip([
+    { name: '[Content_Types].xml', data: contentTypes },
+    { name: '_rels/.rels', data: rels },
+    { name: 'xl/workbook.xml', data: workbook },
+    { name: 'xl/_rels/workbook.xml.rels', data: wbRels },
+    { name: 'xl/worksheets/sheet1.xml', data: sheet },
+    { name: 'xl/styles.xml', data: styles },
+    { name: 'docProps/core.xml', data: core },
+    { name: 'docProps/app.xml', data: app }
+  ]);
+}
+function dcfDescargar() {
+  if (!__dcfLast) dcfCalcular();
+  if (!__dcfLast) return;
+  var st = document.getElementById('dcfSecStatus');
+  var fname = 'INVERIQ-DCF-' + ((__dcfLast.inp.ticker || 'DCF')) + '-' + new Date().toISOString().slice(0, 10) + '.xlsx';
+  try {
+    var bytes = dcfBuildXlsx();
+    if (!bytes) throw new Error('build failed');
+    var blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = fname;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    st.className = 'dcf-status ok show'; st.textContent = dcfT('dcf.dlOk');
+  } catch (e) {
+    /* Fallback: CSV con los mismos valores */
+    var d = __dcfLast, inp = d.inp, r = d.r;
+    var lines = [['INVERIQ - Calculadora DCF'], ['Ticker', inp.ticker], ['FCF base (USD M)', inp.baseFcf],
+      ['WACC', inp.wacc + '%'], ['Crecimiento terminal', inp.termGrowth + '%'],
+      ['Deuda neta (USD M)', inp.netDebt], ['Acciones diluidas (M)', inp.shares], ['Precio actual (USD)', inp.price],
+      [], ['Año', 'FCF (USD M)', 'Factor', 'VP FCF (USD M)']];
+    for (var i = 0; i < 5; i++) lines.push([i + 1, Math.round(r.fcf[i] * 100) / 100, r.factors[i].toFixed(4), Math.round(r.fcf[i] * r.factors[i] * 100) / 100]);
+    lines.push(['Valor terminal', Math.round(r.tv * 100) / 100], ['VP valor terminal', Math.round(r.pvTv * 100) / 100],
+      ['VP FCF explicito', Math.round(r.pvExplicit * 100) / 100], ['Valor empresa (EV)', Math.round(r.ev * 100) / 100],
+      ['Valor del capital', Math.round(r.equity * 100) / 100], ['Valor intrinseco por accion (USD)', Math.round(r.intrinsic * 100) / 100]);
+    var csv = lines.map(function(row){ return row.join(','); }).join('\n');
+    var blob2 = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var a2 = document.createElement('a');
+    a2.href = URL.createObjectURL(blob2); a2.download = fname.replace('.xlsx', '.csv');
+    document.body.appendChild(a2); a2.click();
+    setTimeout(function(){ URL.revokeObjectURL(a2.href); a2.remove(); }, 1000);
+    st.className = 'dcf-status warn show'; st.textContent = dcfT('dcf.dlCsv');
+  }
+}
+
+/* ---------- Init ---------- */
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { dcfCompute: dcfCompute, dcfBuildXlsx: dcfBuildXlsx, dcfZip: dcfZip, dcfCrc32: dcfCrc32 };
+}
+(function dcfInit() {
+  if (typeof document === 'undefined') return; /* node: solo exporta dcfCompute/dcfBuildXlsx */
+  function run() { initLang(); dcfCalcular(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+
+</script>
+
 <!-- INVERIQ chat widget — paste before </body> in index.html. No backend, no data leaves the page except WhatsApp/mailto links the visitor taps. -->
 <style>
 #iqChatBtn{position:fixed;right:18px;bottom:18px;z-index:9999;width:60px;height:60px;border-radius:50%;border:0;background:#0b2a4a;color:#fff;font-size:28px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35)}
