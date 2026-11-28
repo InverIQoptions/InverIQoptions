@@ -1103,6 +1103,26 @@
     .dcf-sens-table th { color: var(--gold); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; }
     .dcf-presets { display: flex; gap: 10px; flex-wrap: wrap; }
     .dcf-preset { padding: 10px 18px; border-radius: 8px; border: 1.5px solid rgba(255,255,255,.15); background: rgba(255,255,255,.04); color: rgba(255,255,255,.6); font-family: 'Inter', sans-serif; font-size: .85rem; font-weight: 600; cursor: not-allowed; }
+    /* Escenarios NVDA: Base gratis, Bear/Bull Premium */
+    .dcf-scen-block { border: 1px solid rgba(201,168,76,.3); border-radius: 14px; background: rgba(255,255,255,.03); padding: 24px; }
+    .dcf-scen-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+    .dcf-scen-card { border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 20px; background: rgba(255,255,255,.04); display: flex; flex-direction: column; gap: 12px; }
+    .dcf-scen-card.base { border-color: var(--gold); background: rgba(201,168,76,.08); }
+    .dcf-scen-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--white); }
+    .dcf-scen-badge { font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; border-radius: 50px; padding: 4px 10px; white-space: nowrap; }
+    .dcf-scen-badge.free { color: #1a7a3d; background: #e6f4ea; }
+    .dcf-scen-badge.premium { color: var(--gold-light); background: rgba(201,168,76,.15); border: 1px solid rgba(201,168,76,.5); }
+    .dcf-scen-value { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1.1; }
+    .dcf-scen-sub { font-size: .85rem; color: rgba(255,255,255,.65); }
+    .dcf-scen-sub.positive { color: #7be495; }
+    .dcf-scen-sub.negative { color: #ff9d9d; }
+    .dcf-scen-value-blur { filter: blur(4px); opacity: .5; user-select: none; pointer-events: none; }
+    .dcf-scen-assump { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: .83rem; color: rgba(255,255,255,.75); }
+    .dcf-scen-assump li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid rgba(255,255,255,.06); padding-bottom: 6px; }
+    .dcf-scen-assump li b { color: var(--white); font-weight: 600; text-align: right; }
+    .dcf-scen-lock { font-size: .82rem; color: rgba(255,255,255,.6); margin: 0; }
+    .dcf-scen-card .dcf-btn { margin-top: auto; }
+    @media (max-width: 900px) { .dcf-scen-grid { grid-template-columns: 1fr; } }
     @media (max-width: 1024px) { .dcf-shell { grid-template-columns: 1fr; } }
     @media (max-width: 640px) { .dcf-grid5 { grid-template-columns: repeat(5, 1fr); gap: 5px; } }
 
@@ -2133,22 +2153,47 @@
           </div>
         </div>
 
-        <!-- EDITOR DE SUPUESTOS / ESCENARIOS — BLOQUEADO -->
-        <div class="dcf-locked">
-          <div class="dcf-locked-inner" aria-hidden="true">
-            <div class="sim-chart-title" data-i18n="dcf.scenTitle">Escenarios guardados</div>
-            <div class="dcf-presets">
-              <button class="dcf-preset" type="button" disabled>Conservador</button>
-              <button class="dcf-preset" type="button" disabled>Base</button>
-              <button class="dcf-preset" type="button" disabled>Optimista</button>
+        <!-- ESCENARIOS NVDA: Base gratis · Bear y Bull Premium -->
+        <div class="dcf-scen-block">
+          <div class="sim-chart-title" data-i18n="dcf.scenTitle">Escenarios NVDA — tres lecturas del mismo DCF</div>
+          <p class="dcf-source" data-i18n="dcf.scenNvdaNote">Mismos datos de la SEC (10-K FY2026: OCF $102,718M · capex $6,042M · FCF base $96,676M · efectivo $10,605M · deuda $8,468M · acciones 24,304M · precio $150.49). Lo único que cambia son los supuestos. El escenario Base es gratis; Bear y Bull son Premium.</p>
+          <div class="dcf-scen-grid">
+            <div class="dcf-scen-card">
+              <div class="dcf-scen-head"><span data-i18n="dcf.scenBear">Bear (pesimista)</span><span class="dcf-scen-badge premium" data-i18n="dcf.scenPremium">Premium</span></div>
+              <div class="dcf-scen-value-blur" aria-hidden="true"><div class="dcf-scen-value">—</div><div class="dcf-scen-sub">—</div></div>
+              <ul class="dcf-scen-assump">
+                <li><span data-i18n="dcf.scenGrowth">Crecimiento FCF años 1–5</span><b>20% · 18% · 15% · 12% · 10%</b></li>
+                <li><span data-i18n="dcf.scenWacc">WACC</span><b>10%</b></li>
+                <li><span data-i18n="dcf.scenTerm">Crecimiento terminal</span><b>3%</b></li>
+              </ul>
+              <p class="dcf-scen-lock" data-i18n="dcf.scenLocked">🔒 Valor bloqueado — Plan Profesional</p>
+              <a class="dcf-btn dcf-btn-ghost" href="https://wa.me/525539595584?text=Hola%20INVERIQ%2C%20quiero%20desbloquear%20los%20escenarios%20Bear%20y%20Bull%20del%20DCF%20(Plan%20Profesional)." target="_blank" rel="noopener" data-i18n="dcf.scenUnlock">Desbloquear por WhatsApp</a>
+            </div>
+            <div class="dcf-scen-card base">
+              <div class="dcf-scen-head"><span data-i18n="dcf.scenBase">Base</span><span class="dcf-scen-badge free" data-i18n="dcf.scenFree">Gratis</span></div>
+              <div class="dcf-scen-value" id="dcfScenBaseValue">—</div>
+              <div class="dcf-scen-sub" id="dcfScenBaseSub">—</div>
+              <ul class="dcf-scen-assump">
+                <li><span data-i18n="dcf.scenGrowth">Crecimiento FCF años 1–5</span><b>25% · 22% · 20% · 18% · 15%</b></li>
+                <li><span data-i18n="dcf.scenWacc">WACC</span><b>9%</b></li>
+                <li><span data-i18n="dcf.scenTerm">Crecimiento terminal</span><b>4%</b></li>
+              </ul>
+              <button class="dcf-btn dcf-btn-gold" type="button" onclick="dcfApplyScenario('base')" data-i18n="dcf.scenApply">Usar este escenario</button>
+            </div>
+            <div class="dcf-scen-card">
+              <div class="dcf-scen-head"><span data-i18n="dcf.scenBull">Bull (optimista)</span><span class="dcf-scen-badge premium" data-i18n="dcf.scenPremium">Premium</span></div>
+              <div class="dcf-scen-value-blur" aria-hidden="true"><div class="dcf-scen-value">—</div><div class="dcf-scen-sub">—</div></div>
+              <ul class="dcf-scen-assump">
+                <li><span data-i18n="dcf.scenGrowth">Crecimiento FCF años 1–5</span><b>30% · 28% · 25% · 22% · 20%</b></li>
+                <li><span data-i18n="dcf.scenWacc">WACC</span><b>8.5%</b></li>
+                <li><span data-i18n="dcf.scenTerm">Crecimiento terminal</span><b>4.5%</b></li>
+              </ul>
+              <p class="dcf-scen-lock" data-i18n="dcf.scenLocked">🔒 Valor bloqueado — Plan Profesional</p>
+              <a class="dcf-btn dcf-btn-ghost" href="https://wa.me/525539595584?text=Hola%20INVERIQ%2C%20quiero%20desbloquear%20los%20escenarios%20Bear%20y%20Bull%20del%20DCF%20(Plan%20Profesional)." target="_blank" rel="noopener" data-i18n="dcf.scenUnlock">Desbloquear por WhatsApp</a>
             </div>
           </div>
-          <div class="dcf-locked-overlay">
-            <div class="lock-icon">🔒</div>
-            <h4 data-i18n="dcf.scenLockTitle">Escenarios guardados — Plan Profesional</h4>
-            <p data-i18n-html="dcf.scenLockText">Guarda tus supuestos por escenario, compáralos lado a lado y llévate la bitácora de cambios. Incluido en <strong>Profesional ($299/mes)</strong> y <strong>Empresa ($549/mes)</strong>. En Empresa, además, INVERIQ construye y actualiza el DCF de tu negocio dentro del encargo.</p>
-            <a class="dcf-btn dcf-btn-gold" href="https://wa.me/525539595584?text=Hola%20INVERIQ%2C%20quiero%20los%20escenarios%20guardados%20del%20DCF%20(Plan%20Profesional%20o%20Empresa)." target="_blank" rel="noopener" data-i18n="dcf.lockCta">Quiero desbloquearlo por WhatsApp</a>
-          </div>
+          <p class="dcf-source" style="margin-top:16px" data-i18n-html="dcf.scenLockText">Los escenarios Bear y Bull, con comparación lado a lado y bitácora de cambios, están incluidos en los planes <strong>Profesional ($299/mes)</strong> y <strong>Empresa ($549/mes)</strong>, revisados por Fer. Lo gratis calcula; lo pagado interpreta.</p>
+          <p class="dcf-source" style="margin-top:8px"><a href="templates/dcf-nvda-escenarios.xlsx" download data-i18n="dcf.scenExample">Ejemplo NVDA — Base gratis (.xlsx)</a> <span data-i18n="dcf.scenExampleNote">Descarga el DCF de NVDA con fórmulas vivas: el escenario Base completo y las hojas Bear y Bull con sus supuestos (valores Premium).</span></p>
         </div>
 
         <p class="sim-disclaimer" data-i18n="dcf.disclaimer">Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta. Los valores provienen del 10-K de la empresa en SEC EDGAR o los escribiste tú a mano. Revisa siempre los supuestos: un cambio pequeño en el WACC o en el crecimiento terminal cambia mucho el resultado. / Educational content. This is not investment advice or a buy/sell recommendation. / Contenu éducatif. Ceci n'est pas un conseil en investissement ni une recommandation d'achat ou de vente.</p>
@@ -3030,11 +3075,20 @@ es: {
   'dcf.rowTv':'Valor terminal (Gordon)','dcf.rowPvTv':'VP del valor terminal','dcf.rowPvExp':'VP del FCF explícito','dcf.rowEv':'Valor de empresa (EV)',
   'dcf.rowNetDebt':'Menos: deuda neta','dcf.rowEquity':'Valor del capital','dcf.rowIntrinsic':'Valor intrínseco por acción',
   'dcf.sensTitle':'Análisis de sensibilidad — valor intrínseco por acción',
-  'dcf.lockTitle':'Análisis de sensibilidad y escenarios — Plan Profesional',
-  'dcf.lockText':'La tabla de sensibilidad (WACC × crecimiento terminal) y los escenarios guardados (conservador / base / optimista) con comparación lado a lado están incluidos en los planes <strong>Profesional ($299/mes)</strong> y <strong>Empresa ($549/mes)</strong>, revisados por Fer. Lo gratis calcula; lo pagado interpreta.',
+  'dcf.lockTitle':'Análisis de sensibilidad — Plan Profesional',
+  'dcf.lockText':'La tabla de sensibilidad (WACC × crecimiento terminal) está incluida en los planes <strong>Profesional ($299/mes)</strong> y <strong>Empresa ($549/mes)</strong>, revisados por Fer. Lo gratis calcula; lo pagado interpreta.',
   'dcf.lockCta':'Quiero desbloquearlo por WhatsApp',
-  'dcf.scenTitle':'Escenarios guardados','dcf.scenLockTitle':'Escenarios guardados — Plan Profesional',
-  'dcf.scenLockText':'Guarda tus supuestos por escenario, compáralos lado a lado y llévate la bitácora de cambios. Incluido en <strong>Profesional ($299/mes)</strong> y <strong>Empresa ($549/mes)</strong>. En Empresa, además, INVERIQ construye y actualiza el DCF de tu negocio dentro del encargo.',
+  'dcf.scenTitle':'Escenarios NVDA — tres lecturas del mismo DCF','dcf.scenLockTitle':'Escenarios Bear y Bull — Plan Profesional',
+  'dcf.scenLockText':'Los escenarios Bear y Bull, con comparación lado a lado y bitácora de cambios, están incluidos en los planes <strong>Profesional ($299/mes)</strong> y <strong>Empresa ($549/mes)</strong>, revisados por Fer. Lo gratis calcula; lo pagado interpreta.',
+  'dcf.scenNvdaNote':'Mismos datos de la SEC (10-K FY2026: OCF $102,718M · capex $6,042M · FCF base $96,676M · efectivo $10,605M · deuda $8,468M · acciones 24,304M · precio $150.49). Lo único que cambia son los supuestos. El escenario Base es gratis; Bear y Bull son Premium.',
+  'dcf.scenBear':'Bear (pesimista)','dcf.scenBase':'Base','dcf.scenBull':'Bull (optimista)',
+  'dcf.scenFree':'Gratis','dcf.scenPremium':'Premium',
+  'dcf.scenGrowth':'Crecimiento FCF años 1–5','dcf.scenWacc':'WACC','dcf.scenTerm':'Crecimiento terminal',
+  'dcf.scenApply':'Usar este escenario','dcf.scenLocked':'🔒 Valor bloqueado — Plan Profesional',
+  'dcf.scenUnlock':'Desbloquear por WhatsApp',
+  'dcf.scenExample':'Ejemplo NVDA — Base gratis (.xlsx)',
+  'dcf.scenExampleNote':'Descarga el DCF de NVDA con fórmulas vivas: el escenario Base completo y las hojas Bear y Bull con sus supuestos (valores Premium).',
+  'dcf.srcScenario':'Escenario {s} NVDA — datos del 10-K FY2026 en SEC EDGAR (OCF $102,718M · capex $6,042M · FCF base $96,676M) · Calculado en tu navegador el {d}.',
   'dcf.disclaimer':'Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta. Los valores provienen del 10-K de la empresa en SEC EDGAR o los escribiste tú a mano. Revisa siempre los supuestos: un cambio pequeño en el WACC o en el crecimiento terminal cambia mucho el resultado. / Educational content. This is not investment advice or a buy/sell recommendation. / Contenu éducatif. Ceci n\u2019est pas un conseil en investissement ni une recommandation d\u2019achat ou de vente.',
   'dcf.secTrying':'Intentando cargar los datos desde SEC EDGAR (data.sec.gov)…',
   'dcf.secNoCik':'No encontré ese ticker en la lista incluida. Escribe el CIK de la empresa (10 dígitos) en el campo CIK e inténtalo de nuevo, o usa la entrada manual.',
@@ -3108,11 +3162,24 @@ en: {
   'dcf.rowTv':'Terminal value (Gordon)','dcf.rowPvTv':'PV of terminal value','dcf.rowPvExp':'PV of explicit FCF','dcf.rowEv':'Enterprise value (EV)',
   'dcf.rowNetDebt':'Less: net debt','dcf.rowEquity':'Equity value','dcf.rowIntrinsic':'Intrinsic value per share',
   'dcf.sensTitle':'Sensitivity analysis — intrinsic value per share',
-  'dcf.lockTitle':'Sensitivity analysis and scenarios — Professional plan',
-  'dcf.lockText':'The sensitivity table (WACC × terminal growth) and saved scenarios (conservative / base / optimistic) with side-by-side comparison are included in the <strong>Professional ($299/month)</strong> and <strong>Empresa ($549/month)</strong> plans, reviewed by Fer. Free calculates; paid interprets.',
+  'dcf.lockTitle':'Sensitivity analysis — Professional plan',
+  'dcf.lockText':'The sensitivity table (WACC × terminal growth) is included in the <strong>Professional ($299/month)</strong> and <strong>Empresa ($549/month)</strong> plans, reviewed by Fer. Free calculates; paid interprets.',
   'dcf.lockCta':'I want to unlock it on WhatsApp',
-  'dcf.scenTitle':'Saved scenarios','dcf.scenLockTitle':'Saved scenarios — Professional plan',
-  'dcf.scenLockText':'Save your assumptions per scenario, compare them side by side and keep a change log. Included in <strong>Professional ($299/month)</strong> and <strong>Empresa ($549/month)</strong>. With Empresa, INVERIQ also builds and updates your business\u2019s DCF as part of the engagement.',
+  'dcf.scenTitle':'NVDA scenarios — three readings of the same DCF','dcf.scenLockTitle':'Bear and Bull scenarios — Professional plan',
+  'dcf.lockTitle':'Sensitivity analysis — Professional plan',
+  'dcf.lockText':'The sensitivity table (WACC × terminal growth) is included in the <strong>Professional ($299/month)</strong> and <strong>Empresa ($549/month)</strong> plans, reviewed by Fer. Free calculates; paid interprets.',
+  'dcf.lockCta':'I want to unlock it on WhatsApp',
+  'dcf.scenTitle':'NVDA scenarios — three readings of the same DCF','dcf.scenLockTitle':'Bear and Bull scenarios — Professional plan',
+  'dcf.scenLockText':'The Bear and Bull scenarios, with side-by-side comparison and a change log, are included in the <strong>Professional ($299/month)</strong> and <strong>Empresa ($549/month)</strong> plans, reviewed by Fer. Free calculates; paid interprets.',
+  'dcf.scenNvdaNote':'Same SEC data (10-K FY2026: OCF $102,718M · capex $6,042M · base FCF $96,676M · cash $10,605M · debt $8,468M · shares 24,304M · price $150.49). Only the assumptions change. The Base scenario is free; Bear and Bull are Premium.',
+  'dcf.scenBear':'Bear','dcf.scenBase':'Base','dcf.scenBull':'Bull',
+  'dcf.scenFree':'Free','dcf.scenPremium':'Premium',
+  'dcf.scenGrowth':'FCF growth years 1–5','dcf.scenWacc':'WACC','dcf.scenTerm':'Terminal growth',
+  'dcf.scenApply':'Use this scenario','dcf.scenLocked':'🔒 Value locked — Professional plan',
+  'dcf.scenUnlock':'Unlock on WhatsApp',
+  'dcf.scenExample':'NVDA example — Base free (.xlsx)',
+  'dcf.scenExampleNote':'Download the NVDA DCF with live formulas: the full Base scenario plus the Bear and Bull sheets with their assumptions (Premium values).',
+  'dcf.srcScenario':'{s} NVDA scenario — data from the FY2026 10-K on SEC EDGAR (OCF $102,718M · capex $6,042M · base FCF $96,676M) · Calculated in your browser on {d}.',
   'dcf.disclaimer':'Educational content. This is not investment advice or a buy/sell recommendation. Values come from the company\u2019s 10-K on SEC EDGAR or were typed by you. Always check the assumptions: a small change in WACC or terminal growth changes the result a lot. / Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta. / Contenu éducatif. Ceci n\u2019est pas un conseil en investissement ni une recommandation d\u2019achat ou de vente.',
   'dcf.secTrying':'Trying to load data from SEC EDGAR (data.sec.gov)…',
   'dcf.secNoCik':'I could not find that ticker in the included list. Type the company\u2019s CIK (10 digits) in the CIK field and try again, or use manual entry.',
@@ -3186,11 +3253,20 @@ fr: {
   'dcf.rowTv':'Valeur terminale (Gordon)','dcf.rowPvTv':'VA de la valeur terminale','dcf.rowPvExp':'VA des FCF explicites','dcf.rowEv':'Valeur d\u2019entreprise (EV)',
   'dcf.rowNetDebt':'Moins : dette nette','dcf.rowEquity':'Valeur des capitaux propres','dcf.rowIntrinsic':'Valeur intrinsèque par action',
   'dcf.sensTitle':'Analyse de sensibilité — valeur intrinsèque par action',
-  'dcf.lockTitle':'Analyse de sensibilité et scénarios — Forfait Professionnel',
-  'dcf.lockText':'Le tableau de sensibilité (WACC × croissance terminale) et les scénarios enregistrés (prudent / de base / optimiste) avec comparaison côte à côte sont inclus dans les forfaits <strong>Professionnel (299 $/mois)</strong> et <strong>Empresa (549 $/mois)</strong>, révisés par Fer. Le gratuit calcule ; le payant interprète.',
+  'dcf.lockTitle':'Analyse de sensibilité — Forfait Professionnel',
+  'dcf.lockText':'Le tableau de sensibilité (WACC × croissance terminale) est inclus dans les forfaits <strong>Professionnel (299 $/mois)</strong> et <strong>Empresa (549 $/mois)</strong>, révisés par Fer. Le gratuit calcule ; le payant interprète.',
   'dcf.lockCta':'Je veux le débloquer sur WhatsApp',
-  'dcf.scenTitle':'Scénarios enregistrés','dcf.scenLockTitle':'Scénarios enregistrés — Forfait Professionnel',
-  'dcf.scenLockText':'Enregistrez vos hypothèses par scénario, comparez-les côte à côte et gardez un journal des modifications. Inclus dans <strong>Professionnel (299 $/mois)</strong> et <strong>Empresa (549 $/mois)</strong>. Avec Empresa, INVERIQ construit et met aussi à jour le DCF de votre entreprise dans le cadre de la mission.',
+  'dcf.scenTitle':'Scénarios NVDA — trois lectures du même DCF','dcf.scenLockTitle':'Scénarios Bear et Bull — Forfait Professionnel',
+  'dcf.scenLockText':'Les scénarios Bear et Bull, avec comparaison côte à côte et journal des modifications, sont inclus dans les forfaits <strong>Professionnel (299 $/mois)</strong> et <strong>Empresa (549 $/mois)</strong>, révisés par Fer. Le gratuit calcule ; le payant interprète.',
+  'dcf.scenNvdaNote':'Mêmes données de la SEC (10-K exercice 2026 : OCF 102 718 M$ · capex 6 042 M$ · FCF de base 96 676 M$ · trésorerie 10 605 M$ · dette 8 468 M$ · actions 24 304 M · cours 150,49 $). Seules les hypothèses changent. Le scénario de base est gratuit ; Bear et Bull sont Premium.',
+  'dcf.scenBear':'Bear (pessimiste)','dcf.scenBase':'Base','dcf.scenBull':'Bull (optimiste)',
+  'dcf.scenFree':'Gratuit','dcf.scenPremium':'Premium',
+  'dcf.scenGrowth':'Croissance du FCF années 1–5','dcf.scenWacc':'WACC','dcf.scenTerm':'Croissance terminale',
+  'dcf.scenApply':'Utiliser ce scénario','dcf.scenLocked':'🔒 Valeur bloquée — Forfait Professionnel',
+  'dcf.scenUnlock':'Débloquer sur WhatsApp',
+  'dcf.scenExample':'Exemple NVDA — Base gratuite (.xlsx)',
+  'dcf.scenExampleNote':'Téléchargez le DCF de NVDA avec des formules actives : le scénario de base complet et les feuilles Bear et Bull avec leurs hypothèses (valeurs Premium).',
+  'dcf.srcScenario':'Scénario {s} NVDA — données du 10-K exercice 2026 sur SEC EDGAR (OCF 102 718 M$ · capex 6 042 M$ · FCF de base 96 676 M$) · Calculé dans votre navigateur le {d}.',
   'dcf.disclaimer':'Contenu éducatif. Ceci n\u2019est pas un conseil en investissement ni une recommandation d\u2019achat ou de vente. Les valeurs proviennent du 10-K de l\u2019entreprise sur SEC EDGAR ou ont été saisies par vous. Vérifiez toujours les hypothèses : un petit changement du WACC ou de la croissance terminale change beaucoup le résultat. / Educational content. This is not investment advice or a buy/sell recommendation. / Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta.',
   'dcf.secTrying':'Tentative de chargement des données depuis SEC EDGAR (data.sec.gov)…',
   'dcf.secNoCik':'Je n\u2019ai pas trouvé ce ticker dans la liste incluse. Saisissez le CIK de l\u2019entreprise (10 chiffres) dans le champ CIK et réessayez, ou utilisez la saisie manuelle.',
@@ -3227,7 +3303,7 @@ function setLang(lang) {
     b.classList.toggle('active', b.getAttribute('data-lang') === lang);
     b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
   });
-  if (window.__dcfDone) dcfCalcular();
+  if (window.__dcfDone) { dcfCalcular(); dcfRenderScenBase(); }
 }
 function initLang() {
   var saved = 'es';
@@ -3283,6 +3359,53 @@ function dcfSyncNetDebt() {
 }
 
 var __dcfLast = null, __dcfSourceKind = 'manual';
+
+/* ---------- Escenarios NVDA: Bear (Premium) · Base (gratis) · Bull (Premium) ---------- */
+/* Datos base: SEC EDGAR 10-K FY2026 de NVIDIA (presentado 25 feb 2026).
+   OCF $102,718M − capex $6,042M (PaymentsToAcquireProductiveAssets) = FCF $96,676M.
+   Crecimiento, WACC y crecimiento terminal son SUPUESTOS de INVERIQ, no datos de la SEC. */
+var DCF_NVDA = { ticker: 'NVDA', cik: '0001045810', ocf: 102718, capex: 6042, baseFcf: 96676,
+  cash: 10605, debt: 8468, netDebt: -2137, shares: 24304, price: 150.49 };
+var DCF_SCENARIOS = {
+  bear: { label: 'Bear', growth: [20, 18, 15, 12, 10], wacc: 10, termGrowth: 3 },
+  base: { label: 'Base', growth: [25, 22, 20, 18, 15], wacc: 9, termGrowth: 4 },
+  bull: { label: 'Bull', growth: [30, 28, 25, 22, 20], wacc: 8.5, termGrowth: 4.5 }
+};
+var __dcfScenario = null;
+function dcfScenarioInput(name) {
+  var s = DCF_SCENARIOS[name]; if (!s) return null;
+  return { ticker: DCF_NVDA.ticker, baseFcf: DCF_NVDA.baseFcf, growth: s.growth.slice(),
+    wacc: s.wacc, termGrowth: s.termGrowth, netDebt: DCF_NVDA.netDebt, shares: DCF_NVDA.shares,
+    price: DCF_NVDA.price, ocf: DCF_NVDA.ocf, capex: DCF_NVDA.capex,
+    cash: DCF_NVDA.cash, debt: DCF_NVDA.debt };
+}
+function dcfApplyScenario(name) {
+  var s = DCF_SCENARIOS[name]; if (!s) return;
+  var set = function(id, v){ var el = document.getElementById(id); if (el) el.value = v; };
+  set('dcfTicker', 'NVDA'); set('dcfCik', DCF_NVDA.cik);
+  set('dcfOcf', DCF_NVDA.ocf); set('dcfCapex', DCF_NVDA.capex); set('dcfBaseFcf', DCF_NVDA.baseFcf);
+  set('dcfG1', s.growth[0]); set('dcfG2', s.growth[1]); set('dcfG3', s.growth[2]); set('dcfG4', s.growth[3]); set('dcfG5', s.growth[4]);
+  set('dcfWacc', s.wacc); set('dcfTermGrowth', s.termGrowth);
+  set('dcfCash', DCF_NVDA.cash); set('dcfDebt', DCF_NVDA.debt); set('dcfNetDebt', DCF_NVDA.netDebt);
+  set('dcfShares', DCF_NVDA.shares); set('dcfPrice', DCF_NVDA.price);
+  __dcfSourceKind = 'scenario'; __dcfScenario = s.label;
+  dcfCalcular();
+  var res = document.getElementById('dcfResults');
+  if (res && res.scrollIntoView) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function dcfRenderScenBase() {
+  var el = document.getElementById('dcfScenBaseValue'); if (!el) return;
+  var r = dcfCompute(dcfScenarioInput('base'));
+  el.textContent = dcfFmtUsd(r.intrinsic);
+  var sub = document.getElementById('dcfScenBaseSub');
+  if (sub && r.upside !== null) {
+    var pct = Math.abs(r.upside * 100).toFixed(1) + '%';
+    sub.textContent = r.upside > 0.001 ? dcfT('dcf.upside', { v: pct, p: DCF_NVDA.price.toLocaleString('en-US') })
+      : r.upside < -0.001 ? dcfT('dcf.downside', { v: pct, p: DCF_NVDA.price.toLocaleString('en-US') })
+      : dcfT('dcf.atPrice');
+    sub.className = 'dcf-scen-sub ' + (r.upside > 0 ? 'positive' : r.upside < 0 ? 'negative' : '');
+  }
+}
 function dcfCalcular() {
   var inp = dcfReadInputs();
   var status = document.getElementById('dcfSecStatus');
@@ -3334,6 +3457,8 @@ function dcfCalcular() {
   var src = document.getElementById('dcfSource');
   if (__dcfSourceKind === 'sec' && __dcfLast.secMeta) {
     src.textContent = dcfT('dcf.srcSec', { name: __dcfLast.secMeta.name, filed: __dcfLast.secMeta.filed, accn: __dcfLast.secMeta.accn, d: today });
+  } else if (__dcfSourceKind === 'scenario' && __dcfScenario) {
+    src.textContent = dcfT('dcf.srcScenario', { s: __dcfScenario, d: today });
   } else if (inp.ticker && inp.ticker !== 'AAPL') {
     src.textContent = dcfT('dcf.srcManualTicker', { t: inp.ticker, d: today });
   } else {
@@ -3534,11 +3659,13 @@ function dcfBuildXlsx() {
   var today = new Date().toISOString().slice(0, 10);
   var srcTxt = __dcfSourceKind === 'sec' && d.secMeta
     ? ('SEC EDGAR 10-K ' + d.secMeta.name + ' filed ' + d.secMeta.filed + ' accn ' + d.secMeta.accn)
-    : (inp.ticker && inp.ticker !== 'AAPL' ? ('Valores escritos a mano — ' + inp.ticker) : 'Valores escritos a mano — ejemplo Apple (AAPL) FY2026, 10-K 3 nov 2026');
-  function rowsXml() {
+    : (__dcfSourceKind === 'scenario' && __dcfScenario
+      ? ('Escenario ' + __dcfScenario + ' NVDA — datos SEC EDGAR 10-K FY2026 (OCF $102,718M · capex $6,042M · FCF base $96,676M)')
+      : (inp.ticker && inp.ticker !== 'AAPL' ? ('Valores escritos a mano — ' + inp.ticker) : 'Valores escritos a mano — ejemplo Apple (AAPL) FY2026, 10-K 3 nov 2026'));
+  function rowsXml(inp, r, srcTxt, title) {
     var rows = [];
     function row(n, cells, h) { rows.push('<row r="' + n + '"' + (h ? ' ht="' + h + '" customHeight="1"' : '') + '>' + cells.join('') + '</row>'); }
-    row(1, [dcfCell('A1', 'str', 'INVERIQ — Calculadora DCF (flujo de caja descontado)', 1)], 22);
+    row(1, [dcfCell('A1', 'str', title, 1)], 22);
     row(2, [dcfCell('A2', 'str', 'Fuente: ' + srcTxt + ' · Calculado: ' + today + ' · Contenido educativo, no es asesoría de inversión.', 0)]);
     row(3, [dcfCell('A3', 'str', 'Empresa (ticker)', 2), dcfCell('B3', 'str', inp.ticker || '—', 0)]);
     row(4, [dcfCell('A4', 'str', 'FCF base (USD millones)', 2), dcfCell('B4', 'num', inp.baseFcf, 3)]);
@@ -3582,12 +3709,20 @@ function dcfBuildXlsx() {
     row(33, [dcfCell('A33', 'str', 'Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta. / Educational content. This is not investment advice. / Contenu éducatif. Ceci n\u2019est pas un conseil en investissement.', 0)]);
     return rows.join('');
   }
-  var sheet = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+  function dcfSheetXml(rows) {
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
     '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
     '<dimension ref="A1:D33"/><sheetViews><sheetView workbookViewId="0"/></sheetViews>' +
     '<cols><col min="1" max="1" width="42"/><col min="2" max="2" width="22"/><col min="3" max="3" width="20"/><col min="4" max="4" width="22"/></cols>' +
-    '<sheetData>' + rowsXml() + '</sheetData>' +
+    '<sheetData>' + rows + '</sheetData>' +
     '<mergeCells count="2"><mergeCell ref="A1:D1"/><mergeCell ref="A2:D2"/><mergeCell ref="A33:D33"/></mergeCells></worksheet>';
+  }
+  var sheet = dcfSheetXml(rowsXml(inp, r, srcTxt, 'INVERIQ — Calculadora DCF (flujo de caja descontado)'));
+  /* Hoja 2 (gratis): escenario Base NVDA completo — sin valores Bear/Bull. */
+  var baseInp = dcfScenarioInput('base');
+  var baseR = dcfCompute(baseInp);
+  var baseSrc = 'Escenario Base NVDA — datos SEC EDGAR 10-K FY2026 (OCF $102,718M · capex $6,042M · FCF base $96,676M) · Supuestos: crecimiento 25/22/20/18/15 · WACC 9% · crecimiento terminal 4% · Contenido educativo, no es asesoría de inversión.';
+  var sheetBase = dcfSheetXml(rowsXml(baseInp, baseR, baseSrc, 'INVERIQ — DCF NVDA · Escenario Base (gratis)'));
   var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
     '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
     '<numFmts count="4"><numFmt numFmtId="165" formatCode="#,##0.00"/><numFmt numFmtId="166" formatCode="0.0%"/><numFmt numFmtId="167" formatCode="$#,##0.0000"/><numFmt numFmtId="168" formatCode="0.0000"/></numFmts>' +
@@ -3611,6 +3746,7 @@ function dcfBuildXlsx() {
     '<Default Extension="xml" ContentType="application/xml"/>' +
     '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
     '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+    '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
     '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
     '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>' +
     '<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/></Types>';
@@ -3622,10 +3758,11 @@ function dcfBuildXlsx() {
   var wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
     '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
     '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
-    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+    '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/></Relationships>';
   var workbook = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
     '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
-    '<sheets><sheet name="DCF" sheetId="1" r:id="rId1"/></sheets></workbook>';
+    '<sheets><sheet name="DCF" sheetId="1" r:id="rId1"/><sheet name="Base NVDA" sheetId="2" r:id="rId3"/></sheets></workbook>';
   var core = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
     '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
     '<dc:title>INVERIQ — Calculadora DCF</dc:title><dc:creator>INVERIQ</dc:creator><dc:description>Valoración por flujo de caja descontado (DCF) en dos etapas. Contenido educativo, no es asesoría de inversión.</dc:description></cp:coreProperties>';
@@ -3637,6 +3774,7 @@ function dcfBuildXlsx() {
     { name: 'xl/workbook.xml', data: workbook },
     { name: 'xl/_rels/workbook.xml.rels', data: wbRels },
     { name: 'xl/worksheets/sheet1.xml', data: sheet },
+    { name: 'xl/worksheets/sheet2.xml', data: sheetBase },
     { name: 'xl/styles.xml', data: styles },
     { name: 'docProps/core.xml', data: core },
     { name: 'docProps/app.xml', data: app }
@@ -3667,6 +3805,11 @@ function dcfDescargar() {
     lines.push(['Valor terminal', Math.round(r.tv * 100) / 100], ['VP valor terminal', Math.round(r.pvTv * 100) / 100],
       ['VP FCF explicito', Math.round(r.pvExplicit * 100) / 100], ['Valor empresa (EV)', Math.round(r.ev * 100) / 100],
       ['Valor del capital', Math.round(r.equity * 100) / 100], ['Valor intrinseco por accion (USD)', Math.round(r.intrinsic * 100) / 100]);
+    var bR = dcfCompute(dcfScenarioInput('base'));
+    lines.push([], ['--- Escenario Base NVDA (gratis) ---'], ['FCF base (USD M)', 96676],
+      ['Crecimiento anos 1-5', '25%, 22%, 20%, 18%, 15%'], ['WACC', '9%'], ['Crecimiento terminal', '4%'],
+      ['Valor intrinseco por accion Base (USD)', Math.round(bR.intrinsic * 100) / 100],
+      ['Subida vs precio actual', Math.round(bR.upside * 1000) / 10 + '%']);
     var csv = lines.map(function(row){ return row.join(','); }).join('\n');
     var blob2 = new Blob([csv], { type: 'text/csv;charset=utf-8' });
     var a2 = document.createElement('a');
@@ -3692,6 +3835,7 @@ if (typeof module !== 'undefined' && module.exports) {
       if (t && DCF_TICKERS[t]) ck.value = String(DCF_TICKERS[t]).padStart(10, '0');
     });
     dcfCalcular();
+    dcfRenderScenBase();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
