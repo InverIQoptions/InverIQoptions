@@ -312,31 +312,6 @@
       .aliado-grid, .aliado-steps { grid-template-columns: 1fr; }
     }
 
-    /* ════ TESTIMONIOS ════ */
-    #testimonios { background: var(--white); }
-    .testimonios-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-    .testimonio-card {
-      background: var(--gray-50); border-radius: 14px; padding: 36px 32px;
-      border: 1px solid var(--gray-100); position: relative; transition: var(--transition);
-    }
-    .testimonio-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-    .testimonio-card::before {
-      content: '\201C';
-      font-family: 'Playfair Display', serif; font-size: 5rem; color: var(--gold);
-      position: absolute; top: 12px; left: 28px; line-height: 1; opacity: .3;
-    }
-    .testimonio-stars { display: flex; gap: 3px; margin-bottom: 20px; }
-    .testimonio-stars svg { width: 16px; height: 16px; fill: var(--gold); stroke: none; }
-    .testimonio-text { font-size: .93rem; color: var(--gray-600); line-height: 1.75; margin-bottom: 24px; font-style: italic; }
-    .testimonio-author { display: flex; align-items: center; gap: 14px; }
-    .testimonio-avatar {
-      width: 46px; height: 46px; border-radius: 50%; background: var(--navy);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--gold); font-weight: 700;
-    }
-    .testimonio-name { font-weight: 600; font-size: .93rem; color: var(--navy); }
-    .testimonio-role { font-size: .78rem; color: var(--gray-400); margin-top: 2px; }
-
     /* ════ BLOG ════ */
     #blog { background: var(--gray-50); }
     .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
@@ -474,7 +449,7 @@
 
     /* ════ RESPONSIVE ════ */
     @media (max-width: 1024px) {
-      .services-grid, .blog-grid, .testimonios-grid { grid-template-columns: 1fr 1fr; }
+      .services-grid, .blog-grid { grid-template-columns: 1fr 1fr; }
       .pricing-grid { grid-template-columns: 1fr 1fr; }
       .pricing-card.featured { transform: none; grid-column: span 2; max-width: 480px; margin: 0 auto; width: 100%; }
       .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
@@ -492,7 +467,7 @@
       .nav-links a { padding: 12px 16px; border-radius: 6px; width: 100%; }
       .nav-links .btn { margin: 10px 0 4px; width: 100%; justify-content: center; }
       .hamburger { display: flex; }
-      .services-grid, .blog-grid, .testimonios-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .services-grid, .blog-grid, .pricing-grid { grid-template-columns: 1fr; }
       .pricing-card.featured { transform: none; grid-column: auto; max-width: 100%; }
       .contact-layout { grid-template-columns: 1fr; gap: 48px; }
       .form-row { grid-template-columns: 1fr; }
@@ -1178,6 +1153,10 @@
 
     /* ════ PLANTILLAS: DISTINTIVO GRATUITO ════ */
     .tpl-free { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #1a7a3d; background: #e6f4ea; border: 1px solid #b7e2c2; border-radius: 50px; padding: 4px 12px; margin-top: 18px; }
+    .tpl-limited { display: inline-block; font-size: .78rem; font-weight: 700; color: #9a3412; background: #ffedd5; border: 1px solid #fdba74; border-radius: 50px; padding: 6px 14px; }
+    .tpl-quota { font-size: .85rem; font-weight: 600; color: var(--navy); }
+    .tpl-quota.warn { color: #b45309; }
+    .tpl-quota a { color: var(--navy); text-decoration: underline; }
 
   </style>
 </head>
@@ -1239,19 +1218,20 @@
           <span data-i18n="hero.cta1">Solicitar consultoría</span>
         </a>
         <a href="#servicios" class="btn btn-outline" data-i18n="hero.cta2">Ver servicios</a>
+        <a href="https://www.linkedin.com/in/fernandovalles" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg> <span data-i18n="hero.linkedin">Escríbeme en LinkedIn</span></a>
       </div>
       <div class="hero-stats">
         <div>
-          <div class="stat-num" data-target="200" data-suffix="+">0</div>
-          <div class="stat-label" data-i18n="hero.stat1">Clientes PYMES</div>
+          <div class="stat-num" data-target="35" data-suffix="">0</div>
+          <div class="stat-label" data-i18n="hero.stat1">Emisoras del IPC en el DCF</div>
         </div>
         <div>
-          <div class="stat-num" data-target="10" data-suffix="+">0</div>
-          <div class="stat-label" data-i18n="hero.stat2">Años de experiencia</div>
+          <div class="stat-num" data-target="168" data-suffix="">0</div>
+          <div class="stat-label" data-i18n="hero.stat2">Conceptos CFA gratis</div>
         </div>
         <div>
-          <div class="stat-num" data-target="98" data-suffix="%">0</div>
-          <div class="stat-label" data-i18n="hero.stat3">Satisfacción</div>
+          <div class="stat-num" data-target="3" data-suffix="">0</div>
+          <div class="stat-label" data-i18n="hero.stat3">Plantillas Excel gratis</div>
         </div>
       </div>
     </div>
@@ -1278,20 +1258,6 @@
           <li>Declaraciones ante el SAT</li>
           <li>Nómina y IMSS</li>
           <li>Reportes financieros mensuales</li>
-        </ul>
-        <a href="#contacto" class="service-link">Saber más <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
-        </div>
-        <h3 class="service-name" data-i18n="serv2.name">Administración y Control en Remodelaciones</h3>
-        <p class="service-desc" data-i18n="serv2.desc">Controlamos el presupuesto, proveedores y flujos de efectivo de tu proyecto de remodelación o construcción. Evitamos sobrecostos y te damos visibilidad total del dinero en cada etapa de la obra.</p>
-        <ul class="service-features">
-          <li>Presupuesto y control de obra</li>
-          <li>Gestión de proveedores y pagos</li>
-          <li>Flujo de caja por etapa</li>
-          <li>Reportes de avance financiero</li>
         </ul>
         <a href="#contacto" class="service-link">Saber más <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
@@ -1385,35 +1351,76 @@
   </div>
 </section>
 
+<!-- ══════════════════════════════════════ SERVICIOS Y PRECIOS -->
+<section id="servicios-precios" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" data-i18n="svc.tag">Servicios por hora y por tamaño</span>
+      <h2 class="section-title" data-i18n-html="svc.title">Servicios y precios<br>sin letra chica</h2>
+      <p class="section-subtitle" data-i18n="svc.sub">Precios claros por servicio, no solo por plan mensual. Todos los precios en MXN, salvo los marcados USD. Sin pago en línea: escríbenos por WhatsApp o LinkedIn y te confirmamos disponibilidad.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <div class="pricing-card">
+        <div class="pricing-plan" data-i18n="svc.c1">Consultoría financiera</div>
+        <p class="pricing-desc" data-i18n="svc.c1d">Asesoría financiera y de valuación con Fer, en español o en inglés, para México y Estados Unidos.</p>
+        <ul class="pricing-features">
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> <strong>$1,000 MXN</strong> <span data-i18n="svc.c1mx">/ hora · México</span></li>
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> <strong>$50 USD</strong> <span data-i18n="svc.c1us">/ hora · USA</span></li>
+        </ul>
+        <p class="pricing-desc" data-i18n="svc.c1n">El precio en USA es deliberadamente bajo para clientes estadounidenses: se gana por volumen. Las plantillas son gratis; lo que se cobra es el tiempo de explicarlas.</p>
+        <a href="https://wa.me/525539595584?text=Hola%20INVERIQ%2C%20quiero%20una%20hora%20de%20consultor%C3%ADa%20financiera." target="_blank" rel="noopener noreferrer" class="btn btn-navy pricing-cta" data-i18n="svc.cta">Pedir por WhatsApp</a>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-plan" data-i18n="svc.c2">Servicio contable · Persona física</div>
+        <p class="pricing-desc" data-i18n="svc.c2d">Contabilidad mensual para persona física, sin sorpresas.</p>
+        <ul class="pricing-features">
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> <strong>$500 MXN</strong> <span data-i18n="svc.c2t1">Lo más elemental</span></li>
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> <strong>$1,000 MXN</strong> <span data-i18n="svc.c2t2">Contabilidad completa</span></li>
+        </ul>
+        <a href="https://wa.me/525539595584?text=Hola%20INVERIQ%2C%20quiero%20el%20servicio%20contable%20para%20persona%20f%C3%ADsica." target="_blank" rel="noopener noreferrer" class="btn btn-navy pricing-cta" data-i18n="svc.cta">Pedir por WhatsApp</a>
+      </div>
+
+      <div class="pricing-card">
+        <div class="pricing-plan" data-i18n="svc.c3">Empresas</div>
+        <p class="pricing-desc" data-i18n="svc.c3d">Contabilidad y asesoría para empresas, según su tamaño.</p>
+        <ul class="pricing-features">
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> <strong>$5,000 MXN</strong> <span data-i18n="svc.c3t1">Empresa grande</span></li>
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> <strong>$2,000 MXN</strong> <span data-i18n="svc.c3t2">Empresa mediana</span></li>
+          <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg> <strong>$1,000 MXN</strong> <span data-i18n="svc.c3t3">Negocios muy pequeños</span></li>
+        </ul>
+        <a href="https://wa.me/525539595584?text=Hola%20INVERIQ%2C%20quiero%20el%20servicio%20contable%20para%20mi%20empresa." target="_blank" rel="noopener noreferrer" class="btn btn-navy pricing-cta" data-i18n="svc.cta">Pedir por WhatsApp</a>
+      </div>
+
+    </div>
+    <p class="sim-disclaimer" style="text-align:center;margin-top:18px;" data-i18n="svc.launch">Precios de lanzamiento: la etapa gratuita es limitada. Aprovecha las 20 descargas gratis de plantillas antes de que se acaben.</p>
+    <p class="sim-disclaimer" style="text-align:center;margin-top:8px;" data-i18n-html="svc.linkedin">¿Prefieres LinkedIn? <a href="https://www.linkedin.com/in/fernandovalles" target="_blank" rel="noopener noreferrer">Escríbeme en LinkedIn</a> o sigue la <a href="https://www.linkedin.com/company/inveriqoptions-consulting" target="_blank" rel="noopener noreferrer">página de INVERIQ</a>. La página y LinkedIn se complementan: por aquí ves el trabajo, por allá me escribes.</p>
+  </div>
+</section>
+
 <!-- ══════════════════════════════════════ POR QUÉ ELEGIRNOS -->
 <section id="nosotros" class="section">
   <div class="container">
     <div class="why-layout">
       <div class="why-visual">
         <div class="why-card-main">
-          <div class="big-num">+10</div>
-          <p>Años asesorando empresas hacia la solidez financiera con resultados medibles.</p>
-          <div style="margin-top:8px">
-            <div class="mini-bar"><div class="mini-bar-fill" data-width="94"></div></div>
-            <div class="mini-bar-label"><span>Cumplimiento tributario</span><span>94%</span></div>
-          </div>
+          <div class="big-num">2026</div>
+          <p>Año de lanzamiento. INVERIQ todavía no tiene historial de clientes: estamos ganando a los primeros, y queremos que vean el valor del trabajo antes de pagar por él. Sin cifras inventadas.</p>
           <div style="margin-top:16px">
-            <div class="mini-bar"><div class="mini-bar-fill" data-width="87"></div></div>
-            <div class="mini-bar-label"><span>Reducción de costos</span><span>87%</span></div>
-          </div>
-          <div style="margin-top:16px">
-            <div class="mini-bar"><div class="mini-bar-fill" data-width="98"></div></div>
-            <div class="mini-bar-label"><span>Satisfacción del cliente</span><span>98%</span></div>
+            <p style="font-weight:600;color:var(--navy);margin:10px 0">✓ Calculadora DCF con las 35 emisoras del IPC</p>
+            <p style="font-weight:600;color:var(--navy);margin:10px 0">✓ 3 plantillas Excel gratis para descargar</p>
+            <p style="font-weight:600;color:var(--navy);margin:10px 0">✓ PM Memo semanal y curso CFA gratis (168 conceptos)</p>
           </div>
         </div>
         <div class="why-float">
-          <div class="fn">200+</div>
-          <div class="fl">PYMES asesoradas</div>
+          <div class="fn">Gratis</div>
+          <div class="fl">para empezar: DCF, plantillas y Memo</div>
         </div>
       </div>
       <div>
         <span class="section-tag">Por qué elegirnos</span>
-        <h2 class="section-title">Experiencia que se traduce en resultados</h2>
+        <h2 class="section-title">La prueba está en las herramientas, no en las promesas</h2>
         <p class="section-subtitle" style="margin-bottom:44px">No somos solo contadores. Somos socios estratégicos comprometidos con el crecimiento sostenible de tu empresa.</p>
         <div class="why-points">
           <div class="why-point">
@@ -1546,74 +1553,6 @@
   </div>
 </section>
 
-<!-- ══════════════════════════════════════ TESTIMONIOS -->
-<section id="testimonios" class="section">
-  <div class="container">
-    <div class="section-header">
-      <span class="section-tag">Testimonios</span>
-      <h2 class="section-title">Lo que dicen nuestros<br>clientes</h2>
-      <p class="section-subtitle">Más de 200 PYMES confían en nosotros para gestionar sus finanzas con precisión.</p>
-    </div>
-    <div class="testimonios-grid">
-
-      <div class="testimonio-card">
-        <div class="testimonio-stars">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
-        <p class="testimonio-text">"InveriQOptions transformó completamente nuestra gestión contable. Pasamos de tener caos en los registros a tener claridad total en nuestras finanzas. El equipo es profesional, rápido y siempre disponible."</p>
-        <div class="testimonio-author">
-          <div class="testimonio-avatar">MR</div>
-          <div>
-            <div class="testimonio-name">María Rodríguez</div>
-            <div class="testimonio-role">CEO · Distribuidora El Rayo</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="testimonio-card">
-        <div class="testimonio-stars">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
-        <p class="testimonio-text">"Las plantillas Excel que nos proporcionaron son increíbles. Ahora podemos ver en tiempo real el estado de nuestros proyectos y tomar decisiones mucho más rápido. Totalmente recomendados."</p>
-        <div class="testimonio-author">
-          <div class="testimonio-avatar">JM</div>
-          <div>
-            <div class="testimonio-name">Jorge Medina</div>
-            <div class="testimonio-role">Director · Constructora JM</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="testimonio-card">
-        <div class="testimonio-stars">
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-        </div>
-        <p class="testimonio-text">"Gracias a su asesoría financiera logramos reducir nuestros costos operativos en un 23% en solo 6 meses. Su conocimiento del sector y su compromiso con los resultados son excepcionales."</p>
-        <div class="testimonio-author">
-          <div class="testimonio-avatar">LC</div>
-          <div>
-            <div class="testimonio-name">Laura Castro</div>
-            <div class="testimonio-role">Fundadora · Café Artesanal Luna</div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
 <!-- ══════════════════════════════════════ BLOG -->
 <section id="blog" class="section">
   <div class="container">
@@ -1661,7 +1600,7 @@
       <div class="faq-intro">
         <span class="section-tag">Preguntas frecuentes</span>
         <h2 class="section-title">¿Tienes dudas?<br>Aquí las resolvemos</h2>
-        <p class="section-subtitle">Estas son las preguntas que más nos hacen nuestros clientes antes de comenzar.</p>
+        <p class="section-subtitle">Estas son las preguntas que más nos hacen antes de comenzar.</p>
         <div class="faq-cta-box">
           <h4>¿No encuentras tu respuesta?</h4>
           <p>Nuestro equipo está disponible para resolver cualquier consulta personalizada.</p>
@@ -1699,7 +1638,7 @@
             ¿Pueden encargarse de mi contabilidad de forma remota?
             <div class="faq-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></div>
           </div>
-          <div class="faq-answer"><div class="faq-answer-inner">Totalmente. Trabajamos con clientes en toda la región de forma 100% remota. Utilizamos plataformas seguras para compartir documentos y realizamos reuniones virtuales periódicas para mantenerte al tanto de todo.</div></div>
+          <div class="faq-answer"><div class="faq-answer-inner">Totalmente. El trabajo es 100% remoto para empresas en toda la región. Utilizamos plataformas seguras para compartir documentos y realizamos reuniones virtuales periódicas para mantenerte al tanto de todo.</div></div>
         </div>
 
         <div class="faq-item">
@@ -1762,6 +1701,10 @@
           <div class="contact-item">
             <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></div>
             <div class="contact-item-body"><div class="label" data-i18n="contact.whatsapp">WhatsApp</div><div class="value"><a href="https://wa.me/525539595584" target="_blank" rel="noopener noreferrer" style="color:inherit">55 3959 5584</a> · <a href="https://wa.me/525526855030" target="_blank" rel="noopener noreferrer" style="color:inherit">55 2685 5030</a></div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></div>
+            <div class="contact-item-body"><div class="label" data-i18n="contact.linkedin">LinkedIn</div><div class="value"><a href="https://www.linkedin.com/in/fernandovalles" target="_blank" rel="noopener noreferrer" style="color:inherit">Fer Valles — perfil personal</a><br><a href="https://www.linkedin.com/company/inveriqoptions-consulting" target="_blank" rel="noopener noreferrer" style="color:inherit">INVERIQ — página de empresa</a></div></div>
           </div>
         </div>
       </div>
@@ -2005,7 +1948,9 @@
     <div class="section-header">
       <span class="section-tag" data-i18n="tpl.tag">Descargas gratuitas</span>
       <h2 class="section-title" data-i18n-html="tpl.title">Plantillas Excel gratis<br>para tu PYME</h2>
-      <p class="section-subtitle" data-i18n="tpl.sub">Cuatro plantillas listas para usar, con fórmulas y hoja de instrucciones incluida. Descárgalas gratis, sin registro. Si quieres una adaptada a tu empresa, escríbenos.</p>
+      <p class="section-subtitle" data-i18n="tpl.sub">Tres plantillas listas para usar, con fórmulas y hoja de instrucciones incluida. Descárgalas gratis, sin registro. Si quieres una adaptada a tu empresa, escríbenos.</p>
+      <p style="text-align:center;margin-top:14px;"><span class="tpl-limited" data-i18n="tpl.limited">Episodio limitado de lanzamiento: 20 descargas gratis en total. Cuando se acaben, las plantillas son de paga — aprovecha ahora.</span></p>
+      <p class="tpl-quota" id="tplQuotaLine" style="text-align:center;margin-top:10px;"></p>
     </div>
     <div class="services-grid">
       <div class="service-card">
@@ -2019,7 +1964,7 @@
           <li>Alerta cuando una partida pasa del 100%</li>
           <li>Hoja de instrucciones incluida</li>
         </ul>
-        <a href="templates/presupuesto-mensual-pyme.xlsx" download class="service-link"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="templates/presupuesto-mensual-pyme.xlsx" download class="service-link" onclick="return tplDownload(event)"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
       </div>
       <div class="service-card">
@@ -2033,21 +1978,7 @@
           <li>Meses con saldo negativo en rojo</li>
           <li>Resumen anual: entradas, salidas y saldo final</li>
         </ul>
-        <a href="templates/flujo-de-caja.xlsx" download class="service-link"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
-        <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
-      </div>
-      <div class="service-card">
-        <div class="service-icon">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        </div>
-        <h3 class="service-name" data-i18n="tpl.card3">Control de gastos de remodelación</h3>
-        <p class="service-desc" data-i18n="tpl.card3d">Presupuesto por partida, costo real, desviación, pagado y por pagar, con registro de pagos y estado de avance de cada partida.</p>
-        <ul class="service-features">
-          <li>Desviación y por pagar calculados solos</li>
-          <li>Registro de pagos con folio y proveedor</li>
-          <li>Estado de cada partida: pendiente, en curso o terminado</li>
-        </ul>
-        <a href="templates/control-gastos-remodelacion.xlsx" download class="service-link"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="templates/flujo-de-caja.xlsx" download class="service-link" onclick="return tplDownload(event)"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
       </div>
       <div class="service-card">
@@ -2061,7 +1992,7 @@
           <li>Registro de gastos con totales por categoría</li>
           <li>Hoja de instrucciones incluida</li>
         </ul>
-        <a href="templates/finanzas-personales.xlsx" download class="service-link"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="templates/finanzas-personales.xlsx" download class="service-link" onclick="return tplDownload(event)"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
       </div>
     </div>
@@ -2420,9 +2351,9 @@
 <section id="best" class="section">
   <div class="container">
     <div class="section-header">
-      <span class="section-tag" data-i18n="best.tag">Curaduría · Gratis</span>
+      <span class="section-tag" data-i18n="best.tag">Curaduría Padre Santo · Gratis</span>
       <h2 class="section-title" data-i18n="best.title">Lo mejor de la semana</h2>
-      <p class="section-subtitle" data-i18n="best.sub">Lo mejor que leímos esta semana en Yahoo Finance, CNBC, Investing.com, Zacks y Benzinga — solo enlaces con atribución y nuestra lectura en una línea. Nada de texto copiado.</p>
+      <p class="section-subtitle" data-i18n="best.sub">Nuestro mejor resumen de la semana, estilo Finviz: lo esencial de Yahoo Finance, CNBC, Investing.com, Zacks y Benzinga en un solo lugar, con nuestra lectura en una línea. Solo enlaces con atribución; nada de texto copiado.</p>
     </div>
     <div class="best-list">
       <article class="best-item">
@@ -2452,7 +2383,7 @@
         <p class="best-pending" data-i18n="best.pending">Enlace directo pendiente de confirmar — se añadirá en cuanto se verifique.</p>
       </article>
     </div>
-    <p class="sim-disclaimer" style="text-align:center;margin-top:18px;" data-i18n="best.note">Curaduría semanal: enlaces a los medios originales, con atribución. INVERIQ no reproduce sus artículos; la lectura en una línea es nuestra.</p>
+    <p class="sim-disclaimer" style="text-align:center;margin-top:18px;" data-i18n="best.note">Curaduría Padre Santo: enlaces a los medios originales, con atribución. INVERIQ no reproduce sus artículos; la lectura en una línea es nuestra.</p>
   </div>
 </section>
 
@@ -2466,7 +2397,7 @@
         </a>
         <p data-i18n="footer.brand">Firma especializada en consultoría contable, asesoría financiera y herramientas de gestión para PYMES. Tu éxito es nuestra misión.</p>
         <div class="footer-socials">
-          <a href="#" class="social-btn" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://www.linkedin.com/company/inveriqoptions-consulting" class="social-btn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
           <a href="#" class="social-btn" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
           <a href="#" class="social-btn" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
           <a href="https://wa.me/525539595584" class="social-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></a><a href="https://wa.me/525526855030" class="social-btn" aria-label="WhatsApp 55 2685 5030" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></a>
@@ -2486,7 +2417,6 @@
         <h5 data-i18n="footer.company">Empresa</h5>
         <ul class="footer-links">
           <li><a href="#nosotros">Quiénes somos</a></li>
-          <li><a href="#testimonios">Testimonios</a></li>
           <li><a href="#precios">Planes y precios</a></li>
           <li><a href="#faq">Preguntas frecuentes</a></li>
           <li><a href="#">Política de privacidad</a></li>
@@ -2794,7 +2724,7 @@
   }, { threshold: 0.08 });
 
   document.querySelectorAll(
-    '.service-card, .why-point, .blog-card, .contact-item, .testimonio-card, .pricing-card, .faq-item'
+    '.service-card, .why-point, .blog-card, .contact-item, .pricing-card, .faq-item'
   ).forEach(el => {
     el.style.opacity = '0';
     el.style.transform = 'translateY(24px)';
@@ -3286,24 +3216,36 @@ es: {
   'hero.title':'Decisiones financieras<br>que impulsan el<br><em>crecimiento real</em>',
   'hero.desc':'Transformamos la contabilidad y las finanzas de tu empresa en ventajas competitivas. Asesoría estratégica, precisión contable y herramientas Excel de alto impacto.',
   'hero.cta1':'Solicitar consultoría','hero.cta2':'Ver servicios',
-  'hero.stat1':'Clientes PYMES','hero.stat2':'Años de experiencia','hero.stat3':'Satisfacción',
+  'hero.stat1':'Emisoras del IPC en el DCF','hero.stat2':'Conceptos CFA gratis','hero.stat3':'Plantillas Excel gratis',
   'serv.tag':'Nuestros servicios','serv.title':'Soluciones financieras<br>integrales para tu negocio',
   'serv.sub':'Diseñamos estrategias personalizadas que se adaptan a las necesidades específicas de cada empresa.',
   'serv1.name':'Consultoría Contable','serv1.desc':'Optimizamos la salud financiera de tu empresa con servicios de contabilidad general, declaraciones fiscales, nómina y cumplimiento regulatorio. Precisión, orden y tranquilidad para que te enfoques en hacer crecer tu negocio.',
-  'serv2.name':'Administración y Control en Remodelaciones','serv2.desc':'Controlamos el presupuesto, proveedores y flujos de efectivo de tu proyecto de remodelación o construcción. Evitamos sobrecostos y te damos visibilidad total del dinero en cada etapa de la obra.',
   'serv3.name':'Plantillas Excel — Finanzas Personales','serv3.desc':'80 plantillas profesionales para tomar control de tu dinero. Desde control de gastos hasta planificación de inversiones — herramientas prácticas para mejorar tu situación financiera sin ser experto.',
   'study.tag':'Curso CFA gratis','study.title':'Estudia gratis con INVERIQ',
   'study.sub':'El curso CFA gratis de INVERIQ: 168 conceptos, uno por uno, en inglés, español y francés, desde Ética hasta Portfolio Management, publicados a diario en Instagram. Gratis, sin costo, con preguntas de estudio originales inspiradas en el temario del CFA.',
   'study.cta1':'Ver el curso en Instagram','study.cta2':'Empezar por el post 001',
   'study.note':'Contenido educativo gratuito. No es asesoría personalizada de inversión.',
   'tpl.tag':'Descargas gratuitas','tpl.title':'Plantillas Excel gratis<br>para tu PYME',
-  'tpl.sub':'Cuatro plantillas listas para usar, con fórmulas y hoja de instrucciones incluida. Descárgalas gratis, sin registro. Si quieres una adaptada a tu empresa, escríbenos.',
+  'tpl.sub':'Tres plantillas listas para usar, con fórmulas y hoja de instrucciones incluida. Descárgalas gratis, sin registro. Son 20 descargas gratis en total entre las tres plantillas; a partir de la 21ª descarga, las plantillas son de paga. Si quieres una adaptada a tu empresa, escríbenos.',
   'tpl.free':'Gratis para uso académico y personal','tpl.dl':'Descargar gratis',
   'tpl.card1':'Presupuesto mensual PYME','tpl.card1d':'Ingresos, costos fijos y variables con subtotales automáticos, diferencia contra lo planeado y resumen de utilidad y margen del mes.',
   'tpl.card2':'Flujo de caja — 12 meses','tpl.card2d':'Entradas y salidas mes a mes, con el saldo final que se arrastra solo al mes siguiente y resumen anual con meses en negativo.',
-  'tpl.card3':'Control de gastos de remodelación','tpl.card3d':'Presupuesto por partida, costo real, desviación, pagado y por pagar, con registro de pagos y estado de avance de cada partida.',
   'tpl.card4':'Finanzas personales','tpl.card4d':'Presupuesto personal mensual y registro de gastos: ingresos, gastos fijos y variables con fórmulas, ahorro y resumen del mes. Incluye hoja de gastos con totales por categoría.',
   'tpl.note':'Plantillas de uso libre para tu negocio y para uso personal y académico. ¿Necesitas una adaptada a tu empresa? Escríbenos por WhatsApp al 55 3959 5584.',
+  'tpl.limited':'Episodio limitado de lanzamiento: 20 descargas gratis en total. Cuando se acaben, las plantillas son de paga — aprovecha ahora.',
+  'tpl.quotaLeft':'Te quedan {n} descargas gratis de plantillas (de 20 en total).',
+  'tpl.quotaUsed':'Ya usaste tus 20 descargas gratis de plantillas.',
+  'tpl.quotaMsg':'Ya usaste tus 20 descargas gratis de plantillas. Para seguir descargando, pásate a los planes <strong>Profesional ($299/mes)</strong> o <strong>Empresa ($549/mes)</strong> — <a href="https://wa.me/525539595584?text=Hola%20INVERIQ%2C%20quiero%20seguir%20descargando%20plantillas%20(Plan%20Profesional).">desbloquéalas por WhatsApp</a>.',
+  'hero.linkedin':'Escríbeme en LinkedIn',
+  'contact.linkedin':'LinkedIn',
+  'svc.tag':'Servicios por hora y por tamaño','svc.title':'Servicios y precios<br>sin letra chica',
+  'svc.sub':'Precios claros por servicio, no solo por plan mensual. Todos los precios en MXN, salvo los marcados USD. Sin pago en línea: escríbenos por WhatsApp o LinkedIn y te confirmamos disponibilidad.',
+  'svc.c1':'Consultoría financiera','svc.c1d':'Asesoría financiera y de valuación con Fer, en español o en inglés, para México y Estados Unidos.','svc.c1mx':'/ hora · México','svc.c1us':'/ hora · USA','svc.c1n':'El precio en USA es deliberadamente bajo para clientes estadounidenses: se gana por volumen. Las plantillas son gratis; lo que se cobra es el tiempo de explicarlas.',
+  'svc.c2':'Servicio contable · Persona física','svc.c2d':'Contabilidad mensual para persona física, sin sorpresas.','svc.c2t1':'Lo más elemental','svc.c2t2':'Contabilidad completa',
+  'svc.c3':'Empresas','svc.c3d':'Contabilidad y asesoría para empresas, según su tamaño.','svc.c3t1':'Empresa grande','svc.c3t2':'Empresa mediana','svc.c3t3':'Negocios muy pequeños',
+  'svc.cta':'Pedir por WhatsApp',
+  'svc.launch':'Precios de lanzamiento: la etapa gratuita es limitada. Aprovecha las 20 descargas gratis de plantillas antes de que se acaben.',
+  'svc.linkedin':'¿Prefieres LinkedIn? <a href="https://www.linkedin.com/in/fernandovalles" target="_blank" rel="noopener noreferrer">Escríbeme en LinkedIn</a> o sigue la <a href="https://www.linkedin.com/company/inveriqoptions-consulting" target="_blank" rel="noopener noreferrer">página de INVERIQ</a>. La página y LinkedIn se complementan: por aquí ves el trabajo, por allá me escribes.',
   'cta.title':'¿Listo para llevar las finanzas<br>de tu empresa al siguiente nivel?',
   'cta.sub':'Una consultoría inicial sin costo. Diagnóstico real, plan de acción concreto.',
   'cta.cta1':'Agendar consultoría gratuita','cta.cta2':'Explorar servicios',
@@ -3455,8 +3397,8 @@ es: {
   'memo.p6lockText':'Los targets validados con consenso de analistas — promedio, rango y cuántos analistas — están incluidos en los planes <strong>Profesional ($299/mes)</strong> y <strong>Empresa ($549/mes)</strong>. Se actualizan cada semana con el memo nuevo.',
   'memo.p6lockCta':'Quiero los price targets por WhatsApp',
   'memo.p6note':'Los targets son opiniones de analistas terceros, no de INVERIQ, y no son asesoría de inversión. El consenso cambia cada semana: lo que vale hoy puede no valer mañana.',
-  'best.tag':'Curaduría · Gratis','best.title':'Lo mejor de la semana',
-  'best.sub':'Lo mejor que leímos esta semana en Yahoo Finance, CNBC, Investing.com, Zacks y Benzinga — solo enlaces con atribución y nuestra lectura en una línea. Nada de texto copiado.',
+  'best.tag':'Curaduría Padre Santo · Gratis','best.title':'Lo mejor de la semana',
+  'best.sub':'Nuestro mejor resumen de la semana, estilo Finviz: lo esencial de Yahoo Finance, CNBC, Investing.com, Zacks y Benzinga en un solo lugar, con nuestra lectura en una línea. Solo enlaces con atribución; nada de texto copiado.',
   'best.why':'Por qué importa:',
   'best.t1':'el crecimiento está ahí; la pregunta es si el precio ya lo pagó.',
   'best.t2':'nuestro Bull ($242.75) y su valor razonable ($239) llegan casi al mismo lugar por caminos distintos.',
@@ -3464,7 +3406,7 @@ es: {
   'best.t4':'si NVIDIA es cliente, proveedor e inversionista del mismo auge, su riesgo no es solo vender menos chips.',
   'best.t5':'el mercado premió la guía, no el trimestre — la guía es lo que mueve el DCF.',
   'best.pending':'Enlace directo pendiente de confirmar — se añadirá en cuanto se verifique.',
-  'best.note':'Curaduría semanal: enlaces a los medios originales, con atribución. INVERIQ no reproduce sus artículos; la lectura en una línea es nuestra.'
+  'best.note':'Curaduría Padre Santo: enlaces a los medios originales, con atribución. INVERIQ no reproduce sus artículos; la lectura en una línea es nuestra.'
 },
 en: {
   'nav.home':'Home','nav.services':'Services','nav.prices':'Pricing','nav.about':'About','nav.amib':'AMIB','nav.blog':'Blog','nav.profile':'Profile','nav.simulator':'Simulator','nav.study':'Study free','nav.templates':'Free templates','nav.dcf':'DCF Calculator','nav.contact':'Contact',
@@ -3472,24 +3414,36 @@ en: {
   'hero.title':'Financial decisions<br>that drive<br><em>real growth</em>',
   'hero.desc':'We turn your company\u2019s accounting and finance into competitive advantages. Strategic advice, accounting precision and high-impact Excel tools.',
   'hero.cta1':'Request consulting','hero.cta2':'View services',
-  'hero.stat1':'SME clients','hero.stat2':'Years of experience','hero.stat3':'Satisfaction',
+  'hero.stat1':'IPC issuers in the DCF calculator','hero.stat2':'Free CFA concepts','hero.stat3':'Free Excel templates',
   'serv.tag':'Our services','serv.title':'Comprehensive financial solutions<br>for your business',
   'serv.sub':'We design personalized strategies that adapt to each company\u2019s specific needs.',
   'serv1.name':'Accounting Consulting','serv1.desc':'We optimize your company\u2019s financial health with general accounting, tax filings, payroll and regulatory compliance. Precision, order and peace of mind so you can focus on growing your business.',
-  'serv2.name':'Remodeling Administration and Control','serv2.desc':'We control the budget, suppliers and cash flows of your remodeling or construction project. We avoid cost overruns and give you full visibility of money at every stage of the work.',
   'serv3.name':'Excel Templates — Personal Finance','serv3.desc':'80 professional templates to take control of your money. From expense tracking to investment planning — practical tools to improve your finances without being an expert.',
   'study.tag':'Free CFA course','study.title':'Study free with INVERIQ',
   'study.sub':'INVERIQ\u2019s free CFA course: 168 concepts, one by one, in English, Spanish and French, from Ethics to Portfolio Management, published daily on Instagram. Free, at no cost, with original study questions inspired by the CFA curriculum.',
   'study.cta1':'See the course on Instagram','study.cta2':'Start with post 001',
   'study.note':'Free educational content. Not personalized investment advice.',
   'tpl.tag':'Free downloads','tpl.title':'Free Excel templates<br>for your SME',
-  'tpl.sub':'Four ready-to-use templates, with formulas and an instructions sheet included. Download them free, no sign-up. If you want one adapted to your company, write to us.',
+  'tpl.sub':'Three ready-to-use templates, with formulas and an instructions sheet included. Download them free, no sign-up. There are 20 free downloads in total across the three templates; from the 21st download on, the templates are paid. If you want one adapted to your company, write to us.',
   'tpl.free':'Free for academic and personal use','tpl.dl':'Download free',
   'tpl.card1':'Monthly SME budget','tpl.card1d':'Income, fixed and variable costs with automatic subtotals, variance vs plan, and a monthly profit and margin summary.',
   'tpl.card2':'Cash flow — 12 months','tpl.card2d':'Monthly inflows and outflows, with the closing balance carried forward automatically and an annual summary with months in the red.',
-  'tpl.card3':'Remodeling expense control','tpl.card3d':'Budget per item, actual cost, variance, paid and payable, with a payment log and progress status per item.',
   'tpl.card4':'Personal finance','tpl.card4d':'Monthly personal budget and expense log: income, fixed and variable expenses with formulas, savings and a monthly summary. Includes an expense sheet with totals by category.',
   'tpl.note':'Templates free to use for your business and for personal and academic use. Need one adapted to your company? Message us on WhatsApp at 55 3959 5584.',
+  'tpl.limited':'Limited launch episode: 20 free downloads in total. Once they are gone, the templates are paid — grab them now.',
+  'tpl.quotaLeft':'You have {n} free template downloads left (out of 20 in total).',
+  'tpl.quotaUsed':'You have used your 20 free template downloads.',
+  'tpl.quotaMsg':'You have used your 20 free template downloads. To keep downloading, switch to the <strong>Profesional ($299/month)</strong> or <strong>Empresa ($549/month)</strong> plan — <a href="https://wa.me/525539595584?text=Hi%20INVERIQ%2C%20I%20want%20to%20keep%20downloading%20templates%20(Profesional%20plan).">unlock them on WhatsApp</a>.',
+  'hero.linkedin':'Message me on LinkedIn',
+  'contact.linkedin':'LinkedIn',
+  'svc.tag':'Services by the hour and by size','svc.title':'Services and prices<br>with no fine print',
+  'svc.sub':'Clear prices per service, not just monthly plans. All prices in MXN, except those marked USD. No online payment: message us on WhatsApp or LinkedIn and we confirm availability.',
+  'svc.c1':'Financial consulting','svc.c1d':'Financial and valuation advice with Fer, in Spanish or English, for Mexico and the United States.','svc.c1mx':'/ hour · Mexico','svc.c1us':'/ hour · USA','svc.c1n':'The US price is deliberately low for American clients: we win on volume. The templates are free; what you pay for is the time to explain them.',
+  'svc.c2':'Accounting service · Individual','svc.c2d':'Monthly accounting for individuals, no surprises.','svc.c2t1':'The basics','svc.c2t2':'Full accounting',
+  'svc.c3':'Companies','svc.c3d':'Accounting and advice for companies, by size.','svc.c3t1':'Large company','svc.c3t2':'Mid-size company','svc.c3t3':'Very small businesses',
+  'svc.cta':'Order on WhatsApp',
+  'svc.launch':'Launch pricing: the free stage is limited. Grab the 20 free template downloads before they run out.',
+  'svc.linkedin':'Prefer LinkedIn? <a href="https://www.linkedin.com/in/fernandovalles" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a> or follow the <a href="https://www.linkedin.com/company/inveriqoptions-consulting" target="_blank" rel="noopener noreferrer">INVERIQ page</a>. The site and LinkedIn complement each other: here you see the work, there you write to me.',
   'cta.title':'Ready to take your company\u2019s finances<br>to the next level?',
   'cta.sub':'An initial consultation at no cost. A real diagnosis, a concrete action plan.',
   'cta.cta1':'Book a free consultation','cta.cta2':'Explore services',
@@ -3641,8 +3595,8 @@ en: {
   'memo.p6lockText':'The consensus-validated price targets — average, range and analyst count — are included in the <strong>Professional ($299/month)</strong> and <strong>Business ($549/month)</strong> plans. They update every week with the new memo.',
   'memo.p6lockCta':'I want the price targets on WhatsApp',
   'memo.p6note':'Targets are the opinions of third-party analysts, not of INVERIQ, and are not investment advice. Consensus changes every week: what holds today may not hold tomorrow.',
-  'best.tag':'Curation · Free','best.title':'Best of the week',
-  'best.sub':'The best of what we read this week in Yahoo Finance, CNBC, Investing.com, Zacks and Benzinga — links only, with attribution and our one-line take. No copied text.',
+  'best.tag':'Padre Santo curation · Free','best.title':'Best of the week',
+  'best.sub':'Our best weekly summary, Finviz-style: the essentials from Yahoo Finance, CNBC, Investing.com, Zacks and Benzinga in one place, with our one-line take. Links only, with attribution; no copied text.',
   'best.why':'Why it matters:',
   'best.t1':'the growth is there; the question is whether the price already paid for it.',
   'best.t2':'our Bull ($242.75) and their fair value ($239) land almost in the same place by different paths.',
@@ -3650,7 +3604,7 @@ en: {
   'best.t4':'if NVIDIA is the customer, supplier and investor of the same boom, its risk is not just selling fewer chips.',
   'best.t5':'the market rewarded the guidance, not the quarter — guidance is what moves the DCF.',
   'best.pending':'Direct link pending confirmation — it will be added once verified.',
-  'best.note':'Weekly curation: links to the original media, with attribution. INVERIQ does not reproduce their articles; the one-line take is ours.'
+  'best.note':'Padre Santo curation: links to the original media, with attribution. INVERIQ does not reproduce their articles; the one-line take is ours.'
 },
 fr: {
   'nav.home':'Accueil','nav.services':'Services','nav.prices':'Tarifs','nav.about':'À propos','nav.amib':'AMIB','nav.blog':'Blog','nav.profile':'Profil','nav.simulator':'Simulateur','nav.study':'Étudier gratuitement','nav.templates':'Modèles gratuits','nav.dcf':'Calculatrice DCF','nav.contact':'Contact',
@@ -3658,24 +3612,36 @@ fr: {
   'hero.title':'Des décisions financières<br>qui stimulent<br><em>la croissance réelle</em>',
   'hero.desc':'Nous transformons la comptabilité et les finances de votre entreprise en avantages concurrentiels. Conseil stratégique, précision comptable et outils Excel à fort impact.',
   'hero.cta1':'Demander un conseil','hero.cta2':'Voir les services',
-  'hero.stat1':'Clients PME','hero.stat2':'Années d\u2019expérience','hero.stat3':'Satisfaction',
+  'hero.stat1':'Émetteurs de l’IPC dans la calculatrice DCF','hero.stat2':'Concepts CFA gratuits','hero.stat3':'Modèles Excel gratuits',
   'serv.tag':'Nos services','serv.title':'Des solutions financières<br>complètes pour votre entreprise',
   'serv.sub':'Nous concevons des stratégies personnalisées qui s\u2019adaptent aux besoins spécifiques de chaque entreprise.',
   'serv1.name':'Conseil comptable','serv1.desc':'Nous optimisons la santé financière de votre entreprise avec la comptabilité générale, les déclarations fiscales, la paie et la conformité réglementaire. Précision, ordre et tranquillité pour vous concentrer sur la croissance de votre entreprise.',
-  'serv2.name':'Administration et contrôle des rénovations','serv2.desc':'Nous contrôlons le budget, les fournisseurs et les flux de trésorerie de votre projet de rénovation ou de construction. Nous évitons les dépassements de coûts et vous donnons une visibilité totale sur l\u2019argent à chaque étape du chantier.',
   'serv3.name':'Modèles Excel — Finances personnelles','serv3.desc':'80 modèles professionnels pour prendre le contrôle de votre argent. Du suivi des dépenses à la planification des investissements — des outils pratiques pour améliorer vos finances sans être expert.',
   'study.tag':'Cours CFA gratuit','study.title':'Étudiez gratuitement avec INVERIQ',
   'study.sub':'Le cours CFA gratuit d\u2019INVERIQ : 168 concepts, un par un, en anglais, espagnol et français, de l\u2019Éthique à la gestion de portefeuille, publiés chaque jour sur Instagram. Gratuit, sans frais, avec des questions d\u2019étude originales inspirées du programme du CFA.',
   'study.cta1':'Voir le cours sur Instagram','study.cta2':'Commencer par le post 001',
   'study.note':'Contenu éducatif gratuit. Pas un conseil personnalisé en investissement.',
   'tpl.tag':'Téléchargements gratuits','tpl.title':'Modèles Excel gratuits<br>pour votre PME',
-  'tpl.sub':'Quatre modèles prêts à l\u2019emploi, avec formules et feuille d\u2019instructions incluses. Téléchargez-les gratuitement, sans inscription. Si vous en voulez un adapté à votre entreprise, écrivez-nous.',
+  'tpl.sub':'Trois modèles prêts à l’emploi, avec formules et feuille d’instructions incluses. Téléchargez-les gratuitement, sans inscription. Il y a 20 téléchargements gratuits au total pour les trois modèles ; à partir du 21e téléchargement, les modèles sont payants. Si vous en voulez un adapté à votre entreprise, écrivez-nous.',
   'tpl.free':'Gratuit pour un usage académique et personnel','tpl.dl':'Télécharger gratuitement',
   'tpl.card1':'Budget mensuel PME','tpl.card1d':'Revenus, coûts fixes et variables avec sous-totaux automatiques, écart par rapport au plan et résumé du bénéfice et de la marge du mois.',
   'tpl.card2':'Flux de trésorerie — 12 mois','tpl.card2d':'Entrées et sorties mois par mois, avec le solde final reporté automatiquement au mois suivant et un résumé annuel avec les mois négatifs.',
-  'tpl.card3':'Contrôle des dépenses de rénovation','tpl.card3d':'Budget par poste, coût réel, écart, payé et à payer, avec un registre des paiements et l\u2019état d\u2019avancement de chaque poste.',
   'tpl.card4':'Finances personnelles','tpl.card4d':'Budget personnel mensuel et registre des dépenses : revenus, dépenses fixes et variables avec formules, épargne et résumé du mois. Comprend une feuille de dépenses avec totaux par catégorie.',
   'tpl.note':'Modèles gratuits pour votre entreprise et pour un usage personnel et académique. Besoin d\u2019un modèle adapté à votre entreprise ? Écrivez-nous sur WhatsApp au 55 3959 5584.',
+  'tpl.limited':'Épisode limité de lancement : 20 téléchargements gratuits au total. Une fois épuisés, les modèles sont payants — profitez-en maintenant.',
+  'tpl.quotaLeft':'Il vous reste {n} téléchargements gratuits de modèles (sur 20 au total).',
+  'tpl.quotaUsed':'Vous avez utilisé vos 20 téléchargements gratuits de modèles.',
+  'tpl.quotaMsg':'Vous avez utilisé vos 20 téléchargements gratuits de modèles. Pour continuer à télécharger, passez aux forfaits <strong>Profesional (299 $/mois)</strong> ou <strong>Empresa (549 $/mois)</strong> — <a href="https://wa.me/525539595584?text=Bonjour%20INVERIQ%2C%20je%20veux%20continuer%20%C3%A0%20t%C3%A9l%C3%A9charger%20les%20mod%C3%A8les%20(forfait%20Profesional).">débloquez-les sur WhatsApp</a>.',
+  'hero.linkedin':'Écrivez-moi sur LinkedIn',
+  'contact.linkedin':'LinkedIn',
+  'svc.tag':'Services à l’heure et selon la taille','svc.title':'Services et tarifs<br>sans petites lignes',
+  'svc.sub':'Des tarifs clairs par service, pas seulement des forfaits mensuels. Tous les prix en MXN, sauf ceux marqués USD. Pas de paiement en ligne : écrivez-nous sur WhatsApp ou LinkedIn et nous confirmons la disponibilité.',
+  'svc.c1':'Conseil financier','svc.c1d':'Conseil financier et en valorisation avec Fer, en espagnol ou en anglais, pour le Mexique et les États-Unis.','svc.c1mx':'/ heure · Mexique','svc.c1us':'/ heure · É.-U.','svc.c1n':'Le prix aux É.-U. est délibérément bas pour les clients américains : on gagne par le volume. Les modèles sont gratuits ; ce que l’on facture, c’est le temps de les expliquer.',
+  'svc.c2':'Service comptable · Particulier','svc.c2d':'Comptabilité mensuelle pour les particuliers, sans surprises.','svc.c2t1':'L’essentiel','svc.c2t2':'Comptabilité complète',
+  'svc.c3':'Entreprises','svc.c3d':'Comptabilité et conseil pour les entreprises, selon leur taille.','svc.c3t1':'Grande entreprise','svc.c3t2':'Entreprise moyenne','svc.c3t3':'Très petites entreprises',
+  'svc.cta':'Commander sur WhatsApp',
+  'svc.launch':'Tarifs de lancement : l’étape gratuite est limitée. Profitez des 20 téléchargements gratuits de modèles avant qu’ils ne s’épuisent.',
+  'svc.linkedin':'Vous préférez LinkedIn ? <a href="https://www.linkedin.com/in/fernandovalles" target="_blank" rel="noopener noreferrer">Écrivez-moi sur LinkedIn</a> ou suivez la <a href="https://www.linkedin.com/company/inveriqoptions-consulting" target="_blank" rel="noopener noreferrer">page INVERIQ</a>. Le site et LinkedIn se complètent : ici vous voyez le travail, là-bas vous m’écrivez.',
   'cta.title':'Prêt à faire passer les finances<br>de votre entreprise au niveau supérieur ?',
   'cta.sub':'Une première consultation sans frais. Un vrai diagnostic, un plan d\u2019action concret.',
   'cta.cta1':'Réserver une consultation gratuite','cta.cta2':'Explorer les services',
@@ -3827,8 +3793,8 @@ fr: {
   'memo.p6lockText':'Les objectifs de cours validés par le consensus des analystes — moyenne, fourchette et nombre d’analystes — sont inclus dans les plans <strong>Professionnel (299 $/mois)</strong> et <strong>Entreprise (549 $/mois)</strong>. Ils sont mis à jour chaque semaine avec le nouveau mémo.',
   'memo.p6lockCta':'Je veux les objectifs de cours sur WhatsApp',
   'memo.p6note':'Les objectifs sont les opinions d’analystes tiers, pas celles d’INVERIQ, et ne constituent pas un conseil en investissement. Le consensus change chaque semaine : ce qui vaut aujourd’hui peut ne pas valoir demain.',
-  'best.tag':'Curation · Gratuit','best.title':'Le meilleur de la semaine',
-  'best.sub':'Le meilleur de ce que nous avons lu cette semaine dans Yahoo Finance, CNBC, Investing.com, Zacks et Benzinga — des liens uniquement, avec attribution et notre lecture en une ligne. Aucun texte copié.',
+  'best.tag':'Curation Padre Santo · Gratuit','best.title':'Le meilleur de la semaine',
+  'best.sub':'Notre meilleur résumé de la semaine, style Finviz : l’essentiel de Yahoo Finance, CNBC, Investing.com, Zacks et Benzinga en un seul endroit, avec notre lecture en une ligne. Liens uniquement, avec attribution ; aucun texte copié.',
   'best.why':'Pourquoi c\u2019est important :',
   'best.t1':'la croissance est là ; la question est de savoir si le cours l\u2019a déjà payée.',
   'best.t2':'notre Bull (242,75 $) et leur juste valeur (239 $) arrivent presque au même endroit par des chemins différents.',
@@ -3836,7 +3802,7 @@ fr: {
   'best.t4':'si NVIDIA est à la fois cliente, fournisseur et investisseur du même essor, son risque n\u2019est pas seulement de vendre moins de puces.',
   'best.t5':'le marché a récompensé les prévisions, pas le trimestre — les prévisions sont ce qui fait bouger le DCF.',
   'best.pending':'Lien direct en attente de confirmation — il sera ajouté dès qu\u2019il sera vérifié.',
-  'best.note':'Curation hebdomadaire : des liens vers les médias d\u2019origine, avec attribution. INVERIQ ne reproduit pas leurs articles ; la lecture en une ligne est la nôtre.'
+  'best.note':'Curation Padre Santo : des liens vers les médias d\u2019origine, avec attribution. INVERIQ ne reproduit pas leurs articles ; la lecture en une ligne est la nôtre.'
 }
 };
 
@@ -3864,6 +3830,7 @@ function setLang(lang) {
   if (window.__dcfDone) { dcfCalcular(); dcfRenderScenBase(); }
   dcfRenderExampleUI();
   dcfRenderQuota();
+  tplRenderQuota();
 }
 function initLang() {
   var saved = 'es';
@@ -4497,9 +4464,42 @@ function dcfBuildXlsx() {
     { name: 'docProps/app.xml', data: app }
   ]);
 }
+/* ---------- Cuota de descargas de plantillas: 20 gratis en total ---------- */
+/* Aplica a las 3 plantillas de "Plantillas gratis" (presupuesto, flujo de caja,
+   finanzas personales): 20 descargas gratis EN TOTAL entre todas,
+   de por vida por navegador; a partir de la 21ª descarga son de paga.
+   Control suave del lado del cliente (sin cuentas ni backend): borrar los datos
+   del navegador lo reinicia. NO confundir con la cuota DCF (1 gratis al mes,
+   clave 'inveriq-dcf-downloads'), que es independiente y no se toca. */
+var TPL_QUOTA_KEY = 'inveriq-template-downloads';
+var TPL_QUOTA_FREE = 20;
+function tplQuotaRead() {
+  try { var q = JSON.parse(localStorage.getItem(TPL_QUOTA_KEY) || 'null'); if (q && typeof q.count === 'number') return q.count; } catch (e) {}
+  return 0;
+}
+function tplQuotaLeft() { return Math.max(0, TPL_QUOTA_FREE - tplQuotaRead()); }
+function tplQuotaUse() {
+  try { localStorage.setItem(TPL_QUOTA_KEY, JSON.stringify({ count: tplQuotaRead() + 1 })); } catch (e) {}
+  tplRenderQuota();
+}
+function tplRenderQuota() {
+  var el = document.getElementById('tplQuotaLine'); if (!el) return;
+  if (tplQuotaLeft() > 0) { el.className = 'tpl-quota'; el.textContent = dcfT('tpl.quotaLeft', { n: tplQuotaLeft() }); }
+  else { el.className = 'tpl-quota warn'; el.innerHTML = dcfT('tpl.quotaUsed'); }
+}
+function tplDownload(ev) {
+  if (tplQuotaLeft() <= 0) {
+    if (ev) ev.preventDefault();
+    var el = document.getElementById('tplQuotaLine');
+    if (el) { el.className = 'tpl-quota warn'; el.innerHTML = dcfT('tpl.quotaMsg'); }
+    return false;
+  }
+  tplQuotaUse();
+  return true;
+}
 /* ---------- Cuota de descargas DCF: 1 gratis al mes ---------- */
 /* Solo aplica a las descargas del DCF (botón "Descargar mi DCF" y ejemplo NVDA).
-   Las plantillas de "Plantillas gratis" no tienen límite. Es un control suave
+   Las plantillas de "Plantillas gratis" tienen su propia cuota (20 gratis en total, clave 'inveriq-template-downloads'). Es un control suave
    del lado del cliente (sin cuentas ni backend): borrar los datos del
    navegador lo reinicia. La estrategia es que se vean los 3 escenarios
    gratis; el límite solo frena las descargas repetidas. */
@@ -4607,6 +4607,7 @@ if (typeof module !== 'undefined' && module.exports) {
     dcfCalcular();
     dcfRenderScenBase();
     dcfRenderQuota();
+    tplRenderQuota();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
@@ -4658,7 +4659,7 @@ function answer(q){
   var lead=/contratar|asesor|quiero|precio|llamar|ll[aá]mame|agendar|cita|whatsapp|tel[eé]fono|empresa|pyme|hablar con fer|me interesa|empezar/.test(t);
   if(/cfa|curso|gratis|examen/.test(t)) return 'Nuestro curso CFA es gratis y está en Instagram @inver_iq_options: 168 conceptos, uno por uno, en inglés, español y francés, desde Ética hasta Portfolio Management. ¡Empieza por el post 001! ¿Quieres que Fer te ayude a arrancar?';
   if(/precio|cuesta|plan|costo/.test(t)) return 'Tenemos 3 planes al mes: Básico $149, Profesional $299 y Empresa $549. Todos incluyen contabilidad y plantillas Excel; el Profesional y el Empresa suman proyecciones y reuniones. ¿Te digo cuál te conviene para tu empresa?';
-  if(/servicio|hacen|ofrecen|contabilidad|excel|remodel/.test(t)) return 'Ayudamos a PYMES con consultoría contable y fiscal, administración y control de remodelaciones, y plantillas Excel de finanzas personales y de negocio. ¿Cuál te interesa?';
+  if(/servicio|hacen|ofrecen|contabilidad|excel/.test(t)) return 'Ofrecemos consultoría contable y fiscal, y plantillas Excel de finanzas personales y de negocio. ¿Cuál te interesa?';
   if(/donde|direcci|oficina|ubicaci/.test(t)) return 'Estamos en Lago Gran Oso 234, Miguel Hidalgo, CDMX 11430. Atendemos presencial, virtual o por teléfono, Lun–Vie 8:00 AM a 6:00 PM.';
   if(/contacto|correo|email|horario/.test(t)) return 'Nos puedes escribir a inveriqoptionsspv@gmail.com, por WhatsApp al 55 3959 5584 o al 55 2685 5030. Horario Lun–Vie 8:00 AM a 6:00 PM.';
   if(/simulador|riesgo|perfil/.test(t)) return 'En la página tienes el cuestionario de perfil de riesgo (20 preguntas) y el simulador de inversión. Son herramientas educativas para orientarte, no asesoría personalizada.';
