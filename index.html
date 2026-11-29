@@ -1126,6 +1126,43 @@
     @media (max-width: 1024px) { .dcf-shell { grid-template-columns: 1fr; } }
     @media (max-width: 640px) { .dcf-grid5 { grid-template-columns: repeat(5, 1fr); gap: 5px; } }
 
+    /* ════ DCF: EJEMPLOS PRECARGADOS (EE. UU. + MÉXICO) ════ */
+    .dcf-examples { display: flex; gap: 8px; flex-wrap: wrap; }
+    .dcf-ex-btn { padding: 9px 16px; border-radius: 8px; border: 1.5px solid rgba(201,168,76,.5); background: transparent; color: var(--gold-light); font-family: 'Inter', sans-serif; font-size: .85rem; font-weight: 700; cursor: pointer; transition: var(--transition); }
+    .dcf-ex-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,.08); }
+    .dcf-ex-btn.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+    .dcf-ex-btn .mx { font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .8; margin-left: 3px; }
+
+    /* ════ PM MEMO DE LA SEMANA ════ */
+    #memo { background: var(--navy); }
+    #memo .section-title { color: var(--white); }
+    #memo .section-subtitle { color: rgba(255,255,255,.65); max-width: 680px; }
+    .memo-card { background: rgba(255,255,255,.05); border: 1px solid rgba(201,168,76,.25); border-radius: 16px; padding: 36px 36px 28px; max-width: 820px; margin: 0 auto; }
+    .memo-meta { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 6px; }
+    .memo-quote { font-family: 'Playfair Display', serif; font-size: 1.12rem; line-height: 1.6; color: rgba(255,255,255,.9); border-left: 3px solid var(--gold); padding-left: 18px; margin: 20px 0 28px; }
+    .memo-block { margin-bottom: 26px; }
+    .memo-block h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--white); margin-bottom: 10px; }
+    .memo-block p, .memo-block li { font-size: .95rem; line-height: 1.75; color: rgba(255,255,255,.8); }
+    .memo-block ul, .memo-block ol { margin: 8px 0 0 20px; }
+    .memo-block li { margin-bottom: 6px; }
+    .memo-table { width: 100%; border-collapse: collapse; font-size: .85rem; margin: 12px 0; }
+    .memo-table th, .memo-table td { padding: 8px 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.08); color: rgba(255,255,255,.8); }
+    .memo-table th { color: var(--gold); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; }
+    .memo-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .memo-sig { border-top: 1px solid rgba(255,255,255,.1); padding-top: 18px; margin-top: 8px; font-size: .85rem; color: rgba(255,255,255,.55); line-height: 1.7; }
+    .memo-sig b { color: var(--gold-light); }
+
+    /* ════ LO MEJOR DE LA SEMANA ════ */
+    .best-list { display: flex; flex-direction: column; gap: 14px; max-width: 820px; margin: 0 auto; }
+    .best-item { background: var(--white); border: 1px solid #e8edf3; border-radius: 14px; padding: 22px 24px; }
+    .best-src { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+    .best-item h3 { font-size: 1.05rem; margin-bottom: 4px; line-height: 1.4; font-family: 'Playfair Display', serif; }
+    .best-item h3 a { color: var(--navy); text-decoration: none; }
+    .best-item h3 a:hover { color: var(--gold); text-decoration: underline; }
+    .best-take { font-size: .9rem; color: var(--gray-600); line-height: 1.65; margin-top: 8px; }
+    .best-take b { color: var(--navy); }
+    .best-pending { font-size: .78rem; color: #b7791f; margin-top: 8px; }
+
     /* ════ PLANTILLAS: DISTINTIVO GRATUITO ════ */
     .tpl-free { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #1a7a3d; background: #e6f4ea; border: 1px solid #b7e2c2; border-radius: 50px; padding: 4px 12px; margin-top: 18px; }
 
@@ -1152,6 +1189,8 @@
         <li><a href="#estudiar-gratis" data-section="estudiar-gratis" data-i18n="nav.study">Estudiar gratis</a></li>
         <li><a href="#plantillas" data-section="plantillas" data-i18n="nav.templates">Plantillas gratis</a></li>
         <li><a href="#dcf" data-section="dcf" data-i18n="nav.dcf">Calculadora DCF</a></li>
+        <li><a href="#memo" data-section="memo" data-i18n="nav.memo">Memo semanal</a></li>
+        <li><a href="#best" data-section="best" data-i18n="nav.best">Lo mejor</a></li>
         <li><a href="#contacto"   data-section="contacto" class="btn btn-primary" data-i18n="nav.contact">Contacto</a></li>
       </ul>
       <div class="lang-switch" role="group" aria-label="Idioma / Language / Langue">
@@ -2041,6 +2080,17 @@
         </div>
         <div class="dcf-status info" id="dcfSecStatus" role="status"></div>
 
+        <div class="dcf-group-title" data-i18n="dcf.exTitle">Ejemplos precargados — EE. UU. y México</div>
+        <div class="dcf-examples" role="group" aria-label="Ejemplos precargados">
+          <button class="dcf-ex-btn active" type="button" onclick="dcfApplyExample('AAPL')" data-ex="AAPL">AAPL</button>
+          <button class="dcf-ex-btn" type="button" onclick="dcfApplyExample('NVDA')" data-ex="NVDA">NVDA</button>
+          <button class="dcf-ex-btn" type="button" onclick="dcfApplyExample('FEMSA')" data-ex="FEMSA">FEMSA <span class="mx">MXN</span></button>
+          <button class="dcf-ex-btn" type="button" onclick="dcfApplyExample('BIMBO')" data-ex="BIMBO">BIMBOA <span class="mx">MXN</span></button>
+          <button class="dcf-ex-btn" type="button" onclick="dcfApplyExample('PENOLES')" data-ex="PENOLES">PE&amp;OLES <span class="mx">MXN</span></button>
+          <button class="dcf-ex-btn" type="button" onclick="dcfApplyExample('GMEXICO')" data-ex="GMEXICO">GMEXICOB <span class="mx">MXN</span></button>
+        </div>
+        <p class="dcf-hint" data-i18n="dcf.exHint">FEMSA, Bimbo, Peñoles y Grupo México con los números verificados de su año fiscal 2025. Solo FEMSA presenta ante la SEC (20-F); las otras tres son ejemplos precargados a mano, actualizados una vez al año.</p>
+
         <div class="dcf-group-title" data-i18n="dcf.g2">2 · Flujo de caja libre base (USD millones)</div>
         <div class="dcf-grid2">
           <div class="dcf-field">
@@ -2110,7 +2160,7 @@
         <button class="dcf-btn dcf-btn-gold" type="button" onclick="dcfCalcular()" data-i18n="dcf.calc">Calcular valor intrínseco</button>
         <button class="dcf-btn dcf-btn-green" type="button" id="dcfDownloadBtn" onclick="dcfDescargar()" data-i18n="dcf.download">Descargar mi DCF gratis (.xlsx)</button>
         <p class="dcf-source" id="dcfQuotaLine" style="margin-top:8px"></p>
-        <p class="dcf-source" data-i18n="dcf.exampleNote">Ejemplo cargado: Apple (AAPL), año fiscal 2026, 10-K presentado el 3 nov 2026. OCF $145,097M · capex $9,041M · FCF $136,056M · efectivo $36,305M · deuda total $80,111M · deuda neta $43,806M · acciones diluidas 14,720.306M · precio $358.54 (28 nov 2026).</p>
+        <p class="dcf-source" id="dcfExampleNote" data-i18n="dcf.exampleNote">Ejemplo cargado: Apple (AAPL), año fiscal 2026, 10-K presentado el 3 nov 2026. OCF $145,097M · capex $9,041M · FCF $136,056M · efectivo $36,305M · deuda total $80,111M · deuda neta $43,806M · acciones diluidas 14,720.306M · precio $358.54 (28 nov 2026).</p>
       </div>
 
       <!-- RESULTADOS -->
@@ -2120,6 +2170,7 @@
             <div class="dcf-verdict-label" data-i18n="dcf.intrinsicLabel">Valor intrínseco por acción</div>
             <div class="dcf-verdict-value" id="dcfIntrinsic">—</div>
             <div class="dcf-verdict-sub" id="dcfUpside">—</div>
+            <div class="dcf-verdict-sub" id="dcfCurrencyLine" style="margin-top:4px"></div>
           </div>
           <div style="height:20px"></div>
           <div class="sim-cards" id="dcfCards"></div>
@@ -2200,6 +2251,123 @@
         <p class="sim-disclaimer" data-i18n="dcf.disclaimer">Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta. Los valores provienen del 10-K de la empresa en SEC EDGAR o los escribiste tú a mano. Revisa siempre los supuestos: un cambio pequeño en el WACC o en el crecimiento terminal cambia mucho el resultado. / Educational content. This is not investment advice or a buy/sell recommendation. / Contenu éducatif. Ceci n'est pas un conseil en investissement ni une recommandation d'achat ou de vente.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ PM MEMO DE LA SEMANA — PADRE SANTO -->
+<section id="memo" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" data-i18n="memo.tag">Gratis · Cada semana</span>
+      <h2 class="section-title" data-i18n="memo.title">PM Memo de la semana — Padre Santo</h2>
+      <p class="section-subtitle" data-i18n="memo.subtitle">Cada semana, una empresa valuada con DCF, con sus tres escenarios y el veredicto en una línea. Los números son públicos y están citados; las opiniones son de Fer. Gratis, en la página.</p>
+    </div>
+    <div class="memo-card">
+      <div class="memo-meta" data-i18n="memo.meta">INVERIQ · Semana del 23 al 28 de noviembre de 2026 · Por Padre Santo — INVERIQ</div>
+      <blockquote class="memo-quote" data-i18n="memo.disclaimer">Este memo educa, no recomienda. Los números son públicos y están citados; las opiniones son mías. Nada de lo que sigue es asesoría de inversión personalizada.</blockquote>
+
+      <div class="memo-block">
+        <h3 data-i18n="memo.b1t">1 · La semana en una frase</h3>
+        <p data-i18n="memo.b1">NVIDIA se desplomó desde sus máximos y el mercado volvió a preguntarse si la inteligencia artificial vale lo que cuesta: nosotros la valuamos con un DCF, y la respuesta es que depende del crecimiento que le creas — entre $96.77 y $242.75 por acción.</p>
+      </div>
+
+      <div class="memo-block">
+        <h3 data-i18n="memo.b2t">2 · DCF de la semana: NVIDIA (NVDA)</h3>
+        <p data-i18n="memo.b2a">El dato: NVDA cerró el 27 de noviembre en US$150.49 (+0.80% en el día, después de haber tocado US$239.37 en el año). En el after hours bajaba a US$148.40.</p>
+        <p data-i18n="memo.b2b">Nuestros números (10-K año fiscal 2026, presentado ante la SEC el 25 de febrero de 2026):</p>
+        <table class="memo-table">
+          <tr><th data-i18n="memo.thConcept">Concepto</th><th style="text-align:right" data-i18n="memo.thValue">US$ millones</th></tr>
+          <tr><td data-i18n="memo.nOcf">Flujo de caja operativo</td><td class="num">102,718</td></tr>
+          <tr><td data-i18n="memo.nCapex">Capex</td><td class="num">6,042</td></tr>
+          <tr><td data-i18n="memo.nFcf">Flujo de caja libre base</td><td class="num"><b>96,676</b></td></tr>
+          <tr><td data-i18n="memo.nCash">Efectivo</td><td class="num">10,605</td></tr>
+          <tr><td data-i18n="memo.nDebt">Deuda total</td><td class="num">8,468</td></tr>
+          <tr><td data-i18n="memo.nNetDebt">Deuda neta</td><td class="num">−2,137 (caja neta)</td></tr>
+          <tr><td data-i18n="memo.nShares">Acciones diluidas</td><td class="num">24,304</td></tr>
+        </table>
+        <p data-i18n="memo.b2c">Los tres escenarios (misma fórmula, distintos supuestos):</p>
+        <table class="memo-table">
+          <tr><th data-i18n="memo.thScenario">Escenario</th><th data-i18n="dcf.scenGrowth">Crecimiento FCF años 1–5</th><th data-i18n="dcf.scenWacc">WACC</th><th data-i18n="dcf.scenTerm">Crecimiento terminal</th><th style="text-align:right" data-i18n="memo.thIntrinsic">Valor intrínseco</th><th style="text-align:right" data-i18n="memo.thVs">vs. US$150.49</th></tr>
+          <tr><td data-i18n="dcf.scenBear">Bear (pesimista)</td><td>20 / 18 / 15 / 12 / 10%</td><td>10%</td><td>3%</td><td class="num"><b>US$96.77</b></td><td class="num">−35.7%</td></tr>
+          <tr><td data-i18n="dcf.scenBase">Base</td><td>25 / 22 / 20 / 18 / 15%</td><td>9%</td><td>4%</td><td class="num"><b>US$161.42</b></td><td class="num">+7.3%</td></tr>
+          <tr><td data-i18n="dcf.scenBull">Bull (optimista)</td><td>30 / 28 / 25 / 22 / 20%</td><td>8.5%</td><td>4.5%</td><td class="num"><b>US$242.75</b></td><td class="num">+61.3%</td></tr>
+        </table>
+        <p><b style="color:var(--gold-light)" data-i18n="memo.b2verdictLabel">El veredicto en una línea:</b> <span data-i18n="memo.b2verdict">a US$150.49 el mercado ya no te regala nada: el precio está entre nuestro Bear y nuestro Base, y solo el Bull justifica pagar más. Si le crees un crecimiento de 30% anual sostenido, US$242.75 es defendible; si crees que el crecimiento se normaliza, US$96.77 es el piso.</span></p>
+        <p data-i18n="memo.b2how">Cómo lo calculamos: DCF en dos etapas — flujo de caja libre de los años 1 a 5 descontado al WACC, más valor terminal por Gordon. Los tres escenarios y el archivo descargable están gratis en la calculadora DCF de inveriqoptionsconsulting.com. Pruébalo con tus propios supuestos: cambia el WACC un punto y mira cuánto se mueve el valor. Esa sensibilidad es la lección.</p>
+        <p data-i18n="memo.b2honest">Una nota honesta: otros modelos publicados esta semana llegan a US$242.50 de valor razonable. El nuestro Bull da US$242.75 con supuestos propios. Que dos métodos distintos lleguen al mismo lugar no los hace correctos: los dos dependen de que NVIDIA siga creciendo a tasas que casi ninguna empresa sostiene cinco años seguidos.</p>
+      </div>
+
+      <div class="memo-block">
+        <h3 data-i18n="memo.b3t">3 · Qué mirar la próxima semana</h3>
+        <ol>
+          <li data-i18n="memo.b3i1">El dato de inflación y la Fed. Todo DCF respira por el WACC: si las tasas bajan, el valor sube; si suben, el valor cae. Un punto de WACC mueve NVIDIA decenas de dólares.</li>
+          <li data-i18n="memo.b3i2">El reporte de FEMSA. La próxima semana estrenamos el DCF mexicano: FEMSA, la dueña de OXXO y Coca-Cola FEMSA. ¿Cuánto vale una empresa que vende refrescos y conveniencia en toda América Latina? Lo calculamos con su 20-F ante la SEC.</li>
+          <li data-i18n="memo.b3i3">El peso y Banxico. Con tasas mexicanas todavía altas, el WACC de las empresas mexicanas es más alto que el de las gringas — y eso se nota en el valor. Lo verás en el DCF de FEMSA.</li>
+        </ol>
+      </div>
+
+      <div class="memo-block">
+        <h3 data-i18n="memo.b4t">4 · Una idea, un riesgo</h3>
+        <p><b style="color:var(--gold-light)" data-i18n="memo.b4ideaLabel">Una idea:</b> <span data-i18n="memo.b4idea">abre la calculadora DCF y valúa FEMSA con tus supuestos antes de leer nuestro memo de la próxima semana. El ejercicio vale más que el número: entender qué mueve el valor es el verdadero curso.</span></p>
+        <p><b style="color:var(--gold-light)" data-i18n="memo.b4riskLabel">Un riesgo:</b> <span data-i18n="memo.b4risk">el crecimiento de NVIDIA es el supuesto más frágil del mercado. Si los grandes clientes de centros de datos frenan su gasto en 2027, el escenario Bull se evapora y el precio tiene mucho aire debajo. Nuestro Bear ($96.77) existe por eso.</span></p>
+      </div>
+
+      <div class="memo-block">
+        <h3 data-i18n="memo.b5t">5 · Fuentes</h3>
+        <ul>
+          <li data-i18n="memo.b5s1">NVIDIA 10-K año fiscal 2026 (SEC EDGAR, presentado 25 feb 2026): flujo operativo, capex, efectivo, deuda, acciones.</li>
+          <li data-i18n="memo.b5s2">Precio NVDA US$150.49 al 27 nov 2026 (Yahoo Finance).</li>
+          <li data-i18n="memo.b5s3">Escenarios y supuestos: cálculo propio de INVERIQ (ver calculadora DCF).</li>
+          <li data-i18n="memo.b5s4">FEMSA: 20-F año fiscal 2025 (SEC EDGAR, presentado 24 abr 2026) — en preparación para el memo #2.</li>
+        </ul>
+      </div>
+
+      <div class="memo-sig">
+        <b data-i18n="memo.sig">Padre Santo — INVERIQ</b><br />
+        <span data-i18n="memo.sigNote">PM Memo de la semana — Padre Santo, INVERIQ. Contenido educativo. No es asesoría de inversión. Los números son públicos; los supuestos de crecimiento, WACC y crecimiento terminal son juicios de INVERIQ y se muestran para que puedas cambiarlos.</span>
+      </div>
+      <p class="dcf-source" style="margin-top:14px" data-i18n="memo.next">Un memo nuevo cada semana: la próxima semana, el DCF mexicano de FEMSA.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ LO MEJOR DE LA SEMANA -->
+<section id="best" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" data-i18n="best.tag">Curaduría · Gratis</span>
+      <h2 class="section-title" data-i18n="best.title">Lo mejor de la semana</h2>
+      <p class="section-subtitle" data-i18n="best.sub">Lo mejor que leímos esta semana en Yahoo Finance, CNBC, Investing.com, Zacks y Benzinga — solo enlaces con atribución y nuestra lectura en una línea. Nada de texto copiado.</p>
+    </div>
+    <div class="best-list">
+      <article class="best-item">
+        <div class="best-src">Zacks · 26 nov 2026</div>
+        <h3><a href="https://www.zacks.com/stock/news/3035632/nvidias-data-center-sales-jump-110-can-nvda-keep-the-pace-ahead" target="_blank" rel="noopener">NVIDIA's Data Center Sales Jump 110%: Can NVDA Keep the Pace Ahead?</a></h3>
+        <p class="best-take"><b data-i18n="best.why">Por qué importa:</b> <span data-i18n="best.t1">el crecimiento está ahí; la pregunta es si el precio ya lo pagó.</span></p>
+      </article>
+      <article class="best-item">
+        <div class="best-src">Investing.com · 20 nov 2026</div>
+        <h3><a href="https://www.investing.com/analysis/nvidia-doubled-sales-and-still-fell-37-a-golden-buying-opportunity-200691996" target="_blank" rel="noopener">Nvidia Doubled Sales and Still Fell 37%: A Golden Buying Opportunity?</a></h3>
+        <p class="best-take"><b data-i18n="best.why">Por qué importa:</b> <span data-i18n="best.t2">nuestro Bull ($242.75) y su valor razonable ($239) llegan casi al mismo lugar por caminos distintos.</span></p>
+      </article>
+      <article class="best-item">
+        <div class="best-src">Benzinga · 20 nov 2026</div>
+        <h3><a href="https://www.tradingview.com/news/benzinga:e8f95c3cb094b:0-nvidia-s-ai-business-is-booming-its-stock-is-cheaper-than-it-was-in-2013/" target="_blank" rel="noopener">Nvidia's AI Business Is Booming. Its Stock Is Cheaper Than It Was in 2013</a></h3>
+        <p class="best-take"><b data-i18n="best.why">Por qué importa:</b> <span data-i18n="best.t3">barato por múltiplos no es lo mismo que barato por DCF — el múltiplo mira atrás, el DCF mira el crecimiento que falta.</span></p>
+      </article>
+      <article class="best-item">
+        <div class="best-src">Yahoo Finance · 18 nov 2026</div>
+        <h3><a href="https://finance.yahoo.com/technology/ai/articles/nvidia-poured-58-1-billion-200434589.html" target="_blank" rel="noopener">Nvidia poured $58.1 billion into AI companies' stock in 9 months — and an analyst warns it's now 'double exposed' if the boom slows</a></h3>
+        <p class="best-take"><b data-i18n="best.why">Por qué importa:</b> <span data-i18n="best.t4">si NVIDIA es cliente, proveedor e inversionista del mismo auge, su riesgo no es solo vender menos chips.</span></p>
+      </article>
+      <article class="best-item">
+        <div class="best-src">CNBC · 18 nov 2026</div>
+        <h3>Nvidia stock up nearly 4% as earnings beat expectations. Neoclouds surge</h3>
+        <p class="best-take"><b data-i18n="best.why">Por qué importa:</b> <span data-i18n="best.t5">el mercado premió la guía, no el trimestre — la guía es lo que mueve el DCF.</span></p>
+        <p class="best-pending" data-i18n="best.pending">Enlace directo pendiente de confirmar — se añadirá en cuanto se verifique.</p>
+      </article>
+    </div>
+    <p class="sim-disclaimer" style="text-align:center;margin-top:18px;" data-i18n="best.note">Curaduría semanal: enlaces a los medios originales, con atribución. INVERIQ no reproduce sus artículos; la lectura en una línea es nuestra.</p>
   </div>
 </section>
 
@@ -3052,7 +3220,7 @@ es: {
   'footer.services':'Servicios','footer.company':'Empresa','footer.contact':'Contacto','footer.designed':'Diseñado para <a href="#">PYMES que crecen</a>',
   'dcf.tag':'Herramienta gratuita · Valoración','dcf.title':'Calculadora DCF',
   'dcf.subtitle':'Valora una empresa por flujo de caja descontado (DCF) en dos etapas: proyección explícita a 5 años y valor terminal por crecimiento de Gordon. Gratis, sin registro. Los datos se calculan en tu navegador y no salen de esta página.',
-  'dcf.g1':'1 · Empresa y datos de la SEC (EDGAR)','dcf.ticker':'Ticker (EE. UU.)',
+  'dcf.g1':'1 · Empresa y datos de la SEC (EDGAR)','dcf.ticker':'Ticker (EE. UU. o BMV)',
   'dcf.tickerHint':'Solo empresas que reportan ante la SEC de EE. UU. Las empresas solo de la BMV no tienen filing en EDGAR: usa la entrada manual.',
   'dcf.cik':'CIK (opcional, si conoces el de la empresa)','dcf.loadSec':'Cargar datos de la SEC (EDGAR)',
   'dcf.g2':'2 · Flujo de caja libre base (USD millones)','dcf.ocf':'Flujo operativo (OCF)','dcf.capex':'Capex',
@@ -3072,7 +3240,7 @@ es: {
   'dcf.noPrice':'Escribe un precio actual para ver subida/bajada.',
   'dcf.srcManual':'Fuente: valores escritos a mano (ejemplo Apple AAPL, FY2026, 10-K presentado 3 nov 2026) · Calculado en tu navegador el {d}.','dcf.srcManualTicker':'Fuente: valores escritos a mano para {t} · Calculado en tu navegador el {d}.',
   'dcf.srcSec':'Fuente: SEC EDGAR, 10-K de {name} presentado el {filed} (accession {accn}) · Datos cargados desde data.sec.gov el {d}.',
-  'dcf.thYear':'Año','dcf.thFcf':'FCF (USD M)','dcf.thFactor':'Factor de descuento','dcf.thPv':'VP del FCF (USD M)',
+  'dcf.thYear':'Año','dcf.thFcf':'FCF ({c} M)','dcf.thFactor':'Factor de descuento','dcf.thPv':'VP del FCF ({c} M)',
   'dcf.rowTv':'Valor terminal (Gordon)','dcf.rowPvTv':'VP del valor terminal','dcf.rowPvExp':'VP del FCF explícito','dcf.rowEv':'Valor de empresa (EV)',
   'dcf.rowNetDebt':'Menos: deuda neta','dcf.rowEquity':'Valor del capital','dcf.rowIntrinsic':'Valor intrínseco por acción',
   'dcf.sensTitle':'Análisis de sensibilidad — valor intrínseco por acción',
@@ -3104,7 +3272,64 @@ es: {
   'dcf.dlCsv':'No se pudo generar el .xlsx en este navegador; se descargó un CSV con los mismos valores.',
   'dcf.quotaLeft':'Te queda 1 descarga gratis de DCF este mes.',
   'dcf.quotaUsed':'Ya usaste tu descarga gratis de DCF de {m}.',
-  'dcf.quotaMsg':'Ya usaste tu descarga gratis de DCF de este mes. Las descargas ilimitadas vienen con los planes <strong>Profesional ($299/mes)</strong> y <strong>Empresa ($549/mes)</strong> — <a href="https://wa.me/525539595584?text=Hola%20INVERIQ%2C%20quiero%20descargas%20ilimitadas%20del%20DCF%20(Plan%20Profesional).">desbloquéalas por WhatsApp</a>.'
+  'dcf.quotaMsg':'Ya usaste tu descarga gratis de DCF de este mes. Las descargas ilimitadas vienen con los planes <strong>Profesional ($299/mes)</strong> y <strong>Empresa ($549/mes)</strong> — <a href="https://wa.me/525539595584?text=Hola%20INVERIQ%2C%20quiero%20descargas%20ilimitadas%20del%20DCF%20(Plan%20Profesional).">desbloquéalas por WhatsApp</a>.',
+  'nav.memo':'Memo semanal','nav.best':'Lo mejor',
+  'dcf.exTitle':'Ejemplos precargados — EE. UU. y México',
+  'dcf.exHint':'FEMSA, Bimbo, Peñoles y Grupo México con los números verificados de su año fiscal 2025. Solo FEMSA presenta ante la SEC (20-F); las otras tres son ejemplos precargados a mano, actualizados una vez al año.',
+  'dcf.priceMx':'Precio actual por acción (MXN, opcional)',
+  'dcf.g2Mx':'2 · Flujo de caja libre base (MXN millones)','dcf.g5Mx':'5 · De la empresa al valor por acción (MXN M)',
+  'dcf.cashMx':'Efectivo y equivalentes (MXN M)','dcf.debtMx':'Deuda total (MXN M)','dcf.netDebtMx':'Deuda neta (MXN M) — editable',
+  'dcf.curLine':'Valor intrínseco en {c}.',
+  'dcf.curLineFx':'Valor intrínseco en MXN · montos en USD, convertidos al tipo de cambio de referencia Ps. {fx}/US$ (31 dic 2025).',
+  'dcf.srcExample':'Fuente: ejemplo {name} — {src} · Calculado en tu navegador el {d}.',
+  'dcf.exNoteAAPL':'Ejemplo cargado: Apple (AAPL), año fiscal 2026, 10-K presentado el 3 nov 2026. OCF $145,097M · capex $9,041M · FCF $136,056M · efectivo $36,305M · deuda total $80,111M · deuda neta $43,806M · acciones diluidas 14,720.306M · precio $358.54 (28 nov 2026).',
+  'dcf.exNoteNVDA':'Ejemplo cargado: NVIDIA (NVDA), año fiscal 2026, 10-K presentado el 25 feb 2026. OCF $102,718M · capex $6,042M · FCF $96,676M · efectivo $10,605M · deuda total $8,468M · deuda neta −$2,137M (caja neta) · acciones diluidas 24,304M · precio $150.49 (27 nov 2026). Escenario Base: crecimiento 25/22/20/18/15% · WACC 9% · terminal 4%.',
+  'dcf.exNoteFEMSA':'Ejemplo cargado: FEMSA (FEMSAUBD, BMV; ADR FMX en NYSE), año fiscal 2025, 20-F presentado ante la SEC el 24 abr 2026. OCF $71,080M MXN · capex $38,502M · FCF $32,578M · efectivo $107,980M · deuda financiera $132,854M · deuda neta $24,874M · unidades 3,469.47M · precio $248.75 MXN por unidad (27 nov 2026). El precio es por unidad, no por acción. FEMSA es la única mexicana con filing en la SEC (CIK 1061736): su 20-F usa normas IFRS, así que si la carga automática no encuentra las cifras, usa este ejemplo precargado.',
+  'dcf.exNoteBIMBO':'Ejemplo cargado: Grupo Bimbo (BIMBOA, BMV), año fiscal 2025, estados financieros auditados al 31 dic 2025. OCF $47,753M MXN · capex $22,890M · FCF $24,863M · efectivo $8,535M · deuda financiera $141,030M · deuda neta $132,495M · acciones 4,305M · precio $71.18 MXN (27 nov 2026). Bimbo no presenta ante la SEC: ejemplo precargado a mano.',
+  'dcf.exNotePENOLES':'Ejemplo cargado: Industrias Peñoles (PE&OLES, BMV), año fiscal 2025, informe anual 2025. OCF US$2,492M · capex US$545M · FCF US$1,947M · efectivo US$3,484M · deuda US$3,150M · deuda neta US$−334M (caja neta) · acciones 397.48M · precio $720.82 MXN (US$40.03 al tipo de cambio Ps. 18.0057/US$ del 31 dic 2025). El DCF se calcula en USD y el valor por acción se muestra en MXN. Peñoles no presenta ante la SEC: ejemplo precargado a mano.',
+  'dcf.exNoteGMEXICO':'Ejemplo cargado: Grupo México (GMEXICOB, BMV), año fiscal 2025, resultados 4T25. OCF US$5,821M · capex US$2,006M · FCF US$3,815M · efectivo US$10,225M · deuda bruta US$9,854M · deuda neta US$−371M (caja neta) · acciones 7,865M · precio $204.06 MXN (US$11.33 al tipo de cambio Ps. 18.0057/US$ del 31 dic 2025). El DCF se calcula en USD y el valor por acción se muestra en MXN. Grupo México no presenta ante la SEC: ejemplo precargado a mano.',
+  'memo.tag':'Gratis · Cada semana','memo.title':'PM Memo de la semana — Padre Santo',
+  'memo.subtitle':'Cada semana, una empresa valuada con DCF, con sus tres escenarios y el veredicto en una línea. Los números son públicos y están citados; las opiniones son de Fer. Gratis, en la página.',
+  'memo.meta':'INVERIQ · Semana del 23 al 28 de noviembre de 2026 · Por Padre Santo — INVERIQ',
+  'memo.disclaimer':'Este memo educa, no recomienda. Los números son públicos y están citados; las opiniones son mías. Nada de lo que sigue es asesoría de inversión personalizada.',
+  'memo.b1t':'1 · La semana en una frase',
+  'memo.b1':'NVIDIA se desplomó desde sus máximos y el mercado volvió a preguntarse si la inteligencia artificial vale lo que cuesta: nosotros la valuamos con un DCF, y la respuesta es que depende del crecimiento que le creas — entre $96.77 y $242.75 por acción.',
+  'memo.b2t':'2 · DCF de la semana: NVIDIA (NVDA)',
+  'memo.b2a':'El dato: NVDA cerró el 27 de noviembre en US$150.49 (+0.80% en el día, después de haber tocado US$239.37 en el año). En el after hours bajaba a US$148.40.',
+  'memo.b2b':'Nuestros números (10-K año fiscal 2026, presentado ante la SEC el 25 de febrero de 2026):',
+  'memo.thConcept':'Concepto','memo.thValue':'US$ millones',
+  'memo.nOcf':'Flujo de caja operativo','memo.nCapex':'Capex','memo.nFcf':'Flujo de caja libre base','memo.nCash':'Efectivo','memo.nDebt':'Deuda total','memo.nNetDebt':'Deuda neta','memo.nShares':'Acciones diluidas',
+  'memo.b2c':'Los tres escenarios (misma fórmula, distintos supuestos):',
+  'memo.thScenario':'Escenario','memo.thIntrinsic':'Valor intrínseco','memo.thVs':'vs. US$150.49',
+  'memo.b2verdictLabel':'El veredicto en una línea:',
+  'memo.b2verdict':'a US$150.49 el mercado ya no te regala nada: el precio está entre nuestro Bear y nuestro Base, y solo el Bull justifica pagar más. Si le crees un crecimiento de 30% anual sostenido, US$242.75 es defendible; si crees que el crecimiento se normaliza, US$96.77 es el piso.',
+  'memo.b2how':'Cómo lo calculamos: DCF en dos etapas — flujo de caja libre de los años 1 a 5 descontado al WACC, más valor terminal por Gordon. Los tres escenarios y el archivo descargable están gratis en la calculadora DCF de inveriqoptionsconsulting.com. Pruébalo con tus propios supuestos: cambia el WACC un punto y mira cuánto se mueve el valor. Esa sensibilidad es la lección.',
+  'memo.b2honest':'Una nota honesta: otros modelos publicados esta semana llegan a US$242.50 de valor razonable. El nuestro Bull da US$242.75 con supuestos propios. Que dos métodos distintos lleguen al mismo lugar no los hace correctos: los dos dependen de que NVIDIA siga creciendo a tasas que casi ninguna empresa sostiene cinco años seguidos.',
+  'memo.b3t':'3 · Qué mirar la próxima semana',
+  'memo.b3i1':'El dato de inflación y la Fed. Todo DCF respira por el WACC: si las tasas bajan, el valor sube; si suben, el valor cae. Un punto de WACC mueve NVIDIA decenas de dólares.',
+  'memo.b3i2':'El reporte de FEMSA. La próxima semana estrenamos el DCF mexicano: FEMSA, la dueña de OXXO y Coca-Cola FEMSA. ¿Cuánto vale una empresa que vende refrescos y conveniencia en toda América Latina? Lo calculamos con su 20-F ante la SEC.',
+  'memo.b3i3':'El peso y Banxico. Con tasas mexicanas todavía altas, el WACC de las empresas mexicanas es más alto que el de las gringas — y eso se nota en el valor. Lo verás en el DCF de FEMSA.',
+  'memo.b4t':'4 · Una idea, un riesgo',
+  'memo.b4ideaLabel':'Una idea:','memo.b4idea':'abre la calculadora DCF y valúa FEMSA con tus supuestos antes de leer nuestro memo de la próxima semana. El ejercicio vale más que el número: entender qué mueve el valor es el verdadero curso.',
+  'memo.b4riskLabel':'Un riesgo:','memo.b4risk':'el crecimiento de NVIDIA es el supuesto más frágil del mercado. Si los grandes clientes de centros de datos frenan su gasto en 2027, el escenario Bull se evapora y el precio tiene mucho aire debajo. Nuestro Bear ($96.77) existe por eso.',
+  'memo.b5t':'5 · Fuentes',
+  'memo.b5s1':'NVIDIA 10-K año fiscal 2026 (SEC EDGAR, presentado 25 feb 2026): flujo operativo, capex, efectivo, deuda, acciones.',
+  'memo.b5s2':'Precio NVDA US$150.49 al 27 nov 2026 (Yahoo Finance).',
+  'memo.b5s3':'Escenarios y supuestos: cálculo propio de INVERIQ (ver calculadora DCF).',
+  'memo.b5s4':'FEMSA: 20-F año fiscal 2025 (SEC EDGAR, presentado 24 abr 2026) — en preparación para el memo #2.',
+  'memo.sig':'Padre Santo — INVERIQ',
+  'memo.sigNote':'PM Memo de la semana — Padre Santo, INVERIQ. Contenido educativo. No es asesoría de inversión. Los números son públicos; los supuestos de crecimiento, WACC y crecimiento terminal son juicios de INVERIQ y se muestran para que puedas cambiarlos.',
+  'memo.next':'Un memo nuevo cada semana: la próxima semana, el DCF mexicano de FEMSA.',
+  'best.tag':'Curaduría · Gratis','best.title':'Lo mejor de la semana',
+  'best.sub':'Lo mejor que leímos esta semana en Yahoo Finance, CNBC, Investing.com, Zacks y Benzinga — solo enlaces con atribución y nuestra lectura en una línea. Nada de texto copiado.',
+  'best.why':'Por qué importa:',
+  'best.t1':'el crecimiento está ahí; la pregunta es si el precio ya lo pagó.',
+  'best.t2':'nuestro Bull ($242.75) y su valor razonable ($239) llegan casi al mismo lugar por caminos distintos.',
+  'best.t3':'barato por múltiplos no es lo mismo que barato por DCF — el múltiplo mira atrás, el DCF mira el crecimiento que falta.',
+  'best.t4':'si NVIDIA es cliente, proveedor e inversionista del mismo auge, su riesgo no es solo vender menos chips.',
+  'best.t5':'el mercado premió la guía, no el trimestre — la guía es lo que mueve el DCF.',
+  'best.pending':'Enlace directo pendiente de confirmar — se añadirá en cuanto se verifique.',
+  'best.note':'Curaduría semanal: enlaces a los medios originales, con atribución. INVERIQ no reproduce sus artículos; la lectura en una línea es nuestra.'
 },
 en: {
   'nav.home':'Home','nav.services':'Services','nav.prices':'Pricing','nav.about':'About','nav.amib':'AMIB','nav.blog':'Blog','nav.profile':'Profile','nav.simulator':'Simulator','nav.study':'Study free','nav.templates':'Free templates','nav.dcf':'DCF Calculator','nav.contact':'Contact',
@@ -3142,7 +3367,7 @@ en: {
   'footer.services':'Services','footer.company':'Company','footer.contact':'Contact','footer.designed':'Designed for <a href="#">growing SMEs</a>',
   'dcf.tag':'Free tool · Valuation','dcf.title':'DCF Calculator',
   'dcf.subtitle':'Value a company with a two-stage discounted cash flow (DCF): an explicit 5-year forecast and a terminal value using Gordon growth. Free, no sign-up. The numbers are calculated in your browser and never leave this page.',
-  'dcf.g1':'1 · Company and SEC (EDGAR) data','dcf.ticker':'Ticker (US)',
+  'dcf.g1':'1 · Company and SEC (EDGAR) data','dcf.ticker':'Ticker (US or BMV)',
   'dcf.tickerHint':'Only companies that file with the US SEC. Companies listed only on the BMV have no EDGAR filing: use manual entry.',
   'dcf.cik':'CIK (optional, if you know the company\u2019s)','dcf.loadSec':'Load data from the SEC (EDGAR)',
   'dcf.g2':'2 · Base free cash flow (USD millions)','dcf.ocf':'Operating cash flow (OCF)','dcf.capex':'Capex',
@@ -3162,7 +3387,7 @@ en: {
   'dcf.noPrice':'Type a current price to see upside/downside.',
   'dcf.srcManual':'Source: hand-entered values (Apple AAPL example, FY2026, 10-K filed 3 Nov 2026) · Calculated in your browser on {d}.','dcf.srcManualTicker':'Source: hand-entered values for {t} · Calculated in your browser on {d}.',
   'dcf.srcSec':'Source: SEC EDGAR, {name} 10-K filed {filed} (accession {accn}) · Data loaded from data.sec.gov on {d}.',
-  'dcf.thYear':'Year','dcf.thFcf':'FCF (USD M)','dcf.thFactor':'Discount factor','dcf.thPv':'PV of FCF (USD M)',
+  'dcf.thYear':'Year','dcf.thFcf':'FCF ({c} M)','dcf.thFactor':'Discount factor','dcf.thPv':'PV of FCF ({c} M)',
   'dcf.rowTv':'Terminal value (Gordon)','dcf.rowPvTv':'PV of terminal value','dcf.rowPvExp':'PV of explicit FCF','dcf.rowEv':'Enterprise value (EV)',
   'dcf.rowNetDebt':'Less: net debt','dcf.rowEquity':'Equity value','dcf.rowIntrinsic':'Intrinsic value per share',
   'dcf.sensTitle':'Sensitivity analysis — intrinsic value per share',
@@ -3194,7 +3419,64 @@ en: {
   'dcf.dlCsv':'The .xlsx could not be generated in this browser; a CSV with the same values was downloaded instead.',
   'dcf.quotaLeft':'You have 1 free DCF download left this month.',
   'dcf.quotaUsed':'You already used your free DCF download for {m}.',
-  'dcf.quotaMsg':'You already used your free DCF download for this month. Unlimited downloads come with the <strong>Professional ($299/month)</strong> and <strong>Empresa ($549/month)</strong> plans — <a href="https://wa.me/525539595584?text=Hi%20INVERIQ%2C%20I%20want%20unlimited%20DCF%20downloads%20(Professional%20plan).">unlock them on WhatsApp</a>.'
+  'dcf.quotaMsg':'You already used your free DCF download for this month. Unlimited downloads come with the <strong>Professional ($299/month)</strong> and <strong>Empresa ($549/month)</strong> plans — <a href="https://wa.me/525539595584?text=Hi%20INVERIQ%2C%20I%20want%20unlimited%20DCF%20downloads%20(Professional%20plan).">unlock them on WhatsApp</a>.',
+  'nav.memo':'Weekly memo','nav.best':'Best of the week',
+  'dcf.exTitle':'Preloaded examples — US and Mexico',
+  'dcf.exHint':'FEMSA, Bimbo, Peñoles and Grupo México with verified fiscal-year 2025 numbers. Only FEMSA files with the SEC (20-F); the other three are hand-preloaded examples, updated once a year.',
+  'dcf.priceMx':'Current price per share (MXN, optional)',
+  'dcf.g2Mx':'2 · Base free cash flow (MXN millions)','dcf.g5Mx':'5 · From enterprise to value per share (MXN M)',
+  'dcf.cashMx':'Cash and equivalents (MXN M)','dcf.debtMx':'Total debt (MXN M)','dcf.netDebtMx':'Net debt (MXN M) — editable',
+  'dcf.curLine':'Intrinsic value in {c}.',
+  'dcf.curLineFx':'Intrinsic value in MXN · amounts in USD, converted at the reference exchange rate Ps. {fx}/US$ (31 Dec 2025).',
+  'dcf.srcExample':'Source: {name} example — {src} · Calculated in your browser on {d}.',
+  'dcf.exNoteAAPL':'Loaded example: Apple (AAPL), fiscal year 2026, 10-K filed 3 Nov 2026. OCF $145,097M · capex $9,041M · FCF $136,056M · cash $36,305M · total debt $80,111M · net debt $43,806M · diluted shares 14,720.306M · price $358.54 (28 Nov 2026).',
+  'dcf.exNoteNVDA':'Loaded example: NVIDIA (NVDA), fiscal year 2026, 10-K filed 25 Feb 2026. OCF $102,718M · capex $6,042M · FCF $96,676M · cash $10,605M · total debt $8,468M · net debt −$2,137M (net cash) · diluted shares 24,304M · price $150.49 (27 Nov 2026). Base scenario: growth 25/22/20/18/15% · WACC 9% · terminal 4%.',
+  'dcf.exNoteFEMSA':'Loaded example: FEMSA (FEMSAUBD, BMV; ADR FMX on the NYSE), fiscal year 2025, 20-F filed with the SEC on 24 Apr 2026. OCF $71,080M MXN · capex $38,502M · FCF $32,578M · cash $107,980M · financial debt $132,854M · net debt $24,874M · units 3,469.47M · price $248.75 MXN per unit (27 Nov 2026). The price is per unit, not per share. FEMSA is the only Mexican company with an SEC filing (CIK 1061736): its 20-F uses IFRS, so if the automatic load cannot find the figures, use this preloaded example.',
+  'dcf.exNoteBIMBO':'Loaded example: Grupo Bimbo (BIMBOA, BMV), fiscal year 2025, audited financial statements at 31 Dec 2025. OCF $47,753M MXN · capex $22,890M · FCF $24,863M · cash $8,535M · financial debt $141,030M · net debt $132,495M · shares 4,305M · price $71.18 MXN (27 Nov 2026). Bimbo does not file with the SEC: hand-preloaded example.',
+  'dcf.exNotePENOLES':'Loaded example: Industrias Peñoles (PE&OLES, BMV), fiscal year 2025, 2025 annual report. OCF US$2,492M · capex US$545M · FCF US$1,947M · cash US$3,484M · debt US$3,150M · net debt US$−334M (net cash) · shares 397.48M · price $720.82 MXN (US$40.03 at the Ps. 18.0057/US$ rate of 31 Dec 2025). The DCF is calculated in USD and the per-share value is shown in MXN. Peñoles does not file with the SEC: hand-preloaded example.',
+  'dcf.exNoteGMEXICO':'Loaded example: Grupo México (GMEXICOB, BMV), fiscal year 2025, 4Q25 results. OCF US$5,821M · capex US$2,006M · FCF US$3,815M · cash US$10,225M · gross debt US$9,854M · net debt US$−371M (net cash) · shares 7,865M · price $204.06 MXN (US$11.33 at the Ps. 18.0057/US$ rate of 31 Dec 2025). The DCF is calculated in USD and the per-share value is shown in MXN. Grupo México does not file with the SEC: hand-preloaded example.',
+  'memo.tag':'Free · Every week','memo.title':'Weekly PM Memo — Padre Santo',
+  'memo.subtitle':'Every week, one company valued with a DCF, its three scenarios and the verdict in one line. The numbers are public and cited; the opinions are Fer\u2019s. Free, on this page.',
+  'memo.meta':'INVERIQ · Week of 23–28 November 2026 · By Padre Santo — INVERIQ',
+  'memo.disclaimer':'This memo educates; it does not recommend. The numbers are public and cited; the opinions are mine. Nothing here is personalized investment advice.',
+  'memo.b1t':'1 · The week in one sentence',
+  'memo.b1':'NVIDIA fell from its highs and the market asked again whether artificial intelligence is worth what it costs: we valued it with a DCF, and the answer is that it depends on the growth you believe in — between $96.77 and $242.75 a share.',
+  'memo.b2t':'2 · DCF of the week: NVIDIA (NVDA)',
+  'memo.b2a':'The fact: NVDA closed on 27 November at US$150.49 (+0.80% on the day, after touching US$239.37 during the year). In after-hours trading it was falling to US$148.40.',
+  'memo.b2b':'Our numbers (fiscal year 2026 10-K, filed with the SEC on 25 February 2026):',
+  'memo.thConcept':'Item','memo.thValue':'US$ millions',
+  'memo.nOcf':'Operating cash flow','memo.nCapex':'Capex','memo.nFcf':'Base free cash flow','memo.nCash':'Cash','memo.nDebt':'Total debt','memo.nNetDebt':'Net debt','memo.nShares':'Diluted shares',
+  'memo.b2c':'The three scenarios (same formula, different assumptions):',
+  'memo.thScenario':'Scenario','memo.thIntrinsic':'Intrinsic value','memo.thVs':'vs. US$150.49',
+  'memo.b2verdictLabel':'The verdict in one line:',
+  'memo.b2verdict':'at US$150.49 the market is not giving you anything for free: the price sits between our Bear and our Base, and only the Bull justifies paying more. If you believe in 30% annual growth sustained, US$242.75 is defensible; if you believe growth normalizes, US$96.77 is the floor.',
+  'memo.b2how':'How we calculated it: a two-stage DCF — free cash flow for years 1 to 5 discounted at the WACC, plus a Gordon terminal value. The three scenarios and the downloadable file are free in the DCF calculator on inveriqoptionsconsulting.com. Try it with your own assumptions: move the WACC one point and watch how much the value moves. That sensitivity is the lesson.',
+  'memo.b2honest':'An honest note: other models published this week reach a US$242.50 fair value. Our Bull gives US$242.75 with our own assumptions. Two different methods landing in the same place does not make them right: both depend on NVIDIA keeping growth rates almost no company sustains for five straight years.',
+  'memo.b3t':'3 · What to watch next week',
+  'memo.b3i1':'The inflation data and the Fed. Every DCF breathes through the WACC: if rates fall, value rises; if they rise, value falls. One WACC point moves NVIDIA by tens of dollars.',
+  'memo.b3i2':'The FEMSA report. Next week we launch the Mexican DCF: FEMSA, owner of OXXO and Coca-Cola FEMSA. How much is a company that sells soft drinks and convenience across Latin America worth? We calculate it from its 20-F with the SEC.',
+  'memo.b3i3':'The peso and Banxico. With Mexican rates still high, the WACC of Mexican companies is higher than that of US ones — and that shows in value. You will see it in the FEMSA DCF.',
+  'memo.b4t':'4 · One idea, one risk',
+  'memo.b4ideaLabel':'One idea:','memo.b4idea':'open the DCF calculator and value FEMSA with your own assumptions before reading our memo next week. The exercise is worth more than the number: understanding what moves value is the real course.',
+  'memo.b4riskLabel':'One risk:','memo.b4risk':'NVIDIA\u2019s growth is the market\u2019s most fragile assumption. If the big data-center customers slow their spending in 2027, the Bull scenario evaporates and the price has a lot of air underneath. Our Bear ($96.77) exists for that reason.',
+  'memo.b5t':'5 · Sources',
+  'memo.b5s1':'NVIDIA fiscal year 2026 10-K (SEC EDGAR, filed 25 Feb 2026): operating cash flow, capex, cash, debt, shares.',
+  'memo.b5s2':'NVDA price US$150.49 on 27 Nov 2026 (Yahoo Finance).',
+  'memo.b5s3':'Scenarios and assumptions: INVERIQ\u2019s own calculation (see DCF calculator).',
+  'memo.b5s4':'FEMSA: fiscal year 2025 20-F (SEC EDGAR, filed 24 Apr 2026) — in preparation for memo #2.',
+  'memo.sig':'Padre Santo — INVERIQ',
+  'memo.sigNote':'Weekly PM Memo — Padre Santo, INVERIQ. Educational content. Not investment advice. The numbers are public; the growth, WACC and terminal growth assumptions are INVERIQ\u2019s judgments and are shown so you can change them.',
+  'memo.next':'A new memo every week: next week, the Mexican DCF of FEMSA.',
+  'best.tag':'Curation · Free','best.title':'Best of the week',
+  'best.sub':'The best of what we read this week in Yahoo Finance, CNBC, Investing.com, Zacks and Benzinga — links only, with attribution and our one-line take. No copied text.',
+  'best.why':'Why it matters:',
+  'best.t1':'the growth is there; the question is whether the price already paid for it.',
+  'best.t2':'our Bull ($242.75) and their fair value ($239) land almost in the same place by different paths.',
+  'best.t3':'cheap by multiples is not the same as cheap by DCF — the multiple looks back, the DCF looks at the growth still missing.',
+  'best.t4':'if NVIDIA is the customer, supplier and investor of the same boom, its risk is not just selling fewer chips.',
+  'best.t5':'the market rewarded the guidance, not the quarter — guidance is what moves the DCF.',
+  'best.pending':'Direct link pending confirmation — it will be added once verified.',
+  'best.note':'Weekly curation: links to the original media, with attribution. INVERIQ does not reproduce their articles; the one-line take is ours.'
 },
 fr: {
   'nav.home':'Accueil','nav.services':'Services','nav.prices':'Tarifs','nav.about':'À propos','nav.amib':'AMIB','nav.blog':'Blog','nav.profile':'Profil','nav.simulator':'Simulateur','nav.study':'Étudier gratuitement','nav.templates':'Modèles gratuits','nav.dcf':'Calculatrice DCF','nav.contact':'Contact',
@@ -3232,7 +3514,7 @@ fr: {
   'footer.services':'Services','footer.company':'Entreprise','footer.contact':'Contact','footer.designed':'Conçu pour les <a href="#">PME en croissance</a>',
   'dcf.tag':'Outil gratuit · Valorisation','dcf.title':'Calculatrice DCF',
   'dcf.subtitle':'Valorisez une entreprise par les flux de trésorerie actualisés (DCF) en deux étapes : une prévision explicite sur 5 ans et une valeur terminale selon la croissance de Gordon. Gratuit, sans inscription. Les calculs se font dans votre navigateur et ne quittent jamais cette page.',
-  'dcf.g1':'1 · Entreprise et données de la SEC (EDGAR)','dcf.ticker':'Ticker (É.-U.)',
+  'dcf.g1':'1 · Entreprise et données de la SEC (EDGAR)','dcf.ticker':'Ticker (É.-U. ou BMV)',
   'dcf.tickerHint':'Seules les entreprises qui déclarent auprès de la SEC des É.-U. Les entreprises cotées uniquement à la BMV n\u2019ont pas de filing EDGAR : utilisez la saisie manuelle.',
   'dcf.cik':'CIK (facultatif, si vous connaissez celui de l\u2019entreprise)','dcf.loadSec':'Charger les données de la SEC (EDGAR)',
   'dcf.g2':'2 · Flux de trésorerie libre de base (millions USD)','dcf.ocf':'Flux opérationnel (OCF)','dcf.capex':'Capex',
@@ -3252,7 +3534,7 @@ fr: {
   'dcf.noPrice':'Saisissez un cours actuel pour voir la hausse/baisse.',
   'dcf.srcManual':'Source : valeurs saisies à la main (exemple Apple AAPL, exercice 2026, 10-K déposé le 3 nov. 2026) · Calculé dans votre navigateur le {d}.','dcf.srcManualTicker':'Source : valeurs saisies à la main pour {t} · Calculé dans votre navigateur le {d}.',
   'dcf.srcSec':'Source : SEC EDGAR, 10-K de {name} déposé le {filed} (accession {accn}) · Données chargées depuis data.sec.gov le {d}.',
-  'dcf.thYear':'Année','dcf.thFcf':'FCF (M USD)','dcf.thFactor':'Facteur d\u2019actualisation','dcf.thPv':'VA du FCF (M USD)',
+  'dcf.thYear':'Année','dcf.thFcf':'FCF (M {c})','dcf.thFactor':'Facteur d\u2019actualisation','dcf.thPv':'VA du FCF (M {c})',
   'dcf.rowTv':'Valeur terminale (Gordon)','dcf.rowPvTv':'VA de la valeur terminale','dcf.rowPvExp':'VA des FCF explicites','dcf.rowEv':'Valeur d\u2019entreprise (EV)',
   'dcf.rowNetDebt':'Moins : dette nette','dcf.rowEquity':'Valeur des capitaux propres','dcf.rowIntrinsic':'Valeur intrinsèque par action',
   'dcf.sensTitle':'Analyse de sensibilité — valeur intrinsèque par action',
@@ -3284,7 +3566,64 @@ fr: {
   'dcf.dlCsv':'Le fichier .xlsx n\u2019a pas pu être généré dans ce navigateur ; un CSV avec les mêmes valeurs a été téléchargé à la place.',
   'dcf.quotaLeft':'Il vous reste 1 téléchargement DCF gratuit ce mois-ci.',
   'dcf.quotaUsed':'Vous avez déjà utilisé votre téléchargement DCF gratuit de {m}.',
-  'dcf.quotaMsg':'Vous avez déjà utilisé votre téléchargement DCF gratuit de ce mois-ci. Les téléchargements illimités sont inclus dans les forfaits <strong>Professionnel (299 $/mois)</strong> et <strong>Empresa (549 $/mois)</strong> — <a href="https://wa.me/525539595584?text=Bonjour%20INVERIQ%2C%20je%20veux%20les%20t%C3%A9l%C3%A9chargements%20DCF%20illimit%C3%A9s%20(Forfait%20Professionnel).">débloquez-les sur WhatsApp</a>.'
+  'dcf.quotaMsg':'Vous avez déjà utilisé votre téléchargement DCF gratuit de ce mois-ci. Les téléchargements illimités sont inclus dans les forfaits <strong>Professionnel (299 $/mois)</strong> et <strong>Empresa (549 $/mois)</strong> — <a href="https://wa.me/525539595584?text=Bonjour%20INVERIQ%2C%20je%20veux%20les%20t%C3%A9l%C3%A9chargements%20DCF%20illimit%C3%A9s%20(Forfait%20Professionnel).">débloquez-les sur WhatsApp</a>.',
+  'nav.memo':'Mémo hebdo','nav.best':'Le meilleur',
+  'dcf.exTitle':'Exemples préchargés — É.-U. et Mexique',
+  'dcf.exHint':'FEMSA, Bimbo, Peñoles et Grupo México avec les chiffres vérifiés de leur exercice 2025. Seule FEMSA déclare auprès de la SEC (20-F) ; les trois autres sont des exemples préchargés à la main, mis à jour une fois par an.',
+  'dcf.priceMx':'Cours actuel par action (MXN, facultatif)',
+  'dcf.g2Mx':'2 · Flux de trésorerie libre de base (millions MXN)','dcf.g5Mx':'5 · De l\u2019entreprise à la valeur par action (M MXN)',
+  'dcf.cashMx':'Trésorerie et équivalents (M MXN)','dcf.debtMx':'Dette totale (M MXN)','dcf.netDebtMx':'Dette nette (M MXN) — modifiable',
+  'dcf.curLine':'Valeur intrinsèque en {c}.',
+  'dcf.curLineFx':'Valeur intrinsèque en MXN · montants en USD, convertis au taux de référence de 18,0057 Ps/US$ (31 déc. 2025).',
+  'dcf.srcExample':'Source : exemple {name} — {src} · Calculé dans votre navigateur le {d}.',
+  'dcf.exNoteAAPL':'Exemple chargé : Apple (AAPL), exercice 2026, 10-K déposé le 3 nov. 2026. OCF 145 097 M$ · capex 9 041 M$ · FCF 136 056 M$ · trésorerie 36 305 M$ · dette totale 80 111 M$ · dette nette 43 806 M$ · actions diluées 14 720,306 M · cours 358,54 $ (28 nov. 2026).',
+  'dcf.exNoteNVDA':'Exemple chargé : NVIDIA (NVDA), exercice 2026, 10-K déposé le 25 févr. 2026. OCF 102 718 M$ · capex 6 042 M$ · FCF 96 676 M$ · trésorerie 10 605 M$ · dette totale 8 468 M$ · dette nette −2 137 M$ (trésorerie nette) · actions diluées 24 304 M · cours 150,49 $ (27 nov. 2026). Scénario de base : croissance 25/22/20/18/15 % · WACC 9 % · terminale 4 %.',
+  'dcf.exNoteFEMSA':'Exemple chargé : FEMSA (FEMSAUBD, BMV ; ADR FMX au NYSE), exercice 2025, 20-F déposé auprès de la SEC le 24 avr. 2026. OCF 71 080 M MXN · capex 38 502 M · FCF 32 578 M · trésorerie 107 980 M · dette financière 132 854 M · dette nette 24 874 M · unités 3 469,47 M · cours 248,75 MXN par unité (27 nov. 2026). Le cours est par unité, pas par action. FEMSA est la seule entreprise mexicaine avec un filing auprès de la SEC (CIK 1061736) : son 20-F utilise les normes IFRS, donc si le chargement automatique ne trouve pas les chiffres, utilisez cet exemple préchargé.',
+  'dcf.exNoteBIMBO':'Exemple chargé : Grupo Bimbo (BIMBOA, BMV), exercice 2025, états financiers audités au 31 déc. 2025. OCF 47 753 M MXN · capex 22 890 M · FCF 24 863 M · trésorerie 8 535 M · dette financière 141 030 M · dette nette 132 495 M · actions 4 305 M · cours 71,18 MXN (27 nov. 2026). Bimbo ne déclare pas auprès de la SEC : exemple préchargé à la main.',
+  'dcf.exNotePENOLES':'Exemple chargé : Industrias Peñoles (PE&OLES, BMV), exercice 2025, rapport annuel 2025. OCF 2 492 M$ US · capex 545 M$ US · FCF 1 947 M$ US · trésorerie 3 484 M$ US · dette 3 150 M$ US · dette nette −334 M$ US (trésorerie nette) · actions 397,48 M · cours 720,82 MXN (40,03 $ US au taux de 18,0057 Ps/US$ du 31 déc. 2025). Le DCF est calculé en USD et la valeur par action est affichée en MXN. Peñoles ne déclare pas auprès de la SEC : exemple préchargé à la main.',
+  'dcf.exNoteGMEXICO':'Exemple chargé : Grupo México (GMEXICOB, BMV), exercice 2025, résultats du 4T25. OCF 5 821 M$ US · capex 2 006 M$ US · FCF 3 815 M$ US · trésorerie 10 225 M$ US · dette brute 9 854 M$ US · dette nette −371 M$ US (trésorerie nette) · actions 7 865 M · cours 204,06 MXN (11,33 $ US au taux de 18,0057 Ps/US$ du 31 déc. 2025). Le DCF est calculé en USD et la valeur par action est affichée en MXN. Grupo México ne déclare pas auprès de la SEC : exemple préchargé à la main.',
+  'memo.tag':'Gratuit · Chaque semaine','memo.title':'Mémo PM de la semaine — Padre Santo',
+  'memo.subtitle':'Chaque semaine, une entreprise valorisée par DCF, avec ses trois scénarios et le verdict en une ligne. Les chiffres sont publics et cités ; les opinions sont celles de Fer. Gratuit, sur cette page.',
+  'memo.meta':'INVERIQ · Semaine du 23 au 28 novembre 2026 · Par Padre Santo — INVERIQ',
+  'memo.disclaimer':'Ce mémo éduque, il ne recommande pas. Les chiffres sont publics et cités ; les opinions sont les miennes. Rien de ce qui suit n\u2019est un conseil personnalisé en investissement.',
+  'memo.b1t':'1 · La semaine en une phrase',
+  'memo.b1':'NVIDIA a chuté depuis ses sommets et le marché s\u2019est de nouveau demandé si l\u2019intelligence artificielle vaut ce qu\u2019elle coûte : nous l\u2019avons valorisée par DCF, et la réponse est que cela dépend de la croissance à laquelle vous croyez — entre 96,77 $ et 242,75 $ par action.',
+  'memo.b2t':'2 · DCF de la semaine : NVIDIA (NVDA)',
+  'memo.b2a':'Le fait : NVDA a clôturé le 27 novembre à 150,49 $ US (+0,80 % sur la journée, après avoir touché 239,37 $ US dans l\u2019année). En after hours, il baissait à 148,40 $ US.',
+  'memo.b2b':'Nos chiffres (10-K exercice 2026, déposé auprès de la SEC le 25 février 2026) :',
+  'memo.thConcept':'Poste','memo.thValue':'M$ US',
+  'memo.nOcf':'Flux opérationnel','memo.nCapex':'Capex','memo.nFcf':'Flux de trésorerie libre de base','memo.nCash':'Trésorerie','memo.nDebt':'Dette totale','memo.nNetDebt':'Dette nette','memo.nShares':'Actions diluées',
+  'memo.b2c':'Les trois scénarios (même formule, hypothèses différentes) :',
+  'memo.thScenario':'Scénario','memo.thIntrinsic':'Valeur intrinsèque','memo.thVs':'vs 150,49 $ US',
+  'memo.b2verdictLabel':'Le verdict en une ligne :',
+  'memo.b2verdict':'à 150,49 $ US, le marché ne vous offre plus rien : le cours se situe entre notre Bear et notre Base, et seul le Bull justifie de payer plus. Si vous croyez à une croissance de 30 % par an soutenue, 242,75 $ US est défendable ; si vous croyez que la croissance se normalise, 96,77 $ US est le plancher.',
+  'memo.b2how':'Comment nous l\u2019avons calculé : un DCF en deux étapes — le flux de trésorerie libre des années 1 à 5 actualisé au WACC, plus une valeur terminale selon Gordon. Les trois scénarios et le fichier téléchargeable sont gratuits dans la calculatrice DCF sur inveriqoptionsconsulting.com. Essayez avec vos propres hypothèses : changez le WACC d\u2019un point et regardez combien la valeur bouge. Cette sensibilité est la leçon.',
+  'memo.b2honest':'Une note honnête : d\u2019autres modèles publiés cette semaine arrivent à une juste valeur de 242,50 $ US. Notre Bull donne 242,75 $ US avec nos propres hypothèses. Que deux méthodes différentes arrivent au même endroit ne les rend pas correctes : les deux dépendent de la capacité de NVIDIA à maintenir des taux de croissance que presque aucune entreprise ne soutient cinq ans de suite.',
+  'memo.b3t':'3 · Ce qu\u2019il faut surveiller la semaine prochaine',
+  'memo.b3i1':'Les chiffres de l\u2019inflation et la Fed. Tout DCF respire par le WACC : si les taux baissent, la valeur monte ; s\u2019ils montent, la valeur baisse. Un point de WACC déplace NVIDIA de dizaines de dollars.',
+  'memo.b3i2':'Le rapport de FEMSA. La semaine prochaine, nous lançons le DCF mexicain : FEMSA, propriétaire d\u2019OXXO et de Coca-Cola FEMSA. Combien vaut une entreprise qui vend des boissons et de la proximité dans toute l\u2019Amérique latine ? Nous le calculons à partir de son 20-F auprès de la SEC.',
+  'memo.b3i3':'Le peso et Banxico. Avec des taux mexicains encore élevés, le WACC des entreprises mexicaines est plus haut que celui des américaines — et cela se voit dans la valeur. Vous le verrez dans le DCF de FEMSA.',
+  'memo.b4t':'4 · Une idée, un risque',
+  'memo.b4ideaLabel':'Une idée :','memo.b4idea':'ouvrez la calculatrice DCF et valorisez FEMSA avec vos hypothèses avant de lire notre mémo de la semaine prochaine. L\u2019exercice vaut plus que le chiffre : comprendre ce qui fait bouger la valeur est le vrai cours.',
+  'memo.b4riskLabel':'Un risque :','memo.b4risk':'la croissance de NVIDIA est l\u2019hypothèse la plus fragile du marché. Si les grands clients des centres de données freinent leurs dépenses en 2027, le scénario Bull s\u2019évapore et le cours a beaucoup d\u2019air en dessous. Notre Bear (96,77 $) existe pour cette raison.',
+  'memo.b5t':'5 · Sources',
+  'memo.b5s1':'10-K NVIDIA exercice 2026 (SEC EDGAR, déposé le 25 févr. 2026) : flux opérationnel, capex, trésorerie, dette, actions.',
+  'memo.b5s2':'Cours NVDA 150,49 $ US au 27 nov. 2026 (Yahoo Finance).',
+  'memo.b5s3':'Scénarios et hypothèses : calcul propre d\u2019INVERIQ (voir calculatrice DCF).',
+  'memo.b5s4':'FEMSA : 20-F exercice 2025 (SEC EDGAR, déposé le 24 avr. 2026) — en préparation pour le mémo n° 2.',
+  'memo.sig':'Padre Santo — INVERIQ',
+  'memo.sigNote':'Mémo PM de la semaine — Padre Santo, INVERIQ. Contenu éducatif. Pas un conseil en investissement. Les chiffres sont publics ; les hypothèses de croissance, de WACC et de croissance terminale sont des jugements d\u2019INVERIQ et sont affichées pour que vous puissiez les modifier.',
+  'memo.next':'Un nouveau mémo chaque semaine : la semaine prochaine, le DCF mexicain de FEMSA.',
+  'best.tag':'Curation · Gratuit','best.title':'Le meilleur de la semaine',
+  'best.sub':'Le meilleur de ce que nous avons lu cette semaine dans Yahoo Finance, CNBC, Investing.com, Zacks et Benzinga — des liens uniquement, avec attribution et notre lecture en une ligne. Aucun texte copié.',
+  'best.why':'Pourquoi c\u2019est important :',
+  'best.t1':'la croissance est là ; la question est de savoir si le cours l\u2019a déjà payée.',
+  'best.t2':'notre Bull (242,75 $) et leur juste valeur (239 $) arrivent presque au même endroit par des chemins différents.',
+  'best.t3':'bon marché en multiples n\u2019est pas la même chose que bon marché en DCF — le multiple regarde en arrière, le DCF regarde la croissance qui manque.',
+  'best.t4':'si NVIDIA est à la fois cliente, fournisseur et investisseur du même essor, son risque n\u2019est pas seulement de vendre moins de puces.',
+  'best.t5':'le marché a récompensé les prévisions, pas le trimestre — les prévisions sont ce qui fait bouger le DCF.',
+  'best.pending':'Lien direct en attente de confirmation — il sera ajouté dès qu\u2019il sera vérifié.',
+  'best.note':'Curation hebdomadaire : des liens vers les médias d\u2019origine, avec attribution. INVERIQ ne reproduit pas leurs articles ; la lecture en une ligne est la nôtre.'
 }
 };
 
@@ -3310,6 +3649,7 @@ function setLang(lang) {
     b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
   });
   if (window.__dcfDone) { dcfCalcular(); dcfRenderScenBase(); }
+  dcfRenderExampleUI();
   dcfRenderQuota();
 }
 function initLang() {
@@ -3396,6 +3736,8 @@ function dcfApplyScenario(name) {
   set('dcfCash', DCF_NVDA.cash); set('dcfDebt', DCF_NVDA.debt); set('dcfNetDebt', DCF_NVDA.netDebt);
   set('dcfShares', DCF_NVDA.shares); set('dcfPrice', DCF_NVDA.price);
   __dcfSourceKind = 'scenario'; __dcfScenario = s.label;
+  __dcfCurrency = 'USD'; __dcfInputCurrency = 'USD'; __dcfFx = 1; __dcfExample = null;
+  dcfRenderExampleUI();
   dcfCalcular();
   var res = document.getElementById('dcfResults');
   if (res && res.scrollIntoView) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3419,6 +3761,67 @@ function dcfRenderScenarios() {
   });
 }
 function dcfRenderScenBase() { dcfRenderScenarios(); }
+
+/* ---------- Ejemplos precargados: EE. UU. + México ---------- */
+/* Números verificados en mexican-equities-research.md (FY2025, 28 nov 2026).
+   Moneda de los montos (inputCurrency): USD para AAPL/NVDA/Peñoles/Grupo México,
+   MXN para FEMSA/Bimbo. Moneda en que se muestra el valor (currency): MXN para
+   las cuatro mexicanas. Peñoles y Grupo México reportan en USD: su valor
+   intrínseco se convierte a MXN al final con el tipo de cambio de referencia
+   Ps. 18.0057/US$ (31 dic 2025). El precio del formulario siempre está en la
+   moneda en que se muestra el valor. */
+var __dcfCurrency = 'USD';        /* moneda del valor intrínseco y del precio */
+var __dcfInputCurrency = 'USD';   /* moneda de OCF/capex/efectivo/deuda */
+var __dcfFx = 1;                  /* multiplicador para pasar el valor a __dcfCurrency */
+var __dcfExample = 'AAPL';        /* clave del ejemplo activo (el formulario arranca en AAPL) */
+var DCF_FX_MXN = 18.0057;
+var DCF_EXAMPLES = {
+  AAPL: { label: 'Apple (AAPL)', ticker: 'AAPL', cik: '0000320193', ocf: 145097, capex: 9041, baseFcf: 136056, cash: 36305, debt: 80111, netDebt: 43806, shares: 14720.306, price: 358.54, growth: [8, 7, 6, 5, 5], wacc: 9, termGrowth: 3, currency: 'USD', inputCurrency: 'USD', fx: 1, noteKey: 'dcf.exNoteAAPL', src: '10-K FY2026, SEC EDGAR (3 nov 2026)' },
+  NVDA: { label: 'NVIDIA (NVDA)', ticker: 'NVDA', cik: '0001045810', ocf: 102718, capex: 6042, baseFcf: 96676, cash: 10605, debt: 8468, netDebt: -2137, shares: 24304, price: 150.49, growth: [25, 22, 20, 18, 15], wacc: 9, termGrowth: 4, currency: 'USD', inputCurrency: 'USD', fx: 1, noteKey: 'dcf.exNoteNVDA', src: '10-K FY2026, SEC EDGAR (25 feb 2026)' },
+  FEMSA: { label: 'FEMSA (FEMSAUBD)', ticker: 'FEMSAUBD', cik: '0001061736', ocf: 71080, capex: 38502, baseFcf: 32578, cash: 107980, debt: 132854, netDebt: 24874, shares: 3469.47, price: 248.75, growth: [8, 7, 6, 5, 4], wacc: 11, termGrowth: 3.5, currency: 'MXN', inputCurrency: 'MXN', fx: 1, noteKey: 'dcf.exNoteFEMSA', src: '20-F FY2025, SEC EDGAR (24 abr 2026)' },
+  BIMBO: { label: 'Grupo Bimbo (BIMBOA)', ticker: 'BIMBOA', cik: '', ocf: 47753, capex: 22890, baseFcf: 24863, cash: 8535, debt: 141030, netDebt: 132495, shares: 4305, price: 71.18, growth: [6, 6, 5, 5, 4], wacc: 11, termGrowth: 3.5, currency: 'MXN', inputCurrency: 'MXN', fx: 1, noteKey: 'dcf.exNoteBIMBO', src: 'estados financieros auditados al 31 dic 2025' },
+  PENOLES: { label: 'Industrias Peñoles (PE&OLES)', ticker: 'PE&OLES', cik: '', ocf: 2492, capex: 545, baseFcf: 1947, cash: 3484, debt: 3150, netDebt: -334, shares: 397.48, price: 720.82, growth: [6, 5, 4, 3, 3], wacc: 10, termGrowth: 2.5, currency: 'MXN', inputCurrency: 'USD', fx: DCF_FX_MXN, noteKey: 'dcf.exNotePENOLES', src: 'informe anual 2025' },
+  GMEXICO: { label: 'Grupo México (GMEXICOB)', ticker: 'GMEXICOB', cik: '', ocf: 5821, capex: 2006, baseFcf: 3815, cash: 10225, debt: 9854, netDebt: -371, shares: 7865, price: 204.06, growth: [7, 6, 5, 4, 3], wacc: 10, termGrowth: 3, currency: 'MXN', inputCurrency: 'USD', fx: DCF_FX_MXN, noteKey: 'dcf.exNoteGMEXICO', src: 'resultados 4T25' }
+};
+function dcfSetLabel(key, val) {
+  var el = document.querySelector('[data-i18n="' + key + '"]');
+  if (el) el.textContent = val;
+}
+/* Etiquetas del formulario y nota del ejemplo según la moneda activa.
+   Se llama al aplicar un ejemplo y al cambiar de idioma (setLang). */
+function dcfRenderExampleUI() {
+  if (typeof document === 'undefined') return;
+  var ex = __dcfExample ? DCF_EXAMPLES[__dcfExample] : null;
+  var inCur = ex ? ex.inputCurrency : __dcfInputCurrency;
+  var dispCur = ex ? ex.currency : __dcfCurrency;
+  dcfSetLabel('dcf.g2', dcfT(inCur === 'MXN' ? 'dcf.g2Mx' : 'dcf.g2'));
+  dcfSetLabel('dcf.g5', dcfT(inCur === 'MXN' ? 'dcf.g5Mx' : 'dcf.g5'));
+  dcfSetLabel('dcf.cash', dcfT(inCur === 'MXN' ? 'dcf.cashMx' : 'dcf.cash'));
+  dcfSetLabel('dcf.debt', dcfT(inCur === 'MXN' ? 'dcf.debtMx' : 'dcf.debt'));
+  dcfSetLabel('dcf.netDebt', dcfT(inCur === 'MXN' ? 'dcf.netDebtMx' : 'dcf.netDebt'));
+  dcfSetLabel('dcf.price', dcfT(dispCur === 'MXN' ? 'dcf.priceMx' : 'dcf.price'));
+  var note = document.getElementById('dcfExampleNote');
+  if (note) note.textContent = ex ? dcfT(ex.noteKey) : dcfT('dcf.exampleNote');
+  document.querySelectorAll('.dcf-ex-btn').forEach(function(b) {
+    b.classList.toggle('active', !!ex && b.getAttribute('data-ex') === __dcfExample);
+  });
+}
+function dcfApplyExample(key) {
+  var ex = DCF_EXAMPLES[key]; if (!ex) return;
+  var set = function(id, v){ var el = document.getElementById(id); if (el) el.value = v; };
+  set('dcfTicker', ex.ticker); set('dcfCik', ex.cik);
+  set('dcfOcf', ex.ocf); set('dcfCapex', ex.capex); set('dcfBaseFcf', ex.baseFcf);
+  set('dcfG1', ex.growth[0]); set('dcfG2', ex.growth[1]); set('dcfG3', ex.growth[2]); set('dcfG4', ex.growth[3]); set('dcfG5', ex.growth[4]);
+  set('dcfWacc', ex.wacc); set('dcfTermGrowth', ex.termGrowth);
+  set('dcfCash', ex.cash); set('dcfDebt', ex.debt); set('dcfNetDebt', ex.netDebt);
+  set('dcfShares', ex.shares); set('dcfPrice', ex.price);
+  __dcfCurrency = ex.currency; __dcfInputCurrency = ex.inputCurrency; __dcfFx = ex.fx;
+  __dcfExample = key; __dcfSourceKind = 'example';
+  dcfRenderExampleUI();
+  dcfCalcular();
+  var res = document.getElementById('dcfResults');
+  if (res && res.scrollIntoView) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 function dcfCalcular() {
   var inp = dcfReadInputs();
   var status = document.getElementById('dcfSecStatus');
@@ -3434,27 +3837,34 @@ function dcfCalcular() {
   var r = dcfCompute(inp);
   __dcfLast = { inp: inp, r: r };
   window.__dcfDone = true;
-  document.getElementById('dcfIntrinsic').textContent = dcfFmtUsd(r.intrinsic);
+  /* El valor intrínseco se muestra en la moneda del ejemplo (__dcfCurrency):
+     para Peñoles y Grupo México los montos están en USD y se convierten a MXN
+     con __dcfFx. El precio del formulario siempre está en esa misma moneda. */
+  var intrDisp = r.intrinsic * __dcfFx;
+  var upsideDisp = inp.price > 0 ? (intrDisp / inp.price - 1) : null;
+  document.getElementById('dcfIntrinsic').textContent = dcfFmtUsd(intrDisp);
   var up = document.getElementById('dcfUpside');
-  if (inp.price > 0 && r.upside !== null) {
-    var pct = Math.abs(r.upside * 100).toFixed(1) + '%';
-    up.textContent = r.upside > 0.001 ? dcfT('dcf.upside', { v: pct, p: inp.price.toLocaleString('en-US') })
-      : r.upside < -0.001 ? dcfT('dcf.downside', { v: pct, p: inp.price.toLocaleString('en-US') })
+  if (inp.price > 0 && upsideDisp !== null) {
+    var pct = Math.abs(upsideDisp * 100).toFixed(1) + '%';
+    up.textContent = upsideDisp > 0.001 ? dcfT('dcf.upside', { v: pct, p: inp.price.toLocaleString('en-US') })
+      : upsideDisp < -0.001 ? dcfT('dcf.downside', { v: pct, p: inp.price.toLocaleString('en-US') })
       : dcfT('dcf.atPrice');
-    up.className = 'dcf-verdict-sub ' + (r.upside > 0 ? 'positive' : r.upside < 0 ? 'negative' : '');
+    up.className = 'dcf-verdict-sub ' + (upsideDisp > 0 ? 'positive' : upsideDisp < 0 ? 'negative' : '');
   } else { up.textContent = dcfT('dcf.noPrice'); up.className = 'dcf-verdict-sub'; }
+  var curLine = document.getElementById('dcfCurrencyLine');
+  if (curLine) curLine.textContent = __dcfFx !== 1 ? dcfT('dcf.curLineFx', { fx: __dcfFx }) : dcfT('dcf.curLine', { c: __dcfCurrency });
   var cards = [
-    [dcfT('dcf.cardPv'), dcfFmtM(r.pvExplicit), 'USD M'],
-    [dcfT('dcf.cardTv'), dcfFmtM(r.pvTv), 'USD M'],
-    [dcfT('dcf.cardEv'), dcfFmtM(r.ev), 'USD M'],
-    [dcfT('dcf.cardNetDebt'), dcfFmtM(inp.netDebt), 'USD M'],
-    [dcfT('dcf.cardEquity'), dcfFmtM(r.equity), 'USD M'],
-    [dcfT('dcf.cardFcfShare'), dcfFmtUsd(r.fcfPerShare), 'USD / acción']
+    [dcfT('dcf.cardPv'), dcfFmtM(r.pvExplicit), __dcfInputCurrency + ' M'],
+    [dcfT('dcf.cardTv'), dcfFmtM(r.pvTv), __dcfInputCurrency + ' M'],
+    [dcfT('dcf.cardEv'), dcfFmtM(r.ev), __dcfInputCurrency + ' M'],
+    [dcfT('dcf.cardNetDebt'), dcfFmtM(inp.netDebt), __dcfInputCurrency + ' M'],
+    [dcfT('dcf.cardEquity'), dcfFmtM(r.equity), __dcfInputCurrency + ' M'],
+    [dcfT('dcf.cardFcfShare'), dcfFmtUsd(r.fcfPerShare), __dcfInputCurrency + ' / acción']
   ];
   document.getElementById('dcfCards').innerHTML = cards.map(function(c){
     return '<div class="sim-card"><div class="sim-card-label">' + c[0] + '</div><div class="sim-card-value">' + c[1] + '</div><div class="sim-card-sub">' + c[2] + '</div></div>';
   }).join('');
-  var rows = '<tr><th>' + dcfT('dcf.thYear') + '</th><th>' + dcfT('dcf.thFcf') + '</th><th>' + dcfT('dcf.thFactor') + '</th><th>' + dcfT('dcf.thPv') + '</th></tr>';
+  var rows = '<tr><th>' + dcfT('dcf.thYear') + '</th><th>' + dcfT('dcf.thFcf', { c: __dcfInputCurrency }) + '</th><th>' + dcfT('dcf.thFactor') + '</th><th>' + dcfT('dcf.thPv', { c: __dcfInputCurrency }) + '</th></tr>';
   for (var i = 0; i < 5; i++) {
     rows += '<tr><td>' + (i + 1) + '</td><td>' + dcfFmtM(r.fcf[i]) + '</td><td>' + r.factors[i].toFixed(4) + '</td><td>' + dcfFmtM(r.fcf[i] * r.factors[i]) + '</td></tr>';
   }
@@ -3464,7 +3874,7 @@ function dcfCalcular() {
   rows += '<tr><td colspan="3">' + dcfT('dcf.rowEv') + '</td><td>' + dcfFmtM(r.ev) + '</td></tr>';
   rows += '<tr><td colspan="3">' + dcfT('dcf.rowNetDebt') + '</td><td>' + dcfFmtM(inp.netDebt) + '</td></tr>';
   rows += '<tr><td colspan="3">' + dcfT('dcf.rowEquity') + '</td><td>' + dcfFmtM(r.equity) + '</td></tr>';
-  rows += '<tr><td colspan="3">' + dcfT('dcf.rowIntrinsic') + '</td><td>' + dcfFmtUsd(r.intrinsic) + '</td></tr>';
+  rows += '<tr><td colspan="3">' + dcfT('dcf.rowIntrinsic') + ' (' + __dcfCurrency + ')</td><td>' + dcfFmtUsd(intrDisp) + '</td></tr>';
   document.getElementById('dcfTable').innerHTML = rows;
   var today = new Date().toLocaleDateString(INVERIQ_LANG === 'en' ? 'en-US' : INVERIQ_LANG === 'fr' ? 'fr-FR' : 'es-MX');
   var src = document.getElementById('dcfSource');
@@ -3472,6 +3882,9 @@ function dcfCalcular() {
     src.textContent = dcfT('dcf.srcSec', { name: __dcfLast.secMeta.name, filed: __dcfLast.secMeta.filed, accn: __dcfLast.secMeta.accn, d: today });
   } else if (__dcfSourceKind === 'scenario' && __dcfScenario) {
     src.textContent = dcfT('dcf.srcScenario', { s: __dcfScenario, d: today });
+  } else if (__dcfExample && DCF_EXAMPLES[__dcfExample] && inp.ticker === DCF_EXAMPLES[__dcfExample].ticker) {
+    var ex = DCF_EXAMPLES[__dcfExample];
+    src.textContent = dcfT('dcf.srcExample', { name: ex.label, src: ex.src, d: today });
   } else if (inp.ticker && inp.ticker !== 'AAPL') {
     src.textContent = dcfT('dcf.srcManualTicker', { t: inp.ticker, d: today });
   } else {
@@ -3482,8 +3895,11 @@ function dcfCalcular() {
 
 /* ---------- SEC EDGAR: intento + fallback honesto ---------- */
 /* Lista incluida en el repo (la SEC no permite descargarla desde el
-   navegador: company_tickers.json tampoco envía CORS). */
-var DCF_TICKERS = { AAPL:320193, MSFT:789019, NVDA:1045810, AMZN:1018724, GOOGL:1652044, GOOG:1652044, META:1326801, TSLA:1318605, JPM:19617, V:1403161, MA:1141391, UNH:731766, HD:354950, PG:80424, JNJ:200406, XOM:34088, CVX:93410, BAC:70858, WMT:104169, DIS:1744489, NFLX:1065280, AMD:2488, INTC:50863, CRM:1108524, ORCL:1341439, ABBV:1551152, KO:21344, PEP:77476, COST:909832, AVGO:1730168 };
+   navegador: company_tickers.json tampoco envía CORS).
+   FEMSA (FMX / FEMSAUBD, CIK 1061736) es la única mexicana con filing en la
+   SEC (20-F, normas IFRS): la carga automática con tags US-GAAP puede no
+   encontrar las cifras; el ejemplo precargado es la vía verificada. */
+var DCF_TICKERS = { AAPL:320193, MSFT:789019, NVDA:1045810, AMZN:1018724, GOOGL:1652044, GOOG:1652044, META:1326801, TSLA:1318605, JPM:19617, V:1403161, MA:1141391, UNH:731766, HD:354950, PG:80424, JNJ:200406, XOM:34088, CVX:93410, BAC:70858, WMT:104169, DIS:1744489, NFLX:1065280, AMD:2488, INTC:50863, CRM:1108524, ORCL:1341439, ABBV:1551152, KO:21344, PEP:77476, COST:909832, AVGO:1730168, FMX:1061736, FEMSAUBD:1061736 };
 var DCF_TAGS = {
   ocf: 'NetCashProvidedByUsedInOperatingActivities',
   capex: 'PaymentsToAcquirePropertyPlantAndEquipment',
@@ -3598,6 +4014,8 @@ function dcfFillFromSec(values, meta, fromCache) {
   document.getElementById('dcfNetDebt').value = Math.round(values.debt - values.cash);
   document.getElementById('dcfShares').value = Math.round(values.shares * 1000) / 1000;
   __dcfSourceKind = 'sec';
+  __dcfCurrency = 'USD'; __dcfInputCurrency = 'USD'; __dcfFx = 1; __dcfExample = null;
+  dcfRenderExampleUI();
   __dcfLast = __dcfLast || {};
   var st = document.getElementById('dcfSecStatus');
   st.className = 'dcf-status ok show';
@@ -3670,18 +4088,22 @@ function dcfBuildXlsx() {
   if (!d) return null;
   var inp = d.inp, r = d.r;
   var today = new Date().toISOString().slice(0, 10);
+  var cur = { input: __dcfInputCurrency, disp: __dcfCurrency, fx: __dcfFx };
   var srcTxt = __dcfSourceKind === 'sec' && d.secMeta
     ? ('SEC EDGAR 10-K ' + d.secMeta.name + ' filed ' + d.secMeta.filed + ' accn ' + d.secMeta.accn)
     : (__dcfSourceKind === 'scenario' && __dcfScenario
       ? ('Escenario ' + __dcfScenario + ' NVDA — datos SEC EDGAR 10-K FY2026 (OCF $102,718M · capex $6,042M · FCF base $96,676M)')
-      : (inp.ticker && inp.ticker !== 'AAPL' ? ('Valores escritos a mano — ' + inp.ticker) : 'Valores escritos a mano — ejemplo Apple (AAPL) FY2026, 10-K 3 nov 2026'));
-  function rowsXml(inp, r, srcTxt, title) {
+      : (__dcfExample && DCF_EXAMPLES[__dcfExample]
+        ? ('Ejemplo ' + DCF_EXAMPLES[__dcfExample].label + ' — ' + DCF_EXAMPLES[__dcfExample].src + (cur.fx !== 1 ? ' · tipo de cambio Ps. ' + cur.fx + '/US$ (31 dic 2025)' : ''))
+        : (inp.ticker && inp.ticker !== 'AAPL' ? ('Valores escritos a mano — ' + inp.ticker) : 'Valores escritos a mano — ejemplo Apple (AAPL) FY2026, 10-K 3 nov 2026')));
+  function rowsXml(inp, r, srcTxt, title, cur) {
+    cur = cur || { input: 'USD', disp: 'USD', fx: 1 };
     var rows = [];
     function row(n, cells, h) { rows.push('<row r="' + n + '"' + (h ? ' ht="' + h + '" customHeight="1"' : '') + '>' + cells.join('') + '</row>'); }
     row(1, [dcfCell('A1', 'str', title, 1)], 22);
     row(2, [dcfCell('A2', 'str', 'Fuente: ' + srcTxt + ' · Calculado: ' + today + ' · Contenido educativo, no es asesoría de inversión.', 0)]);
     row(3, [dcfCell('A3', 'str', 'Empresa (ticker)', 2), dcfCell('B3', 'str', inp.ticker || '—', 0)]);
-    row(4, [dcfCell('A4', 'str', 'FCF base (USD millones)', 2), dcfCell('B4', 'num', inp.baseFcf, 3)]);
+    row(4, [dcfCell('A4', 'str', 'FCF base (' + cur.input + ' millones)', 2), dcfCell('B4', 'num', inp.baseFcf, 3)]);
     row(5, [dcfCell('A5', 'str', 'Crecimiento FCF año 1', 2), dcfCell('B5', 'num', inp.growth[0] / 100, 4)]);
     row(6, [dcfCell('A6', 'str', 'Crecimiento FCF año 2', 2), dcfCell('B6', 'num', inp.growth[1] / 100, 4)]);
     row(7, [dcfCell('A7', 'str', 'Crecimiento FCF año 3', 2), dcfCell('B7', 'num', inp.growth[2] / 100, 4)]);
@@ -3689,10 +4111,10 @@ function dcfBuildXlsx() {
     row(9, [dcfCell('A9', 'str', 'Crecimiento FCF año 5', 2), dcfCell('B9', 'num', inp.growth[4] / 100, 4)]);
     row(10, [dcfCell('A10', 'str', 'WACC', 2), dcfCell('B10', 'num', inp.wacc / 100, 4)]);
     row(11, [dcfCell('A11', 'str', 'Crecimiento terminal', 2), dcfCell('B11', 'num', inp.termGrowth / 100, 4)]);
-    row(12, [dcfCell('A12', 'str', 'Deuda neta (USD millones)', 2), dcfCell('B12', 'num', inp.netDebt, 3)]);
+    row(12, [dcfCell('A12', 'str', 'Deuda neta (' + cur.input + ' millones)', 2), dcfCell('B12', 'num', inp.netDebt, 3)]);
     row(13, [dcfCell('A13', 'str', 'Acciones diluidas (millones)', 2), dcfCell('B13', 'num', inp.shares, 3)]);
-    row(14, [dcfCell('A14', 'str', 'Precio actual (USD)', 2), dcfCell('B14', 'num', inp.price || 0, 5)]);
-    row(16, [dcfCell('A16', 'str', 'Año', 6), dcfCell('B16', 'str', 'FCF (USD M)', 6), dcfCell('C16', 'str', 'Factor de descuento', 6), dcfCell('D16', 'str', 'VP del FCF (USD M)', 6)]);
+    row(14, [dcfCell('A14', 'str', 'Precio actual (' + cur.disp + ')', 2), dcfCell('B14', 'num', inp.price || 0, 5)]);
+    row(16, [dcfCell('A16', 'str', 'Año', 6), dcfCell('B16', 'str', 'FCF (' + cur.input + ' M)', 6), dcfCell('C16', 'str', 'Factor de descuento', 6), dcfCell('D16', 'str', 'VP del FCF (' + cur.input + ' M)', 6)]);
     var fPrev = '$B$4';
     for (var i = 0; i < 5; i++) {
       var rr = 17 + i;
@@ -3712,10 +4134,10 @@ function dcfBuildXlsx() {
     row(26, [dcfCell('A26', 'str', 'Menos: deuda neta', 2), dcfCell('B26', 'num', inp.netDebt, 3, 'B12')]);
     row(27, [dcfCell('A27', 'str', 'Valor del capital', 2), dcfCell('B27', 'num', Math.round(r.equity * 100) / 100, 3, 'B25-B26')]);
     row(28, [dcfCell('A28', 'str', 'Acciones diluidas (millones)', 2), dcfCell('B28', 'num', inp.shares, 3, 'B13')]);
-    row(29, [dcfCell('A29', 'str', 'Valor intrínseco por acción (USD)', 2), dcfCell('B29', 'num', Math.round(r.intrinsic * 100) / 100, 5, 'B27/B28')]);
-    row(30, [dcfCell('A30', 'str', 'Precio actual (USD)', 2), dcfCell('B30', 'num', inp.price || 0, 5, 'B14')]);
+    row(29, [dcfCell('A29', 'str', 'Valor intrínseco por acción (' + cur.disp + ')', 2), dcfCell('B29', 'num', Math.round(r.intrinsic * cur.fx * 100) / 100, 5, cur.fx === 1 ? 'B27/B28' : 'B27/B28*' + cur.fx)]);
+    row(30, [dcfCell('A30', 'str', 'Precio actual (' + cur.disp + ')', 2), dcfCell('B30', 'num', inp.price || 0, 5, 'B14')]);
     if (inp.price > 0) {
-      row(31, [dcfCell('A31', 'str', 'Subida / (bajada) vs precio actual', 2), dcfCell('B31', 'num', Math.round(r.upside * 10000) / 10000, 4, 'B29/B14-1')]);
+      row(31, [dcfCell('A31', 'str', 'Subida / (bajada) vs precio actual', 2), dcfCell('B31', 'num', Math.round(((r.intrinsic * cur.fx) / inp.price - 1) * 10000) / 10000, 4, 'B29/B14-1')]);
     } else {
       row(31, [dcfCell('A31', 'str', 'Subida / (bajada) vs precio actual', 2), dcfCell('B31', 'str', '— (sin precio actual)', 0)]);
     }
@@ -3730,7 +4152,7 @@ function dcfBuildXlsx() {
     '<sheetData>' + rows + '</sheetData>' +
     '<mergeCells count="2"><mergeCell ref="A1:D1"/><mergeCell ref="A2:D2"/><mergeCell ref="A33:D33"/></mergeCells></worksheet>';
   }
-  var sheet = dcfSheetXml(rowsXml(inp, r, srcTxt, 'INVERIQ — Calculadora DCF (flujo de caja descontado)'));
+  var sheet = dcfSheetXml(rowsXml(inp, r, srcTxt, 'INVERIQ — Calculadora DCF (flujo de caja descontado)', cur));
   /* Hojas 2–4: los tres escenarios NVDA completos (gratis para ver). */
   function dcfScenSheet(name, label) {
     var si = dcfScenarioInput(name);
@@ -3859,14 +4281,17 @@ function dcfDescargar() {
   } catch (e) {
     /* Fallback: CSV con los mismos valores */
     var d = __dcfLast, inp = d.inp, r = d.r;
-    var lines = [['INVERIQ - Calculadora DCF'], ['Ticker', inp.ticker], ['FCF base (USD M)', inp.baseFcf],
+    var intrDispCsv = r.intrinsic * __dcfFx;
+    var upDispCsv = inp.price > 0 ? intrDispCsv / inp.price - 1 : null;
+    var lines = [['INVERIQ - Calculadora DCF'], ['Ticker', inp.ticker], ['FCF base (' + __dcfInputCurrency + ' M)', inp.baseFcf],
       ['WACC', inp.wacc + '%'], ['Crecimiento terminal', inp.termGrowth + '%'],
-      ['Deuda neta (USD M)', inp.netDebt], ['Acciones diluidas (M)', inp.shares], ['Precio actual (USD)', inp.price],
-      [], ['Año', 'FCF (USD M)', 'Factor', 'VP FCF (USD M)']];
+      ['Deuda neta (' + __dcfInputCurrency + ' M)', inp.netDebt], ['Acciones diluidas (M)', inp.shares], ['Precio actual (' + __dcfCurrency + ')', inp.price],
+      [], ['Año', 'FCF (' + __dcfInputCurrency + ' M)', 'Factor', 'VP FCF (' + __dcfInputCurrency + ' M)']];
     for (var i = 0; i < 5; i++) lines.push([i + 1, Math.round(r.fcf[i] * 100) / 100, r.factors[i].toFixed(4), Math.round(r.fcf[i] * r.factors[i] * 100) / 100]);
     lines.push(['Valor terminal', Math.round(r.tv * 100) / 100], ['VP valor terminal', Math.round(r.pvTv * 100) / 100],
       ['VP FCF explicito', Math.round(r.pvExplicit * 100) / 100], ['Valor empresa (EV)', Math.round(r.ev * 100) / 100],
-      ['Valor del capital', Math.round(r.equity * 100) / 100], ['Valor intrinseco por accion (USD)', Math.round(r.intrinsic * 100) / 100]);
+      ['Valor del capital', Math.round(r.equity * 100) / 100], ['Valor intrinseco por accion (' + __dcfCurrency + ')', Math.round(intrDispCsv * 100) / 100]);
+    if (upDispCsv !== null) lines.push(['Subida vs precio actual', Math.round(upDispCsv * 1000) / 10 + '%']);
     var scenPairs = [['bear', 'Bear'], ['base', 'Base'], ['bull', 'Bull']];
     scenPairs.forEach(function(pair) {
       var sr = dcfCompute(dcfScenarioInput(pair[0]));
@@ -3900,6 +4325,14 @@ if (typeof module !== 'undefined' && module.exports) {
     if (tk && ck) tk.addEventListener('change', function() {
       var t = (tk.value || '').trim().toUpperCase();
       if (t && DCF_TICKERS[t]) ck.value = String(DCF_TICKERS[t]).padStart(10, '0');
+      /* Si el ticker ya no es el del ejemplo activo, el ejemplo deja de aplicar
+         y la moneda vuelve a USD (entrada manual). */
+      if (__dcfExample && (!DCF_EXAMPLES[__dcfExample] || DCF_EXAMPLES[__dcfExample].ticker !== t)) {
+        __dcfExample = null; __dcfSourceKind = 'manual';
+        __dcfCurrency = 'USD'; __dcfInputCurrency = 'USD'; __dcfFx = 1;
+        dcfRenderExampleUI();
+        dcfCalcular();
+      }
     });
     dcfCalcular();
     dcfRenderScenBase();
