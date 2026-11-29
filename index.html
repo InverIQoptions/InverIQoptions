@@ -1148,6 +1148,14 @@
     .memo-premium h4 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--white); margin: 6px 0 8px; }
     .memo-premium p { font-size: .88rem; color: rgba(255,255,255,.7); max-width: 520px; margin: 0 auto 14px; line-height: 1.6; }
     .memo-premium p strong { color: var(--gold-light); }
+    /* ════ RESUMEN DEL MERCADO — PADRE SANTO (diario, 28 nov 2026) ════ */
+    #resumen-mercado { background: var(--white); }
+    .resumen-card { background: var(--navy); border: 1px solid rgba(201,168,76,.25); border-radius: 16px; padding: 32px 36px 26px; max-width: 820px; margin: 0 auto; }
+    .resumen-date { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 16px; }
+    .resumen-list { list-style: none; margin: 0 0 20px; }
+    .resumen-list li { font-size: .95rem; line-height: 1.7; color: rgba(255,255,255,.85); border-left: 3px solid #1a7a3d; padding: 4px 0 4px 16px; margin-bottom: 14px; }
+    .resumen-src { font-size: .8rem; color: rgba(255,255,255,.5); line-height: 1.6; border-top: 1px solid rgba(255,255,255,.1); padding-top: 14px; }
+    .resumen-note { font-size: .85rem; font-weight: 600; color: var(--gold-light); margin-top: 10px; }
 
     /* ════ LO MEJOR DE LA SEMANA ════ */
     .best-list { display: flex; flex-direction: column; gap: 14px; max-width: 820px; margin: 0 auto; }
@@ -1194,6 +1202,7 @@
         <li><a href="#plantillas" data-section="plantillas" data-i18n="nav.templates">Plantillas gratis</a></li>
         <li><a href="#dcf" data-section="dcf" data-i18n="nav.dcf">Calculadora DCF</a></li>
         <li><a href="#memo" data-section="memo" data-i18n="nav.memo">Memo semanal</a></li>
+        <li><a href="#resumen-mercado" data-section="resumen-mercado" data-i18n="nav.resumen">Resumen del mercado</a></li>
         <li><a href="#best" data-section="best" data-i18n="nav.best">Lo mejor</a></li>
         <li><a href="#contacto"   data-section="contacto" class="btn btn-primary" data-i18n="nav.contact">Contacto</a></li>
       </ul>
@@ -2497,6 +2506,29 @@
   </div>
 </section>
 
+<!-- ══════════════════════════════════════ RESUMEN DEL MERCADO — PADRE SANTO (diario) -->
+<section id="resumen-mercado" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" data-i18n="resumen.tag">Diario · Gratis</span>
+      <h2 class="section-title" data-i18n="resumen.title">Resumen del mercado — Padre Santo</h2>
+      <p class="section-subtitle" data-i18n="resumen.sub">Cada día hábil, el cierre del mercado en cinco líneas: qué se movió, por qué importa y qué mirar después. Sin ruido y sin promesas.</p>
+    </div>
+    <div class="resumen-card">
+      <div class="resumen-date" data-i18n="resumen.date">Cierre del viernes 27 de noviembre de 2026 · Hoy sábado los mercados están cerrados</div>
+      <ul class="resumen-list">
+        <li data-i18n="resumen.b1">Wall Street cerró su mejor semana en más de un año. El viernes, en sesión corta tras Thanksgiving, el Nasdaq subió 2.31% a 24,129.50, el S&amp;P 500 ganó 1.60% a 7,297.49 y el Dow 1.18% a 50,774.94; en la semana, el S&amp;P 500 avanzó 5.60%.</li>
+        <li data-i18n="resumen.b2">Fue una sesión con muy poco volumen — la más ligera desde la víspera de Navidad de 2025. Lección del día: los movimientos de un día flojo confirman poco; el precio de cierre vale, la euforia no.</li>
+        <li data-i18n="resumen.b3">El rebote lo lideraron los chips de IA, menos el de siempre: NVIDIA subió apenas 0.80% a US$150.49 (Yahoo Finance), mientras Micron y Marvell ganaban más de 7%. Nuestro DCF de NVDA sigue entre US$96.77 y US$242.75: todo depende del crecimiento que le creas.</li>
+        <li data-i18n="resumen.b4">México no se quedó atrás: el S&amp;P/BMV IPC subió 1.85% a 71,657.88 puntos y ganó 4.41% en la semana, su mejor semana desde abril, empujado por las mineras: Peñoles +6.61% y Grupo México +5.39% a $204.06.</li>
+        <li data-i18n="resumen.b5">El peso cortó siete sesiones de pérdidas y cerró en 19.67 por dólar (Banco de México). La próxima semana el mercado mira el empleo de EE. UU. (4 de diciembre) y la decisión de la Fed (9 de diciembre): las tasas mueven el WACC, y el WACC mueve cada DCF de esta página.</li>
+      </ul>
+      <p class="resumen-src" data-i18n="resumen.sources">Fuentes (cierre del 27 nov 2026): índices de EE. UU. — AP y Barron's/FactSet; NVDA — Yahoo Finance; IPC y emisoras — BMV, vía EFE y El Economista; tipo de cambio — Banco de México, vía EFE.</p>
+      <p class="resumen-note" data-i18n="resumen.note">Resumen con datos públicos, con fuente y fecha. No es asesoría de inversión.</p>
+    </div>
+  </div>
+</section>
+
 <!-- ══════════════════════════════════════ LO MEJOR DE LA SEMANA -->
 <section id="best" class="section">
   <div class="container">
@@ -3565,6 +3597,18 @@ es: {
   'memo.sig':'Padre Santo — INVERIQ',
   'memo.sigNote':'PM Memo de la semana — Padre Santo, INVERIQ. Contenido educativo. No es asesoría de inversión. Los números son públicos; los supuestos de crecimiento, WACC y crecimiento terminal son juicios de INVERIQ y se muestran para que puedas cambiarlos.',
   'memo.next':'Un memo nuevo cada semana: la próxima semana, el DCF mexicano de FEMSA.',
+  'nav.resumen':'Resumen del mercado',
+  'resumen.tag':'Diario · Gratis',
+  'resumen.title':'Resumen del mercado — Padre Santo',
+  'resumen.sub':'Cada día hábil, el cierre del mercado en cinco líneas: qué se movió, por qué importa y qué mirar después. Sin ruido y sin promesas.',
+  'resumen.date':'Cierre del viernes 27 de noviembre de 2026 · Hoy sábado los mercados están cerrados',
+  'resumen.b1':'Wall Street cerró su mejor semana en más de un año. El viernes, en sesión corta tras Thanksgiving, el Nasdaq subió 2.31% a 24,129.50, el S&P 500 ganó 1.60% a 7,297.49 y el Dow 1.18% a 50,774.94; en la semana, el S&P 500 avanzó 5.60%.',
+  'resumen.b2':'Fue una sesión con muy poco volumen — la más ligera desde la víspera de Navidad de 2025. Lección del día: los movimientos de un día flojo confirman poco; el precio de cierre vale, la euforia no.',
+  'resumen.b3':'El rebote lo lideraron los chips de IA, menos el de siempre: NVIDIA subió apenas 0.80% a US$150.49 (Yahoo Finance), mientras Micron y Marvell ganaban más de 7%. Nuestro DCF de NVDA sigue entre US$96.77 y US$242.75: todo depende del crecimiento que le creas.',
+  'resumen.b4':'México no se quedó atrás: el S&P/BMV IPC subió 1.85% a 71,657.88 puntos y ganó 4.41% en la semana, su mejor semana desde abril, empujado por las mineras: Peñoles +6.61% y Grupo México +5.39% a $204.06.',
+  'resumen.b5':'El peso cortó siete sesiones de pérdidas y cerró en 19.67 por dólar (Banco de México). La próxima semana el mercado mira el empleo de EE. UU. (4 de diciembre) y la decisión de la Fed (9 de diciembre): las tasas mueven el WACC, y el WACC mueve cada DCF de esta página.',
+  'resumen.sources':'Fuentes (cierre del 27 nov 2026): índices de EE. UU. — AP y Barron\u2019s/FactSet; NVDA — Yahoo Finance; IPC y emisoras — BMV, vía EFE y El Economista; tipo de cambio — Banco de México, vía EFE.',
+  'resumen.note':'Resumen con datos públicos, con fuente y fecha. No es asesoría de inversión.',
   'memo.p6t':'6 · Premium: Price targets validados con consenso de analistas',
   'memo.p6a':'El memo gratis te da nuestro DCF. El Premium te da lo que opina el mercado: el price target promedio a 12 meses de los analistas que cubren cada empresa, con su rango y cuántos analistas lo firman. Nosotros validamos el consenso contra varias fuentes y te decimos cuándo es sólido y cuándo es delgado.',
   'memo.p6thCo':'Empresa','memo.p6thSrc':'Fuente del consenso','memo.p6thAn':'Analistas','memo.p6thTarget':'Target a 12 meses',
@@ -3789,6 +3833,18 @@ en: {
   'memo.sig':'Padre Santo — INVERIQ',
   'memo.sigNote':'Weekly PM Memo — Padre Santo, INVERIQ. Educational content. Not investment advice. The numbers are public; the growth, WACC and terminal growth assumptions are INVERIQ\u2019s judgments and are shown so you can change them.',
   'memo.next':'A new memo every week: next week, the Mexican DCF of FEMSA.',
+  'nav.resumen':'Market summary',
+  'resumen.tag':'Daily · Free',
+  'resumen.title':'Market summary — Padre Santo',
+  'resumen.sub':'Every business day, the market close in five lines: what moved, why it matters and what to watch next. No noise and no promises.',
+  'resumen.date':'Close of Friday, November 27, 2026 · Markets are closed today, Saturday',
+  'resumen.b1':'Wall Street closed its best week in over a year. On Friday, in a shortened session after Thanksgiving, the Nasdaq rose 2.31% to 24,129.50, the S&P 500 gained 1.60% to 7,297.49 and the Dow 1.18% to 50,774.94; for the week, the S&P 500 advanced 5.60%.',
+  'resumen.b2':'It was a very thin session — the lightest volume since Christmas Eve 2025. Lesson of the day: moves on a quiet day confirm little; the closing price counts, the euphoria does not.',
+  'resumen.b3':'The rebound was led by AI chips — except the usual one: NVIDIA rose just 0.80% to US$150.49 (Yahoo Finance), while Micron and Marvell gained more than 7%. Our NVDA DCF still runs from US$96.77 to US$242.75: it all depends on the growth you believe.',
+  'resumen.b4':'Mexico kept pace: the S&P/BMV IPC rose 1.85% to 71,657.88 points and gained 4.41% for the week, its best week since April, pushed by the miners: Peñoles +6.61% and Grupo México +5.39% to $204.06.',
+  'resumen.b5':'The peso snapped seven sessions of losses and closed at 19.67 per dollar (Banco de México). Next week the market watches U.S. jobs (December 4) and the Fed decision (December 9): rates move the WACC, and the WACC moves every DCF on this page.',
+  'resumen.sources':'Sources (close of Nov 27, 2026): U.S. indices — AP and Barron\u2019s/FactSet; NVDA — Yahoo Finance; IPC and issuers — BMV, via EFE and El Economista; exchange rate — Banco de México, via EFE.',
+  'resumen.note':'Summary built from public data, with source and date. Not investment advice.',
   'memo.p6t':'6 · Premium: Price targets validated with analyst consensus',
   'memo.p6a':'The free memo gives you our DCF. Premium gives you what the market thinks: the average 12-month price target from the analysts covering each company, with its range and how many analysts stand behind it. We validate the consensus against several sources and tell you when it is solid and when it is thin.',
   'memo.p6thCo':'Company','memo.p6thSrc':'Consensus source','memo.p6thAn':'Analysts','memo.p6thTarget':'12-month target',
@@ -4013,6 +4069,18 @@ fr: {
   'memo.sig':'Padre Santo — INVERIQ',
   'memo.sigNote':'Mémo PM de la semaine — Padre Santo, INVERIQ. Contenu éducatif. Pas un conseil en investissement. Les chiffres sont publics ; les hypothèses de croissance, de WACC et de croissance terminale sont des jugements d\u2019INVERIQ et sont affichées pour que vous puissiez les modifier.',
   'memo.next':'Un nouveau mémo chaque semaine : la semaine prochaine, le DCF mexicain de FEMSA.',
+  'nav.resumen':'Résumé du marché',
+  'resumen.tag':'Quotidien · Gratuit',
+  'resumen.title':'Résumé du marché — Padre Santo',
+  'resumen.sub':'Chaque jour ouvré, la clôture du marché en cinq lignes : ce qui a bougé, pourquoi c’est important et quoi surveiller ensuite. Sans bruit et sans promesses.',
+  'resumen.date':'Clôture du vendredi 27 novembre 2026 · Les marchés sont fermés aujourd’hui, samedi',
+  'resumen.b1':'Wall Street a clôturé sa meilleure semaine depuis plus d’un an. Vendredi, lors d’une séance écourtée après Thanksgiving, le Nasdaq a gagné 2,31 % à 24 129,50, le S&P 500 1,60 % à 7 297,49 et le Dow 1,18 % à 50 774,94 ; sur la semaine, le S&P 500 a progressé de 5,60 %.',
+  'resumen.b2':'Ce fut une séance très calme — le volume le plus faible depuis la veille de Noël 2025. Leçon du jour : les mouvements d’un jour creux confirment peu de choses ; le cours de clôture compte, l’euphorie non.',
+  'resumen.b3':'Le rebond a été mené par les puces d’IA — sauf l’habituelle : NVIDIA n’a gagné que 0,80 % à 150,49 $ US (Yahoo Finance), tandis que Micron et Marvell progressaient de plus de 7 %. Notre DCF de NVDA va toujours de 96,77 $ US à 242,75 $ US : tout dépend de la croissance à laquelle vous croyez.',
+  'resumen.b4':'Le Mexique a suivi : le S&P/BMV IPC a gagné 1,85 % à 71 657,88 points et 4,41 % sur la semaine, sa meilleure semaine depuis avril, porté par les minières : Peñoles +6,61 % et Grupo México +5,39 % à 204,06 $.',
+  'resumen.b5':'Le peso a mis fin à sept séances de pertes et a clôturé à 19,67 pour un dollar (Banco de México). La semaine prochaine, le marché surveillera l’emploi américain (4 décembre) et la décision de la Fed (9 décembre) : les taux font bouger le WACC, et le WACC fait bouger chaque DCF de cette page.',
+  'resumen.sources':'Sources (clôture du 27 nov. 2026) : indices américains — AP et Barron’s/FactSet ; NVDA — Yahoo Finance ; IPC et émetteurs — BMV, via EFE et El Economista ; taux de change — Banco de México, via EFE.',
+  'resumen.note':'Résumé à partir de données publiques, avec source et date. Pas un conseil en investissement.',
   'memo.p6t':'6 · Premium : objectifs de cours validés par le consensus des analystes',
   'memo.p6a':'Le mémo gratuit vous donne notre DCF. Le Premium vous donne ce que pense le marché : l’objectif de cours moyen à 12 mois des analystes qui couvrent chaque entreprise, avec sa fourchette et le nombre d’analystes qui le soutiennent. Nous validons le consensus auprès de plusieurs sources et nous vous disons quand il est solide et quand il est fragile.',
   'memo.p6thCo':'Entreprise','memo.p6thSrc':'Source du consensus','memo.p6thAn':'Analystes','memo.p6thTarget':'Objectif à 12 mois',
