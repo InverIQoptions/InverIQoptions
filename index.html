@@ -1105,6 +1105,15 @@
     .dcf-scen-lock { font-size: .82rem; color: rgba(255,255,255,.6); margin: 0; }
     .dcf-scen-card .dcf-btn { margin-top: auto; }
     @media (max-width: 900px) { .dcf-scen-grid { grid-template-columns: 1fr; } }
+    /* DCF al revés: qué tiene que pasar para llegar a un precio objetivo */
+    .dcf-rev-block { border: 1px solid rgba(201,168,76,.3); border-radius: 14px; background: rgba(255,255,255,.03); padding: 24px; }
+    .dcf-rev-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-top: 16px; }
+    .dcf-rev-field { display: flex; flex-direction: column; gap: 6px; }
+    .dcf-rev-field label { font-size: .82rem; color: rgba(255,255,255,.75); font-weight: 600; }
+    .dcf-rev-out { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; font-size: .95rem; line-height: 1.55; color: rgba(255,255,255,.85); }
+    .dcf-rev-out b { color: var(--gold); }
+    .dcf-rev-out.warn { color: #ff9d9d; }
+    .dcf-rev-out.warn b { color: #ff9d9d; }
     @media (max-width: 1024px) { .dcf-shell { grid-template-columns: 1fr; } }
     @media (max-width: 640px) { .dcf-grid5 { grid-template-columns: repeat(5, 1fr); gap: 5px; } }
 
@@ -1157,6 +1166,9 @@
     .tpl-quota { font-size: .85rem; font-weight: 600; color: var(--navy); }
     .tpl-quota.warn { color: #b45309; }
     .tpl-quota a { color: var(--navy); text-decoration: underline; }
+    .tpl-group-title { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--navy); text-align: center; margin: 54px 0 8px; }
+    .tpl-group-sub { text-align: center; color: var(--gray-600); max-width: 760px; margin: 0 auto 30px; font-size: .98rem; }
+    .case-tag { display: inline-block; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); background: #eef2ff; border: 1px solid #c7d2fe; border-radius: 50px; padding: 4px 12px; margin-bottom: 12px; }
 
   </style>
 </head>
@@ -1230,7 +1242,7 @@
           <div class="stat-label" data-i18n="hero.stat2">Conceptos CFA gratis</div>
         </div>
         <div>
-          <div class="stat-num" data-target="3" data-suffix="">0</div>
+          <div class="stat-num" data-target="15" data-suffix="">0</div>
           <div class="stat-label" data-i18n="hero.stat3">Plantillas Excel gratis</div>
         </div>
       </div>
@@ -1409,7 +1421,7 @@
           <p>Año de lanzamiento. INVERIQ todavía no tiene historial de clientes: estamos ganando a los primeros, y queremos que vean el valor del trabajo antes de pagar por él. Sin cifras inventadas.</p>
           <div style="margin-top:16px">
             <p style="font-weight:600;color:var(--navy);margin:10px 0">✓ Calculadora DCF con las 35 emisoras del IPC</p>
-            <p style="font-weight:600;color:var(--navy);margin:10px 0">✓ 3 plantillas Excel gratis para descargar</p>
+            <p style="font-weight:600;color:var(--navy);margin:10px 0">✓ 15 plantillas Excel gratis para descargar</p>
             <p style="font-weight:600;color:var(--navy);margin:10px 0">✓ PM Memo semanal y curso CFA gratis (168 conceptos)</p>
           </div>
         </div>
@@ -1948,7 +1960,7 @@
     <div class="section-header">
       <span class="section-tag" data-i18n="tpl.tag">Descargas gratuitas</span>
       <h2 class="section-title" data-i18n-html="tpl.title">Plantillas Excel gratis<br>para tu PYME</h2>
-      <p class="section-subtitle" data-i18n="tpl.sub">Tres plantillas listas para usar, con fórmulas y hoja de instrucciones incluida. Descárgalas gratis, sin registro. Si quieres una adaptada a tu empresa, escríbenos.</p>
+      <p class="section-subtitle" data-i18n="tpl.sub">Quince plantillas listas para usar: tres herramientas para tu PYME y doce casos de consultoría resueltos, con fórmulas y hoja de instrucciones incluida. Descárgalas gratis, sin registro. Si quieres una adaptada a tu empresa, escríbenos.</p>
       <p style="text-align:center;margin-top:14px;"><span class="tpl-limited" data-i18n="tpl.limited">Episodio limitado de lanzamiento: 20 descargas gratis en total. Cuando se acaben, las plantillas son de paga — aprovecha ahora.</span></p>
       <p class="tpl-quota" id="tplQuotaLine" style="text-align:center;margin-top:10px;"></p>
     </div>
@@ -1993,6 +2005,129 @@
           <li>Hoja de instrucciones incluida</li>
         </ul>
         <a href="templates/finanzas-personales.xlsx" download class="service-link" onclick="return tplDownload(event)"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
+      </div>
+    </div>
+
+    <h3 class="tpl-group-title" data-i18n="tpl.g1">Casos generales — Big 4 (Drucker)</h3>
+    <p class="tpl-group-sub" data-i18n="tpl.g1d">Los casos duros que las Big 4 usan para filtrar a los mejores, con la administración de Peter Drucker como método: el problema, el framework y el Excel ya resuelto.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3 class="service-name" data-i18n="tpl.caso1">Rentabilidad: Panificadora La Espiga</h3>
+        <p class="service-desc" data-i18n="tpl.caso1d">Ventas +12% y beneficio −18%: el diagnóstico completo de por qué se gana menos vendiendo más, resuelto paso a paso.</p>
+        <a href="templates/01-rentabilidad-panificadora.xlsx" download class="service-link" onclick="return tplDownload(event)"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3 class="service-name" data-i18n="tpl.caso2">Market sizing: carga de VE en CDMX 2030</h3>
+        <p class="service-desc" data-i18n="tpl.caso2d">Estimar el tamaño anual del mercado de carga de vehículos eléctricos en estacionamientos públicos de CDMX a 2030.</p>
+        <a href="templates/02-sizing-carga-ve-cdmx.xlsx" download class="service-link" onclick="return tplDownload(event)"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3 class="service-name" data-i18n="tpl.caso3">M&A: comprar al productor de barras de fruta</h3>
+        <p class="service-desc" data-i18n="tpl.caso3d">Valuación del objetivo, sinergias y precio máximo justificable: ¿comprar a 15× o negociar?</p>
+        <a href="templates/03-ma-fusion-barras-fruta.xlsx" download class="service-link" onclick="return tplDownload(event)"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3 class="service-name" data-i18n="tpl.caso4">Entrada de mercado: cadena de café en CDMX</h3>
+        <p class="service-desc" data-i18n="tpl.caso4d">Decidir si entrar con 25 locales, en qué zonas, en qué orden y con qué modo de entrada.</p>
+        <a href="templates/04-entrada-cafe-cdmx.xlsx" download class="service-link" onclick="return tplDownload(event)"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3 class="service-name" data-i18n="tpl.caso5">Pricing: add-on para un SaaS de nómina</h3>
+        <p class="service-desc" data-i18n="tpl.caso5d">Precio óptimo por segmento para un add-on de pago, con la canibalización del módulo gratuito.</p>
+        <a href="templates/05-pricing-saas-nomina.xlsx" download class="service-link" onclick="return tplDownload(event)"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3 class="service-name" data-i18n="tpl.caso6">Turnaround: cadena de 30 restaurantes</h3>
+        <p class="service-desc" data-i18n="tpl.caso6d">Plan de reflotamiento a 90 días con solo 8 semanas de caja: qué hacer primero y qué dejar fuera.</p>
+        <a href="templates/06-turnaround-restaurantes.xlsx" download class="service-link" onclick="return tplDownload(event)"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
+      </div>
+    </div>
+    <h3 class="tpl-group-title" data-i18n="tpl.g2">Casos de especialización — CFA</h3>
+    <p class="tpl-group-sub" data-i18n="tpl.g2d">Problemas reales del temario CFA con enfoque de consultoría: un cliente, un problema y un entregable, resueltos en Excel.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3 class="service-name" data-i18n="tpl.caso7">Valuación DCF: Cementos del Bajío</h3>
+        <span class="case-tag" data-i18n="tpl.cfa7">Tema CFA: Equity Investments</span>
+        <p class="service-desc" data-i18n="tpl.caso7d">Valor intrínseco por DCF en dos etapas, sensibilidad WACC × crecimiento y la pregunta inversa: ¿qué tendría que pasar para que $68 fuera justo?</p>
+        <a href="templates/07-valoracion-dcf.xlsx" download class="service-link" onclick="return tplDownload(event)"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3 class="service-name" data-i18n="tpl.caso8">Renta fija: duración y convexidad</h3>
+        <span class="case-tag" data-i18n="tpl.cfa8">Tema CFA: Fixed Income</span>
+        <p class="service-desc" data-i18n="tpl.caso8d">Duración de Macaulay y modificada y convexidad desde los flujos, y una cartera con duración objetivo de 4.5.</p>
+        <a href="templates/08-bonos-duracion.xlsx" download class="service-link" onclick="return tplDownload(event)"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3 class="service-name" data-i18n="tpl.caso9">Derivados: cobertura del oro</h3>
+        <span class="case-tag" data-i18n="tpl.cfa9">Tema CFA: Derivatives</span>
+        <p class="service-desc" data-i18n="tpl.caso9d">Put directo, bear put spread y collar para cubrir 15,000 oz de oro: costo, protección y escenarios.</p>
+        <a href="templates/09-cobertura-oro.xlsx" download class="service-link" onclick="return tplDownload(event)"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3 class="service-name" data-i18n="tpl.caso10">Estados financieros: los números que no cuadran</h3>
+        <span class="case-tag" data-i18n="tpl.cfa10">Tema CFA: Financial Statement Analysis</span>
+        <p class="service-desc" data-i18n="tpl.caso10d">DSO, DIO y DPO, flujo operativo y la decisión de crédito cuando las cuentas por cobrar explotan.</p>
+        <a href="templates/10-estados-financieros.xlsx" download class="service-link" onclick="return tplDownload(event)"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3 class="service-name" data-i18n="tpl.caso11">Portafolios: rebalancear a la meta de riesgo</h3>
+        <span class="case-tag" data-i18n="tpl.cfa11">Tema CFA: Portfolio Management</span>
+        <p class="service-desc" data-i18n="tpl.caso11d">Retorno, volatilidad y Sharpe de cuatro carteras con restricciones: rebalancear sin romper las reglas.</p>
+        <a href="templates/11-cartera-rebalanceo.xlsx" download class="service-link" onclick="return tplDownload(event)"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3 class="service-name" data-i18n="tpl.caso12">Economía y ética: entrar al norte</h3>
+        <span class="case-tag" data-i18n="tpl.cfa12">Tema CFA: Economics + Ethics</span>
+        <p class="service-desc" data-i18n="tpl.caso12d">VPN y TIR marginales de una planta de nearshoring y el conflicto ético del «pago de facilitación».</p>
+        <a href="templates/12-entrada-mercado-etica.xlsx" download class="service-link" onclick="return tplDownload(event)"><span data-i18n="tpl.dl">Descargar gratis</span> <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
         <span class="tpl-free" data-i18n="tpl.free">Gratis para uso académico y personal</span>
       </div>
     </div>
@@ -2238,6 +2373,21 @@
           </div>
           <p class="dcf-source" style="margin-top:16px" data-i18n-html="dcf.scenLockText">Los tres escenarios se pueden ver gratis. La descarga del DCF en .xlsx es <strong>1 gratis al mes</strong>; descargas ilimitadas con los planes <strong>Profesional ($299/mes)</strong> y <strong>Empresa ($549/mes)</strong>.</p>
           <p class="dcf-source" style="margin-top:8px"><a href="templates/dcf-nvda-escenarios.xlsx" download id="dcfExampleLink" onclick="return dcfExampleDownload(event)" data-i18n="dcf.scenExample">Ejemplo NVDA — 3 escenarios (.xlsx)</a> <span data-i18n="dcf.scenExampleNote">Descarga el DCF de NVDA con fórmulas vivas: los tres escenarios completos (Bear, Base y Bull).</span></p>
+        </div>
+
+        <!-- DCF AL REVÉS: ¿QUÉ TIENE QUE PASAR PARA LLEGAR A UN PRECIO OBJETIVO? -->
+        <div class="dcf-rev-block">
+          <div class="sim-chart-title" data-i18n="dcf.revTitle">DCF al revés — ¿qué tiene que pasar para llegar a ese precio?</div>
+          <p class="dcf-source" data-i18n="dcf.revIntro">Escribe un precio objetivo — por ejemplo, el precio objetivo de consenso que publica tu bróker — y la calculadora te dice qué supuesto tendría que cumplirse para que el DCF llegue ahí. Se resuelve con tus mismos datos del formulario, en tu navegador.</p>
+          <div class="dcf-rev-row">
+            <div class="dcf-rev-field">
+              <label for="dcfRevTarget" data-i18n="dcf.revTargetLabel">Precio objetivo por acción</label>
+              <input class="dcf-input" type="number" id="dcfRevTarget" min="0" step="0.01" placeholder="150.49" style="width:180px" autocomplete="off" />
+            </div>
+            <button class="dcf-btn dcf-btn-gold" type="button" onclick="dcfReverse()" data-i18n="dcf.revCalc">¿Qué tiene que pasar?</button>
+          </div>
+          <div class="dcf-rev-out" id="dcfRevOut" role="status"></div>
+          <p class="dcf-source" style="margin-top:12px" data-i18n="dcf.revNote">El crecimiento implícito supone el mismo crecimiento todos los años (el promedio de tus años 1–5). El WACC implícito mantiene tus crecimientos tal cual. Esto no es una predicción: es lo que el mercado ya estaría dando por hecho si el precio llegara ahí.</p>
         </div>
 
         <p class="sim-disclaimer" data-i18n="dcf.disclaimer">Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta. Los valores provienen del 10-K de la empresa en SEC EDGAR o los escribiste tú a mano. Revisa siempre los supuestos: un cambio pequeño en el WACC o en el crecimiento terminal cambia mucho el resultado. / Educational content. This is not investment advice or a buy/sell recommendation. / Contenu éducatif. Ceci n'est pas un conseil en investissement ni une recommandation d'achat ou de vente.</p>
@@ -3226,7 +3376,7 @@ es: {
   'study.cta1':'Ver el curso en Instagram','study.cta2':'Empezar por el post 001',
   'study.note':'Contenido educativo gratuito. No es asesoría personalizada de inversión.',
   'tpl.tag':'Descargas gratuitas','tpl.title':'Plantillas Excel gratis<br>para tu PYME',
-  'tpl.sub':'Tres plantillas listas para usar, con fórmulas y hoja de instrucciones incluida. Descárgalas gratis, sin registro. Son 20 descargas gratis en total entre las tres plantillas; a partir de la 21ª descarga, las plantillas son de paga. Si quieres una adaptada a tu empresa, escríbenos.',
+  'tpl.sub':'Quince plantillas listas para usar, con fórmulas y hoja de instrucciones incluida. Descárgalas gratis, sin registro. Son 20 descargas gratis en total entre las quince plantillas; a partir de la 21ª descarga, las plantillas son de paga. Si quieres una adaptada a tu empresa, escríbenos.',
   'tpl.free':'Gratis para uso académico y personal','tpl.dl':'Descargar gratis',
   'tpl.card1':'Presupuesto mensual PYME','tpl.card1d':'Ingresos, costos fijos y variables con subtotales automáticos, diferencia contra lo planeado y resumen de utilidad y margen del mes.',
   'tpl.card2':'Flujo de caja — 12 meses','tpl.card2d':'Entradas y salidas mes a mes, con el saldo final que se arrastra solo al mes siguiente y resumen anual con meses en negativo.',
@@ -3236,6 +3386,21 @@ es: {
   'tpl.quotaLeft':'Te quedan {n} descargas gratis de plantillas (de 20 en total).',
   'tpl.quotaUsed':'Ya usaste tus 20 descargas gratis de plantillas.',
   'tpl.quotaMsg':'Ya usaste tus 20 descargas gratis de plantillas. Para seguir descargando, pásate a los planes <strong>Profesional ($299/mes)</strong> o <strong>Empresa ($549/mes)</strong> — <a href="https://wa.me/525539595584?text=Hola%20INVERIQ%2C%20quiero%20seguir%20descargando%20plantillas%20(Plan%20Profesional).">desbloquéalas por WhatsApp</a>.',
+  'tpl.g1':'Casos generales — Big 4 (Drucker)','tpl.g1d':'Los casos duros que las Big 4 usan para filtrar a los mejores, con la administración de Peter Drucker como método: el problema, el framework y el Excel ya resuelto.',
+  'tpl.g2':'Casos de especialización — CFA','tpl.g2d':'Problemas reales del temario CFA con enfoque de consultoría: un cliente, un problema y un entregable, resueltos en Excel.',
+  'tpl.caso1':'Rentabilidad: Panificadora La Espiga','tpl.caso1d':'Ventas +12% y beneficio −18%: el diagnóstico completo de por qué se gana menos vendiendo más, resuelto paso a paso.',
+  'tpl.caso2':'Market sizing: carga de VE en CDMX 2030','tpl.caso2d':'Estimar el tamaño anual del mercado de carga de vehículos eléctricos en estacionamientos públicos de CDMX a 2030.',
+  'tpl.caso3':'M&A: comprar al productor de barras de fruta','tpl.caso3d':'Valuación del objetivo, sinergias y precio máximo justificable: ¿comprar a 15× o negociar?',
+  'tpl.caso4':'Entrada de mercado: cadena de café en CDMX','tpl.caso4d':'Decidir si entrar con 25 locales, en qué zonas, en qué orden y con qué modo de entrada.',
+  'tpl.caso5':'Pricing: add-on para un SaaS de nómina','tpl.caso5d':'Precio óptimo por segmento para un add-on de pago, con la canibalización del módulo gratuito.',
+  'tpl.caso6':'Turnaround: cadena de 30 restaurantes','tpl.caso6d':'Plan de reflotamiento a 90 días con solo 8 semanas de caja: qué hacer primero y qué dejar fuera.',
+  'tpl.caso7':'Valuación DCF: Cementos del Bajío','tpl.caso7d':'Valor intrínseco por DCF en dos etapas, sensibilidad WACC × crecimiento y la pregunta inversa: ¿qué tendría que pasar para que $68 fuera justo?',
+  'tpl.caso8':'Renta fija: duración y convexidad','tpl.caso8d':'Duración de Macaulay y modificada y convexidad desde los flujos, y una cartera con duración objetivo de 4.5.',
+  'tpl.caso9':'Derivados: cobertura del oro','tpl.caso9d':'Put directo, bear put spread y collar para cubrir 15,000 oz de oro: costo, protección y escenarios.',
+  'tpl.caso10':'Estados financieros: los números que no cuadran','tpl.caso10d':'DSO, DIO y DPO, flujo operativo y la decisión de crédito cuando las cuentas por cobrar explotan.',
+  'tpl.caso11':'Portafolios: rebalancear a la meta de riesgo','tpl.caso11d':'Retorno, volatilidad y Sharpe de cuatro carteras con restricciones: rebalancear sin romper las reglas.',
+  'tpl.caso12':'Economía y ética: entrar al norte','tpl.caso12d':'VPN y TIR marginales de una planta de nearshoring y el conflicto ético del «pago de facilitación».',
+  'tpl.cfa7':'Tema CFA: Equity Investments','tpl.cfa8':'Tema CFA: Fixed Income','tpl.cfa9':'Tema CFA: Derivatives','tpl.cfa10':'Tema CFA: Financial Statement Analysis','tpl.cfa11':'Tema CFA: Portfolio Management','tpl.cfa12':'Tema CFA: Economics + Ethics',
   'hero.linkedin':'Escríbeme en LinkedIn',
   'contact.linkedin':'LinkedIn',
   'svc.tag':'Servicios por hora y por tamaño','svc.title':'Servicios y precios<br>sin letra chica',
@@ -3295,6 +3460,17 @@ es: {
   'dcf.scenUnlock':'Desbloquear por WhatsApp',
   'dcf.scenExample':'Ejemplo NVDA — 3 escenarios (.xlsx)',
   'dcf.scenExampleNote':'Descarga el DCF de NVDA con fórmulas vivas: los tres escenarios completos (Bear, Base y Bull).',
+  'dcf.revTitle':'DCF al revés — ¿qué tiene que pasar para llegar a ese precio?',
+  'dcf.revIntro':'Escribe un precio objetivo — por ejemplo, el precio objetivo de consenso que publica tu bróker — y la calculadora te dice qué supuesto tendría que cumplirse para que el DCF llegue ahí. Se resuelve con tus mismos datos del formulario, en tu navegador.',
+  'dcf.revTargetLabel':'Precio objetivo por acción',
+  'dcf.revCalc':'¿Qué tiene que pasar?',
+  'dcf.revGrowth':'Para llegar a <b>{t} {c}</b>, el crecimiento promedio del FCF tendría que ser <b>{g}%</b> todos los años (hoy supones {gc}% en promedio).',
+  'dcf.revGrowthNo':'Para llegar a <b>{t} {c}</b>, el crecimiento promedio tendría que salir de lo razonable (más de 50% o menos de -10% anual): con estos datos, ese precio no se sostiene por crecimiento.',
+  'dcf.revWacc':'O el WACC tendría que bajar a <b>{w}%</b> (hoy supones {wc}%).',
+  'dcf.revWaccNo':'O el WACC tendría que salir de lo razonable (por debajo del crecimiento terminal o por encima de 50%): con estos datos, ese precio no se sostiene por el WACC.',
+  'dcf.revNone':'Con estos datos, <b>{t} {c}</b> no se alcanza dentro de supuestos razonables: ni con un crecimiento promedio de hasta 50% anual ni bajando el WACC hasta el crecimiento terminal.',
+  'dcf.revErrTarget':'Escribe un precio objetivo mayor que cero para calcular el DCF al revés.',
+  'dcf.revNote':'El crecimiento implícito supone el mismo crecimiento todos los años (el promedio de tus años 1–5). El WACC implícito mantiene tus crecimientos tal cual. Esto no es una predicción: es lo que el mercado ya estaría dando por hecho si el precio llegara ahí.',
   'dcf.srcScenario':'Escenario {s} NVDA — datos del 10-K FY2026 en SEC EDGAR (OCF $102,718M · capex $6,042M · FCF base $96,676M) · Calculado en tu navegador el {d}.',
   'dcf.disclaimer':'Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta. Los valores provienen del 10-K de la empresa en SEC EDGAR o los escribiste tú a mano. Revisa siempre los supuestos: un cambio pequeño en el WACC o en el crecimiento terminal cambia mucho el resultado. / Educational content. This is not investment advice or a buy/sell recommendation. / Contenu éducatif. Ceci n\u2019est pas un conseil en investissement ni une recommandation d\u2019achat ou de vente.',
   'dcf.secTrying':'Intentando cargar los datos desde SEC EDGAR (data.sec.gov)…',
@@ -3424,7 +3600,7 @@ en: {
   'study.cta1':'See the course on Instagram','study.cta2':'Start with post 001',
   'study.note':'Free educational content. Not personalized investment advice.',
   'tpl.tag':'Free downloads','tpl.title':'Free Excel templates<br>for your SME',
-  'tpl.sub':'Three ready-to-use templates, with formulas and an instructions sheet included. Download them free, no sign-up. There are 20 free downloads in total across the three templates; from the 21st download on, the templates are paid. If you want one adapted to your company, write to us.',
+  'tpl.sub':'Fifteen ready-to-use templates, with formulas and an instructions sheet included. Download them free, no sign-up. There are 20 free downloads in total across the fifteen templates; from the 21st download on, the templates are paid. If you want one adapted to your company, write to us.',
   'tpl.free':'Free for academic and personal use','tpl.dl':'Download free',
   'tpl.card1':'Monthly SME budget','tpl.card1d':'Income, fixed and variable costs with automatic subtotals, variance vs plan, and a monthly profit and margin summary.',
   'tpl.card2':'Cash flow — 12 months','tpl.card2d':'Monthly inflows and outflows, with the closing balance carried forward automatically and an annual summary with months in the red.',
@@ -3434,6 +3610,21 @@ en: {
   'tpl.quotaLeft':'You have {n} free template downloads left (out of 20 in total).',
   'tpl.quotaUsed':'You have used your 20 free template downloads.',
   'tpl.quotaMsg':'You have used your 20 free template downloads. To keep downloading, switch to the <strong>Profesional ($299/month)</strong> or <strong>Empresa ($549/month)</strong> plan — <a href="https://wa.me/525539595584?text=Hi%20INVERIQ%2C%20I%20want%20to%20keep%20downloading%20templates%20(Profesional%20plan).">unlock them on WhatsApp</a>.',
+  'tpl.g1':'General cases — Big 4 (Drucker)','tpl.g1d':'The tough cases the Big 4 use to filter the best, with Peter Drucker management as the method: the problem, the framework and the solved Excel.',
+  'tpl.g2':'Specialization cases — CFA','tpl.g2d':'Real CFA curriculum problems with a consulting approach: a client, a problem and a deliverable, solved in Excel.',
+  'tpl.caso1':'Profitability: La Espiga Bakery','tpl.caso1d':'Sales +12% and profit −18%: the full diagnosis of why you earn less while selling more, solved step by step.',
+  'tpl.caso2':'Market sizing: EV charging in Mexico City 2030','tpl.caso2d':'Sizing the annual market for EV charging in Mexico City public parking lots by 2030.',
+  'tpl.caso3':'M&A: buying the fruit-bar producer','tpl.caso3d':'Target valuation, synergies and maximum justifiable price: buy at 15x or negotiate?',
+  'tpl.caso4':'Market entry: coffee chain opens in Mexico City','tpl.caso4d':'Deciding whether to enter with 25 stores, in which zones, in what order and with which entry mode.',
+  'tpl.caso5':'Pricing: add-on for a payroll SaaS','tpl.caso5d':'Optimal price per segment for a paid add-on, including cannibalization of the free module.',
+  'tpl.caso6':'Turnaround: 30-restaurant chain','tpl.caso6d':'A 90-day turnaround plan with only 8 weeks of cash: what to do first and what to leave out.',
+  'tpl.caso7':'DCF valuation: Cementos del Bajío','tpl.caso7d':'Intrinsic value with a two-stage DCF, WACC x growth sensitivity and the reverse question: what would have to happen for $68 to be fair?',
+  'tpl.caso8':'Fixed income: duration and convexity','tpl.caso8d':'Macaulay and modified duration and convexity from the cash flows, plus a portfolio with a 4.5 target duration.',
+  'tpl.caso9':'Derivatives: hedging gold','tpl.caso9d':'Outright put, bear put spread and collar to hedge 15,000 oz of gold: cost, protection and scenarios.',
+  'tpl.caso10':'Financial statements: numbers that do not add up','tpl.caso10d':'DSO, DIO and DPO, operating cash flow and the credit decision when receivables explode.',
+  'tpl.caso11':'Portfolios: rebalancing to the risk target','tpl.caso11d':'Return, volatility and Sharpe of four portfolios with constraints: rebalancing without breaking the rules.',
+  'tpl.caso12':'Economics and ethics: heading north','tpl.caso12d':'Marginal NPV and IRR of a nearshoring plant and the ethical conflict of the "facilitation payment".',
+  'tpl.cfa7':'CFA topic: Equity Investments','tpl.cfa8':'CFA topic: Fixed Income','tpl.cfa9':'CFA topic: Derivatives','tpl.cfa10':'CFA topic: Financial Statement Analysis','tpl.cfa11':'CFA topic: Portfolio Management','tpl.cfa12':'CFA topic: Economics + Ethics',
   'hero.linkedin':'Message me on LinkedIn',
   'contact.linkedin':'LinkedIn',
   'svc.tag':'Services by the hour and by size','svc.title':'Services and prices<br>with no fine print',
@@ -3493,6 +3684,17 @@ en: {
   'dcf.scenUnlock':'Unlock on WhatsApp',
   'dcf.scenExample':'NVDA example — 3 scenarios (.xlsx)',
   'dcf.scenExampleNote':'Download the NVDA DCF with live formulas: all three scenarios in full (Bear, Base and Bull).',
+  'dcf.revTitle':'Reverse DCF — what would have to happen to reach that price?',
+  'dcf.revIntro':'Type a target price — for example, the consensus target your broker publishes — and the calculator tells you which assumption would have to hold for the DCF to get there. It solves with the same inputs from your form, in your browser.',
+  'dcf.revTargetLabel':'Target price per share',
+  'dcf.revCalc':'What would have to happen?',
+  'dcf.revGrowth':'To reach <b>{t} {c}</b>, average FCF growth would have to be <b>{g}%</b> every year (you currently assume {gc}% on average).',
+  'dcf.revGrowthNo':'To reach <b>{t} {c}</b>, average growth would have to leave any reasonable range (above 50% or below -10% a year): with these inputs, that price cannot be justified by growth.',
+  'dcf.revWacc':'Or the WACC would have to fall to <b>{w}%</b> (you currently assume {wc}%).',
+  'dcf.revWaccNo':'Or the WACC would have to leave any reasonable range (below terminal growth or above 50%): with these inputs, that price cannot be justified through the WACC.',
+  'dcf.revNone':'With these inputs, <b>{t} {c}</b> cannot be reached under reasonable assumptions: neither with average growth up to 50% a year nor by cutting the WACC down to terminal growth.',
+  'dcf.revErrTarget':'Type a target price greater than zero to run the reverse DCF.',
+  'dcf.revNote':'Implied growth assumes the same growth every year (the average of your years 1–5). Implied WACC keeps your growth rates as they are. This is not a prediction: it is what the market would already be assuming if the price got there.',
   'dcf.srcScenario':'{s} NVDA scenario — data from the FY2026 10-K on SEC EDGAR (OCF $102,718M · capex $6,042M · base FCF $96,676M) · Calculated in your browser on {d}.',
   'dcf.disclaimer':'Educational content. This is not investment advice or a buy/sell recommendation. Values come from the company\u2019s 10-K on SEC EDGAR or were typed by you. Always check the assumptions: a small change in WACC or terminal growth changes the result a lot. / Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta. / Contenu éducatif. Ceci n\u2019est pas un conseil en investissement ni une recommandation d\u2019achat ou de vente.',
   'dcf.secTrying':'Trying to load data from SEC EDGAR (data.sec.gov)…',
@@ -3622,7 +3824,7 @@ fr: {
   'study.cta1':'Voir le cours sur Instagram','study.cta2':'Commencer par le post 001',
   'study.note':'Contenu éducatif gratuit. Pas un conseil personnalisé en investissement.',
   'tpl.tag':'Téléchargements gratuits','tpl.title':'Modèles Excel gratuits<br>pour votre PME',
-  'tpl.sub':'Trois modèles prêts à l’emploi, avec formules et feuille d’instructions incluses. Téléchargez-les gratuitement, sans inscription. Il y a 20 téléchargements gratuits au total pour les trois modèles ; à partir du 21e téléchargement, les modèles sont payants. Si vous en voulez un adapté à votre entreprise, écrivez-nous.',
+  'tpl.sub':'Quinze modèles prêts à l’emploi, avec formules et feuille d’instructions incluses. Téléchargez-les gratuitement, sans inscription. Il y a 20 téléchargements gratuits au total pour les quinze modèles ; à partir du 21e téléchargement, les modèles sont payants. Si vous en voulez un adapté à votre entreprise, écrivez-nous.',
   'tpl.free':'Gratuit pour un usage académique et personnel','tpl.dl':'Télécharger gratuitement',
   'tpl.card1':'Budget mensuel PME','tpl.card1d':'Revenus, coûts fixes et variables avec sous-totaux automatiques, écart par rapport au plan et résumé du bénéfice et de la marge du mois.',
   'tpl.card2':'Flux de trésorerie — 12 mois','tpl.card2d':'Entrées et sorties mois par mois, avec le solde final reporté automatiquement au mois suivant et un résumé annuel avec les mois négatifs.',
@@ -3632,6 +3834,21 @@ fr: {
   'tpl.quotaLeft':'Il vous reste {n} téléchargements gratuits de modèles (sur 20 au total).',
   'tpl.quotaUsed':'Vous avez utilisé vos 20 téléchargements gratuits de modèles.',
   'tpl.quotaMsg':'Vous avez utilisé vos 20 téléchargements gratuits de modèles. Pour continuer à télécharger, passez aux forfaits <strong>Profesional (299 $/mois)</strong> ou <strong>Empresa (549 $/mois)</strong> — <a href="https://wa.me/525539595584?text=Bonjour%20INVERIQ%2C%20je%20veux%20continuer%20%C3%A0%20t%C3%A9l%C3%A9charger%20les%20mod%C3%A8les%20(forfait%20Profesional).">débloquez-les sur WhatsApp</a>.',
+  'tpl.g1':'Cas généraux — Big 4 (Drucker)','tpl.g1d':'Les cas difficiles que les Big 4 utilisent pour filtrer les meilleurs, avec le management de Peter Drucker comme méthode : le problème, le cadre et l’Excel déjà résolu.',
+  'tpl.g2':'Cas de spécialisation — CFA','tpl.g2d':'Des problèmes réels du programme CFA avec une approche de conseil : un client, un problème et un livrable, résolus dans Excel.',
+  'tpl.caso1':'Rentabilité : boulangerie La Espiga','tpl.caso1d':'Ventes +12 % et bénéfice −18 % : le diagnostic complet de pourquoi l’on gagne moins en vendant plus, résolu pas à pas.',
+  'tpl.caso2':'Dimensionnement de marché : recharge de VE à Mexico 2030','tpl.caso2d':'Estimer la taille annuelle du marché de la recharge de véhicules électriques dans les parkings publics de Mexico à l’horizon 2030.',
+  'tpl.caso3':'F&A : racheter le producteur de barres de fruits','tpl.caso3d':'Valorisation de la cible, synergies et prix maximum justifiable : acheter à 15× ou négocier ?',
+  'tpl.caso4':'Entrée de marché : une chaîne de café à Mexico','tpl.caso4d':'Décider d’entrer avec 25 points de vente, dans quelles zones, dans quel ordre et avec quel mode d’entrée.',
+  'tpl.caso5':'Tarification : module payant pour un SaaS de paie','tpl.caso5d':'Prix optimal par segment pour un module payant, avec la cannibalisation du module gratuit.',
+  'tpl.caso6':'Redressement : chaîne de 30 restaurants','tpl.caso6d':'Plan de redressement à 90 jours avec seulement 8 semaines de trésorerie : quoi faire d’abord et quoi laisser de côté.',
+  'tpl.caso7':'Valorisation DCF : Cementos del Bajío','tpl.caso7d':'Valeur intrinsèque par DCF en deux étapes, sensibilité WACC × croissance et la question inverse : que faudrait-il pour que 68 $ soit juste ?',
+  'tpl.caso8':'Obligations : duration et convexité','tpl.caso8d':'Duration de Macaulay et modifiée et convexité à partir des flux, plus un portefeuille à duration cible de 4,5.',
+  'tpl.caso9':'Dérivés : couverture de l’or','tpl.caso9d':'Put simple, bear put spread et collar pour couvrir 15 000 onces d’or : coût, protection et scénarios.',
+  'tpl.caso10':'États financiers : les chiffres qui ne collent pas','tpl.caso10d':'DSO, DIO et DPO, flux opérationnel et la décision de crédit quand les créances explosent.',
+  'tpl.caso11':'Portefeuilles : rééquilibrer vers la cible de risque','tpl.caso11d':'Rendement, volatilité et Sharpe de quatre portefeuilles avec contraintes : rééquilibrer sans enfreindre les règles.',
+  'tpl.caso12':'Économie et éthique : cap sur le nord','tpl.caso12d':'VAN et TRI marginaux d’une usine de nearshoring et le conflit éthique du « paiement de facilitation ».',
+  'tpl.cfa7':'Thème CFA : Equity Investments','tpl.cfa8':'Thème CFA : Fixed Income','tpl.cfa9':'Thème CFA : Derivatives','tpl.cfa10':'Thème CFA : Financial Statement Analysis','tpl.cfa11':'Thème CFA : Portfolio Management','tpl.cfa12':'Thème CFA : Economics + Ethics',
   'hero.linkedin':'Écrivez-moi sur LinkedIn',
   'contact.linkedin':'LinkedIn',
   'svc.tag':'Services à l’heure et selon la taille','svc.title':'Services et tarifs<br>sans petites lignes',
@@ -3691,6 +3908,17 @@ fr: {
   'dcf.scenUnlock':'Débloquer sur WhatsApp',
   'dcf.scenExample':'Exemple NVDA — 3 scénarios (.xlsx)',
   'dcf.scenExampleNote':'Téléchargez le DCF de NVDA avec des formules actives : les trois scénarios complets (Bear, Base et Bull).',
+  'dcf.revTitle':'DCF inversé — que faudrait-il pour atteindre ce prix ?',
+  'dcf.revIntro':'Saisissez un prix cible — par exemple, l\u2019objectif de consensus publié par votre courtier — et la calculatrice vous dit quelle hypothèse devrait se réaliser pour que le DCF y arrive. Le calcul utilise vos propres données du formulaire, dans votre navigateur.',
+  'dcf.revTargetLabel':'Prix cible par action',
+  'dcf.revCalc':'Que faudrait-il ?',
+  'dcf.revGrowth':'Pour atteindre <b>{t} {c}</b>, la croissance moyenne du FCF devrait être de <b>{g} %</b> chaque année (vous supposez actuellement {gc} % en moyenne).',
+  'dcf.revGrowthNo':'Pour atteindre <b>{t} {c}</b>, la croissance moyenne devrait sortir de toute fourchette raisonnable (plus de 50 % ou moins de -10 % par an) : avec ces données, ce prix ne peut pas se justifier par la croissance.',
+  'dcf.revWacc':'Ou le WACC devrait tomber à <b>{w} %</b> (vous supposez actuellement {wc} %).',
+  'dcf.revWaccNo':'Ou le WACC devrait sortir de toute fourchette raisonnable (sous la croissance terminale ou au-dessus de 50 %) : avec ces données, ce prix ne peut pas se justifier par le WACC.',
+  'dcf.revNone':'Avec ces données, <b>{t} {c}</b> est hors de portée sous des hypothèses raisonnables : ni avec une croissance moyenne jusqu\u2019à 50 % par an, ni en réduisant le WACC jusqu\u2019à la croissance terminale.',
+  'dcf.revErrTarget':'Saisissez un prix cible supérieur à zéro pour lancer le DCF inversé.',
+  'dcf.revNote':'La croissance implicite suppose la même croissance chaque année (la moyenne de vos années 1 à 5). Le WACC implicite garde vos taux de croissance tels quels. Ce n\u2019est pas une prédiction : c\u2019est ce que le marché supposerait déjà si le prix y arrivait.',
   'dcf.srcScenario':'Scénario {s} NVDA — données du 10-K exercice 2026 sur SEC EDGAR (OCF 102 718 M$ · capex 6 042 M$ · FCF de base 96 676 M$) · Calculé dans votre navigateur le {d}.',
   'dcf.disclaimer':'Contenu éducatif. Ceci n\u2019est pas un conseil en investissement ni une recommandation d\u2019achat ou de vente. Les valeurs proviennent du 10-K de l\u2019entreprise sur SEC EDGAR ou ont été saisies par vous. Vérifiez toujours les hypothèses : un petit changement du WACC ou de la croissance terminale change beaucoup le résultat. / Educational content. This is not investment advice or a buy/sell recommendation. / Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta.',
   'dcf.secTrying':'Tentative de chargement des données depuis SEC EDGAR (data.sec.gov)…',
@@ -3831,6 +4059,7 @@ function setLang(lang) {
   dcfRenderExampleUI();
   dcfRenderQuota();
   tplRenderQuota();
+  if (typeof dcfRevRender === 'function') dcfRevRender();
 }
 function initLang() {
   var saved = 'es';
@@ -3941,6 +4170,103 @@ function dcfRenderScenarios() {
   });
 }
 function dcfRenderScenBase() { dcfRenderScenarios(); }
+
+/* ---------- DCF al revés: ¿qué tiene que pasar para llegar a un precio objetivo? ---------- */
+/* El visitante escribe un precio objetivo (p. ej. el consenso que publica su bróker)
+   y se resuelve, por bisección sobre dcfCompute, qué supuesto lo haría posible:
+   (a) crecimiento promedio implícito (mismo % los 5 años, WACC y g terminal fijos);
+   (b) WACC implícito (crecimientos fijos, WACC > g terminal).
+   Límites sanos: crecimiento en [-10%, 50%], WACC en (g terminal, 50%].
+   Fuera de esos límites el objetivo se declara inalcanzable en lugar de mostrar
+   un número sin sentido. El campo es manual y vacío: nunca se precarga ni se
+   guarda ningún precio objetivo de analistas en la página. */
+var DCF_REV_G_MIN = -10, DCF_REV_G_MAX = 50, DCF_REV_WACC_MAX = 50;
+function dcfRevWithGrowth(inp, g) {
+  return { ticker: inp.ticker, baseFcf: inp.baseFcf, growth: [g, g, g, g, g],
+    wacc: inp.wacc, termGrowth: inp.termGrowth, netDebt: inp.netDebt,
+    shares: inp.shares, price: inp.price, ocf: inp.ocf, capex: inp.capex,
+    cash: inp.cash, debt: inp.debt };
+}
+function dcfRevWithWacc(inp, w) {
+  return { ticker: inp.ticker, baseFcf: inp.baseFcf, growth: inp.growth.slice(),
+    wacc: w, termGrowth: inp.termGrowth, netDebt: inp.netDebt,
+    shares: inp.shares, price: inp.price, ocf: inp.ocf, capex: inp.capex,
+    cash: inp.cash, debt: inp.debt };
+}
+/* Bisección genérica (tolera que f sea creciente o decreciente).
+   Devuelve null si el objetivo queda fuera del rango alcanzable en [lo, hi]. */
+function dcfRevBisect(f, target, lo, hi) {
+  var vLo = f(lo), vHi = f(hi);
+  if (!isFinite(vLo) || !isFinite(vHi)) return null;
+  var mn = Math.min(vLo, vHi), mx = Math.max(vLo, vHi);
+  if (target < mn || target > mx) return null;
+  var increasing = vHi > vLo;
+  for (var i = 0; i < 80; i++) {
+    var mid = (lo + hi) / 2, v = f(mid);
+    if (!isFinite(v)) return null;
+    if (increasing ? (v < target) : (v > target)) lo = mid; else hi = mid;
+    if (hi - lo < 1e-9) break;
+  }
+  return (lo + hi) / 2;
+}
+/* fx: multiplicador para pasar el valor intrínseco a la moneda que se muestra
+   (__dcfFx; 1 salvo Peñoles/Grupo México, que reportan en USD y se muestran en MXN).
+   target: precio objetivo en la moneda que se muestra. */
+function dcfRevSolveGrowth(inp, fx, target) {
+  if (!isFinite(inp.baseFcf) || !isFinite(inp.wacc) || !isFinite(inp.termGrowth) ||
+      !isFinite(inp.netDebt) || !isFinite(inp.shares) || inp.shares <= 0) return null;
+  if (inp.wacc <= inp.termGrowth) return null;
+  var f = function(g) { return dcfCompute(dcfRevWithGrowth(inp, g)).intrinsic * fx; };
+  return dcfRevBisect(f, target, DCF_REV_G_MIN, DCF_REV_G_MAX);
+}
+function dcfRevSolveWacc(inp, fx, target) {
+  if (!isFinite(inp.baseFcf) || !isFinite(inp.wacc) || !isFinite(inp.termGrowth) ||
+      !isFinite(inp.netDebt) || !isFinite(inp.shares) || inp.shares <= 0) return null;
+  if (inp.termGrowth >= DCF_REV_WACC_MAX) return null;
+  var f = function(w) { return dcfCompute(dcfRevWithWacc(inp, w)).intrinsic * fx; };
+  return dcfRevBisect(f, target, inp.termGrowth + 0.05, DCF_REV_WACC_MAX);
+}
+function dcfRevRender() {
+  var out = document.getElementById('dcfRevOut');
+  var last = window.__dcfRevLast;
+  if (!out || !last) return;
+  var t = dcfFmtUsd(last.target), c = last.currency;
+  var lines = [];
+  if (last.gImp !== null) lines.push('<div>' + dcfT('dcf.revGrowth', { t: t, c: c, g: last.gImp.toFixed(1), gc: last.curAvg.toFixed(1) }) + '</div>');
+  else lines.push('<div>' + dcfT('dcf.revGrowthNo', { t: t, c: c }) + '</div>');
+  if (last.wImp !== null) lines.push('<div>' + dcfT('dcf.revWacc', { t: t, c: c, w: last.wImp.toFixed(1), wc: last.curWacc.toFixed(1) }) + '</div>');
+  else lines.push('<div>' + dcfT('dcf.revWaccNo', { t: t, c: c }) + '</div>');
+  if (last.gImp === null && last.wImp === null) lines.push('<div>' + dcfT('dcf.revNone', { t: t, c: c }) + '</div>');
+  out.className = 'dcf-rev-out' + ((last.gImp === null && last.wImp === null) ? ' warn' : '');
+  out.innerHTML = lines.join('');
+}
+function dcfReverse() {
+  var out = document.getElementById('dcfRevOut');
+  var inp = dcfReadInputs();
+  if (!isFinite(inp.baseFcf) || !isFinite(inp.wacc) || !isFinite(inp.shares) || inp.shares <= 0 ||
+      !inp.growth.every(isFinite) || !isFinite(inp.termGrowth) || !isFinite(inp.netDebt)) {
+    if (out) { out.className = 'dcf-rev-out warn'; out.textContent = dcfT('dcf.errInputs'); }
+    return;
+  }
+  if (inp.wacc <= inp.termGrowth) {
+    if (out) { out.className = 'dcf-rev-out warn'; out.textContent = dcfT('dcf.errWacc'); }
+    return;
+  }
+  var target = parseFloat(document.getElementById('dcfRevTarget').value);
+  if (!isFinite(target) || target <= 0) {
+    if (out) { out.className = 'dcf-rev-out warn'; out.textContent = dcfT('dcf.revErrTarget'); }
+    return;
+  }
+  var curAvg = inp.growth.reduce(function(a, b) { return a + b; }, 0) / 5;
+  window.__dcfRevLast = {
+    target: target, currency: __dcfCurrency,
+    gImp: dcfRevSolveGrowth(inp, __dcfFx, target),
+    wImp: dcfRevSolveWacc(inp, __dcfFx, target),
+    curAvg: curAvg, curWacc: inp.wacc
+  };
+  dcfRevRender();
+  if (out && out.scrollIntoView) out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
 
 /* ---------- Ejemplos precargados: EE. UU. + México ---------- */
 /* Números verificados en mexican-equities-research.md (FY2025, 28 nov 2026).
@@ -4465,8 +4791,8 @@ function dcfBuildXlsx() {
   ]);
 }
 /* ---------- Cuota de descargas de plantillas: 20 gratis en total ---------- */
-/* Aplica a las 3 plantillas de "Plantillas gratis" (presupuesto, flujo de caja,
-   finanzas personales): 20 descargas gratis EN TOTAL entre todas,
+/* Aplica a las 15 plantillas de "Plantillas gratis" (las 3 herramientas y los
+   12 casos de consultoría resueltos): 20 descargas gratis EN TOTAL entre todas,
    de por vida por navegador; a partir de la 21ª descarga son de paga.
    Control suave del lado del cliente (sin cuentas ni backend): borrar los datos
    del navegador lo reinicia. NO confundir con la cuota DCF (1 gratis al mes,
@@ -4584,7 +4910,7 @@ function dcfDescargar() {
 
 /* ---------- Init ---------- */
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { dcfCompute: dcfCompute, dcfBuildXlsx: dcfBuildXlsx, dcfZip: dcfZip, dcfCrc32: dcfCrc32 };
+  module.exports = { dcfCompute: dcfCompute, dcfBuildXlsx: dcfBuildXlsx, dcfZip: dcfZip, dcfCrc32: dcfCrc32, dcfRevSolveGrowth: dcfRevSolveGrowth, dcfRevSolveWacc: dcfRevSolveWacc, dcfRevBisect: dcfRevBisect };
 }
 (function dcfInit() {
   if (typeof document === 'undefined') return; /* node: solo exporta dcfCompute/dcfBuildXlsx */
