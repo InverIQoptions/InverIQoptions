@@ -1157,6 +1157,41 @@
     .resumen-src { font-size: .8rem; color: rgba(255,255,255,.5); line-height: 1.6; border-top: 1px solid rgba(255,255,255,.1); padding-top: 14px; }
     .resumen-note { font-size: .85rem; font-weight: 600; color: var(--gold-light); margin-top: 10px; }
 
+    /* ════ CAPITAL HUMANO — TU CUERPO ES TU PRIMER CAPITAL (fitness × finanzas, 29 nov 2026) ════ */
+    #capital-humano { background: var(--navy); }
+    #capital-humano .section-tag { color: var(--gold-light); }
+    #capital-humano .section-title { color: var(--white); }
+    #capital-humano .section-subtitle { color: rgba(255,255,255,.65); max-width: 680px; }
+    .cap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .cap-card { background: rgba(255,255,255,.05); border: 1px solid rgba(201,168,76,.25); border-top: 3px solid #1a7a3d; border-radius: 14px; padding: 24px 22px; }
+    .cap-fin { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 6px; }
+    .cap-body { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--white); margin-bottom: 10px; line-height: 1.3; }
+    .cap-desc { font-size: .88rem; line-height: 1.65; color: rgba(255,255,255,.75); }
+    .cap-vs { background: rgba(201,168,76,.08); border: 1px solid rgba(201,168,76,.35); border-radius: 16px; padding: 28px 30px 24px; max-width: 820px; margin: 30px auto 0; }
+    .cap-vs-title { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--white); margin-bottom: 6px; }
+    .cap-vs-sub { font-size: .88rem; color: rgba(255,255,255,.6); margin-bottom: 8px; }
+    .cap-table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 10px 0 4px; }
+    .cap-table th, .cap-table td { padding: 9px 10px; text-align: left; border-bottom: 1px solid rgba(255,255,255,.08); color: rgba(255,255,255,.85); vertical-align: top; }
+    .cap-table td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; color: var(--white); }
+    .cap-src { display: block; font-size: .72rem; font-weight: 400; color: rgba(255,255,255,.45); margin-top: 2px; }
+    .cap-derived { font-size: .98rem; line-height: 1.65; color: rgba(255,255,255,.92); border-left: 3px solid #1a7a3d; padding-left: 16px; margin: 18px 0 4px; }
+    .cap-hook { font-family: 'Playfair Display', serif; font-size: 1.3rem; line-height: 1.4; color: var(--gold-light); text-align: center; margin-top: 20px; }
+    .cap-study { max-width: 820px; margin: 28px auto 0; font-size: .98rem; line-height: 1.7; color: rgba(255,255,255,.85); text-align: center; }
+    .cap-study b { color: var(--gold-light); }
+    .cap-note { max-width: 820px; margin: 12px auto 0; font-size: .8rem; color: rgba(255,255,255,.45); text-align: center; }
+    /* Tarjeta ISSA en lenguaje financiero (serie por módulo, 29 nov 2026): navy con borde y kicker dorados y acento verde, en la línea de .resumen-card */
+    .issa-card { background: rgba(255,255,255,.05); border: 1px solid rgba(201,168,76,.45); border-top: 3px solid #1a7a3d; border-radius: 16px; padding: 30px 32px 26px; max-width: 820px; margin: 30px auto 0; }
+    .issa-kick { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 10px; }
+    .issa-title { font-family: 'Playfair Display', serif; font-size: 1.45rem; line-height: 1.3; color: var(--white); margin-bottom: 14px; }
+    .issa-concept, .issa-fin { font-size: .95rem; line-height: 1.7; color: rgba(255,255,255,.85); margin-bottom: 12px; }
+    .issa-fin b { color: var(--gold-light); }
+    .issa-fact { font-size: .88rem; line-height: 1.65; color: rgba(255,255,255,.7); border-left: 3px solid #1a7a3d; padding-left: 16px; margin-bottom: 16px; }
+    .issa-close { font-family: 'Playfair Display', serif; font-size: 1.05rem; line-height: 1.55; color: var(--gold-light); border-top: 1px solid rgba(255,255,255,.1); padding-top: 16px; }
+    .issa-note { max-width: 820px; margin: 12px auto 0; font-size: .78rem; line-height: 1.6; color: rgba(255,255,255,.45); text-align: center; }
+    @media (max-width: 640px) { .issa-card { padding: 24px 20px 20px; } }
+    @media (max-width: 1024px) { .cap-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 640px) { .cap-grid { grid-template-columns: 1fr; } .cap-vs { padding: 22px 18px 18px; } }
+
     /* ════ LO MEJOR DE LA SEMANA ════ */
     .best-list { display: flex; flex-direction: column; gap: 14px; max-width: 820px; margin: 0 auto; }
     .best-item { background: var(--white); border: 1px solid #e8edf3; border-radius: 14px; padding: 22px 24px; }
@@ -1203,6 +1238,7 @@
         <li><a href="#dcf" data-section="dcf" data-i18n="nav.dcf">Calculadora DCF</a></li>
         <li><a href="#memo" data-section="memo" data-i18n="nav.memo">Memo semanal</a></li>
         <li><a href="#resumen-mercado" data-section="resumen-mercado" data-i18n="nav.resumen">Resumen del mercado</a></li>
+        <li><a href="#capital-humano" data-section="capital-humano" data-i18n="nav.capital">Capital humano</a></li>
         <li><a href="#best" data-section="best" data-i18n="nav.best">Lo mejor</a></li>
         <li><a href="#contacto"   data-section="contacto" class="btn btn-primary" data-i18n="nav.contact">Contacto</a></li>
       </ul>
@@ -2529,6 +2565,102 @@
   </div>
 </section>
 
+<!-- ══════════════════════════════════════ CAPITAL HUMANO — TU CUERPO ES TU PRIMER CAPITAL -->
+<section id="capital-humano" class="section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag" data-i18n="cap.tag">Fitness × Finanzas · Gratis</span>
+      <h2 class="section-title" data-i18n="cap.title">Tu cuerpo es tu primer capital</h2>
+      <p class="section-subtitle" data-i18n="cap.sub">Fitness explicado en lenguaje financiero, por un financiero que está estudiando su ISSA Master Trainer.</p>
+    </div>
+    <div class="cap-grid">
+      <div class="cap-card">
+        <div class="cap-fin" data-i18n="cap.c1fin">Depreciación</div>
+        <div class="cap-body" data-i18n="cap.c1body">= Sarcopenia</div>
+        <p class="cap-desc" data-i18n="cap.c1desc">Sin entrenar, pierdes entre 3% y 8% de tu masa muscular por década desde los 30–40 años, y la pérdida se acelera después de los 60. La pregunta no es si te deprecias: es si haces el mantenimiento.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-fin" data-i18n="cap.c2fin">Capex de mantenimiento</div>
+        <div class="cap-body" data-i18n="cap.c2body">= Entrenamiento, proteína y sueño</div>
+        <p class="cap-desc" data-i18n="cap.c2desc">Lo que inviertes para que el activo no se caiga. No es gasto: es la partida que protege el valor de tu activo más importante.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-fin" data-i18n="cap.c3fin">Interés compuesto</div>
+        <div class="cap-body" data-i18n="cap.c3body">= 1% mejor cada día</div>
+        <p class="cap-desc" data-i18n="cap.c3desc">Mejorar 1% diario durante un año no suma 365%: compone a 37.8 veces (1.01^365 ≈ 37.8). Los hábitos pequeños no suman: componen.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-fin" data-i18n="cap.c4fin">Drawdown catastrófico</div>
+        <div class="cap-body" data-i18n="cap.c4body">= El hospital</div>
+        <p class="cap-desc" data-i18n="cap.c4desc">La caída brusca que puede borrar años de patrimonio en días. En finanzas proteges el capital contra el drawdown; en tu cuerpo, igual.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-fin" data-i18n="cap.c5fin">Tu pensión física</div>
+        <div class="cap-body" data-i18n="cap.c5body">= La fuerza de hoy, para tu vejez</div>
+        <p class="cap-desc" data-i18n="cap.c5desc">La fuerza que construyes hoy es tu pensión física: levantarte, cargar y vivir independiente a los 70 y 80. Se fondea durante décadas, como cualquier pensión.</p>
+      </div>
+      <div class="cap-card">
+        <div class="cap-fin" data-i18n="cap.c6fin">Dividendos</div>
+        <div class="cap-body" data-i18n="cap.c6body">= Energía, ánimo y claridad mental</div>
+        <p class="cap-desc" data-i18n="cap.c6desc">El rendimiento que el activo te paga mientras lo tienes: energía, ánimo y claridad mental. No hay que esperar a la vejez para cobrarlos.</p>
+      </div>
+    </div>
+
+    <!-- ════ SERIE ISSA EN LENGUAJE FINANCIERO (rollout de 21 días) ════
+         Una tarjeta .issa-card por módulo del CPT de Fer, con la estructura de
+         6 campos del documento de traducción (kicker, titular, concepto del
+         cuerpo, traducción financiera con el símil central en negrita, dato
+         con fuente y cierre Padre Santo) y claves de la familia issa.* en los
+         diccionarios ES, EN y FR. Primera tarjeta: Módulo 3 · Biomecánica =
+         Apalancamiento (Día 6 del plan). Las demás (M1, M2, M4…M10) se
+         agregan debajo de esta, una tras otra, solo cuando Fer ya estudió y
+         aprobó el módulo. La nota permanente al pie de la serie es la clave
+         issa.note y no se repite por tarjeta.
+    ════ -->
+    <article class="issa-card">
+      <div class="issa-kick" data-i18n="issa.m3kick">CONCEPTO ISSA EN LENGUAJE FINANCIERO · MÓDULO 3 DE 10</div>
+      <h3 class="issa-title" data-i18n="issa.m3title">Apalancamiento corporal: el torque que no entiendes te cobra intereses</h3>
+      <p class="issa-concept" data-i18n="issa.m3concept">Tu brazo es una palanca. El codo es el punto de apoyo, el bíceps tira a unos 4–5 cm de él y la carga actúa a unos 30 cm. Esa geometría se llama torque: fuerza × distancia, y manda en cada repetición que haces.</p>
+      <p class="issa-fin" data-i18n-html="issa.m3fin">Vives apalancado por dentro. Para sostener 10 kg en la mano, tu bíceps produce del orden de 60–70 kg de fuerza: <b>la palanca multiplica la carga, no la reduce</b>. En finanzas, el apalancamiento multiplica ganancias y pérdidas; en tu cuerpo, multiplica esfuerzo y, con mala técnica, el riesgo de lesión. La técnica es tu gestión del apalancamiento.</p>
+      <p class="issa-fact" data-i18n="issa.m3fact">La mayoría de las palancas de tus extremidades son de tercera clase — sacrifican fuerza a cambio de rango y velocidad de movimiento (ISSA CPT, Cap. 5).</p>
+      <p class="issa-close" data-i18n="issa.m3close">Antes de cargar más, entiende tu palanca. El interés que cobra el cuerpo no se paga con dinero. — Padre Santo</p>
+    </article>
+    <p class="issa-note" data-i18n="issa.note">Serie educativa: el contenido de ISSA está resumido y parafraseado con fines de divulgación. Es una metáfora para aprender, no consejo médico ni asesoría financiera.</p>
+
+    <div class="cap-vs">
+      <div class="cap-vs-title" data-i18n="cap.vsTitle">Salmón vs. hospital 🍣</div>
+      <p class="cap-vs-sub" data-i18n="cap.vsSub">La pregunta de Fer, con aritmética pública. Cifras en pesos mexicanos, cada una con su fuente.</p>
+      <table class="cap-table">
+        <tr>
+          <td><span data-i18n="cap.r1l">Un día de hospitalización</span><span class="cap-src" data-i18n="cap.r1s">IMSS, Costos Unitarios 2023 (Diario Oficial de la Federación)</span></td>
+          <td class="num">$11,919 / día</td>
+        </tr>
+        <tr>
+          <td><span data-i18n="cap.r2l">Un día en terapia intensiva</span><span class="cap-src" data-i18n="cap.r2s">IMSS, Costos Unitarios 2023 (Diario Oficial de la Federación)</span></td>
+          <td class="num">$62,705 / día</td>
+        </tr>
+        <tr>
+          <td><span data-i18n="cap.r3l">Una hospitalización promedio, por siniestro</span><span class="cap-src" data-i18n="cap.r3s">AMIS, Asociación Mexicana de Instituciones de Seguros</span></td>
+          <td class="num">≈ $120,000</td>
+        </tr>
+        <tr>
+          <td><span data-i18n="cap.r4l">Una porción de salmón (150 g)</span><span class="cap-src" data-i18n="cap.r4s">Salmón $430–$546/kg, ANPEC (Cuaresma 2026); porción: cálculo propio</span></td>
+          <td class="num">≈ $65–$82</td>
+        </tr>
+        <tr>
+          <td><span data-i18n="cap.r5l">Un mes de gimnasio promedio</span><span class="cap-src" data-i18n="cap.r5s">Gobierno de México (gob.mx), sondeo 2023</span></td>
+          <td class="num">$570 / mes</td>
+        </tr>
+      </table>
+      <p class="cap-derived" data-i18n="cap.derived">Un día de terapia intensiva cuesta lo mismo que 7–9 años de salmón dos veces por semana.</p>
+      <p class="cap-hook" data-i18n="cap.hook">¿Qué prefieres, gastar más en salmón 🍣 o ir al hospital?</p>
+    </div>
+
+    <p class="cap-study" data-i18n="cap.study">Estoy estudiando el ISSA Master Fitness Trainer. Cada concepto de este curso lo traduzco aquí a lenguaje financiero.</p>
+    <p class="cap-note" data-i18n="cap.note">Metáfora educativa. No es asesoría médica ni financiera.</p>
+  </div>
+</section>
+
 <!-- ══════════════════════════════════════ LO MEJOR DE LA SEMANA -->
 <section id="best" class="section">
   <div class="container">
@@ -3598,6 +3730,7 @@ es: {
   'memo.sigNote':'PM Memo de la semana — Padre Santo, INVERIQ. Contenido educativo. No es asesoría de inversión. Los números son públicos; los supuestos de crecimiento, WACC y crecimiento terminal son juicios de INVERIQ y se muestran para que puedas cambiarlos.',
   'memo.next':'Un memo nuevo cada semana: la próxima semana, el DCF mexicano de FEMSA.',
   'nav.resumen':'Resumen del mercado',
+  'nav.capital':'Capital humano',
   'resumen.tag':'Diario · Gratis',
   'resumen.title':'Resumen del mercado — Padre Santo',
   'resumen.sub':'Cada día hábil, el cierre del mercado en cinco líneas: qué se movió, por qué importa y qué mirar después. Sin ruido y sin promesas.',
@@ -3609,6 +3742,39 @@ es: {
   'resumen.b5':'El peso cortó siete sesiones de pérdidas y cerró en 19.67 por dólar (Banco de México). La próxima semana el mercado mira el empleo de EE. UU. (4 de diciembre) y la decisión de la Fed (9 de diciembre): las tasas mueven el WACC, y el WACC mueve cada DCF de esta página.',
   'resumen.sources':'Fuentes (cierre del 27 nov 2026): índices de EE. UU. — AP y Barron\u2019s/FactSet; NVDA — Yahoo Finance; IPC y emisoras — BMV, vía EFE y El Economista; tipo de cambio — Banco de México, vía EFE.',
   'resumen.note':'Resumen con datos públicos, con fuente y fecha. No es asesoría de inversión.',
+  'cap.tag':'Fitness × Finanzas · Gratis',
+  'cap.title':'Tu cuerpo es tu primer capital',
+  'cap.sub':'Fitness explicado en lenguaje financiero, por un financiero que está estudiando su ISSA Master Trainer.',
+  'cap.c1fin':'Depreciación','cap.c1body':'= Sarcopenia',
+  'cap.c1desc':'Sin entrenar, pierdes entre 3% y 8% de tu masa muscular por década desde los 30–40 años, y la pérdida se acelera después de los 60. La pregunta no es si te deprecias: es si haces el mantenimiento.',
+  'cap.c2fin':'Capex de mantenimiento','cap.c2body':'= Entrenamiento, proteína y sueño',
+  'cap.c2desc':'Lo que inviertes para que el activo no se caiga. No es gasto: es la partida que protege el valor de tu activo más importante.',
+  'cap.c3fin':'Interés compuesto','cap.c3body':'= 1% mejor cada día',
+  'cap.c3desc':'Mejorar 1% diario durante un año no suma 365%: compone a 37.8 veces (1.01^365 ≈ 37.8). Los hábitos pequeños no suman: componen.',
+  'cap.c4fin':'Drawdown catastrófico','cap.c4body':'= El hospital',
+  'cap.c4desc':'La caída brusca que puede borrar años de patrimonio en días. En finanzas proteges el capital contra el drawdown; en tu cuerpo, igual.',
+  'cap.c5fin':'Tu pensión física','cap.c5body':'= La fuerza de hoy, para tu vejez',
+  'cap.c5desc':'La fuerza que construyes hoy es tu pensión física: levantarte, cargar y vivir independiente a los 70 y 80. Se fondea durante décadas, como cualquier pensión.',
+  'cap.c6fin':'Dividendos','cap.c6body':'= Energía, ánimo y claridad mental',
+  'cap.c6desc':'El rendimiento que el activo te paga mientras lo tienes: energía, ánimo y claridad mental. No hay que esperar a la vejez para cobrarlos.',
+  'cap.vsTitle':'Salmón vs. hospital 🍣',
+  'cap.vsSub':'La pregunta de Fer, con aritmética pública. Cifras en pesos mexicanos, cada una con su fuente.',
+  'cap.r1l':'Un día de hospitalización','cap.r1s':'IMSS, Costos Unitarios 2023 (Diario Oficial de la Federación)',
+  'cap.r2l':'Un día en terapia intensiva','cap.r2s':'IMSS, Costos Unitarios 2023 (Diario Oficial de la Federación)',
+  'cap.r3l':'Una hospitalización promedio, por siniestro','cap.r3s':'AMIS, Asociación Mexicana de Instituciones de Seguros',
+  'cap.r4l':'Una porción de salmón (150 g)','cap.r4s':'Salmón $430–$546/kg, ANPEC (Cuaresma 2026); porción: cálculo propio',
+  'cap.r5l':'Un mes de gimnasio promedio','cap.r5s':'Gobierno de México (gob.mx), sondeo 2023',
+  'cap.derived':'Un día de terapia intensiva cuesta lo mismo que 7–9 años de salmón dos veces por semana.',
+  'cap.hook':'¿Qué prefieres, gastar más en salmón 🍣 o ir al hospital?',
+  'cap.study':'Estoy estudiando el ISSA Master Fitness Trainer. Cada concepto de este curso lo traduzco aquí a lenguaje financiero.',
+  'cap.note':'Metáfora educativa. No es asesoría médica ni financiera.',
+  'issa.m3kick':'CONCEPTO ISSA EN LENGUAJE FINANCIERO · MÓDULO 3 DE 10',
+  'issa.m3title':'Apalancamiento corporal: el torque que no entiendes te cobra intereses',
+  'issa.m3concept':'Tu brazo es una palanca. El codo es el punto de apoyo, el bíceps tira a unos 4–5 cm de él y la carga actúa a unos 30 cm. Esa geometría se llama torque: fuerza × distancia, y manda en cada repetición que haces.',
+  'issa.m3fin':'Vives apalancado por dentro. Para sostener 10 kg en la mano, tu bíceps produce del orden de 60–70 kg de fuerza: <b>la palanca multiplica la carga, no la reduce</b>. En finanzas, el apalancamiento multiplica ganancias y pérdidas; en tu cuerpo, multiplica esfuerzo y, con mala técnica, el riesgo de lesión. La técnica es tu gestión del apalancamiento.',
+  'issa.m3fact':'La mayoría de las palancas de tus extremidades son de tercera clase — sacrifican fuerza a cambio de rango y velocidad de movimiento (ISSA CPT, Cap. 5).',
+  'issa.m3close':'Antes de cargar más, entiende tu palanca. El interés que cobra el cuerpo no se paga con dinero. — Padre Santo',
+  'issa.note':'Serie educativa: el contenido de ISSA está resumido y parafraseado con fines de divulgación. Es una metáfora para aprender, no consejo médico ni asesoría financiera.',
   'memo.p6t':'6 · Premium: Price targets validados con consenso de analistas',
   'memo.p6a':'El memo gratis te da nuestro DCF. El Premium te da lo que opina el mercado: el price target promedio a 12 meses de los analistas que cubren cada empresa, con su rango y cuántos analistas lo firman. Nosotros validamos el consenso contra varias fuentes y te decimos cuándo es sólido y cuándo es delgado.',
   'memo.p6thCo':'Empresa','memo.p6thSrc':'Fuente del consenso','memo.p6thAn':'Analistas','memo.p6thTarget':'Target a 12 meses',
@@ -3834,6 +4000,7 @@ en: {
   'memo.sigNote':'Weekly PM Memo — Padre Santo, INVERIQ. Educational content. Not investment advice. The numbers are public; the growth, WACC and terminal growth assumptions are INVERIQ\u2019s judgments and are shown so you can change them.',
   'memo.next':'A new memo every week: next week, the Mexican DCF of FEMSA.',
   'nav.resumen':'Market summary',
+  'nav.capital':'Human capital',
   'resumen.tag':'Daily · Free',
   'resumen.title':'Market summary — Padre Santo',
   'resumen.sub':'Every business day, the market close in five lines: what moved, why it matters and what to watch next. No noise and no promises.',
@@ -3845,6 +4012,39 @@ en: {
   'resumen.b5':'The peso snapped seven sessions of losses and closed at 19.67 per dollar (Banco de México). Next week the market watches U.S. jobs (December 4) and the Fed decision (December 9): rates move the WACC, and the WACC moves every DCF on this page.',
   'resumen.sources':'Sources (close of Nov 27, 2026): U.S. indices — AP and Barron\u2019s/FactSet; NVDA — Yahoo Finance; IPC and issuers — BMV, via EFE and El Economista; exchange rate — Banco de México, via EFE.',
   'resumen.note':'Summary built from public data, with source and date. Not investment advice.',
+  'cap.tag':'Fitness × Finance · Free',
+  'cap.title':'Your body is your first capital',
+  'cap.sub':'Fitness explained in financial language, by a finance professional studying his ISSA Master Trainer.',
+  'cap.c1fin':'Depreciation','cap.c1body':'= Sarcopenia',
+  'cap.c1desc':'Without training, you lose 3% to 8% of your muscle mass per decade from your 30s–40s, and the loss speeds up after 60. The question is not whether you depreciate: it is whether you do the maintenance.',
+  'cap.c2fin':'Maintenance capex','cap.c2body':'= Training, protein and sleep',
+  'cap.c2desc':'What you invest so the asset does not fall apart. It is not an expense: it is the line item that protects the value of your most important asset.',
+  'cap.c3fin':'Compound interest','cap.c3body':'= 1% better every day',
+  'cap.c3desc':'Improving 1% a day for a year does not add up to 365%: it compounds to 37.8 times (1.01^365 ≈ 37.8). Small habits do not add up: they compound.',
+  'cap.c4fin':'Catastrophic drawdown','cap.c4body':'= The hospital',
+  'cap.c4desc':'The sudden drop that can erase years of wealth in days. In finance you protect capital against the drawdown; in your body, the same.',
+  'cap.c5fin':'Your physical pension','cap.c5body':'= Today\u2019s strength, for your old age',
+  'cap.c5desc':'The strength you build today is your physical pension: standing up, carrying and living independently at 70 and 80. It is funded over decades, like any pension.',
+  'cap.c6fin':'Dividends','cap.c6body':'= Energy, mood and mental clarity',
+  'cap.c6desc':'The return the asset pays you while you hold it: energy, mood and mental clarity. You do not have to wait until old age to collect.',
+  'cap.vsTitle':'Salmon vs. hospital 🍣',
+  'cap.vsSub':'Fer\u2019s question, with public arithmetic. Figures in Mexican pesos, each with its source.',
+  'cap.r1l':'One day of hospital care','cap.r1s':'IMSS, Unit Costs 2023 (Diario Oficial de la Federación, Official Gazette)',
+  'cap.r2l':'One day in intensive care','cap.r2s':'IMSS, Unit Costs 2023 (Diario Oficial de la Federación, Official Gazette)',
+  'cap.r3l':'An average hospital stay, per claim','cap.r3s':'AMIS, Mexican Association of Insurance Institutions',
+  'cap.r4l':'One portion of salmon (150 g)','cap.r4s':'Salmon $430–$546/kg, ANPEC (Lent 2026); portion: own calculation',
+  'cap.r5l':'One month of an average gym','cap.r5s':'Government of Mexico (gob.mx), 2023 survey',
+  'cap.derived':'One day in intensive care costs the same as 7–9 years of salmon twice a week.',
+  'cap.hook':'What do you prefer: spending more on salmon 🍣 or going to the hospital?',
+  'cap.study':'I am studying the ISSA Master Fitness Trainer. Every concept from this course, I translate here into financial language.',
+  'cap.note':'Educational metaphor. Not medical or financial advice.',
+  'issa.m3kick':'ISSA CONCEPT IN FINANCIAL LANGUAGE · MODULE 3 OF 10',
+  'issa.m3title':'Body leverage: the torque you don\u2019t understand charges you interest',
+  'issa.m3concept':'Your arm is a lever. Your elbow is the fulcrum, your biceps pulls about 4–5 cm from it, and the load acts about 30 cm away. That geometry is called torque: force × distance, and it rules every rep you do.',
+  'issa.m3fin':'You live leveraged from the inside. To hold 10 kg in your hand, your biceps produces on the order of 60–70 kg of force: <b>the lever multiplies the load, it does not reduce it</b>. In finance, leverage multiplies gains and losses; in your body, it multiplies effort and, with poor technique, injury risk. Technique is how you manage that leverage.',
+  'issa.m3fact':'Most levers in your limbs are third-class levers — they sacrifice force in exchange for range and speed of movement (ISSA CPT, Ch. 5).',
+  'issa.m3close':'Before you load more, understand your lever. The interest the body charges is not paid in money. — Padre Santo',
+  'issa.note':'Educational series: ISSA content is summarized and paraphrased for outreach purposes. It is a metaphor for learning, not medical advice or financial advice.',
   'memo.p6t':'6 · Premium: Price targets validated with analyst consensus',
   'memo.p6a':'The free memo gives you our DCF. Premium gives you what the market thinks: the average 12-month price target from the analysts covering each company, with its range and how many analysts stand behind it. We validate the consensus against several sources and tell you when it is solid and when it is thin.',
   'memo.p6thCo':'Company','memo.p6thSrc':'Consensus source','memo.p6thAn':'Analysts','memo.p6thTarget':'12-month target',
@@ -4070,6 +4270,7 @@ fr: {
   'memo.sigNote':'Mémo PM de la semaine — Padre Santo, INVERIQ. Contenu éducatif. Pas un conseil en investissement. Les chiffres sont publics ; les hypothèses de croissance, de WACC et de croissance terminale sont des jugements d\u2019INVERIQ et sont affichées pour que vous puissiez les modifier.',
   'memo.next':'Un nouveau mémo chaque semaine : la semaine prochaine, le DCF mexicain de FEMSA.',
   'nav.resumen':'Résumé du marché',
+  'nav.capital':'Capital humain',
   'resumen.tag':'Quotidien · Gratuit',
   'resumen.title':'Résumé du marché — Padre Santo',
   'resumen.sub':'Chaque jour ouvré, la clôture du marché en cinq lignes : ce qui a bougé, pourquoi c’est important et quoi surveiller ensuite. Sans bruit et sans promesses.',
@@ -4081,6 +4282,39 @@ fr: {
   'resumen.b5':'Le peso a mis fin à sept séances de pertes et a clôturé à 19,67 pour un dollar (Banco de México). La semaine prochaine, le marché surveillera l’emploi américain (4 décembre) et la décision de la Fed (9 décembre) : les taux font bouger le WACC, et le WACC fait bouger chaque DCF de cette page.',
   'resumen.sources':'Sources (clôture du 27 nov. 2026) : indices américains — AP et Barron’s/FactSet ; NVDA — Yahoo Finance ; IPC et émetteurs — BMV, via EFE et El Economista ; taux de change — Banco de México, via EFE.',
   'resumen.note':'Résumé à partir de données publiques, avec source et date. Pas un conseil en investissement.',
+  'cap.tag':'Fitness × Finance · Gratuit',
+  'cap.title':'Votre corps est votre premier capital',
+  'cap.sub':'Le fitness expliqué en langage financier, par un financier qui prépare son ISSA Master Trainer.',
+  'cap.c1fin':'Dépréciation','cap.c1body':'= Sarcopénie',
+  'cap.c1desc':'Sans entraînement, vous perdez de 3 % à 8 % de votre masse musculaire par décennie dès 30–40 ans, et la perte s’accélère après 60 ans. La question n’est pas de savoir si vous vous dépréciez : c’est de savoir si vous faites l’entretien.',
+  'cap.c2fin':'Capex d’entretien','cap.c2body':'= Entraînement, protéines et sommeil',
+  'cap.c2desc':'Ce que vous investissez pour que l’actif ne s’effondre pas. Ce n’est pas une dépense : c’est le poste qui protège la valeur de votre actif le plus important.',
+  'cap.c3fin':'Intérêts composés','cap.c3body':'= 1 % de mieux chaque jour',
+  'cap.c3desc':'S’améliorer de 1 % par jour pendant un an ne donne pas +365 % : cela se compose en 37,8 fois (1,01^365 ≈ 37,8). Les petites habitudes ne s’additionnent pas : elles se composent.',
+  'cap.c4fin':'Drawdown catastrophique','cap.c4body':'= L’hôpital',
+  'cap.c4desc':'La chute brutale qui peut effacer des années de patrimoine en quelques jours. En finance, on protège le capital contre le drawdown ; dans votre corps, c’est pareil.',
+  'cap.c5fin':'Votre retraite physique','cap.c5body':'= La force d’aujourd’hui, pour votre vieillesse',
+  'cap.c5desc':'La force que vous construisez aujourd’hui est votre retraite physique : vous lever, porter et vivre de façon autonome à 70 et 80 ans. Elle se finance pendant des décennies, comme toute retraite.',
+  'cap.c6fin':'Dividendes','cap.c6body':'= Énergie, humeur et clarté mentale',
+  'cap.c6desc':'Le rendement que l’actif vous verse pendant que vous le détenez : énergie, humeur et clarté mentale. Pas besoin d’attendre la vieillesse pour les toucher.',
+  'cap.vsTitle':'Saumon ou hôpital 🍣',
+  'cap.vsSub':'La question de Fer, avec une arithmétique publique. Montants en pesos mexicains, chacun avec sa source.',
+  'cap.r1l':'Un jour d’hospitalisation','cap.r1s':'IMSS, Coûts unitaires 2023 (Diario Oficial de la Federación, journal officiel)',
+  'cap.r2l':'Un jour en soins intensifs','cap.r2s':'IMSS, Coûts unitaires 2023 (Diario Oficial de la Federación, journal officiel)',
+  'cap.r3l':'Une hospitalisation moyenne, par sinistre','cap.r3s':'AMIS, Association mexicaine des institutions d’assurance',
+  'cap.r4l':'Une portion de saumon (150 g)','cap.r4s':'Saumon 430–546 $/kg, ANPEC (Carême 2026) ; portion : calcul propre',
+  'cap.r5l':'Un mois de salle de sport en moyenne','cap.r5s':'Gouvernement du Mexique (gob.mx), enquête 2023',
+  'cap.derived':'Un jour en soins intensifs coûte autant que 7 à 9 ans de saumon deux fois par semaine.',
+  'cap.hook':'Que préférez-vous : dépenser plus en saumon 🍣 ou aller à l’hôpital ?',
+  'cap.study':'Je prépare l’ISSA Master Fitness Trainer. Chaque concept de ce cours, je le traduis ici en langage financier.',
+  'cap.note':'Métaphore éducative. Ni un conseil médical, ni un conseil financier.',
+  'issa.m3kick':'CONCEPT ISSA EN LANGAGE FINANCIER · MODULE 3 SUR 10',
+  'issa.m3title':'L\u2019effet de levier du corps : le couple que vous ne comprenez pas vous fait payer des intérêts',
+  'issa.m3concept':'Votre bras est un levier. Le coude est le point d\u2019appui, le biceps tire à environ 4–5 cm de lui et la charge agit à environ 30 cm. Cette géométrie s\u2019appelle le couple : force × distance, et elle commande chaque répétition que vous faites.',
+  'issa.m3fin':'Vous vivez avec un effet de levier intérieur. Pour tenir 10 kg dans la main, votre biceps produit de l\u2019ordre de 60–70 kg de force : <b>le levier multiplie la charge, il ne la réduit pas</b>. En finance, l\u2019effet de levier multiplie les gains et les pertes ; dans votre corps, il multiplie l\u2019effort et, avec une mauvaise technique, le risque de blessure. La technique, c\u2019est votre gestion de cet effet de levier.',
+  'issa.m3fact':'La plupart des leviers de vos membres sont des leviers de troisième classe — ils sacrifient la force au profit de l\u2019amplitude et de la vitesse de mouvement (ISSA CPT, chap. 5).',
+  'issa.m3close':'Avant de charger davantage, comprenez votre levier. Les intérêts que fait payer le corps ne se paient pas en argent. — Padre Santo',
+  'issa.note':'Série éducative : le contenu ISSA est résumé et paraphrasé à des fins de vulgarisation. C\u2019est une métaphore pour apprendre, pas un conseil médical ni un conseil financier.',
   'memo.p6t':'6 · Premium : objectifs de cours validés par le consensus des analystes',
   'memo.p6a':'Le mémo gratuit vous donne notre DCF. Le Premium vous donne ce que pense le marché : l’objectif de cours moyen à 12 mois des analystes qui couvrent chaque entreprise, avec sa fourchette et le nombre d’analystes qui le soutiennent. Nous validons le consensus auprès de plusieurs sources et nous vous disons quand il est solide et quand il est fragile.',
   'memo.p6thCo':'Entreprise','memo.p6thSrc':'Source du consensus','memo.p6thAn':'Analystes','memo.p6thTarget':'Objectif à 12 mois',
