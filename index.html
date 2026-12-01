@@ -8,7 +8,7 @@
        manejadores onclick/onsubmit. Sin un refactor a JS externo + nonces no se puede
        endurecer más por meta; los headers reales (frame-ancestors, HSTS) no los da
        GitHub Pages. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://data.sec.gov https://www.sec.gov https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://formsubmit.co; form-action 'self' https://formsubmit.co mailto:; object-src 'none'; base-uri 'self'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://data.sec.gov https://www.sec.gov https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://api.allorigins.win https://api.codetabs.com https://api.cors.lol https://r.jina.ai https://formsubmit.co; form-action 'self' https://formsubmit.co mailto:; object-src 'none'; base-uri 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>InveriQOptions | Consultoría Contable y Financiera</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -5465,13 +5465,22 @@ function dcfDescargar() {
 
 /* ---------- DCF Universal: cualquier ticker (NYSE · Nasdaq · BMV) ---------- */
 /* Datos en vivo, sin claves API:
+   - TRANSPORTE (verificado en vivo, 2026-12-01): ni data.sec.gov ni
+     www.sec.gov ni Yahoo Finance envían cabeceras CORS, así que el
+     navegador bloquea TODO fetch directo desde la página (la respuesta
+     llega, pero JS no puede leerla). Por eso cada lectura pasa por
+     udcfFetchJson: 1) directo (por si la SEC/Yahoo añaden CORS algún
+     día), 2) relays CORS públicos y gratuitos, sin clave (allorigins,
+     codetabs, cors.lol). La ruta que funciona queda "pegada" el resto
+     de la sesión (r.jina.ai, allorigins, codetabs, cors.lol; cada uno
+     puede caerse o limitar por IP, por eso van en cadena). Si todo
+     falla → modo manual.
    - EE. UU.: SEC EDGAR. Ticker→CIK: primero la lista incluida (DCF_TICKERS);
-     si no está, https://www.sec.gov/files/company_tickers.json (la SEC pide
-     un User-Agent descriptivo en sus políticas; el navegador envía el suyo
-     propio, aceptable para este uso estático y de bajo volumen; el mapa se
-     cachea en localStorage). Finanzas: un solo fetch a
-     https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json
-     (data.sec.gov sí envía CORS). Si algo falla → modo manual.
+     si no está, https://www.sec.gov/files/company_tickers.json (vía el
+     mismo transporte; el mapa se cachea en localStorage). Finanzas:
+     companyfacts completo y, si ningún relay puede con el archivo
+     (~4 MB), ensamblado desde companyconcept (archivos pequeños por
+     concepto, misma forma de datos).
    - Precio: Yahoo Finance chart público (query1, respaldo query2). Si el
      navegador lo bloquea (CORS), el precio se escribe a mano.
    - BMV: precio Yahoo <TICKER>.MX; fundamentales: si la emisora es uno de
@@ -5517,16 +5526,27 @@ function udcfLastS(s) { return s.length ? s[s.length - 1] : null; }
 function udcfExtractFacts(facts) {
   var rev = udcfSeriesFromFacts(facts, ['Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'SalesRevenueNet', 'RevenueFromContractWithCustomerIncludingAssessedTax']);
   var ocf = udcfLastS(udcfSeriesFromFacts(facts, ['NetCashProvidedByUsedInOperatingActivities', 'NetCashProvidedByUsedInOperatingActivitiesContinuingOperations']));
-  var cxA = udcfLastS(udcfSeriesFromFacts(facts, ['PaymentsToAcquirePropertyPlantAndEquipment']));
-  var cxB = udcfLastS(udcfSeriesFromFacts(facts, ['PaymentsToAcquireProductiveAssets']));
-  var capex = cxA && cxB ? (cxB.end > cxA.end ? cxB : cxA) : (cxA || cxB);
-  var cash = udcfLastS(udcfSeriesFromFacts(facts, ['CashAndCashEquivalentsAtCarryingValue'])) || udcfLastS(udcfSeriesFromFacts(facts, ['CashCashEquivalentsAndShortTermInvestments']));
-  var debtLT = udcfLastS(udcfSeriesFromFacts(facts, ['LongTermDebt']));
+  var capex = null;
+  ['PaymentsToAcquirePropertyPlantAndEquipment', 'PaymentsToAcquireProductiveAssets', 'PaymentsToAcquireOtherProductiveAssets'].forEach(function(tag) {
+    var c = udcfLastS(udcfSeriesFromFacts(facts, [tag]));
+    if (c && (!capex || c.end > capex.end)) capex = c;
+  });
+  var cash = udcfLastS(udcfSeriesFromFacts(facts, ['CashAndCashEquivalentsAtCarryingValue'])) || udcfLastS(udcfSeriesFromFacts(facts, ['CashCashEquivalentsAndShortTermInvestments'])) || udcfLastS(udcfSeriesFromFacts(facts, ['Cash']));
+  var debtLT = null;
+  ['LongTermDebt', 'LongTermDebtNoncurrent', 'ConvertibleDebtNoncurrent', 'DebtLongtermAndShorttermCombinedAmount'].forEach(function(tag) {
+    if (!debtLT) debtLT = udcfLastS(udcfSeriesFromFacts(facts, [tag]));
+  });
   var cp = udcfLastS(udcfSeriesFromFacts(facts, ['CommercialPaper']));
   var stb = udcfLastS(udcfSeriesFromFacts(facts, ['ShortTermBorrowings']));
   var shares = udcfLastS(udcfSeriesFromFacts(facts, ['WeightedAverageNumberOfDilutedSharesOutstanding', 'WeightedAverageNumberOfSharesOutstandingDiluted']));
   if (!shares) shares = udcfLastS(udcfSeriesFromFacts(facts, ['EntityCommonStockSharesOutstanding'], true));
-  if (!ocf || !capex || !cash || !debtLT || !shares) return null;
+  /* Solo OCF y acciones son imprescindibles: hay emisoras sin tag de capex
+     (p. ej. bancos) o sin tag de deuda (casi sin deuda); en esos casos el
+     campo queda en 0, visible y editable en los supuestos del panel. */
+  if (!ocf || !shares) return null;
+  if (!capex) capex = { val: 0, end: ocf.end };
+  if (!cash) cash = { val: 0, end: ocf.end };
+  if (!debtLT) debtLT = { val: 0, end: ocf.end };
   var debt = debtLT.val;
   if (cp && cp.end === debtLT.end) debt += cp.val; else if (stb && stb.end === debtLT.end) debt += stb.val;
   var revLast = udcfLastS(rev), revPrev = rev.length > 1 ? rev[rev.length - 2] : null;
@@ -5538,6 +5558,80 @@ function udcfExtractFacts(facts) {
     shares: shares.val / 1e6, fyEnd: ocf.end, filed: ocf.filed
   };
 }
+/* ---------- Transporte con relays CORS (ver nota de cabecera) ---------- */
+var UDCF_ROUTES = [
+  function(u){ return u; },
+  function(u){ return 'https://r.jina.ai/' + u; },
+  function(u){ return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u); },
+  function(u){ return 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u); },
+  function(u){ return 'https://api.cors.lol/?url=' + encodeURIComponent(u); }
+];
+var __udcfRoute = 0; /* índice de la ruta que funcionó: se prueba primero */
+async function udcfFetchJson(url, timeoutMs, validFn) {
+  for (var k = 0; k < UDCF_ROUTES.length; k++) {
+    var idx = (__udcfRoute + k) % UDCF_ROUTES.length;
+    try {
+      var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var to = ctl ? setTimeout(function(){ ctl.abort(); }, timeoutMs || 25000) : null;
+      var r = await fetch(UDCF_ROUTES[idx](url), ctl ? { signal: ctl.signal } : undefined);
+      if (to) clearTimeout(to);
+      if (!r.ok) continue;
+      var txt = await r.text();
+      var j = null;
+      try { j = JSON.parse(txt); } catch (e) {
+        /* r.jina.ai antepone un preámbulo de texto al JSON: se rescata
+           desde la primera llave. */
+        var cut = txt.indexOf('{');
+        if (cut > 0) { try { j = JSON.parse(txt.slice(cut)); } catch (e2) {} }
+      }
+      /* Un relay puede devolver un JSON de error (p. ej. límite por IP):
+         si el validador lo rechaza, se sigue con la siguiente ruta. */
+      if (j && (!validFn || validFn(j))) { __udcfRoute = idx; return j; }
+    } catch (e) {}
+  }
+  return null;
+}
+/* Respaldo de companyfacts: los mismos datos, concepto por concepto
+   (archivos de ~25 KB que los relays sí pueden cargar). */
+var UDCF_CONCEPTS = [
+  ['us-gaap', 'Revenues'], ['us-gaap', 'RevenueFromContractWithCustomerExcludingAssessedTax'], ['us-gaap', 'SalesRevenueNet'], ['us-gaap', 'RevenueFromContractWithCustomerIncludingAssessedTax'],
+  ['us-gaap', 'NetCashProvidedByUsedInOperatingActivities'], ['us-gaap', 'NetCashProvidedByUsedInOperatingActivitiesContinuingOperations'],
+  ['us-gaap', 'PaymentsToAcquirePropertyPlantAndEquipment'], ['us-gaap', 'PaymentsToAcquireProductiveAssets'], ['us-gaap', 'PaymentsToAcquireOtherProductiveAssets'],
+  ['us-gaap', 'CashAndCashEquivalentsAtCarryingValue'], ['us-gaap', 'CashCashEquivalentsAndShortTermInvestments'], ['us-gaap', 'Cash'],
+  ['us-gaap', 'LongTermDebt'], ['us-gaap', 'LongTermDebtNoncurrent'], ['us-gaap', 'ConvertibleDebtNoncurrent'], ['us-gaap', 'DebtLongtermAndShorttermCombinedAmount'],
+  ['us-gaap', 'CommercialPaper'], ['us-gaap', 'ShortTermBorrowings'],
+  ['us-gaap', 'WeightedAverageNumberOfDilutedSharesOutstanding'], ['us-gaap', 'WeightedAverageNumberOfSharesOutstandingDiluted'],
+  ['dei', 'EntityCommonStockSharesOutstanding']
+];
+async function udcfFetchFactsByConcepts(cik) {
+  var pad = String(cik).padStart(10, '0');
+  var facts = { cik: Number(cik), facts: { 'us-gaap': {}, dei: {} } };
+  var got = 0;
+  for (var i = 0; i < UDCF_CONCEPTS.length; i += 5) {
+    var batch = UDCF_CONCEPTS.slice(i, i + 5);
+    var results = await Promise.all(batch.map(function(tc) {
+      return udcfFetchJson('https://data.sec.gov/api/xbrl/companyconcept/CIK' + pad + '/' + tc[0] + '/' + tc[1] + '.json', 20000, function(x){ return !!(x && x.units); });
+    }));
+    batch.forEach(function(tc, j) {
+      var r = results[j];
+      if (r && r.units) { facts.facts[tc[0]][tc[1]] = { label: r.label, units: r.units }; got++; }
+    });
+  }
+  /* Segunda pasada solo para los conceptos que ningún relay entregó:
+     con relays inestables es la diferencia entre un campo en 0 y el dato. */
+  var missing = UDCF_CONCEPTS.filter(function(tc){ return !facts.facts[tc[0]][tc[1]]; });
+  for (var m = 0; m < missing.length; m += 5) {
+    var mb = missing.slice(m, m + 5);
+    var mr = await Promise.all(mb.map(function(tc) {
+      return udcfFetchJson('https://data.sec.gov/api/xbrl/companyconcept/CIK' + pad + '/' + tc[0] + '/' + tc[1] + '.json', 20000, function(x){ return !!(x && x.units); });
+    }));
+    mb.forEach(function(tc, j) {
+      var r = mr[j];
+      if (r && r.units) { facts.facts[tc[0]][tc[1]] = { label: r.label, units: r.units }; got++; }
+    });
+  }
+  return got ? facts : null;
+}
 var __udcfCikMap = null;
 async function udcfResolveCik(ticker) {
   if (DCF_TICKERS[ticker]) return DCF_TICKERS[ticker];
@@ -5547,23 +5641,22 @@ async function udcfResolveCik(ticker) {
       try { cached = JSON.parse(localStorage.getItem('inveriq-cik-map') || 'null'); } catch (e) {}
       if (cached) { __udcfCikMap = cached; }
       else {
-        var r = await fetch('https://www.sec.gov/files/company_tickers.json');
-        if (!r.ok) return null;
-        var j = await r.json(); __udcfCikMap = {};
+        var j = await udcfFetchJson('https://www.sec.gov/files/company_tickers.json', 30000, function(x){ return !!(x && x['0'] && x['0'].ticker); });
+        if (!j) return null;
+        __udcfCikMap = {};
         Object.keys(j).forEach(function(k){ __udcfCikMap[String(j[k].ticker).toUpperCase()] = j[k].cik_str; });
         try { localStorage.setItem('inveriq-cik-map', JSON.stringify(__udcfCikMap)); } catch (e2) {}
       }
     }
-    return __udcfCikMap[ticker] || null;
+    return __udcfCikMap[ticker] || -1;
   } catch (e) { return null; }
 }
 async function udcfFetchPrice(symbol) {
   var hosts = ['query1', 'query2'];
   for (var i = 0; i < hosts.length; i++) {
     try {
-      var r = await fetch('https://' + hosts[i] + '.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(symbol) + '?interval=1d&range=5d');
-      if (!r.ok) continue;
-      var j = await r.json();
+      var j = await udcfFetchJson('https://' + hosts[i] + '.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(symbol) + '?interval=1d&range=5d', 20000, function(x){ return !!(x && x.chart); });
+      if (!j) continue;
       var res = j && j.chart && j.chart.result && j.chart.result[0];
       if (!res) continue;
       var p = res.meta && res.meta.regularMarketPrice;
@@ -5602,17 +5695,16 @@ async function udcfAnalyze() {
   udcfStatus('info', dcfT('udcf.loading', { t: ticker }));
   if (sel === 'bmv' || /\.MX$/.test(raw)) { await udcfAnalyzeMx(ticker); return; }
   var cik = await udcfResolveCik(ticker);
+  if (cik === null) cik = await udcfResolveCik(ticker); /* un reintento: el mapa es un solo archivo y los relays fallan a ratos */
   if (!cik) {
-    if (sel === 'auto') { await udcfAnalyzeMx(ticker); return; }
+    if (sel === 'auto' && cik === -1) { await udcfAnalyzeMx(ticker); return; }
     udcfStatus('warn', dcfT('udcf.noCik', { t: ticker }));
     udcfState = { ticker: ticker, market: 'US', currency: 'USD', srcLabel: 'Manual', fyEnd: null, revenue: null, scen: null, res: null };
     return;
   }
-  var facts = null;
-  try {
-    var rf = await fetch('https://data.sec.gov/api/xbrl/companyfacts/CIK' + String(cik).padStart(10, '0') + '.json');
-    if (rf.ok) facts = await rf.json();
-  } catch (e) {}
+  var facts = await udcfFetchJson('https://data.sec.gov/api/xbrl/companyfacts/CIK' + String(cik).padStart(10, '0') + '.json', 45000, function(x){ return !!(x && x.facts); });
+  var factsVia = 'companyfacts';
+  if (!facts) { facts = await udcfFetchFactsByConcepts(cik); factsVia = 'companyconcept'; }
   var d = facts ? udcfExtractFacts(facts) : null;
   if (!d) {
     udcfStatus('warn', dcfT('udcf.noData', { t: ticker }));
@@ -5626,14 +5718,16 @@ async function udcfAnalyze() {
   udcfSet('udcfGrowth', d.revGrowth !== null ? udcfClamp(d.revGrowth, -5, 30) : 8);
   udcfSet('udcfWacc', 9); udcfSet('udcfTermG', 3.5);
   udcfState = { ticker: ticker, market: 'US', currency: 'USD',
-    srcLabel: 'SEC EDGAR (data.sec.gov), companyfacts CIK ' + String(cik).padStart(10, '0'),
+    srcLabel: 'SEC EDGAR (data.sec.gov), ' + factsVia + ' CIK ' + String(cik).padStart(10, '0'),
     fyEnd: d.fyEnd, revenue: d.revenue, ocf: d.ocf, capex: d.capex, scen: null, res: null };
   udcfStatus(px ? 'ok' : 'info', dcfT(px ? 'udcf.okSec' : 'udcf.okSecNoPrice', { t: ticker, fy: d.fyEnd }));
   udcfRecalc();
 }
+var UDCF_MX_ALIAS = { FEMSA: 'FEMSAUBD', AMX: 'AMXB', GFNORTE: 'GFNORTEO', BIMBO: 'BIMBOA' };
 async function udcfAnalyzeMx(ticker) {
-  var ex = udcfFindExample(ticker);
-  var px = await udcfFetchPrice(ticker + '.MX');
+  var canon = UDCF_MX_ALIAS[ticker] || ticker;
+  var ex = udcfFindExample(canon);
+  var px = await udcfFetchPrice(canon + '.MX');
   if (ex) {
     var fx = ex.inputCurrency === 'USD' ? ex.fx : 1;
     udcfSet('udcfOcf', ex.ocf !== undefined ? ex.ocf * fx : NaN); udcfSet('udcfCapex', ex.capex !== undefined ? ex.capex * fx : NaN);
@@ -5643,9 +5737,9 @@ async function udcfAnalyzeMx(ticker) {
     udcfSet('udcfShares', ex.shares);
     udcfSet('udcfPrice', px ? px.price : ex.price);
     udcfSet('udcfGrowth', ex.growth[0]); udcfSet('udcfWacc', ex.wacc); udcfSet('udcfTermG', ex.termGrowth);
-    udcfState = { ticker: ticker, market: 'MX', currency: 'MXN',
+    udcfState = { ticker: canon, market: 'MX', currency: 'MXN',
       srcLabel: 'Ejemplo verificado INVERIQ FY2025 — ' + ex.src, fyEnd: 'FY2025', revenue: null, ocf: ex.ocf !== undefined ? ex.ocf * fx : null, capex: ex.capex !== undefined ? ex.capex * fx : null, scen: null, res: null };
-    udcfStatus('ok', dcfT('udcf.okMxEx', { t: ticker }));
+    udcfStatus('ok', dcfT('udcf.okMxEx', { t: canon }));
     udcfRecalc();
     return;
   }
