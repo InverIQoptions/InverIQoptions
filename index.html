@@ -8,7 +8,7 @@
        manejadores onclick/onsubmit. Sin un refactor a JS externo + nonces no se puede
        endurecer más por meta; los headers reales (frame-ancestors, HSTS) no los da
        GitHub Pages. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://data.sec.gov https://formsubmit.co; form-action 'self' https://formsubmit.co mailto:; object-src 'none'; base-uri 'self'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://data.sec.gov https://www.sec.gov https://query1.finance.yahoo.com https://query2.finance.yahoo.com https://formsubmit.co; form-action 'self' https://formsubmit.co mailto:; object-src 'none'; base-uri 'self'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>InveriQOptions | Consultoría Contable y Financiera</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -1123,6 +1123,13 @@
     .dcf-ex-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,.08); }
     .dcf-ex-btn.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
     .dcf-ex-btn .mx { font-size: .66rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .8; margin-left: 3px; }
+    /* ════ DCF UNIVERSAL ════ */
+    .udcf-top { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin-top: 16px; }
+    .udcf-top .dcf-btn { margin-bottom: 1px; }
+    .udcf-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    @media (max-width: 1024px) { .udcf-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 640px) { .udcf-grid { grid-template-columns: 1fr 1fr; } }
+    #udcfPanel .dcf-btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
 
     /* ════ PM MEMO DE LA SEMANA ════ */
     #memo { background: var(--navy); }
@@ -2191,6 +2198,70 @@
       <p class="section-subtitle" data-i18n="dcf.subtitle">Valora una empresa por flujo de caja descontado (DCF) en dos etapas: proyección explícita a 5 años y valor terminal por crecimiento de Gordon. Gratis, sin registro. Los datos se calculan en tu navegador y no salen de esta página.</p>
     </div>
 
+
+    <!-- ════ DCF UNIVERSAL: cualquier ticker NYSE · Nasdaq · BMV ════ -->
+    <div class="dcf-scen-block" id="udcfPanel" style="margin-bottom:32px">
+      <div class="sim-chart-title" data-i18n="udcf.title">DCF Universal — cualquier ticker (NYSE · Nasdaq · BMV)</div>
+      <p class="dcf-source" data-i18n="udcf.sub">Escribe un ticker y la calculadora se alimenta sola: EE. UU. desde la SEC (EDGAR), precio desde Yahoo Finance y BMV con precio en vivo + ejemplos verificados del IPC. Tres escenarios (Bear · Base · Bull) con supuestos editables. Si una fuente no responde, pasas a modo manual sin perder el cálculo.</p>
+      <div class="udcf-top">
+        <div class="dcf-field" style="flex:1 1 180px">
+          <label for="udcfTicker" data-i18n="udcf.ticker">Ticker</label>
+          <input class="dcf-input" type="text" id="udcfTicker" maxlength="14" placeholder="NVDA · WALMEX" autocomplete="off" />
+        </div>
+        <div class="dcf-field" style="flex:0 1 200px">
+          <label for="udcfMarket" data-i18n="udcf.market">Mercado</label>
+          <select class="dcf-input" id="udcfMarket">
+            <option value="auto" data-i18n="udcf.auto">Automático</option>
+            <option value="us" data-i18n="udcf.us">EE. UU. (NYSE / Nasdaq)</option>
+            <option value="bmv" data-i18n="udcf.bmv">BMV (México)</option>
+          </select>
+        </div>
+        <button class="dcf-btn dcf-btn-gold" type="button" onclick="udcfAnalyze()" data-i18n="udcf.analyze">Analizar ticker</button>
+        <button class="dcf-btn dcf-btn-ghost" type="button" onclick="udcfManual()" data-i18n="udcf.manualBtn">Modo manual</button>
+      </div>
+      <div class="dcf-status info" id="udcfStatus" role="status" style="margin-top:14px"></div>
+      <div id="udcfFields" style="display:none;margin-top:18px">
+        <div class="udcf-grid">
+          <div class="dcf-field"><label for="udcfOcf" data-i18n="udcf.ocf">Flujo operativo OCF (millones)</label><input class="dcf-input" type="number" id="udcfOcf" step="1" oninput="udcfSyncFcf()" /></div>
+          <div class="dcf-field"><label for="udcfCapex" data-i18n="udcf.capex">Capex (millones)</label><input class="dcf-input" type="number" id="udcfCapex" step="1" oninput="udcfSyncFcf()" /></div>
+          <div class="dcf-field"><label for="udcfFcf" data-i18n="udcf.fcf">FCF base (millones)</label><input class="dcf-input" type="number" id="udcfFcf" step="1" oninput="udcfRecalc()" /></div>
+          <div class="dcf-field"><label for="udcfGrowth" data-i18n="udcf.growth">Crecimiento base año 1 (%)</label><input class="dcf-input" type="number" id="udcfGrowth" step="0.1" oninput="udcfRecalc()" /></div>
+          <div class="dcf-field"><label for="udcfWacc" data-i18n="udcf.wacc">WACC base (%)</label><input class="dcf-input" type="number" id="udcfWacc" step="0.1" oninput="udcfRecalc()" /></div>
+          <div class="dcf-field"><label for="udcfTermG" data-i18n="udcf.termG">Crecimiento terminal base (%)</label><input class="dcf-input" type="number" id="udcfTermG" step="0.1" oninput="udcfRecalc()" /></div>
+          <div class="dcf-field"><label for="udcfCash" data-i18n="udcf.cash">Efectivo (millones)</label><input class="dcf-input" type="number" id="udcfCash" step="1" oninput="udcfRecalc()" /></div>
+          <div class="dcf-field"><label for="udcfDebt" data-i18n="udcf.debt">Deuda total (millones)</label><input class="dcf-input" type="number" id="udcfDebt" step="1" oninput="udcfRecalc()" /></div>
+          <div class="dcf-field"><label for="udcfShares" data-i18n="udcf.shares">Acciones diluidas (millones)</label><input class="dcf-input" type="number" id="udcfShares" step="0.001" oninput="udcfRecalc()" /></div>
+          <div class="dcf-field"><label for="udcfPrice" data-i18n="udcf.price">Precio actual por acción</label><input class="dcf-input" type="number" id="udcfPrice" step="0.01" oninput="udcfRecalc()" /></div>
+        </div>
+        <p class="dcf-hint" data-i18n="udcf.hint">Los escenarios se derivan de la fila base: Bear = crecimiento −8 pts, WACC +1.5, g terminal −0.5 · Bull = crecimiento +8 pts, WACC −1, g terminal +0.5. El crecimiento se desvanece en 5 años (×1, ×0.85, ×0.72, ×0.62, ×0.55).</p>
+      </div>
+      <div class="dcf-scen-grid">
+        <div class="dcf-scen-card">
+          <div class="dcf-scen-head"><span data-i18n="dcf.scenBear">Bear (pesimista)</span><span class="dcf-scen-badge free" data-i18n="dcf.scenFree">Gratis</span></div>
+          <div class="dcf-scen-value" id="udcfBearValue">—</div>
+          <div class="dcf-scen-sub" id="udcfBearSub">—</div>
+          <ul class="dcf-scen-assump" id="udcfBearAssump"></ul>
+        </div>
+        <div class="dcf-scen-card base">
+          <div class="dcf-scen-head"><span data-i18n="dcf.scenBase">Base</span><span class="dcf-scen-badge free" data-i18n="dcf.scenFree">Gratis</span></div>
+          <div class="dcf-scen-value" id="udcfBaseValue">—</div>
+          <div class="dcf-scen-sub" id="udcfBaseSub">—</div>
+          <ul class="dcf-scen-assump" id="udcfBaseAssump"></ul>
+        </div>
+        <div class="dcf-scen-card">
+          <div class="dcf-scen-head"><span data-i18n="dcf.scenBull">Bull (optimista)</span><span class="dcf-scen-badge free" data-i18n="dcf.scenFree">Gratis</span></div>
+          <div class="dcf-scen-value" id="udcfBullValue">—</div>
+          <div class="dcf-scen-sub" id="udcfBullSub">—</div>
+          <ul class="dcf-scen-assump" id="udcfBullAssump"></ul>
+        </div>
+      </div>
+      <div class="dcf-btn-row" style="margin-top:18px">
+        <button class="dcf-btn dcf-btn-green" type="button" id="udcfDownloadBtn" onclick="udcfDescargar()" disabled data-i18n="udcf.download">Descargar el modelo en Excel (.xlsx)</button>
+      </div>
+      <p class="dcf-source" id="udcfQuotaLine" style="margin-top:8px"></p>
+      <p class="dcf-source" id="udcfSource" style="margin-top:6px"></p>
+    </div>
+
     <div class="dcf-shell">
       <!-- FORMULARIO -->
       <div class="dcf-form-card">
@@ -2319,7 +2390,7 @@
             <input class="dcf-input" type="number" id="dcfNetDebt" value="43806" step="1" />
           </div>
           <div class="dcf-field">
-            <label for="dcfShares" data-i18n="dcf.shares">Unidades en circulación (millones)</label>
+            <label for="dcfShares" data-i18n="dcf.shares">Acciones diluidas (millones)</label>
             <input class="dcf-input" type="number" id="dcfShares" value="14720.306" min="0.001" step="0.001" />
           </div>
         </div>
@@ -2455,57 +2526,57 @@
 
       <div class="memo-block">
         <h3 data-i18n="memo.b1t">1 · La semana en una frase</h3>
-        <p data-i18n="memo.b1">México y EE. UU. cerraron noviembre en direcciones opuestas — el IPC ganó +3.11% en el mes mientras el S&P 500 perdió −3.1% — y hoy valuamos a la empresa mexicana que presenta ante la SEC: FEMSA, la dueña de OXXO. Nuestro DCF dice $137.46 por unidad; el mercado cobra $248.75.</p>
+        <p data-i18n="memo.b1">México y EE. UU. cerraron noviembre en direcciones opuestas — el IPC ganó +3.11% en el mes mientras el S&amp;P 500 perdió −3.1% — y hoy valuamos a la empresa mexicana que presenta ante la SEC: FEMSA, la dueña de OXXO. Nuestro DCF dice $137.46 por unidad; el mercado cobra $248.75.</p>
       </div>
 
       <div class="memo-block">
         <h3 data-i18n="memo.b2t">2 · DCF de la semana: FEMSA (FEMSAUBD · ADR FMX)</h3>
-        <p data-i18n="memo.b2a">FEMSA cerró el 27 de noviembre en $248.75 por unidad (BMV; el precio es por unidad, no por acción). Es la dueña de OXXO y la mayor accionista de Coca-Cola FEMSA, y es la única emisora mexicana de esta página que presenta su informe anual 20-F ante la SEC.</p>
-        <p data-i18n="memo.b2b">Nuestros números (20-F año fiscal 2025, presentado ante la SEC el 24 de abril de 2026; cifras en millones de pesos)</p>
+        <p data-i18n="memo.b2a">El dato: FEMSA cerró el 27 de noviembre en $248.75 por unidad (BMV; el precio es por unidad, no por acción). Es la dueña de OXXO y la mayor accionista de Coca-Cola FEMSA, y es la única emisora mexicana de esta página que presenta su informe anual 20-F ante la SEC.</p>
+        <p data-i18n="memo.b2b">Nuestros números (20-F año fiscal 2025, presentado ante la SEC el 24 de abril de 2026; cifras en millones de pesos):</p>
         <table class="memo-table">
-          <tr><th data-i18n="memo.thConcept">Concepto</th><th style="text-align:right" data-i18n="memo.thValue">Ps. millones</th></tr>
+          <tr><th data-i18n="memo.thConcept">Concepto</th><th style="text-align:right" data-i18n="memo.thValue">US$ millones</th></tr>
           <tr><td data-i18n="memo.nOcf">Flujo de caja operativo</td><td class="num">71,080</td></tr>
           <tr><td data-i18n="memo.nCapex">Capex</td><td class="num">38,502</td></tr>
           <tr><td data-i18n="memo.nFcf">Flujo de caja libre base</td><td class="num"><b>32,578</b></td></tr>
           <tr><td data-i18n="memo.nCash">Efectivo</td><td class="num">107,980</td></tr>
           <tr><td data-i18n="memo.nDebt">Deuda total</td><td class="num">132,854</td></tr>
           <tr><td data-i18n="memo.nNetDebt">Deuda neta</td><td class="num">24,874</td></tr>
-          <tr><td data-i18n="memo.nShares">Unidades en circulación</td><td class="num">3,469.47</td></tr>
+          <tr><td data-i18n="memo.nShares">Acciones diluidas</td><td class="num">3,469.47</td></tr>
         </table>
         <p data-i18n="memo.b2c">Los tres escenarios (misma fórmula, distintos supuestos):</p>
         <table class="memo-table">
-          <tr><th data-i18n="memo.thScenario">Escenario</th><th data-i18n="dcf.scenGrowth">Crecimiento FCF años 1–5</th><th data-i18n="dcf.scenWacc">WACC</th><th data-i18n="dcf.scenTerm">Crecimiento terminal</th><th style="text-align:right" data-i18n="memo.thIntrinsic">Valor intrínseco</th><th style="text-align:right" data-i18n="memo.thVs">vs. $248.75</th></tr>
+          <tr><th data-i18n="memo.thScenario">Escenario</th><th data-i18n="dcf.scenGrowth">Crecimiento FCF años 1–5</th><th data-i18n="dcf.scenWacc">WACC</th><th data-i18n="dcf.scenTerm">Crecimiento terminal</th><th style="text-align:right" data-i18n="memo.thIntrinsic">Valor intrínseco</th><th style="text-align:right" data-i18n="memo.thVs">vs. US$150.49</th></tr>
           <tr><td data-i18n="dcf.scenBear">Bear (pesimista)</td><td>5 / 4 / 3 / 3 / 2%</td><td>12%</td><td>2.5%</td><td class="num"><b>$98.47</b></td><td class="num">−60.4%</td></tr>
           <tr><td data-i18n="dcf.scenBase">Base</td><td>8 / 7 / 6 / 5 / 4%</td><td>11%</td><td>3.5%</td><td class="num"><b>$137.46</b></td><td class="num">−44.7%</td></tr>
           <tr><td data-i18n="dcf.scenBull">Bull (optimista)</td><td>11 / 10 / 9 / 8 / 7%</td><td>10%</td><td>4%</td><td class="num"><b>$194.78</b></td><td class="num">−21.7%</td></tr>
         </table>
         <p><b style="color:var(--gold-light)" data-i18n="memo.b2verdictLabel">El veredicto en una línea:</b> <span data-i18n="memo.b2verdict">a $248.75 el mercado paga por FEMSA más que nuestro escenario Bull ($194.78): o el mercado espera un flujo mucho mayor que el de 2025, o está pagando por la calidad y la caja sin exigir descuento. Con nuestros supuestos, el precio ya trae el optimismo incluido — y con creces.</span></p>
-        <p data-i18n="memo.b2how">Cómo lo calculamos: DCF en dos etapas, gratis en la calculadora de la página precargada con FEMSA; sensibilidad: WACC 10% → $159.89, WACC 12% → $120.31.</p>
-        <p data-i18n="memo.b2honest">Nota honesta: nuestro capex es solo PP&E ($38,502 millones). El informe anual de FEMSA reporta un capex total de $45,315 millones (incluye intangibles y otros); con esa cifra el flujo base bajaría a $25,765 millones y el valor base a $107.21.</p>
+        <p data-i18n="memo.b2how">Cómo lo calculamos: DCF en dos etapas — flujo de caja libre de los años 1 a 5 descontado al WACC, más valor terminal por Gordon. Está gratis en la calculadora DCF de esta página, precargado con FEMSA. La sensibilidad es la lección: con el mismo crecimiento base, un WACC de 10% da $159.89 y uno de 12% da $120.31 — un punto de tasa mueve el valor casi $20 por unidad.</p>
+        <p data-i18n="memo.b2honest">Una nota honesta: nuestro capex es solo PP&amp;E ($38,502 millones). El informe anual de FEMSA reporta un capex total de $45,315 millones (incluye intangibles y otros); con esa cifra el flujo base bajaría a $25,765 millones y el valor base a $107.21. Publicamos la cifra conservadora en el texto y la otra aquí, a la vista: tú decides cuál creer.</p>
       </div>
 
       <div class="memo-block">
         <h3 data-i18n="memo.b3t">3 · Qué mirar la próxima semana</h3>
         <ol>
-          <li data-i18n="memo.b3i1">el empleo de EE. UU. del viernes y la ruta de la Fed — un punto de WACC mueve FEMSA casi $20 por unidad;</li>
-          <li data-i18n="memo.b3i2">el IPC cerca de máximos tras +3.11% en noviembre — la pregunta es qué flujo lo sostiene, emisora por emisora;</li>
-          <li data-i18n="memo.b3i3">el peso y Banxico — el peso cerró noviembre cediendo frente al dólar (Reuters, 30 nov).</li>
+          <li data-i18n="memo.b3i1">El empleo de EE. UU. del viernes y la ruta de la Fed. Todo DCF respira por el WACC: un punto de tasa mueve FEMSA casi $20 por unidad, como viste arriba.</li>
+          <li data-i18n="memo.b3i2">El IPC cerca de máximos tras un noviembre de +3.11%: cuando un índice sube y Wall Street cae, la pregunta no es «¿por qué sube?» sino «¿qué flujo lo sostiene?» — emisora por emisora, como hoy con FEMSA.</li>
+          <li data-i18n="memo.b3i3">El peso y Banxico. El peso cerró noviembre cediendo frente al dólar (Reuters, 30 nov): con tasas mexicanas altas, el WACC local castiga cada DCF — FEMSA incluido.</li>
         </ol>
       </div>
 
       <div class="memo-block">
         <h3 data-i18n="memo.b4t">4 · Una idea, un riesgo</h3>
-        <p><b style="color:var(--gold-light)" data-i18n="memo.b4ideaLabel">Una idea:</b> <span data-i18n="memo.b4idea">abrir la calculadora, cargar FEMSA y mover solo el WACC un punto: el valor pasa de $120.31 a $159.89.</p>
-        <p><b style="color:var(--gold-light)" data-i18n="memo.b4riskLabel">Un riesgo:</b> <span data-i18n="memo.b4risk">el capex de FEMSA; si se mantiene en niveles de 2025, ni el Bull se acerca al precio; nuestro Bear ($98.47) existe por eso.</p>
+        <p><b style="color:var(--gold-light)" data-i18n="memo.b4ideaLabel">Una idea:</b> <span data-i18n="memo.b4idea">abre la calculadora DCF, carga FEMSA y mueve UN solo supuesto — el WACC, un punto arriba o abajo — y mira cómo el valor pasa de $120.31 a $159.89. Ese rango, no un número mágico, es lo que un DCF honesto te entrega.</span></p>
+        <p><b style="color:var(--gold-light)" data-i18n="memo.b4riskLabel">Un riesgo:</b> <span data-i18n="memo.b4risk">el capex de FEMSA. Si la inversión se mantiene en niveles de 2025, el flujo libre queda comprimido y ni el escenario Bull se acerca al precio; nuestro Bear ($98.47) existe por eso. Y al revés: si el capex se normaliza, el flujo — y el valor — saltan.</span></p>
       </div>
 
       <div class="memo-block">
         <h3 data-i18n="memo.b5t">5 · Fuentes</h3>
         <ul>
-          <li data-i18n="memo.b5s1">FEMSA 20-F FY2025 (SEC EDGAR, CIK 1061736, 24 abr 2026).</li>
-          <li data-i18n="memo.b5s2">Precio FEMSA $248.75/unidad al 27 nov 2026 (dataset DCF de la página, BMV).</li>
-          <li data-i18n="memo.b5s3">Escenarios: cálculo propio INVERIQ.</li>
-          <li data-i18n="memo.b5s4">Cierres 30 nov 2026: EE. UU. Reuters/Investopedia, IPC BMV vía El Economista.</li>
+          <li data-i18n="memo.b5s1">FEMSA 20-F año fiscal 2025 (SEC EDGAR, CIK 1061736, presentado 24 abr 2026): flujo operativo, capex PP&amp;E, efectivo, deuda y unidades.</li>
+          <li data-i18n="memo.b5s2">Precio FEMSA $248.75 por unidad al 27 nov 2026 (dataset DCF verificado de esta página, BMV).</li>
+          <li data-i18n="memo.b5s3">Escenarios y supuestos: cálculo propio de INVERIQ (ver calculadora DCF).</li>
+          <li data-i18n="memo.b5s4">Cierres del 30 nov 2026: índices de EE. UU. — Reuters/Investopedia; IPC +3.11% en noviembre — BMV vía El Economista.</li>
         </ul>
       </div>
 
@@ -2555,12 +2626,12 @@
       <ul class="resumen-list">
         <li data-i18n="resumen.b1">1 · Noviembre cerró con un día verde y un mes rojo en EE. UU.: el lunes el S&amp;P 500 subió a 7,344.73 (+0.65%), el Nasdaq a 24,479.21 (+1.45%) y el Dow a 50,823.73 (+0.10%), pero el mes quedó en −3.1%, −3.8% y −1.8% respectivamente (Reuters/Investopedia, cierre del 30 nov).</li>
         <li data-i18n="resumen.b2">2 · NVDA cerró el lunes en US$152.55 (+1.37%), con el rebote de las acciones de IA — y aun así noviembre fue su peor mes en años. Un día verde no cambia un flujo: pregunta qué caja lo sostiene.</li>
-        <li data-i18n="resumen.b3">México hizo lo contrario: el S&amp;P/BMV IPC cerró noviembre en 71,948.00 puntos (+0.40% el lunes, +3.11% en el mes, +11.78% en el año), cerca de sus máximos, mientras Wall Street caía (BMV vía El Economista, 30 nov).</li>
+        <li data-i18n="resumen.b3">3 · México hizo lo contrario: el S&amp;P/BMV IPC cerró noviembre en 71,948.00 puntos (+0.40% el lunes, +3.11% en el mes, +11.78% en el año), cerca de sus máximos, mientras Wall Street caía (BMV vía El Economista, 30 nov).</li>
         <li data-i18n="resumen.b4">4 · Hoy, el PM Memo #2 ya está en esta página: nuestro DCF base de FEMSA da $137.46 por unidad frente a un precio de $248.75 (27 nov) — y ni nuestro escenario Bull ($194.78) alcanza el precio. El mercado está pagando más que nuestro optimismo: léelo completo en el Memo, gratis.</li>
         <li data-i18n="resumen.b5">5 · En Capital humano entra hoy la tarjeta ISSA M2: tu cuerpo es una empresa — dirección, operaciones y tesorería en cadena. Lo que sigue: el empleo de EE. UU. del viernes y la ruta de la Fed. No es asesoría: es lectura con fuentes.</li>
       </ul>
       <p class="resumen-src" data-i18n="resumen.sources">Fuentes (cierre del 30 nov 2026): índices de EE. UU. y saldo de noviembre — Reuters vía Channel News Asia e Investopedia; NVDA — datos históricos públicos (Finnhub/MarketBeat); IPC — BMV vía El Economista; FEMSA — 20-F ante la SEC (CIK 1061736) y precio $248.75 del 27 nov (dataset DCF de esta página).</p>
-      <p class="resumen-note" data-i18n="resumen.issa">En Capital humano ya viven las tarjetas M1, M2 y M3, en orden de módulo. <a href="#capital-humano">Leer la tarjeta ↓</a></p>
+      <p class="resumen-note" data-i18n="resumen.issa">En Capital humano ya viven las tarjetas M1, M2 y M3, en orden de módulo. <a href="#capital-humano">Leer las tarjetas ↓</a></p>
       <p class="resumen-note" data-i18n="resumen.note">Resumen con datos públicos, con fuente y fecha. No es asesoría de inversión.</p>
     </div>
   </div>
@@ -2628,7 +2699,18 @@
       <p class="issa-fact" data-i18n-html="issa.m1apply"><b>Aplícalo esta semana:</b> Llena la ficha de tu activo — tus cinco componentes, estimados hoy — y activa una aportación automática: 10 minutos de caminata después de comer, todos los días.</p>
       <p class="issa-close" data-i18n="issa.m1close">No necesitas el depósito heroico. Necesitas la primera aportación. — Padre Santo</p>
     </article>
-    <article class="issa-card"><div class="issa-kick" data-i18n="issa.m2kick">CONCEPTO ISSA EN LENGUAJE FINANCIERO · MÓDULO 2 DE 10</div><h3 class="issa-title" data-i18n="issa.m2title">Tu cuerpo es una empresa: dirección, operaciones y tesorería en cadena</h3><p class="issa-concept" data-i18n="issa.m2concept">El movimiento lo produce una cadena de tres sistemas: el esquelético da la estructura, el muscular produce la fuerza y el nervioso manda las órdenes. Y lo sostiene otra cadena, la de apoyo: corazón, pulmones, digestión y hormonas mueven oxígeno, nutrientes y señales a cada rincón. Ningún sistema trabaja solo.</p><p class="issa-fin" data-i18n-html="issa.m2fin">Tu cuerpo es una empresa, no un solo activo. El sistema nervioso es la <b>dirección</b> (decide y ordena); el muscular es <b>operaciones</b> (produce); el esquelético es la <b>planta e infraestructura</b> (activos fijos); y los sistemas de apoyo son <b>tesorería y logística</b>: el corazón mueve la liquidez — sangre con oxígeno y nutrientes — a cada área. Si tesorería no mueve, operaciones se detiene aunque la planta esté impecable.</p><p class="issa-fact" data-i18n="issa.m2fact">El corazón bombea del orden de 7,500 litros de sangre al día, unos 2,000 galones (American Heart Association): es la tesorería que nunca cierra.</p><p class="issa-fact" data-i18n-html="issa.m2why"><b>Por qué te importa:</b> Una sola área detenida detiene la empresa entera: tu eslabón más débil pone el techo de todo lo demás.</p><p class="issa-fact" data-i18n-html="issa.m2apply"><b>Aplícalo esta semana:</b> Encuentra tu cuello de botella — ¿aire, articulaciones o coordinación? — anótalo, y programa tu próxima sesión sobre ese eslabón.</p><p class="issa-close" data-i18n="issa.m2close">Conoce tu organigrama antes de exigirle resultados a la empresa. — Padre Santo</p></article><article class="issa-card"><div class="issa-kick" data-i18n="issa.m3kick">CONCEPTO ISSA EN LENGUAJE FINANCIERO · MÓDULO 3 DE 10</div>
+    <article class="issa-card">
+      <div class="issa-kick" data-i18n="issa.m2kick">CONCEPTO ISSA EN LENGUAJE FINANCIERO · MÓDULO 2 DE 10</div>
+      <h3 class="issa-title" data-i18n="issa.m2title">Tu cuerpo es una empresa: dirección, operaciones y tesorería en cadena</h3>
+      <p class="issa-concept" data-i18n="issa.m2concept">El movimiento lo produce una cadena de tres sistemas: el esquelético da la estructura, el muscular produce la fuerza y el nervioso manda las órdenes. Y lo sostiene otra cadena, la de apoyo: corazón, pulmones, digestión y hormonas mueven oxígeno, nutrientes y señales a cada rincón. Ningún sistema trabaja solo.</p>
+      <p class="issa-fin" data-i18n-html="issa.m2fin">Tu cuerpo es una empresa, no un solo activo. El sistema nervioso es la dirección (decide y ordena); el muscular es operaciones (produce); el esquelético es la planta e infraestructura (activos fijos); y los sistemas de apoyo son tesorería y logística: <b>el corazón mueve la liquidez — sangre con oxígeno y nutrientes — a cada área</b>. Si tesorería no mueve, operaciones se detiene aunque la planta esté impecable.</p>
+      <p class="issa-fact" data-i18n="issa.m2fact">El corazón bombea del orden de 7,500 litros de sangre al día, unos 2,000 galones (American Heart Association): es la tesorería que nunca cierra.</p>
+      <p class="issa-fact" data-i18n-html="issa.m2why"><b>Por qué te importa:</b> Una sola área detenida detiene la empresa entera: tu eslabón más débil pone el techo de todo lo demás.</p>
+      <p class="issa-fact" data-i18n-html="issa.m2apply"><b>Aplícalo esta semana:</b> Encuentra tu cuello de botella — ¿aire, articulaciones o coordinación? — anótalo, y programa tu próxima sesión sobre ese eslabón.</p>
+      <p class="issa-close" data-i18n="issa.m2close">Conoce tu organigrama antes de exigirle resultados a la empresa. — Padre Santo</p>
+    </article>
+    <article class="issa-card">
+      <div class="issa-kick" data-i18n="issa.m3kick">CONCEPTO ISSA EN LENGUAJE FINANCIERO · MÓDULO 3 DE 10</div>
       <h3 class="issa-title" data-i18n="issa.m3title">Apalancamiento corporal: el torque que no entiendes te cobra intereses</h3>
       <p class="issa-concept" data-i18n="issa.m3concept">Tu brazo es una palanca. El codo es el punto de apoyo, el bíceps tira a unos 4–5 cm de él y la carga actúa a unos 30 cm. Esa geometría se llama torque: fuerza × distancia, y manda en cada repetición que haces.</p>
       <p class="issa-fin" data-i18n-html="issa.m3fin">Vives apalancado por dentro. Para sostener 10 kg en la mano, tu bíceps produce del orden de 60–70 kg de fuerza: <b>la palanca multiplica la carga, no la reduce</b>. En finanzas, el apalancamiento multiplica ganancias y pérdidas; en tu cuerpo, multiplica esfuerzo y, con mala técnica, el riesgo de lesión. La técnica es tu gestión del apalancamiento.</p>
@@ -3606,7 +3688,7 @@ es: {
   'dcf.wacc':'WACC / tasa de descuento (%)','dcf.termGrowth':'Crecimiento terminal (%)',
   'dcf.g5':'5 · De la empresa al valor por acción','dcf.cash':'Efectivo y equivalentes (USD M)',
   'dcf.debt':'Deuda total (USD M)','dcf.debtHint':'Deuda a largo plazo (ya incluye vencimientos corrientes) + papel comercial / deuda a corto plazo. No sumes dos veces los vencimientos corrientes.',
-  'dcf.netDebt':'Deuda neta (USD M) — editable','dcf.shares':'Unidades en circulación (millones)',
+  'dcf.netDebt':'Deuda neta (USD M) — editable','dcf.shares':'Acciones diluidas (millones)',
   'dcf.price':'Precio actual por acción (USD, opcional)','dcf.priceHint':'Si lo dejas en blanco no se muestra subida/bajada. El precio se escribe a mano: no hay fuente gratuita de precio en vivo que funcione desde el navegador.',
   'dcf.calc':'Calcular valor intrínseco','dcf.download':'Descargar mi DCF gratis (.xlsx)',
   'dcf.exampleNote':'Ejemplo cargado: Apple (AAPL), año fiscal 2026, 10-K presentado el 3 nov 2026. OCF $145,097M · capex $9,041M · FCF $136,056M · efectivo $36,305M · deuda total $80,111M · deuda neta $43,806M · acciones diluidas 14,720.306M · precio $358.54 (28 nov 2026).',
@@ -3651,7 +3733,7 @@ es: {
   'dcf.secNoCik':'No encontré ese ticker en la lista incluida. Escribe el CIK de la empresa (10 dígitos) en el campo CIK e inténtalo de nuevo, o usa la entrada manual.',
   'dcf.secOk':'Datos cargados desde SEC EDGAR: {name}, 10-K presentado el {filed}. Revisa los valores en el formulario antes de calcular.',
   'dcf.secBlocked':'El navegador bloqueó la lectura directa de los datos de la SEC (EDGAR). Esto es lo esperado: los endpoints XBRL de la SEC no envían el permiso CORS que el navegador exige, aunque los datos son públicos y gratuitos. No es un error de la página. Copia los valores del 10-K más reciente y pégalos en el formulario:',
-  'dcf.secCopyList':'<li><b>Flujo operativo (OCF)</b> y <b>capex</b> — del estado de flujos de efectivo del 10-K (OCF menos capex = FCF base).</li><li><b>Efectivo y equivalentes</b> y <b>deuda a largo plazo</b> — del balance general (la deuda a largo plazo ya incluye los vencimientos corrientes; súmale el papel comercial si lo hay).</li><li><b>Unidades en circulación promedio ponderadas</b> — de la portada / notas del 10-K.</li>',
+  'dcf.secCopyList':'<li><b>Flujo operativo (OCF)</b> y <b>capex</b> — del estado de flujos de efectivo del 10-K (OCF menos capex = FCF base).</li><li><b>Efectivo y equivalentes</b> y <b>deuda a largo plazo</b> — del balance general (la deuda a largo plazo ya incluye los vencimientos corrientes; súmale el papel comercial si lo hay).</li><li><b>Acciones diluidas promedio ponderadas</b> — de la portada / notas del 10-K.</li>',
   'dcf.secLinks':'Ver el 10-K en EDGAR:',
   'dcf.secCached':'Datos cargados desde la copia guardada en este navegador (SEC EDGAR, 10-K presentado el {filed}).',
   'dcf.errWacc':'El WACC debe ser mayor que el crecimiento terminal.',
@@ -3661,6 +3743,42 @@ es: {
   'dcf.quotaLeft':'Te queda 1 descarga gratis de DCF este mes.',
   'dcf.quotaUsed':'Ya usaste tu descarga gratis de DCF de {m}.',
   'dcf.quotaMsg':'Ya usaste tu descarga gratis de DCF de este mes. Las descargas ilimitadas vienen con los planes <strong>Profesional ($299/mes)</strong> y <strong>Empresa ($549/mes)</strong> — <a href="https://wa.me/525539595584?text=Hola%20INVERIQ%2C%20quiero%20descargas%20ilimitadas%20del%20DCF%20(Plan%20Profesional).">desbloquéalas por WhatsApp</a>.',
+  'udcf.title':'DCF Universal — cualquier ticker (NYSE · Nasdaq · BMV)',
+  'udcf.sub':'Escribe un ticker y la calculadora se alimenta sola: EE. UU. desde la SEC (EDGAR), precio desde Yahoo Finance y BMV con precio en vivo + ejemplos verificados del IPC. Tres escenarios (Bear · Base · Bull) con supuestos editables. Si una fuente no responde, pasas a modo manual sin perder el cálculo.',
+  'udcf.ticker':'Ticker',
+  'udcf.market':'Mercado',
+  'udcf.auto':'Automático',
+  'udcf.us':'EE. UU. (NYSE / Nasdaq)',
+  'udcf.bmv':'BMV (México)',
+  'udcf.analyze':'Analizar ticker',
+  'udcf.manualBtn':'Modo manual',
+  'udcf.loading':'Cargando datos de {t}…',
+  'udcf.errTicker':'Escribe un ticker primero (p. ej. NVDA o WALMEX).',
+  'udcf.noCik':'No encontré el CIK de {t} en la SEC. Puedes escribir los datos a mano en los campos de abajo.',
+  'udcf.noData':'La SEC no devolvió cifras completas y limpias para {t}. Puedes escribir los datos a mano en los campos de abajo.',
+  'udcf.okSec':'Datos de {t} cargados desde la SEC (ejercicio cerrado el {fy}). Precio desde Yahoo Finance. Ajusta los supuestos si quieres y el DCF se recalcula solo.',
+  'udcf.okSecNoPrice':'Datos de {t} cargados desde la SEC (ejercicio cerrado el {fy}). El precio en vivo no respondió: escríbelo a mano para ver la subida/bajada.',
+  'udcf.okMxEx':'{t} es una emisora verificada del IPC: fundamentales precargados (FY2025) y precio de Yahoo Finance si respondió. Ajusta los supuestos si quieres.',
+  'udcf.manualMode':'Modo manual para {t}: escribe FCF, efectivo, deuda, acciones y precio en los campos y el DCF se calcula solo. La BMV no publica un feed gratuito de fundamentales que el navegador pueda leer.',
+  'udcf.ocf':'Flujo operativo OCF (millones)',
+  'udcf.capex':'Capex (millones)',
+  'udcf.fcf':'FCF base (millones)',
+  'udcf.growth':'Crecimiento base año 1 (%)',
+  'udcf.wacc':'WACC base (%)',
+  'udcf.termG':'Crecimiento terminal base (%)',
+  'udcf.cash':'Efectivo (millones)',
+  'udcf.debt':'Deuda total (millones)',
+  'udcf.shares':'Acciones diluidas (millones)',
+  'udcf.price':'Precio actual por acción',
+  'udcf.hint':'Los escenarios se derivan de la fila base: Bear = crecimiento −8 pts, WACC +1.5, g terminal −0.5 · Bull = crecimiento +8 pts, WACC −1, g terminal +0.5. El crecimiento se desvanece en 5 años (×1, ×0.85, ×0.72, ×0.62, ×0.55).',
+  'udcf.g1':'Crecimiento año 1',
+  'udcf.gAvg':'Crecimiento prom. 5 años',
+  'udcf.tgL':'g terminal',
+  'udcf.errWacc':'Revisa los supuestos: el WACC del escenario Bull debe superar su crecimiento terminal (sube el WACC base o baja el crecimiento terminal).',
+  'udcf.srcLine':'Fuente: {s} · Ejercicio: {fy} · Moneda: {c}. Supuestos de escenario: INVERIQ. Contenido educativo, no es asesoría de inversión.',
+  'udcf.download':'Descargar el modelo en Excel (.xlsx)',
+  'udcf.dlOk':'Excel de {t} descargado: supuestos, proyección a 5 años y valoración de los 3 escenarios, con fórmulas vivas.',
+  'udcf.dlCsv':'El Excel no se pudo generar en este navegador; se descargó un CSV con los valores.',
   'nav.memo':'Memo semanal','nav.best':'Lo mejor',
   'dcf.exTitle':'Ejemplos precargados — EE. UU., México e IPC (35)',
   'dcf.exHint':'FEMSA, Bimbo, Peñoles y Grupo México son ejemplos verificados FY2025. Abajo, las 35 emisoras del S&P/BMV IPC, también con datos FY2025 verificados; solo FEMSA presenta ante la SEC.','dcf.ipcTitle':'Todas las emisoras del IPC (35)','dcf.ipcPlaceholder':'Elige una emisora del IPC…','dcf.ipcHint':'Cualquier ticker de la BMV: elige una emisora y la calculadora se llena con su DCF Base FY2025 verificado. Los bancos y aseguradoras usan un proxy (ver la nota); los valores marcados como trough son pisos, no valores razonables; Volaris no tiene veredicto.',
@@ -3714,28 +3832,28 @@ es: {
   'memo.b1t':'1 · La semana en una frase',
   'memo.b1':'México y EE. UU. cerraron noviembre en direcciones opuestas — el IPC ganó +3.11% en el mes mientras el S&P 500 perdió −3.1% — y hoy valuamos a la empresa mexicana que presenta ante la SEC: FEMSA, la dueña de OXXO. Nuestro DCF dice $137.46 por unidad; el mercado cobra $248.75.',
   'memo.b2t':'2 · DCF de la semana: FEMSA (FEMSAUBD · ADR FMX)',
-  'memo.b2a':'FEMSA cerró el 27 de noviembre en $248.75 por unidad (BMV; el precio es por unidad, no por acción). Es la dueña de OXXO y la mayor accionista de Coca-Cola FEMSA, y es la única emisora mexicana de esta página que presenta su informe anual 20-F ante la SEC.',
-  'memo.b2b':'Nuestros números (20-F año fiscal 2025, presentado ante la SEC el 24 de abril de 2026; cifras en millones de pesos)',
+  'memo.b2a':'El dato: FEMSA cerró el 27 de noviembre en $248.75 por unidad (BMV; el precio es por unidad, no por acción). Es la dueña de OXXO y la mayor accionista de Coca-Cola FEMSA, y es la única emisora mexicana de esta página que presenta su informe anual 20-F ante la SEC.',
+  'memo.b2b':'Nuestros números (20-F año fiscal 2025, presentado ante la SEC el 24 de abril de 2026; cifras en millones de pesos):',
   'memo.thConcept':'Concepto','memo.thValue':'Ps. millones',
-  'memo.nOcf':'Flujo de caja operativo','memo.nCapex':'Capex','memo.nFcf':'Flujo de caja libre base','memo.nCash':'Efectivo','memo.nDebt':'Deuda total','memo.nNetDebt':'Deuda neta','memo.nShares':'Unidades en circulación',
+  'memo.nOcf':'Flujo de caja operativo','memo.nCapex':'Capex','memo.nFcf':'Flujo de caja libre base','memo.nCash':'Efectivo','memo.nDebt':'Deuda total','memo.nNetDebt':'Deuda neta','memo.nShares':'Unidades en circulación (millones)',
   'memo.b2c':'Los tres escenarios (misma fórmula, distintos supuestos):',
   'memo.thScenario':'Escenario','memo.thIntrinsic':'Valor intrínseco','memo.thVs':'vs. $248.75',
   'memo.b2verdictLabel':'El veredicto en una línea:',
   'memo.b2verdict':'a $248.75 el mercado paga por FEMSA más que nuestro escenario Bull ($194.78): o el mercado espera un flujo mucho mayor que el de 2025, o está pagando por la calidad y la caja sin exigir descuento. Con nuestros supuestos, el precio ya trae el optimismo incluido — y con creces.',
-  'memo.b2how':'Cómo lo calculamos: DCF en dos etapas, gratis en la calculadora de la página precargada con FEMSA; sensibilidad: WACC 10% → $159.89, WACC 12% → $120.31.',
-  'memo.b2honest':'Nota honesta: nuestro capex es solo PP&E ($38,502 millones). El informe anual de FEMSA reporta un capex total de $45,315 millones (incluye intangibles y otros); con esa cifra el flujo base bajaría a $25,765 millones y el valor base a $107.21.',
+  'memo.b2how':'Cómo lo calculamos: DCF en dos etapas — flujo de caja libre de los años 1 a 5 descontado al WACC, más valor terminal por Gordon. Está gratis en la calculadora DCF de esta página, precargado con FEMSA. La sensibilidad es la lección: con el mismo crecimiento base, un WACC de 10% da $159.89 y uno de 12% da $120.31 — un punto de tasa mueve el valor casi $20 por unidad.',
+  'memo.b2honest':'Una nota honesta: nuestro capex es solo PP&E ($38,502 millones). El informe anual de FEMSA reporta un capex total de $45,315 millones (incluye intangibles y otros); con esa cifra el flujo base bajaría a $25,765 millones y el valor base a $107.21. Publicamos la cifra conservadora en el texto y la otra aquí, a la vista: tú decides cuál creer.',
   'memo.b3t':'3 · Qué mirar la próxima semana',
-  'memo.b3i1':'el empleo de EE. UU. del viernes y la ruta de la Fed — un punto de WACC mueve FEMSA casi $20 por unidad;',
-  'memo.b3i2':'el IPC cerca de máximos tras +3.11% en noviembre — la pregunta es qué flujo lo sostiene, emisora por emisora;',
-  'memo.b3i3':'el peso y Banxico — el peso cerró noviembre cediendo frente al dólar (Reuters, 30 nov).',
+  'memo.b3i1':'El empleo de EE. UU. del viernes y la ruta de la Fed. Todo DCF respira por el WACC: un punto de tasa mueve FEMSA casi $20 por unidad, como viste arriba.',
+  'memo.b3i2':'El IPC cerca de máximos tras un noviembre de +3.11%: cuando un índice sube y Wall Street cae, la pregunta no es «¿por qué sube?» sino «¿qué flujo lo sostiene?» — emisora por emisora, como hoy con FEMSA.',
+  'memo.b3i3':'El peso y Banxico. El peso cerró noviembre cediendo frente al dólar (Reuters, 30 nov): con tasas mexicanas altas, el WACC local castiga cada DCF — FEMSA incluido.',
   'memo.b4t':'4 · Una idea, un riesgo',
-  'memo.b4ideaLabel':'Una idea:','memo.b4idea':'abrir la calculadora, cargar FEMSA y mover solo el WACC un punto: el valor pasa de $120.31 a $159.89.',
-  'memo.b4riskLabel':'Un riesgo:','memo.b4risk':'el capex de FEMSA; si se mantiene en niveles de 2025, ni el Bull se acerca al precio; nuestro Bear ($98.47) existe por eso.',
+  'memo.b4ideaLabel':'Una idea:','memo.b4idea':'abre la calculadora DCF, carga FEMSA y mueve UN solo supuesto — el WACC, un punto arriba o abajo — y mira cómo el valor pasa de $120.31 a $159.89. Ese rango, no un número mágico, es lo que un DCF honesto te entrega.',
+  'memo.b4riskLabel':'Un riesgo:','memo.b4risk':'el capex de FEMSA. Si la inversión se mantiene en niveles de 2025, el flujo libre queda comprimido y ni el escenario Bull se acerca al precio; nuestro Bear ($98.47) existe por eso. Y al revés: si el capex se normaliza, el flujo — y el valor — saltan.',
   'memo.b5t':'5 · Fuentes',
-  'memo.b5s1':'FEMSA 20-F FY2025 (SEC EDGAR, CIK 1061736, 24 abr 2026).',
-  'memo.b5s2':'Precio FEMSA $248.75/unidad al 27 nov 2026 (dataset DCF de la página, BMV).',
-  'memo.b5s3':'Escenarios: cálculo propio INVERIQ.',
-  'memo.b5s4':'Cierres 30 nov 2026: EE. UU. Reuters/Investopedia, IPC BMV vía El Economista.',
+  'memo.b5s1':'FEMSA 20-F año fiscal 2025 (SEC EDGAR, CIK 1061736, presentado 24 abr 2026): flujo operativo, capex PP&E, efectivo, deuda y unidades.',
+  'memo.b5s2':'Precio FEMSA $248.75 por unidad al 27 nov 2026 (dataset DCF verificado de esta página, BMV).',
+  'memo.b5s3':'Escenarios y supuestos: cálculo propio de INVERIQ (ver calculadora DCF).',
+  'memo.b5s4':'Cierres del 30 nov 2026: índices de EE. UU. — Reuters/Investopedia; IPC +3.11% en noviembre — BMV vía El Economista.',
   'memo.sig':'Padre Santo — INVERIQ',
   'memo.sigNote':'PM Memo de la semana — Padre Santo, INVERIQ. Contenido educativo. No es asesoría de inversión. Los números son públicos; los supuestos de crecimiento, WACC y crecimiento terminal son juicios de INVERIQ y se muestran para que puedas cambiarlos.',
   'memo.next':'Un memo nuevo cada semana: el Memo #3 tomará el tema que más alcance haya ganado, medido con datos — no con corazonadas.',
@@ -3778,13 +3896,13 @@ es: {
   'cap.hook':'¿Qué prefieres, gastar más en salmón 🍣 o ir al hospital?',
   'cap.study':'Estoy estudiando el ISSA Master Fitness Trainer. Cada concepto de este curso lo traduzco aquí a lenguaje financiero.',
   'cap.note':'Metáfora educativa. No es asesoría médica ni financiera.',
-  'issa.m2kick':'CONCEPTO ISSA EN LENGUAJE FINANCIERO · MÓDULO 2 DE 10','issa.m2title':'Tu cuerpo es una empresa: dirección, operaciones y tesorería en cadena','issa.m2concept':'El movimiento lo produce una cadena de tres sistemas: el esquelético da la estructura, el muscular produce la fuerza y el nervioso manda las órdenes. Y lo sostiene otra cadena, la de apoyo: corazón, pulmones, digestión y hormonas mueven oxígeno, nutrientes y señales a cada rincón. Ningún sistema trabaja solo.','issa.m2fin':'Tu cuerpo es una empresa, no un solo activo. El sistema nervioso es la <b>dirección</b> (decide y ordena); el muscular es <b>operaciones</b> (produce); el esquelético es la <b>planta e infraestructura</b> (activos fijos); y los sistemas de apoyo son <b>tesorería y logística</b>: el corazón mueve la liquidez — sangre con oxígeno y nutrientes — a cada área. Si tesorería no mueve, operaciones se detiene aunque la planta esté impecable.','issa.m2fact':'El corazón bombea del orden de 7,500 litros de sangre al día, unos 2,000 galones (American Heart Association): es la tesorería que nunca cierra.','issa.m2why':'<b>Por qué te importa:</b> Una sola área detenida detiene la empresa entera: tu eslabón más débil pone el techo de todo lo demás.','issa.m2apply':'<b>Aplícalo esta semana:</b> Encuentra tu cuello de botella — ¿aire, articulaciones o coordinación? — anótalo, y programa tu próxima sesión sobre ese eslabón.','issa.m2close':'Conoce tu organigrama antes de exigirle resultados a la empresa. — Padre Santo','issa.m3kick':'CONCEPTO ISSA EN LENGUAJE FINANCIERO · MÓDULO 3 DE 10',
+  'issa.m3kick':'CONCEPTO ISSA EN LENGUAJE FINANCIERO · MÓDULO 3 DE 10',
   'issa.m3title':'Apalancamiento corporal: el torque que no entiendes te cobra intereses',
   'issa.m3concept':'Tu brazo es una palanca. El codo es el punto de apoyo, el bíceps tira a unos 4–5 cm de él y la carga actúa a unos 30 cm. Esa geometría se llama torque: fuerza × distancia, y manda en cada repetición que haces.',
   'issa.m3fin':'Vives apalancado por dentro. Para sostener 10 kg en la mano, tu bíceps produce del orden de 60–70 kg de fuerza: <b>la palanca multiplica la carga, no la reduce</b>. En finanzas, el apalancamiento multiplica ganancias y pérdidas; en tu cuerpo, multiplica esfuerzo y, con mala técnica, el riesgo de lesión. La técnica es tu gestión del apalancamiento.',
   'issa.m3fact':'La mayoría de las palancas de tus extremidades son de tercera clase — sacrifican fuerza a cambio de rango y velocidad de movimiento (ISSA CPT, Cap. 5).',
   'issa.m3close':'Antes de cargar más, entiende tu palanca. El interés que cobra el cuerpo no se paga con dinero. — Padre Santo',
-  'resumen.issa':'En Capital humano ya viven las tarjetas M1, M2 y M3, en orden de módulo. <a href="#capital-humano">Leer la tarjeta ↓</a>',
+  'resumen.issa':'En Capital humano ya viven las tarjetas M1, M2 y M3, en orden de módulo. <a href="#capital-humano">Leer las tarjetas ↓</a>',
   'issa.m1kick':'CONCEPTO ISSA EN LENGUAJE FINANCIERO · MÓDULO 1 DE 10',
   'issa.m1title':'Antes de invertir, conoce el activo: tu salud no es un precio, es una tendencia',
   'issa.m1concept':'La salud no es un interruptor de encendido y apagado: es un espectro, y se mueve. Tiene cinco componentes medibles — composición corporal, resistencia cardiovascular, fuerza, resistencia muscular y flexibilidad — y lo que los mueve no es la motivación de un día, sino la conducta: la etapa de cambio en la que estás, tu autoeficacia y los hábitos que repites.',
@@ -3793,6 +3911,14 @@ es: {
   'issa.m1why':'<b>Por qué te importa:</b> Sin diagnóstico no hay inversión: lo que no mides de tu cuerpo, se deprecia en silencio.',
   'issa.m1apply':'<b>Aplícalo esta semana:</b> Llena la ficha de tu activo — tus cinco componentes, estimados hoy — y activa una aportación automática: 10 minutos de caminata después de comer, todos los días.',
   'issa.m1close':'No necesitas el depósito heroico. Necesitas la primera aportación. — Padre Santo',
+  'issa.m2kick':'CONCEPTO ISSA EN LENGUAJE FINANCIERO · MÓDULO 2 DE 10',
+  'issa.m2title':'Tu cuerpo es una empresa: dirección, operaciones y tesorería en cadena',
+  'issa.m2concept':'El movimiento lo produce una cadena de tres sistemas: el esquelético da la estructura, el muscular produce la fuerza y el nervioso manda las órdenes. Y lo sostiene otra cadena, la de apoyo: corazón, pulmones, digestión y hormonas mueven oxígeno, nutrientes y señales a cada rincón. Ningún sistema trabaja solo.',
+  'issa.m2fin':'Tu cuerpo es una empresa, no un solo activo. El sistema nervioso es la dirección (decide y ordena); el muscular es operaciones (produce); el esquelético es la planta e infraestructura (activos fijos); y los sistemas de apoyo son tesorería y logística: <b>el corazón mueve la liquidez — sangre con oxígeno y nutrientes — a cada área</b>. Si tesorería no mueve, operaciones se detiene aunque la planta esté impecable.',
+  'issa.m2fact':'El corazón bombea del orden de 7,500 litros de sangre al día, unos 2,000 galones (American Heart Association): es la tesorería que nunca cierra.',
+  'issa.m2why':'<b>Por qué te importa:</b> Una sola área detenida detiene la empresa entera: tu eslabón más débil pone el techo de todo lo demás.',
+  'issa.m2apply':'<b>Aplícalo esta semana:</b> Encuentra tu cuello de botella — ¿aire, articulaciones o coordinación? — anótalo, y programa tu próxima sesión sobre ese eslabón.',
+  'issa.m2close':'Conoce tu organigrama antes de exigirle resultados a la empresa. — Padre Santo',
   'issa.note':'Serie educativa: el contenido de ISSA está resumido y parafraseado con fines de divulgación. Es una metáfora para aprender, no consejo médico ni asesoría financiera.',
   'memo.p6t':'6 · Premium: Price targets validados con consenso de analistas',
   'memo.p6a':'El memo gratis te da nuestro DCF. El Premium te da lo que opina el mercado: el price target promedio a 12 meses de los analistas que cubren cada empresa, con su rango y cuántos analistas lo firman. Nosotros validamos el consenso contra varias fuentes y te decimos cuándo es sólido y cuándo es delgado.',
@@ -3885,7 +4011,7 @@ en: {
   'dcf.wacc':'WACC / discount rate (%)','dcf.termGrowth':'Terminal growth (%)',
   'dcf.g5':'5 · From enterprise to value per share','dcf.cash':'Cash and equivalents (USD M)',
   'dcf.debt':'Total debt (USD M)','dcf.debtHint':'Long-term debt (already includes current maturities) + commercial paper / short-term debt. Do not add current maturities twice.',
-  'dcf.netDebt':'Net debt (USD M) — editable','dcf.shares':'Units outstanding (millions)',
+  'dcf.netDebt':'Net debt (USD M) — editable','dcf.shares':'Diluted shares (millions)',
   'dcf.price':'Current price per share (USD, optional)','dcf.priceHint':'Leave it blank to hide upside/downside. Price is typed by hand: there is no free live price source that works from the browser.',
   'dcf.calc':'Calculate intrinsic value','dcf.download':'Download my DCF free (.xlsx)',
   'dcf.exampleNote':'Loaded example: Apple (AAPL), fiscal year 2026, 10-K filed 3 Nov 2026. OCF $145,097M · capex $9,041M · FCF $136,056M · cash $36,305M · total debt $80,111M · net debt $43,806M · diluted shares 14,720.306M · price $358.54 (28 Nov 2026).',
@@ -3940,6 +4066,42 @@ en: {
   'dcf.quotaLeft':'You have 1 free DCF download left this month.',
   'dcf.quotaUsed':'You already used your free DCF download for {m}.',
   'dcf.quotaMsg':'You already used your free DCF download for this month. Unlimited downloads come with the <strong>Professional ($299/month)</strong> and <strong>Empresa ($549/month)</strong> plans — <a href="https://wa.me/525539595584?text=Hi%20INVERIQ%2C%20I%20want%20unlimited%20DCF%20downloads%20(Professional%20plan).">unlock them on WhatsApp</a>.',
+  'udcf.title':'Universal DCF — any ticker (NYSE · Nasdaq · BMV)',
+  'udcf.sub':'Type a ticker and the calculator feeds itself: US data from the SEC (EDGAR), price from Yahoo Finance, and BMV with a live price + verified IPC examples. Three scenarios (Bear · Base · Bull) with editable assumptions. If a source does not respond, you switch to manual mode without losing the calculation.',
+  'udcf.ticker':'Ticker',
+  'udcf.market':'Market',
+  'udcf.auto':'Automatic',
+  'udcf.us':'US (NYSE / Nasdaq)',
+  'udcf.bmv':'BMV (Mexico)',
+  'udcf.analyze':'Analyze ticker',
+  'udcf.manualBtn':'Manual mode',
+  'udcf.loading':'Loading data for {t}…',
+  'udcf.errTicker':'Type a ticker first (e.g. NVDA or WALMEX).',
+  'udcf.noCik':'I could not find the SEC CIK for {t}. You can type the data by hand in the fields below.',
+  'udcf.noData':'The SEC did not return complete, clean figures for {t}. You can type the data by hand in the fields below.',
+  'udcf.okSec':'Data for {t} loaded from the SEC (fiscal year ended {fy}). Price from Yahoo Finance. Adjust the assumptions if you like and the DCF recalculates itself.',
+  'udcf.okSecNoPrice':'Data for {t} loaded from the SEC (fiscal year ended {fy}). The live price did not respond: type it by hand to see the upside/downside.',
+  'udcf.okMxEx':'{t} is a verified IPC issuer: fundamentals preloaded (FY2025) and Yahoo Finance price if it responded. Adjust the assumptions if you like.',
+  'udcf.manualMode':'Manual mode for {t}: type FCF, cash, debt, shares and price in the fields and the DCF calculates itself. The BMV does not publish a free fundamentals feed that the browser can read.',
+  'udcf.ocf':'Operating cash flow OCF (millions)',
+  'udcf.capex':'Capex (millions)',
+  'udcf.fcf':'Base FCF (millions)',
+  'udcf.growth':'Base growth, year 1 (%)',
+  'udcf.wacc':'Base WACC (%)',
+  'udcf.termG':'Base terminal growth (%)',
+  'udcf.cash':'Cash (millions)',
+  'udcf.debt':'Total debt (millions)',
+  'udcf.shares':'Diluted shares (millions)',
+  'udcf.price':'Current price per share',
+  'udcf.hint':'Scenarios derive from the base row: Bear = growth −8 pts, WACC +1.5, terminal g −0.5 · Bull = growth +8 pts, WACC −1, terminal g +0.5. Growth fades over 5 years (×1, ×0.85, ×0.72, ×0.62, ×0.55).',
+  'udcf.g1':'Growth, year 1',
+  'udcf.gAvg':'Avg. growth, 5 years',
+  'udcf.tgL':'Terminal g',
+  'udcf.errWacc':'Check the assumptions: the Bull scenario WACC must exceed its terminal growth (raise the base WACC or lower the terminal growth).',
+  'udcf.srcLine':'Source: {s} · Fiscal year: {fy} · Currency: {c}. Scenario assumptions: INVERIQ. Educational content, not investment advice.',
+  'udcf.download':'Download the model in Excel (.xlsx)',
+  'udcf.dlOk':'Excel for {t} downloaded: assumptions, 5-year projection and valuation for all 3 scenarios, with live formulas.',
+  'udcf.dlCsv':'The Excel file could not be generated in this browser; a CSV with the values was downloaded instead.',
   'nav.memo':'Weekly memo','nav.best':'Best of the week',
   'dcf.exTitle':'Preloaded examples — US, Mexico and IPC (35)',
   'dcf.exHint':'FEMSA, Bimbo, Peñoles and Grupo México are verified FY2025 examples. Below, all 35 S&P/BMV IPC issuers, also with verified FY2025 data; only FEMSA files with the SEC.','dcf.ipcTitle':'All IPC issuers (35)','dcf.ipcPlaceholder':'Choose an IPC issuer…','dcf.ipcHint':'Any BMV ticker: choose an issuer and the calculator fills in with its verified FY2025 Base DCF. Banks and insurers use a proxy (see the note); values marked as trough are floors, not fair values; Volaris has no verdict.',
@@ -3988,48 +4150,48 @@ en: {
   'dcf.exNoteLIVEPOLC.1':'Verified FY2025 example: El Puerto de Liverpool (LIVEPOLC.1, BMV). Base FCF $10,811M MXN · Net debt $6,167M · Shares 1,342.2M · Price $102.21 MXN (close 27 Nov 2026) · Growth 6/6/5/4/4 · WACC 10.5% · Terminal growth 3%. Standard FCF DCF. With the broader company investment figure (10,700) the value would be $72.47: honest range $72–116. Net income −25.9% on one-off Nordstrom PPA/transaction charges. Source: Liverpool Annual Report 2025; StockAnalysis / AlphaSpread FY2025.',
   'memo.tag':'Free · Every week','memo.title':'Weekly PM Memo — Padre Santo',
   'memo.subtitle':'Every week, one company valued with a DCF, its three scenarios and the verdict in one line. The numbers are public and cited; the opinions are Fer\u2019s. Free, on this page.',
-  'memo.meta':'INVERIQ · PM Memo #2 · Week of 30 November – 5 December 2026 · By Padre Santo — INVERIQ',
+  'memo.meta':'INVERIQ · PM Memo #2 · Week of November 30 to December 5, 2026 · By Padre Santo — INVERIQ',
   'memo.disclaimer':'This memo educates; it does not recommend. The numbers are public and cited; the opinions are mine. Nothing here is personalized investment advice.',
   'memo.b1t':'1 · The week in one sentence',
-  'memo.b1':'Mexico and the U.S. ended November in opposite directions — the IPC gained +3.11% for the month while the S&P 500 lost −3.1% — and today we value the Mexican company that files with the SEC: FEMSA, the owner of OXXO. Our DCF says $137.46 per unit; the market charges $248.75.',
+  'memo.b1':'Mexico and the U.S. closed November in opposite directions — the IPC gained +3.11% on the month while the S&P 500 lost −3.1% — and today we value the Mexican company that files with the SEC: FEMSA, the owner of OXXO. Our DCF says $137.46 per unit; the market charges $248.75.',
   'memo.b2t':'2 · DCF of the week: FEMSA (FEMSAUBD · ADR FMX)',
-  'memo.b2a':'FEMSA closed on 27 November at $248.75 per unit (BMV; the price is per unit, not per share). It owns OXXO and is the largest shareholder of Coca-Cola FEMSA, and it is the only Mexican issuer on this page that files its annual 20-F report with the SEC.',
-  'memo.b2b':'Our numbers (20-F fiscal year 2025, filed with the SEC on 24 April 2026; figures in millions of pesos)',
-  'memo.thConcept':'Item','memo.thValue':'Ps. millions',
-  'memo.nOcf':'Operating cash flow','memo.nCapex':'Capex','memo.nFcf':'Base free cash flow','memo.nCash':'Cash','memo.nDebt':'Total debt','memo.nNetDebt':'Net debt','memo.nShares':'Units outstanding',
+  'memo.b2a':'The fact: FEMSA closed on 27 November at $248.75 per unit (BMV; the price is per unit, not per share). It owns OXXO and is Coca-Cola FEMSA’s largest shareholder, and it is the only Mexican issuer on this page that files its annual 20-F report with the SEC.',
+  'memo.b2b':'Our numbers (fiscal year 2025 20-F, filed with the SEC on 24 April 2026; figures in millions of pesos):',
+  'memo.thConcept':'Item','memo.thValue':'MXN millions',
+  'memo.nOcf':'Operating cash flow','memo.nCapex':'Capex','memo.nFcf':'Base free cash flow','memo.nCash':'Cash','memo.nDebt':'Total debt','memo.nNetDebt':'Net debt','memo.nShares':'Units outstanding (millions)',
   'memo.b2c':'The three scenarios (same formula, different assumptions):',
   'memo.thScenario':'Scenario','memo.thIntrinsic':'Intrinsic value','memo.thVs':'vs. $248.75',
   'memo.b2verdictLabel':'The verdict in one line:',
-  'memo.b2verdict':'at $248.75, the market pays for FEMSA more than our Bull scenario ($194.78): either the market expects much higher cash flow than in 2025, or it is paying for quality and cash without demanding a discount. On our assumptions, the price already includes the optimism — and then some.',
-  'memo.b2how':'How we calculated it: two-stage DCF, free in the page’s calculator preloaded with FEMSA; sensitivity: WACC 10% → $159.89, WACC 12% → $120.31.',
-  'memo.b2honest':'Honest note: our capex is PP&E only ($38,502 million). FEMSA’s annual report shows total capex of $45,315 million (including intangibles and other items); with that figure, base free cash flow would fall to $25,765 million and base value to $107.21.',
+  'memo.b2verdict':'at $248.75 the market pays more for FEMSA than our Bull case ($194.78): either the market expects far more cash flow than 2025 delivered, or it is paying for quality and cash without demanding a discount. On our assumptions, the price already includes the optimism — and then some.',
+  'memo.b2how':'How we calculated it: a two-stage DCF — free cash flow for years 1 to 5 discounted at the WACC, plus a Gordon terminal value. It is free in this page’s DCF calculator, preloaded with FEMSA. The sensitivity is the lesson: with the same base growth, a 10% WACC gives $159.89 and a 12% WACC gives $120.31 — one rate point moves value by almost $20 per unit.',
+  'memo.b2honest':'An honest note: our capex is PP&E only ($38,502 million). FEMSA’s annual report shows total capex of $45,315 million (including intangibles and other items); with that figure, base cash flow would fall to $25,765 million and the base value to $107.21. We publish the conservative figure in the text and the other one here, in plain sight: you decide which to believe.',
   'memo.b3t':'3 · What to watch next week',
-  'memo.b3i1':'U.S. employment on Friday and the Fed’s path — one point of WACC moves FEMSA almost $20 per unit;',
-  'memo.b3i2':'the IPC near highs after +3.11% in November — the question is what cash flow supports it, issuer by issuer;',
-  'memo.b3i3':'the peso and Banxico — the peso ended November giving ground against the dollar (Reuters, Nov 30).',
+  'memo.b3i1':'Friday’s U.S. jobs report and the Fed’s path. Every DCF breathes through the WACC: one rate point moves FEMSA by almost $20 per unit, as you saw above.',
+  'memo.b3i2':'The IPC near its highs after a +3.11% November: when an index rises while Wall Street falls, the question is not “why is it rising?” but “what cash flow supports it?” — issuer by issuer, as with FEMSA today.',
+  'memo.b3i3':'The peso and Banxico. The peso closed November weaker against the dollar (Reuters, Nov 30): with Mexican rates high, the local WACC punishes every DCF — FEMSA included.',
   'memo.b4t':'4 · One idea, one risk',
-  'memo.b4ideaLabel':'One idea:','memo.b4idea':'open the calculator, load FEMSA and move only the WACC by one point: the value goes from $120.31 to $159.89.',
-  'memo.b4riskLabel':'One risk:','memo.b4risk':'FEMSA’s capex; if it stays at 2025 levels, not even the Bull gets close to the price; our Bear ($98.47) exists for that reason.',
+  'memo.b4ideaLabel':'One idea:','memo.b4idea':'open the DCF calculator, load FEMSA and move ONE assumption — the WACC, one point up or down — and watch value swing from $120.31 to $159.89. That range, not a magic number, is what an honest DCF hands you.',
+  'memo.b4riskLabel':'One risk:','memo.b4risk':'FEMSA’s capex. If investment stays at 2025 levels, free cash flow stays compressed and not even the Bull case comes close to the price; our Bear ($98.47) exists for that reason. And the reverse: if capex normalizes, cash flow — and value — jump.',
   'memo.b5t':'5 · Sources',
-  'memo.b5s1':'FEMSA 20-F FY2025 (SEC EDGAR, CIK 1061736, Apr 24, 2026).',
-  'memo.b5s2':'FEMSA price $248.75/unit on Nov 27, 2026 (page DCF dataset, BMV).',
-  'memo.b5s3':'Scenarios: INVERIQ’s own calculation.',
-  'memo.b5s4':'Nov 30, 2026 closes: U.S. Reuters/Investopedia, IPC BMV via El Economista.',
+  'memo.b5s1':'FEMSA fiscal year 2025 20-F (SEC EDGAR, CIK 1061736, filed 24 Apr 2026): operating cash flow, PP&E capex, cash, debt and units.',
+  'memo.b5s2':'FEMSA price $248.75 per unit on 27 Nov 2026 (this page’s verified DCF dataset, BMV).',
+  'memo.b5s3':'Scenarios and assumptions: INVERIQ\u2019s own calculation (see DCF calculator).',
+  'memo.b5s4':'Closes of Nov 30, 2026: U.S. indices — Reuters/Investopedia; IPC +3.11% in November — BMV via El Economista.',
   'memo.sig':'Padre Santo — INVERIQ',
   'memo.sigNote':'Weekly PM Memo — Padre Santo, INVERIQ. Educational content. Not investment advice. The numbers are public; the growth, WACC and terminal growth assumptions are INVERIQ\u2019s judgments and are shown so you can change them.',
-  'memo.next':'A new memo every week: Memo #3 will take up the topic that gained the most reach, measured with data — not gut feelings.',
+  'memo.next':'A new memo every week: Memo #3 will take the topic that earned the most reach, measured with data — not hunches.',
   'nav.resumen':'Market summary',
   'nav.capital':'Human capital',
   'resumen.tag':'Daily · Free',
   'resumen.title':'Market summary — Padre Santo',
   'resumen.sub':'Every business day, the market close in five lines: what moved, why it matters and what to watch next. No noise and no promises.',
-  'resumen.date':'Close of Monday, November 30, 2026 · Tuesday, December 1: today the PM Memo #2 (FEMSA) and the ISSA M2 card are published',
-  'resumen.b1':'1 · November ended with a green day and a red month in the U.S.: on Monday the S&P 500 rose to 7,344.73 (+0.65%), the Nasdaq to 24,479.21 (+1.45%) and the Dow to 50,823.73 (+0.10%), but the month ended at −3.1%, −3.8% and −1.8% respectively (Reuters/Investopedia, Nov 30 close).',
-  'resumen.b2':'2 · NVDA closed Monday at US$152.55 (+1.37%), with the rebound in AI stocks — and still November was its worst month in years. One green day does not change a cash flow: ask what cash supports it.',
-  'resumen.b3':'3 · Mexico did the opposite: the S&P/BMV IPC ended November at 71,948.00 points (+0.40% on Monday, +3.11% for the month, +11.78% for the year), near its highs, while Wall Street fell (BMV via El Economista, Nov 30).',
-  'resumen.b4':'4 · Today, PM Memo #2 is already on this page: our base DCF for FEMSA gives $137.46 per unit against a price of $248.75 (Nov 27) — and not even our Bull scenario ($194.78) reaches the price. The market is paying more than our optimism: read it in full in the Memo, free.',
-  'resumen.b5':'5 · In Human capital, the ISSA M2 card arrives today: your body is a company — management, operations and treasury in one chain. What comes next: U.S. employment on Friday and the Fed’s path. Not advice: reading with sources.',
-  'resumen.sources':'Sources (Nov 30, 2026 close): U.S. indices and November balance — Reuters via Channel News Asia and Investopedia; NVDA — public historical data (Finnhub/MarketBeat); IPC — BMV via El Economista; FEMSA — 20-F with the SEC (CIK 1061736) and $248.75 price on Nov 27 (this page's DCF dataset).',
+  'resumen.date':'Close of Monday, November 30, 2026 · Tuesday, December 1: PM Memo #2 (FEMSA) and the ISSA M2 card are published today',
+  'resumen.b1':'1 · November ended with a green day and a red month in the U.S.: on Monday the S&P 500 rose to 7,344.73 (+0.65%), the Nasdaq to 24,479.21 (+1.45%) and the Dow to 50,823.73 (+0.10%), but the month closed at −3.1%, −3.8% and −1.8% respectively (Reuters/Investopedia, Nov 30 close).',
+  'resumen.b2':'2 · NVDA closed Monday at US$152.55 (+1.37%) in the AI-stock rebound — and November was still its worst month in years. One green day does not change a cash flow: ask what cash supports it.',
+  'resumen.b3':'3 · Mexico did the opposite: the S&P/BMV IPC closed November at 71,948.00 points (+0.40% Monday, +3.11% on the month, +11.78% year to date), near its highs, while Wall Street fell (BMV via El Economista, Nov 30).',
+  'resumen.b4':'4 · Today PM Memo #2 is live on this page: our FEMSA base-case DCF gives $137.46 per unit against a price of $248.75 (Nov 27) — and not even our Bull case ($194.78) reaches the price. The market is paying more than our optimism: read the full memo, free.',
+  'resumen.b5':'5 · In Human Capital, the ISSA M2 card joins today: your body is a company — management, operations and treasury in one chain. Ahead: Friday’s U.S. jobs report and the Fed’s path. Not advice: reading with sources.',
+  'resumen.sources':'Sources (close of Nov 30, 2026): U.S. indices and November balances — Reuters via Channel News Asia and Investopedia; NVDA — public historical data (Finnhub/MarketBeat); IPC — BMV via El Economista; FEMSA — 20-F filed with the SEC (CIK 1061736) and the $248.75 price of Nov 27 (this page’s DCF dataset).',
   'resumen.note':'Summary built from public data, with source and date. Not investment advice.',
   'cap.tag':'Fitness × Finance · Free',
   'cap.title':'Your body is your first capital',
@@ -4057,13 +4219,13 @@ en: {
   'cap.hook':'What do you prefer: spending more on salmon 🍣 or going to the hospital?',
   'cap.study':'I am studying the ISSA Master Fitness Trainer. Every concept from this course, I translate here into financial language.',
   'cap.note':'Educational metaphor. Not medical or financial advice.',
-  'issa.m2kick':'ISSA CONCEPT IN FINANCIAL LANGUAGE · MODULE 2 OF 10','issa.m2title':'Your body is a company: management, operations and treasury in one chain','issa.m2concept':'Movement is produced by a chain of three systems: the skeletal system provides the structure, the muscular system produces the force, and the nervous system gives the orders. And it is supported by another chain, the support chain: heart, lungs, digestion and hormones move oxygen, nutrients and signals to every corner. No system works alone.','issa.m2fin':'Your body is a company, not a single asset. The nervous system is <b>management</b> (it decides and gives orders); the muscular system is <b>operations</b> (it produces); the skeletal system is the <b>plant and infrastructure</b> (fixed assets); and the support systems are <b>treasury and logistics</b>: the heart moves liquidity — blood with oxygen and nutrients — to every area. If treasury does not move, operations stop even if the plant is impeccable.','issa.m2fact':'The heart pumps on the order of 7,500 litres of blood a day, about 2,000 gallons (American Heart Association): it is the treasury that never closes.','issa.m2why':'<b>Why it matters to you:</b> One single area stopped stops the whole company: your weakest link sets the ceiling for everything else.','issa.m2apply':'<b>Apply it this week:</b> Find your bottleneck — air, joints or coordination? — write it down, and plan your next session around that link.','issa.m2close':'Know your org chart before demanding results from the company. — Padre Santo','issa.m3kick':'ISSA CONCEPT IN FINANCIAL LANGUAGE · MODULE 3 OF 10',
+  'issa.m3kick':'ISSA CONCEPT IN FINANCIAL LANGUAGE · MODULE 3 OF 10',
   'issa.m3title':'Body leverage: the torque you don\u2019t understand charges you interest',
   'issa.m3concept':'Your arm is a lever. Your elbow is the fulcrum, your biceps pulls about 4–5 cm from it, and the load acts about 30 cm away. That geometry is called torque: force × distance, and it rules every rep you do.',
   'issa.m3fin':'You live leveraged from the inside. To hold 10 kg in your hand, your biceps produces on the order of 60–70 kg of force: <b>the lever multiplies the load, it does not reduce it</b>. In finance, leverage multiplies gains and losses; in your body, it multiplies effort and, with poor technique, injury risk. Technique is how you manage that leverage.',
   'issa.m3fact':'Most levers in your limbs are third-class levers — they sacrifice force in exchange for range and speed of movement (ISSA CPT, Ch. 5).',
   'issa.m3close':'Before you load more, understand your lever. The interest the body charges is not paid in money. — Padre Santo',
-  'resumen.issa':'In Human capital, the M1, M2 and M3 cards are already live, in module order. <a href="#capital-humano">Read the card </a>',
+  'resumen.issa':'Human Capital now holds cards M1, M2 and M3, in module order. <a href="#capital-humano">Read the cards ↓</a>',
   'issa.m1kick':'ISSA CONCEPT IN FINANCIAL LANGUAGE · MODULE 1 OF 10',
   'issa.m1title':'Before you invest, know the asset: your health is not a price, it is a trend',
   'issa.m1concept':'Health is not an on/off switch: it is a spectrum, and it moves. It has five measurable components — body composition, cardiovascular endurance, strength, muscular endurance and flexibility — and what moves them is not one day’s motivation, but behavior: the stage of change you are in, your self-efficacy and the habits you repeat.',
@@ -4072,6 +4234,14 @@ en: {
   'issa.m1why':'<b>Why it matters to you:</b> Without a diagnosis there is no investment: what you do not measure in your body depreciates in silence.',
   'issa.m1apply':'<b>Apply it this week:</b> Fill in your asset sheet — your five components, estimated today — and switch on an automatic contribution: a 10-minute walk after eating, every day.',
   'issa.m1close':'You do not need the heroic deposit. You need the first contribution. — Padre Santo',
+  'issa.m2kick':'ISSA CONCEPT IN FINANCIAL LANGUAGE · MODULE 2 OF 10',
+  'issa.m2title':'Your body is a company: management, operations and treasury in one chain',
+  'issa.m2concept':'Movement is produced by a chain of three systems: the skeletal system provides the structure, the muscular system produces the force, and the nervous system issues the orders. And a second chain supports it: heart, lungs, digestion and hormones move oxygen, nutrients and signals to every corner. No system works alone.',
+  'issa.m2fin':'Your body is a company, not a single asset. The nervous system is management (it decides and orders); the muscular system is operations (it produces); the skeletal system is plant and infrastructure (fixed assets); and the support systems are treasury and logistics: <b>the heart moves the liquidity — blood carrying oxygen and nutrients — to every area</b>. If treasury does not move, operations stops even if the plant is impeccable.',
+  'issa.m2fact':'The heart pumps on the order of 7,500 litres of blood a day, about 2,000 gallons (American Heart Association): it is the treasury that never closes.',
+  'issa.m2why':'<b>Why it matters to you:</b> One stalled area stalls the whole company: your weakest link sets the ceiling for everything else.',
+  'issa.m2apply':'<b>Apply it this week:</b> Find your bottleneck — air, joints or coordination? — write it down, and schedule your next session around that link.',
+  'issa.m2close':'Know your org chart before you demand results from the company. — Padre Santo',
   'issa.note':'Educational series: ISSA content is summarized and paraphrased for outreach purposes. It is a metaphor for learning, not medical advice or financial advice.',
   'memo.p6t':'6 · Premium: Price targets validated with analyst consensus',
   'memo.p6a':'The free memo gives you our DCF. Premium gives you what the market thinks: the average 12-month price target from the analysts covering each company, with its range and how many analysts stand behind it. We validate the consensus against several sources and tell you when it is solid and when it is thin.',
@@ -4164,7 +4334,7 @@ fr: {
   'dcf.wacc':'WACC / taux d\u2019actualisation (%)','dcf.termGrowth':'Croissance terminale (%)',
   'dcf.g5':'5 · De l\u2019entreprise à la valeur par action','dcf.cash':'Trésorerie et équivalents (M USD)',
   'dcf.debt':'Dette totale (M USD)','dcf.debtHint':'Dette à long terme (inclut déjà les échéances courantes) + papier commercial / dette à court terme. N\u2019ajoutez pas les échéances courantes deux fois.',
-  'dcf.netDebt':'Dette nette (M USD) — modifiable','dcf.shares':'Unités en circulation (millions)',
+  'dcf.netDebt':'Dette nette (M USD) — modifiable','dcf.shares':'Actions diluées (millions)',
   'dcf.price':'Cours actuel par action (USD, facultatif)','dcf.priceHint':'Laissez vide pour masquer la hausse/baisse. Le cours se saisit à la main : il n\u2019existe pas de source gratuite de cours en direct qui fonctionne depuis le navigateur.',
   'dcf.calc':'Calculer la valeur intrinsèque','dcf.download':'Télécharger mon DCF gratuitement (.xlsx)',
   'dcf.exampleNote':'Exemple chargé : Apple (AAPL), exercice 2026, 10-K déposé le 3 nov. 2026. OCF 145 097 M$ · capex 9 041 M$ · FCF 136 056 M$ · trésorerie 36 305 M$ · dette totale 80 111 M$ · dette nette 43 806 M$ · actions diluées 14 720,306 M · cours 358,54 $ (28 nov. 2026).',
@@ -4209,7 +4379,7 @@ fr: {
   'dcf.secNoCik':'Je n\u2019ai pas trouvé ce ticker dans la liste incluse. Saisissez le CIK de l\u2019entreprise (10 chiffres) dans le champ CIK et réessayez, ou utilisez la saisie manuelle.',
   'dcf.secOk':'Données chargées depuis SEC EDGAR : {name}, 10-K déposé le {filed}. Vérifiez les valeurs dans le formulaire avant de calculer.',
   'dcf.secBlocked':'Le navigateur a bloqué la lecture directe des données de la SEC (EDGAR). C\u2019est le comportement attendu : les endpoints XBRL de la SEC n\u2019envoient pas l\u2019autorisation CORS exigée par le navigateur, même si les données sont publiques et gratuites. Ce n\u2019est pas une erreur de la page. Copiez les valeurs du dernier 10-K et collez-les dans le formulaire :',
-  'dcf.secCopyList':'<li><b>Flux opérationnel (OCF)</b> et <b>capex</b> — dans le tableau des flux de trésorerie du 10-K (OCF moins capex = FCF de base).</li><li><b>Trésorerie et équivalents</b> et <b>dette à long terme</b> — dans le bilan (la dette à long terme inclut déjà les échéances courantes ; ajoutez le papier commercial le cas échéant).</li><li><b>Unités en circulation moyennes pondérées</b> — sur la page de garde / dans les notes du 10-K.</li>',
+  'dcf.secCopyList':'<li><b>Flux opérationnel (OCF)</b> et <b>capex</b> — dans le tableau des flux de trésorerie du 10-K (OCF moins capex = FCF de base).</li><li><b>Trésorerie et équivalents</b> et <b>dette à long terme</b> — dans le bilan (la dette à long terme inclut déjà les échéances courantes ; ajoutez le papier commercial le cas échéant).</li><li><b>Actions diluées moyennes pondérées</b> — sur la page de garde / dans les notes du 10-K.</li>',
   'dcf.secLinks':'Voir le 10-K sur EDGAR :',
   'dcf.secCached':'Données chargées depuis la copie enregistrée dans ce navigateur (SEC EDGAR, 10-K déposé le {filed}).',
   'dcf.errWacc':'Le WACC doit être supérieur à la croissance terminale.',
@@ -4219,6 +4389,42 @@ fr: {
   'dcf.quotaLeft':'Il vous reste 1 téléchargement DCF gratuit ce mois-ci.',
   'dcf.quotaUsed':'Vous avez déjà utilisé votre téléchargement DCF gratuit de {m}.',
   'dcf.quotaMsg':'Vous avez déjà utilisé votre téléchargement DCF gratuit de ce mois-ci. Les téléchargements illimités sont inclus dans les forfaits <strong>Professionnel (299 $/mois)</strong> et <strong>Empresa (549 $/mois)</strong> — <a href="https://wa.me/525539595584?text=Bonjour%20INVERIQ%2C%20je%20veux%20les%20t%C3%A9l%C3%A9chargements%20DCF%20illimit%C3%A9s%20(Forfait%20Professionnel).">débloquez-les sur WhatsApp</a>.',
+  'udcf.title':'DCF Universel — n\u2019importe quel ticker (NYSE · Nasdaq · BMV)',
+  'udcf.sub':'Saisissez un ticker et la calculatrice s\u2019alimente toute seule : États-Unis depuis la SEC (EDGAR), prix depuis Yahoo Finance et BMV avec prix en direct + exemples vérifiés de l\u2019IPC. Trois scénarios (Bear · Base · Bull) avec hypothèses modifiables. Si une source ne répond pas, vous passez en mode manuel sans perdre le calcul.',
+  'udcf.ticker':'Ticker',
+  'udcf.market':'Marché',
+  'udcf.auto':'Automatique',
+  'udcf.us':'États-Unis (NYSE / Nasdaq)',
+  'udcf.bmv':'BMV (Mexique)',
+  'udcf.analyze':'Analyser le ticker',
+  'udcf.manualBtn':'Mode manuel',
+  'udcf.loading':'Chargement des données de {t}…',
+  'udcf.errTicker':'Saisissez d\u2019abord un ticker (p. ex. NVDA ou WALMEX).',
+  'udcf.noCik':'Je n\u2019ai pas trouvé le CIK SEC de {t}. Vous pouvez saisir les données à la main dans les champs ci-dessous.',
+  'udcf.noData':'La SEC n\u2019a pas renvoyé de chiffres complets et propres pour {t}. Vous pouvez saisir les données à la main dans les champs ci-dessous.',
+  'udcf.okSec':'Données de {t} chargées depuis la SEC (exercice clos le {fy}). Prix depuis Yahoo Finance. Ajustez les hypothèses si vous voulez et le DCF se recalcule tout seul.',
+  'udcf.okSecNoPrice':'Données de {t} chargées depuis la SEC (exercice clos le {fy}). Le prix en direct n\u2019a pas répondu : saisissez-le à la main pour voir la hausse/baisse.',
+  'udcf.okMxEx':'{t} est un émetteur vérifié de l\u2019IPC : fondamentaux préchargés (FY2025) et prix Yahoo Finance s\u2019il a répondu. Ajustez les hypothèses si vous voulez.',
+  'udcf.manualMode':'Mode manuel pour {t} : saisissez FCF, trésorerie, dette, actions et prix dans les champs et le DCF se calcule tout seul. La BMV ne publie pas de flux gratuit de fondamentaux lisible par le navigateur.',
+  'udcf.ocf':'Flux opérationnel OCF (millions)',
+  'udcf.capex':'Capex (millions)',
+  'udcf.fcf':'FCF de base (millions)',
+  'udcf.growth':'Croissance de base, année 1 (%)',
+  'udcf.wacc':'WACC de base (%)',
+  'udcf.termG':'Croissance terminale de base (%)',
+  'udcf.cash':'Trésorerie (millions)',
+  'udcf.debt':'Dette totale (millions)',
+  'udcf.shares':'Actions diluées (millions)',
+  'udcf.price':'Prix actuel par action',
+  'udcf.hint':'Les scénarios dérivent de la ligne de base : Bear = croissance −8 pts, WACC +1.5, g terminal −0.5 · Bull = croissance +8 pts, WACC −1, g terminal +0.5. La croissance s\u2019estompe sur 5 ans (×1, ×0.85, ×0.72, ×0.62, ×0.55).',
+  'udcf.g1':'Croissance année 1',
+  'udcf.gAvg':'Croissance moy. 5 ans',
+  'udcf.tgL':'g terminal',
+  'udcf.errWacc':'Vérifiez les hypothèses : le WACC du scénario Bull doit dépasser sa croissance terminale (augmentez le WACC de base ou baissez la croissance terminale).',
+  'udcf.srcLine':'Source : {s} · Exercice : {fy} · Devise : {c}. Hypothèses de scénario : INVERIQ. Contenu éducatif, pas un conseil en investissement.',
+  'udcf.download':'Télécharger le modèle en Excel (.xlsx)',
+  'udcf.dlOk':'Excel de {t} téléchargé : hypothèses, projection à 5 ans et valorisation des 3 scénarios, avec formules actives.',
+  'udcf.dlCsv':'Le fichier Excel n\u2019a pas pu être généré dans ce navigateur ; un CSV avec les valeurs a été téléchargé.',
   'nav.memo':'Mémo hebdo','nav.best':'Le meilleur',
   'dcf.exTitle':'Exemples préchargés — É.-U., Mexique et IPC (35)',
   'dcf.exHint':'FEMSA, Bimbo, Peñoles et Grupo México sont des exemples vérifiés FY2025. Ci-dessous, les 35 émetteurs du S&P/BMV IPC, également avec des données FY2025 vérifiées ; seule FEMSA déclare auprès de la SEC.','dcf.ipcTitle':'Tous les émetteurs de l’IPC (35)','dcf.ipcPlaceholder':'Choisissez un émetteur de l’IPC…','dcf.ipcHint':'N’importe quel ticker de la BMV : choisissez un émetteur et la calculatrice se remplit avec son DCF de base FY2025 vérifié. Les banques et assureurs utilisent un proxy (voir la note) ; les valeurs marquées trough sont des planchers, pas des valeurs raisonnables ; Volaris n’a pas de verdict.',
@@ -4232,8 +4438,8 @@ fr: {
   'dcf.exNoteNVDA':'Exemple chargé : NVIDIA (NVDA), exercice 2026, 10-K déposé le 25 févr. 2026. OCF 102 718 M$ · capex 6 042 M$ · FCF 96 676 M$ · trésorerie 10 605 M$ · dette totale 8 468 M$ · dette nette −2 137 M$ (trésorerie nette) · actions diluées 24 304 M · cours 150,49 $ (27 nov. 2026). Scénario de base : croissance 25/22/20/18/15 % · WACC 9 % · terminale 4 %.',
   'dcf.exNoteFEMSA':'Exemple chargé : FEMSA (FEMSAUBD, BMV ; ADR FMX au NYSE), exercice 2025, 20-F déposé auprès de la SEC le 24 avr. 2026. OCF 71 080 M MXN · capex 38 502 M · FCF 32 578 M · trésorerie 107 980 M · dette financière 132 854 M · dette nette 24 874 M · unités 3 469,47 M · cours 248,75 MXN par unité (27 nov. 2026). Le cours est par unité, pas par action. FEMSA est la seule entreprise mexicaine avec un filing auprès de la SEC (CIK 1061736) : son 20-F utilise les normes IFRS, donc si le chargement automatique ne trouve pas les chiffres, utilisez cet exemple préchargé.',
   'dcf.exNoteBIMBO':'Exemple chargé : Grupo Bimbo (BIMBOA, BMV), exercice 2025, états financiers audités au 31 déc. 2025. OCF 47 753 M MXN · capex 22 890 M · FCF 24 863 M · trésorerie 8 535 M · dette financière 141 030 M · dette nette 132 495 M · actions 4 305 M · cours 71,18 MXN (27 nov. 2026). Bimbo ne déclare pas auprès de la SEC : exemple préchargé à la main.',
-  'dcf.exNotePENOLES':'Exemple chargé : Industrias Peñoles (PE&OLES, BMV), exercice 2025, rapport annuel 2025. OCF 2 492 M$ Ps · capex 545 M$ Ps · FCF 1 947 M$ Ps · trésorerie 3 484 M$ Ps · dette 3 150 M$ Ps · dette nette −334 M$ Ps (trésorerie nette) · actions 397,48 M · cours 720,82 MXN (40,03 $ US au taux de 18,0057 Ps/US$ du 31 déc. 2025). Le DCF est calculé en USD et la valeur par action est affichée en MXN. Peñoles ne déclare pas auprès de la SEC : exemple préchargé à la main.',
-  'dcf.exNoteGMEXICO':'Exemple chargé : Grupo México (GMEXICOB, BMV), exercice 2025, résultats du 4T25. OCF 5 821 M$ Ps · capex 2 006 M$ Ps · FCF 3 815 M$ Ps · trésorerie 10 225 M$ Ps · dette brute 9 854 M$ Ps · dette nette −371 M$ Ps (trésorerie nette) · actions 7 865 M · cours 204,06 MXN (11,33 $ US au taux de 18,0057 Ps/US$ du 31 déc. 2025). Le DCF est calculé en USD et la valeur par action est affichée en MXN. Grupo México ne déclare pas auprès de la SEC : exemple préchargé à la main.',
+  'dcf.exNotePENOLES':'Exemple chargé : Industrias Peñoles (PE&OLES, BMV), exercice 2025, rapport annuel 2025. OCF 2 492 M$ US · capex 545 M$ US · FCF 1 947 M$ US · trésorerie 3 484 M$ US · dette 3 150 M$ US · dette nette −334 M$ US (trésorerie nette) · actions 397,48 M · cours 720,82 MXN (40,03 $ US au taux de 18,0057 Ps/US$ du 31 déc. 2025). Le DCF est calculé en USD et la valeur par action est affichée en MXN. Peñoles ne déclare pas auprès de la SEC : exemple préchargé à la main.',
+  'dcf.exNoteGMEXICO':'Exemple chargé : Grupo México (GMEXICOB, BMV), exercice 2025, résultats du 4T25. OCF 5 821 M$ US · capex 2 006 M$ US · FCF 3 815 M$ US · trésorerie 10 225 M$ US · dette brute 9 854 M$ US · dette nette −371 M$ US (trésorerie nette) · actions 7 865 M · cours 204,06 MXN (11,33 $ US au taux de 18,0057 Ps/US$ du 31 déc. 2025). Le DCF est calculé en USD et la valeur par action est affichée en MXN. Grupo México ne déclare pas auprès de la SEC : exemple préchargé à la main.',
   'dcf.exNoteGFNORTEO':'Exemple vérifié FY2025 : Grupo Financiero Banorte (GFNORTEO, BMV). FCF de base de 47 682 M MXN · Dette nette n/a (flux de capital, sans étape EV/dette nette) · Actions 2 828 M · Cours 210,76 MXN (clôture 27 nov. 2026) · Croissance 6/5/5/4/4 · WACC 11 % · Croissance terminale 3 %. Méthode proxy pour les banques : bénéfice net attribuable moins capex comme flux de capital, sans étape EV/dette nette. C’est une borne supérieure, à titre indicatif. Il ignore le capital conservé pour faire croître le portefeuille de prêts ; l’OCF est négatif (−27 075) car la croissance du portefeuille est une sortie opérationnelle pour une banque. Source : Banorte 4Q25 earnings call 28 Jan 2026; StockAnalysis FY2025.',
   'dcf.exNoteAMXB':'Exemple vérifié FY2025 : América Móvil (AMXB, BMV). FCF de base de 157 968 M MXN · Dette nette 489 953 M · Actions 60 544 M · Cours 24,26 MXN (clôture 27 nov. 2026) · Croissance 4/4/3,5/3/3 · WACC 10,5 % · Croissance terminale 3 %. DCF de FCF standard. Prix par action B. Capex PPE uniquement (114 431) ; avec les incorporels et le spectre, la valeur serait de 24,77 $. Avec la dette nette de l’entreprise (397 980), elle serait de 30,09 $. Source : 20-F filed 28 Apr 2026 (SEC, via ScrewStreet).',
   'dcf.exNoteWALMEX':'Exemple vérifié FY2025 : Walmart de México (WALMEX, BMV). FCF de base de 43 456 M MXN · Dette nette −28 591 M (trésorerie nette) · Actions 17 305 M · Cours 53,31 MXN (clôture 27 nov. 2026) · Croissance 5/5/4,5/4/4 · WACC 10 % · Croissance terminale 3 %. DCF de FCF standard. Pas de dette bancaire : la dette totale des fournisseurs (80 848) est entièrement composée de baux IFRS 16, exclus par méthode. En les incluant, la valeur serait de 36,43 $. Source : StockAnalysis / GlobalBankingAndFinance FY2025.',
@@ -4245,7 +4451,7 @@ fr: {
   'dcf.exNoteSIGMAFA':'Exemple vérifié FY2025 : Sigma Alimentos (ex-Alfa) (SIGMAFA, BMV). FCF de base de 4 524 M MXN · Dette nette 48 615 M · Actions 5 542 M · Cours 20,27 MXN (clôture 27 nov. 2026) · Croissance 6/5/5/4/4 · WACC 10,5 % · Croissance terminale 3 %. DCF de FCF standard. Avertissement : 2025 a été une année de capex maximal, donc le FCF de base est un plancher (trough), pas une valeur raisonnable. Avec un capex normalisé (4 500 M$ MXN), la valeur serait de 10,45 $. Ne jamais présenter 3,36 $ seul. L’entité cotée est l’ex-Alfa, rebaptisée Sigma Foods en déc. 2025 ; Alpek a été scindée le 3 avr. 2025. Source : Sigma Foods 4Q25 release; audited statements (auditors’ report 31 Jan 2026); StockAnalysis.',
   'dcf.exNoteOMAB':'Exemple vérifié FY2025 : Grupo Aeroportuario del Centro Norte (OMA) (OMAB, BMV). FCF de base de 7 283 M MXN · Dette nette 10 502 M · Actions 386,17 M · Cours 261,91 MXN (clôture 27 nov. 2026) · Croissance 5/5/4/4/3 · WACC 10,5 % · Croissance terminale 3 %. DCF de FCF standard. Avec l’investissement MDP (2 709) comme capex économique, la valeur serait de 150,51 $. La vérité se situe entre 150 $ et 246 $. Source : OMA 4Q25 6-K (SEC, 23 Feb 2026); StockAnalysis FY2025.',
   'dcf.exNotePINFRA':'Exemple vérifié FY2025 : Promotora y Operadora de Infraestructura (PINFRA, BMV). FCF de base de 8 735 M MXN · Dette nette −15 502 M (trésorerie nette) · Actions 374,86 M · Cours 324,84 MXN (clôture 27 nov. 2026) · Croissance 4/4/3/3/3 · WACC 10,5 % · Croissance terminale 3 %. DCF de FCF standard. La trésorerie nette comprend des fonds de fiducie de concession, pas tous librement distribuables. Avec un investissement en concession d’environ 3 900 comme capex, la valeur serait de 227,20 $. Source : StockAnalysis FY2025; AlphaSpread cash-flow statement.',
-  'dcf.exNoteVESTA':'Exemple vérifié FY2025 : Corporación Inmobiliaria Vesta (VESTA, BMV). FCF de base de 206,41 M USD · Dette nette 983,9 M · Actions 861,1 M · Cours 69,4 MXN (clôture 27 nov. 2026) · Croissance 7/6/5/5/4 · WACC 10 % · Croissance terminale 3 %. Le DCF est calculé en USD et la valeur par action est affichée en MXN (taux de 18,0057 Ps/US$ du 31 déc. 2025). DCF de FCF avec capex PPE uniquement — non significatif pour une immobilière ; voir le contexte de valeur comptable dans la note. Le véritable investissement est constitué d’acquisitions immobilières (332,27 M$ Ps en 2025), donc le FCF économique est négatif. Contexte : valeur comptable de 3,19 $ US/action (57,46 $ MXN) ; le marché paie 1,21× la valeur comptable. Source : 20-F FY2025 & audited statements (ir.vesta.com.mx); StockAnalysis FY2025.',
+  'dcf.exNoteVESTA':'Exemple vérifié FY2025 : Corporación Inmobiliaria Vesta (VESTA, BMV). FCF de base de 206,41 M USD · Dette nette 983,9 M · Actions 861,1 M · Cours 69,4 MXN (clôture 27 nov. 2026) · Croissance 7/6/5/5/4 · WACC 10 % · Croissance terminale 3 %. Le DCF est calculé en USD et la valeur par action est affichée en MXN (taux de 18,0057 Ps/US$ du 31 déc. 2025). DCF de FCF avec capex PPE uniquement — non significatif pour une immobilière ; voir le contexte de valeur comptable dans la note. Le véritable investissement est constitué d’acquisitions immobilières (332,27 M$ US en 2025), donc le FCF économique est négatif. Contexte : valeur comptable de 3,19 $ US/action (57,46 $ MXN) ; le marché paie 1,21× la valeur comptable. Source : 20-F FY2025 & audited statements (ir.vesta.com.mx); StockAnalysis FY2025.',
   'dcf.exNoteKIMBERA':'Exemple vérifié FY2025 : Kimberly-Clark de México (KIMBERA, BMV). FCF de base de 7 990 M MXN · Dette nette 11 750 M · Actions 3 020,5 M · Cours 39,45 MXN (clôture 27 nov. 2026) · Croissance 3/3/2,5/2,5/2 · WACC 10 % · Croissance terminale 2,5 %. DCF de FCF standard. Payeur défensif de dividendes (rendement ~5,5 %). Sensible au WACC : à 9 %, la valeur serait de 38,06 $. Source : TipRanks / AlphaSpread FY2025; Kvantra.',
   'dcf.exNoteGFINBURO':'Exemple vérifié FY2025 : Grupo Financiero Inbursa (GFINBURO, BMV). FCF de base de 29 611 M MXN · Dette nette n/a (flux de capital, sans étape EV/dette nette) · Actions 6 077 M · Cours 48,36 MXN (clôture 27 nov. 2026) · Croissance 2/3/3/3/3 · WACC 11,5 % · Croissance terminale 3 %. Méthode proxy pour les financières : bénéfice net moins capex comme flux de capital, sans étape EV/dette nette. C’est une borne supérieure, à titre indicatif. Avec une décote de rétention de 15 %, la valeur serait de 49,70 $. CET1 de 23,57 % (important excédent de capital). Le prix vient de Finnhub (26 nov.) — une deuxième source du 27 nov. manque encore. Source : Inbursa 4Q25 report; TipRanks FY2025.',
   'dcf.exNoteGRUMAB':'Exemple vérifié FY2025 : Gruma (GRUMAB, BMV). FCF de base de 562,44 M USD · Dette nette 1 427 M · Actions 353,25 M · Cours 296,48 MXN (clôture 27 nov. 2026) · Croissance 4/4/3/3/3 · WACC 10,5 % · Croissance terminale 3 %. Le DCF est calculé en USD et la valeur par action est affichée en MXN (taux de 18,0057 Ps/US$ du 31 déc. 2025). DCF de FCF standard. Publie en USD (monnaie fonctionnelle). Le montant des baux dans la dette totale (1 838) est à vérifier. Source : FT / AlphaSpread / PitchBook FY2025.',
@@ -4254,61 +4460,61 @@ fr: {
   'dcf.exNoteGENTERA':'Exemple vérifié FY2025 : Gentera (GENTERA, BMV). FCF de base de 7 065 M MXN · Dette nette 36 610 M · Actions 1 579,24 M · Cours 37,58 MXN (clôture 27 nov. 2026) · Croissance 12/10/8/7/6 · WACC 11,5 % · Croissance terminale 3 %. Méthode proxy pour les financières : bénéfice net moins capex comme flux de capital, sans étape EV/dette nette. C’est une borne supérieure, à titre indicatif. Si les dépôts portant intérêt (23 593) comptent comme dette de financement, la dette nette serait de 60 203 et la valeur de 30,61 $ (−18,5 %) : le verdict s’inverse. Source : Gentera 4Q25 results, 25 Feb 2026 (BMV filing); StockAnalysis Dec 2025.',
   'dcf.exNoteGCARSOA1':'Exemple vérifié FY2025 : Grupo Carso (GCARSOA1, BMV). FCF de base de 16 149 M MXN · Dette nette 13 211 M · Actions 2 255 M · Cours 189,13 MXN (clôture 27 nov. 2026) · Croissance 6/5/5/4/4 · WACC 10,5 % · Croissance terminale 3 %. DCF de FCF standard. Actions à reconfirmer : FT 2 255 M contre TipRanks 1,61 Md ; avec 1 610 M, la valeur serait d’environ 140,80 $. Source : Grupo Carso 4Q25 results, 9 Feb 2026; StockAnalysis / FT FY2025.',
   'dcf.exNoteCHDRAUIB':'Exemple vérifié FY2025 : Grupo Comercial Chedraui (CHDRAUIB, BMV). FCF de base de 7 150 M MXN · Dette nette −6 923 M (trésorerie nette) · Actions 963,92 M · Cours 112,96 MXN (clôture 27 nov. 2026) · Croissance 5/5/4/4/3 · WACC 10 % · Croissance terminale 3 %. DCF de FCF standard. La dette totale des fournisseurs (57 274) comprend des baux (~49,6 Md) ; hors baux, la dette n’est que de 7 717. L’OCF post-IFRS 16 est flatté : les paiements de location ne sont pas déduits. Source : Chedraui 4Q25 report, 24 Feb 2026; TipRanks / Kvantra FY2025.',
-  'dcf.exNoteALPEKA':'Exemple vérifié FY2025 : Alpek (ALPEKA, BMV). FCF de base de 288,4 M USD · Dette nette 1 840 M · Actions 2 106,7 M · Cours 14,46 MXN (clôture 27 nov. 2026) · Croissance 8/7/5/4/3 · WACC 11 % · Croissance terminale 2,5 %. Le DCF est calculé en USD et la valeur par action est affichée en MXN (taux de 18,0057 Ps/US$ du 31 déc. 2025). DCF de FCF standard. Capex à résoudre : 170 M$ Ps (rapport 4T25) contre ~135 M$ Ps audité ; avec 170 M$ Ps, la valeur serait d’environ 13,90 $. Fusion avec Controladora Alpek en vigueur depuis le 9 déc. 2025. Source : Alpek 4Q25 report, 10 Feb 2026; StockAnalysis FY2025.',
+  'dcf.exNoteALPEKA':'Exemple vérifié FY2025 : Alpek (ALPEKA, BMV). FCF de base de 288,4 M USD · Dette nette 1 840 M · Actions 2 106,7 M · Cours 14,46 MXN (clôture 27 nov. 2026) · Croissance 8/7/5/4/3 · WACC 11 % · Croissance terminale 2,5 %. Le DCF est calculé en USD et la valeur par action est affichée en MXN (taux de 18,0057 Ps/US$ du 31 déc. 2025). DCF de FCF standard. Capex à résoudre : 170 M$ US (rapport 4T25) contre ~135 M$ US audité ; avec 170 M$ US, la valeur serait d’environ 13,90 $. Fusion avec Controladora Alpek en vigueur depuis le 9 déc. 2025. Source : Alpek 4Q25 report, 10 Feb 2026; StockAnalysis FY2025.',
   'dcf.exNoteALSEA':'Exemple vérifié FY2025 : Alsea (ALSEA, BMV). FCF de base de 3 764 M MXN · Dette nette 28 293 M · Actions 801 M · Cours 58,38 MXN (clôture 27 nov. 2026) · Croissance 7/6/5/5/4 · WACC 10,5 % · Croissance terminale 3 %. DCF de FCF ajusté des baux (IFRS 16). L’OCF−capex affiché de 9 952 donnerait 154,14 $ (+164 %) : un artefact, à ne jamais présenter comme valeur. Le loyer est de 6 190 M$ MXN/an. Source : Alsea 4Q25 results, 25 Feb 2026; StockAnalysis FY2025.',
   'dcf.exNoteMEGACPO':'Exemple vérifié FY2025 : Megacable Holdings (MEGACPO, BMV). FCF de base de 6 218 M MXN · Dette nette 9 802 M · Actions 853,79 M · Cours 56,79 MXN (clôture 27 nov. 2026) · Croissance 6/5/5/4/4 · WACC 10,5 % · Croissance terminale 3 %. DCF de FCF standard. Si les comptes fournisseurs à long terme (10 944,9) sont de la dette, la valeur serait de 83,90 $ ; le verdict ne change pas. Source : Megacable 4Q25 report, 19 Feb 2026; StockAnalysis / FT FY2025.',
   'dcf.exNoteGCC':'Exemple vérifié FY2025 : Grupo Cementos de Chihuahua (GCC, BMV). FCF de base de 273,3 M USD · Dette nette −349,2 M (trésorerie nette) · Actions 327,57 M · Cours 177,54 MXN (clôture 27 nov. 2026) · Croissance 5/4/4/3/3 · WACC 10 % · Croissance terminale 3 %. Le DCF est calculé en USD et la valeur par action est affichée en MXN (taux de 18,0057 Ps/US$ du 31 déc. 2025). DCF de FCF normalisé (capex de croissance exclu). Avec le FCF avant capex de croissance (349,1), la valeur serait de 312,07 $. Étiquette : normalisé — capex de croissance d’Odessa exclu. Source : GCC FY2025 results, 27 Jan 2026 (GlobeNewswire); AlphaSpread FY2025.',
   'dcf.exNoteRA':'Exemple vérifié FY2025 : Regional (Banregio) (RA, BMV). FCF de base de 5 120 M MXN · Dette nette n/a (flux de capital, sans étape EV/dette nette) · Actions 327,93 M · Cours 158,35 MXN (clôture 27 nov. 2026) · Croissance 4/4/3/3/3 · WACC 11,5 % · Croissance terminale 3 %. Méthode proxy pour les banques : bénéfice net attribuable moins capex comme flux de capital, sans étape EV/dette nette. C’est une borne supérieure, à titre indicatif. Fourchette 193–241 $ selon le capex (AlphaSpread 1 500 contre ~230 impliqué par Kvantra). Source : Kvantra / FT FY2025; Regional 3Q25 report; 2026 assembly statement.',
   'dcf.exNoteORBIA':'Exemple vérifié FY2025 : Orbia Advance Corporation (ORBIA, BMV). FCF de base de 435 M USD · Dette nette 3 779 M · Actions 1 911,88 M · Cours 21,39 MXN (clôture 27 nov. 2026) · Croissance 6/6/5/4/4 · WACC 11 % · Croissance terminale 2,5 %. Le DCF est calculé en USD et la valeur par action est affichée en MXN (taux de 18,0057 Ps/US$ du 31 déc. 2025). DCF de FCF standard. Avec un capex PPE uniquement (385), la valeur serait de 21,95 $ : verdict à la limite. Source : Orbia audited consolidated FS dated 24 Feb 2026 (orbia.com); earnings release 24 Feb 2026.',
   'dcf.exNoteBOLSAA':'Exemple vérifié FY2025 : Bolsa Mexicana de Valores (BOLSAA, BMV). FCF de base de 1 625,2 M MXN · Dette nette −3 792,6 M (trésorerie nette) · Actions 560,1 M · Cours 38,95 MXN (clôture 27 nov. 2026) · Croissance 5/5/4/4/3 · WACC 10 % · Croissance terminale 3 %. DCF de FCF standard. Capex = PPE 27,7 + développement de projets 240,7 = 268,4. Dette financière 0 ; la dette totale des fournisseurs (468) est entièrement composée de baux. Source : BOLSAA audited consolidated FS FY2025 (EY, via companiesmarketcap mirror — bmv.com.mx was on maintenance 29 Nov 2026); StockAnalysis FY2025.',
-  'dcf.exNoteVOLARA':'SANS VERDICT — Aucune valeur intrinsèque n’est affichée : le FCF ajusté des baux est négatif (−197 M$ Ps ; OCF 750 − capex 316 − loyers d’avions 631). La flotte est consommée par des baux, pas par du capex, donc la valeur mécanique (87,75 $) est un artefact et ne doit jamais être utilisée. Source : Volaris 4T25 (GlobeNewswire, 24 fév. 2026) ; AlphaSpread FY2025.',
+  'dcf.exNoteVOLARA':'SANS VERDICT — Aucune valeur intrinsèque n’est affichée : le FCF ajusté des baux est négatif (−197 M$ US ; OCF 750 − capex 316 − loyers d’avions 631). La flotte est consommée par des baux, pas par du capex, donc la valeur mécanique (87,75 $) est un artefact et ne doit jamais être utilisée. Source : Volaris 4T25 (GlobeNewswire, 24 fév. 2026) ; AlphaSpread FY2025.',
   'dcf.exNoteLACOMERUBC':'Exemple vérifié FY2025 : La Comer (LACOMERUBC, BMV). FCF de base de 432,9 M MXN · Dette nette −2 963 M (trésorerie nette) · Actions 1 086 M · Cours 30,55 MXN (clôture 27 nov. 2026) · Croissance 12/10/8/8/6 · WACC 10 % · Croissance terminale 3 %. DCF de FCF standard. Avertissement : 2025 a été une année de capex maximal, donc le FCF de base est un plancher (trough), pas une valeur raisonnable. Avec un capex normalisé d’environ 2 500, la valeur serait de 41,20 $ ; avec un FCF de base de 2 000, elle serait de 37,50 $. Ne jamais présenter 10,26 $ seul. Prix par unité UBC. Source : La Comer Annual Report 2025 (audited FS); 4Q25 presentation.',
   'dcf.exNoteLABB':'Exemple vérifié FY2025 : Genomma Lab Internacional (LABB, BMV). FCF de base de 1 507,1 M MXN · Dette nette 4 729 M · Actions 977,8 M · Cours 15,28 MXN (clôture 27 nov. 2026) · Croissance 5/5/4/4/3 · WACC 10,5 % · Croissance terminale 3 %. DCF de FCF standard. Elle verse ~0,20 Ps/action par trimestre (rendement ~5 %), non inclus dans le DCF. Les 977,8 M d’actions sont l’encours de fin de période — WASO dilué à vérifier. Source : StockAnalysis FY2025; Genomma Q4 2025 earnings call 26 Feb 2026.',
   'dcf.exNoteLIVEPOLC.1':'Exemple vérifié FY2025 : El Puerto de Liverpool (LIVEPOLC.1, BMV). FCF de base de 10 811 M MXN · Dette nette 6 167 M · Actions 1 342,2 M · Cours 102,21 MXN (clôture 27 nov. 2026) · Croissance 6/6/5/4/4 · WACC 10,5 % · Croissance terminale 3 %. DCF de FCF standard. Avec l’investissement élargi de l’entreprise (10 700), la valeur serait de 72,47 $ : fourchette honnête 72–116 $. Bénéfice net −25,9 % à cause de charges uniques Nordstrom (PPA/transaction). Source : Liverpool Annual Report 2025; StockAnalysis / AlphaSpread FY2025.',
   'memo.tag':'Gratuit · Chaque semaine','memo.title':'Mémo PM de la semaine — Padre Santo',
   'memo.subtitle':'Chaque semaine, une entreprise valorisée par DCF, avec ses trois scénarios et le verdict en une ligne. Les chiffres sont publics et cités ; les opinions sont celles de Fer. Gratuit, sur cette page.',
-  'memo.meta':'INVERIQ · PM Memo #2 · Semaine du 30 novembre au 5 décembre 2026 · Par Padre Santo — INVERIQ',
+  'memo.meta':'INVERIQ · Mémo PM n° 2 · Semaine du 30 novembre au 5 décembre 2026 · Par Padre Santo — INVERIQ',
   'memo.disclaimer':'Ce mémo éduque, il ne recommande pas. Les chiffres sont publics et cités ; les opinions sont les miennes. Rien de ce qui suit n\u2019est un conseil personnalisé en investissement.',
   'memo.b1t':'1 · La semaine en une phrase',
-  'memo.b1':'Le Mexique et les États-Unis ont terminé novembre dans des directions opposées — l'IPC a gagné +3,11 % sur le mois tandis que le S&P 500 perdait −3,1 % — et aujourd'hui nous valorisons l'entreprise mexicaine qui dépose auprès de la SEC: FEMSA, propriétaire d'OXXO. Notre DCF dit 137,46 $ par unité; le marché demande 248,75 $.',
+  'memo.b1':'Le Mexique et les États-Unis ont clôturé novembre dans des directions opposées — l’IPC a gagné +3,11 % sur le mois pendant que le S&P 500 perdait −3,1 % — et aujourd’hui nous valorisons l’entreprise mexicaine qui déclare à la SEC : FEMSA, propriétaire d’OXXO. Notre DCF dit 137,46 $ par unité ; le marché demande 248,75 $.',
   'memo.b2t':'2 · DCF de la semaine : FEMSA (FEMSAUBD · ADR FMX)',
-  'memo.b2a':'FEMSA a clôturé le 27 novembre à 248,75 $ par unité (BMV; le prix est par unité, pas par action). Elle est propriétaire d'OXXO et le plus grand actionnaire de Coca-Cola FEMSA, et c'est le seul émetteur mexicain de cette page qui dépose son rapport annuel 20-F auprès de la SEC.',
-  'memo.b2b':'Nos chiffres (20-F exercice 2025, déposé auprès de la SEC le 24 avril 2026 ; chiffres en millions de pesos)',
-  'memo.thConcept':'Poste','memo.thValue':'M$ Ps',
-  'memo.nOcf':'Flux opérationnel','memo.nCapex':'Capex','memo.nFcf':'Flux de trésorerie libre de base','memo.nCash':'Trésorerie','memo.nDebt':'Dette totale','memo.nNetDebt':'Dette nette','memo.nShares':'Unités en circulation',
+  'memo.b2a':'Le fait : FEMSA a clôturé le 27 novembre à 248,75 $ par unité (BMV ; le cours est par unité, pas par action). Elle est propriétaire d’OXXO et le premier actionnaire de Coca-Cola FEMSA, et c’est le seul émetteur mexicain de cette page qui dépose son rapport annuel 20-F auprès de la SEC.',
+  'memo.b2b':'Nos chiffres (20-F exercice 2025, déposé auprès de la SEC le 24 avril 2026 ; chiffres en millions de pesos) :',
+  'memo.thConcept':'Poste','memo.thValue':'Millions MXN',
+  'memo.nOcf':'Flux opérationnel','memo.nCapex':'Capex','memo.nFcf':'Flux de trésorerie libre de base','memo.nCash':'Trésorerie','memo.nDebt':'Dette totale','memo.nNetDebt':'Dette nette','memo.nShares':'Unités en circulation (millions)',
   'memo.b2c':'Les trois scénarios (même formule, hypothèses différentes) :',
   'memo.thScenario':'Scénario','memo.thIntrinsic':'Valeur intrinsèque','memo.thVs':'vs 248,75 $',
   'memo.b2verdictLabel':'Le verdict en une ligne :',
-  'memo.b2verdict':'à 248,75 $, le marché paie pour FEMSA plus que notre scénario Bull (194,78 $) : soit le marché attend un flux bien supérieur à celui de 2025, soit il paie la qualité et la trésorerie sans exiger de décote. Avec nos hypothèses, le prix intègre déjà l'optimisme — et au-delà.',
-  'memo.b2how':'Comment nous l'avons calculé : un DCF en deux étapes, gratuit dans la calculatrice de la page préchargée avec FEMSA ; sensibilité : WACC 10 % → 159,89 $, WACC 12 % → 120,31 $.',
-  'memo.b2honest':'Une note honnête : notre capex ne couvre que les immobilisations corporelles (38 502 millions de pesos). Le rapport annuel de FEMSA déclare un capex total de 45 315 millions de pesos (y compris les incorporels et autres) ; avec ce chiffre, le flux de base tomberait à 25 765 millions de pesos et la valeur de base à 107,21 $.',
+  'memo.b2verdict':'à 248,75 $, le marché paie FEMSA plus que notre scénario Bull (194,78 $) : soit le marché attend un flux bien supérieur à celui de 2025, soit il paie la qualité et la trésorerie sans exiger de décote. Avec nos hypothèses, le cours intègre déjà l’optimisme — et au-delà.',
+  'memo.b2how':'Comment nous l’avons calculé : un DCF en deux étapes — le flux de trésorerie libre des années 1 à 5 actualisé au WACC, plus une valeur terminale selon Gordon. Il est gratuit dans la calculatrice DCF de cette page, préchargée avec FEMSA. La sensibilité est la leçon : à croissance de base égale, un WACC de 10 % donne 159,89 $ et un WACC de 12 % donne 120,31 $ — un point de taux déplace la valeur de près de 20 $ par unité.',
+  'memo.b2honest':'Une note honnête : notre capex ne couvre que les PP&E (38 502 millions $). Le rapport annuel de FEMSA affiche un capex total de 45 315 millions $ (y compris les incorporels et autres postes) ; avec ce chiffre, le flux de base tomberait à 25 765 millions $ et la valeur de base à 107,21 $. Nous publions le chiffre prudent dans le texte et l’autre ici, au vu de tous : à vous de décider lequel croire.',
   'memo.b3t':'3 · Ce qu\u2019il faut surveiller la semaine prochaine',
-  'memo.b3i1':'L’emploi aux États-Unis vendredi et la trajectoire de la Fed — un point de WACC déplace FEMSA de presque 20 $ par unité.',
-  'memo.b3i2':'L’IPC près de ses sommets après +3,11 % en novembre — la question est de savoir quel flux le soutient, émetteur par émetteur.',
-  'memo.b3i3':'Le peso et Banxico — le peso a terminé novembre en recul face au dollar (Reuters, 30 nov.).',
+  'memo.b3i1':'L’emploi américain de vendredi et la trajectoire de la Fed. Tout DCF respire par le WACC : un point de taux déplace FEMSA de près de 20 $ par unité, comme vous l’avez vu plus haut.',
+  'memo.b3i2':'L’IPC près de ses sommets après un novembre à +3,11 % : quand un indice monte pendant que Wall Street baisse, la question n’est pas « pourquoi monte-t-il ? » mais « quel flux le soutient ? » — émetteur par émetteur, comme aujourd’hui avec FEMSA.',
+  'memo.b3i3':'Le peso et Banxico. Le peso a clôturé novembre en repli face au dollar (Reuters, 30 nov.) : avec des taux mexicains élevés, le WACC local pénalise chaque DCF — FEMSA compris.',
   'memo.b4t':'4 · Une idée, un risque',
-  'memo.b4ideaLabel':'Une idée :','memo.b4idea':'ouvrez la calculatrice, chargez FEMSA et ne bougez que le WACC d'un point: la valeur passe de 120,31 $ à 159,89 $.',
-  'memo.b4riskLabel':'Un risque :','memo.b4risk':'le capex de FEMSA; s'il reste aux niveaux de 2025, même le Bull ne s'approche pas du prix; notre Bear (98,47 $) existe pour cette raison.',
+  'memo.b4ideaLabel':'Une idée :','memo.b4idea':'ouvrez la calculatrice DCF, chargez FEMSA et ne déplacez qu’UNE hypothèse — le WACC, un point en plus ou en moins — et regardez la valeur passer de 120,31 $ à 159,89 $. Cette fourchette, et non un chiffre magique, est ce qu’un DCF honnête vous remet.',
+  'memo.b4riskLabel':'Un risque :','memo.b4risk':'le capex de FEMSA. Si l’investissement reste aux niveaux de 2025, le flux libre reste comprimé et même le scénario Bull ne s’approche pas du cours ; notre Bear (98,47 $) existe pour cette raison. Et l’inverse : si le capex se normalise, le flux — et la valeur — bondissent.',
   'memo.b5t':'5 · Sources',
-  'memo.b5s1':'FEMSA 20-F exercice 2025 (SEC EDGAR, CIK 1061736, 24 avr. 2026).',
-  'memo.b5s2':'Prix FEMSA 248,75 $/unité au 27 nov. 2026 (jeu de données DCF de la page, BMV).',
-  'memo.b5s3':'Scénarios: calcul propre d'INVERIQ.',
-  'memo.b5s4':'Clôtures du 30 nov. 2026: États-Unis Reuters/Investopedia, IPC BMV via El Economista.',
+  'memo.b5s1':'20-F FEMSA exercice 2025 (SEC EDGAR, CIK 1061736, déposé le 24 avr. 2026) : flux opérationnel, capex PP&E, trésorerie, dette et unités.',
+  'memo.b5s2':'Cours FEMSA 248,75 $ par unité au 27 nov. 2026 (jeu de données DCF vérifié de cette page, BMV).',
+  'memo.b5s3':'Scénarios et hypothèses : calcul propre d\u2019INVERIQ (voir calculatrice DCF).',
+  'memo.b5s4':'Clôtures du 30 nov. 2026 : indices américains — Reuters/Investopedia ; IPC +3,11 % en novembre — BMV via El Economista.',
   'memo.sig':'Padre Santo — INVERIQ',
   'memo.sigNote':'Mémo PM de la semaine — Padre Santo, INVERIQ. Contenu éducatif. Pas un conseil en investissement. Les chiffres sont publics ; les hypothèses de croissance, de WACC et de croissance terminale sont des jugements d\u2019INVERIQ et sont affichées pour que vous puissiez les modifier.',
-  'memo.next':'Un nouveau memo chaque semaine: le Memo #3 reprendra le sujet qui aura gagné le plus de portée, mesuré avec des données — pas avec des intuitions.',
+  'memo.next':'Un nouveau mémo chaque semaine : le Mémo n° 3 prendra le thème qui aura gagné le plus de portée, mesuré avec des données — pas avec des intuitions.',
   'nav.resumen':'Résumé du marché',
   'nav.capital':'Capital humain',
   'resumen.tag':'Quotidien · Gratuit',
   'resumen.title':'Résumé du marché — Padre Santo',
   'resumen.sub':'Chaque jour ouvré, la clôture du marché en cinq lignes : ce qui a bougé, pourquoi c’est important et quoi surveiller ensuite. Sans bruit et sans promesses.',
-  'resumen.date':'Clôture du lundi 30 novembre 2026 · Mardi 1er décembre : aujourd'hui paraissent le PM Memo #2 (FEMSA) et la fiche ISSA M2',
-  'resumen.b1':'1 · Novembre s'est terminé par une journée verte et un mois rouge aux États-Unis : lundi, le S&P 500 a grimpé à 7 344,73 (+0,65 %), le Nasdaq à 24 479,21 (+1,45 %) et le Dow à 50 823,73 (+0,10 %), mais le mois s'est terminé à −3,1 %, −3,8 % et −1,8 % respectivement (Reuters/Investopedia, clôture du 30 nov.).',
-  'resumen.b2':'2 · NVDA a clôturé lundi à 152,55 $US (+1,37 %), avec le rebond des actions d'IA — et pourtant novembre a été son pire mois depuis des années. Un jour vert ne change pas un flux de trésorerie : demandez quelle trésorerie le soutient.',
-  'resumen.b3':'3 · Le Mexique a fait l'inverse : le S&P/BMV IPC a terminé novembre à 71 948,00 points (+0,40 % lundi, +3,11 % sur le mois, +11,78 % sur l'année), près des sommets, alors que Wall Street baissait (BMV via El Economista, 30 nov.).',
-  'resumen.b4':'4 · Aujourd'hui, le PM Memo #2 est déjà sur cette page : notre DCF de base de FEMSA donne 137,46 $ par unité contre un prix de 248,75 $ (27 nov.) — et même notre scénario Bull (194,78 $) n'atteint pas le prix. Le marché paie plus que notre optimisme : lisez-le en entier dans le Memo, gratuitement.',
-  'resumen.b5':'5 · En Capital humain, la fiche ISSA M2 arrive aujourd'hui : ton corps est une entreprise — direction, opérations et trésorerie en chaîne. La suite : l'emploi américain de vendredi et la trajectoire de la Fed. Ce n'est pas un conseil : c'est une lecture avec des sources.',
-  'resumen.sources':'Sources (clôture du 30 nov. 2026) : indices américains et bilan de novembre — Reuters via Channel News Asia et Investopedia ; NVDA — données historiques publiques (Finnhub/MarketBeat) ; IPC — BMV via El Economista ; FEMSA — 20-F auprès de la SEC (CIK 1061736) et cours 248,75 $ du 27 nov. (jeu de données DCF de cette page).',
+  'resumen.date':'Clôture du lundi 30 novembre 2026 · Mardi 1er décembre : le Mémo PM n° 2 (FEMSA) et la carte ISSA M2 sont publiés aujourd’hui',
+  'resumen.b1':'1 · Novembre s’est terminé par un jour vert et un mois rouge aux États-Unis : lundi, le S&P 500 est monté à 7 344,73 (+0,65 %), le Nasdaq à 24 479,21 (+1,45 %) et le Dow à 50 823,73 (+0,10 %), mais le mois s’est clos à −3,1 %, −3,8 % et −1,8 % respectivement (Reuters/Investopedia, clôture du 30 nov.).',
+  'resumen.b2':'2 · NVDA a clôturé lundi à 152,55 $ US (+1,37 %) dans le rebond des valeurs IA — et novembre reste son pire mois depuis des années. Un jour vert ne change pas un flux : demande quelle trésorerie le soutient.',
+  'resumen.b3':'3 · Le Mexique a fait l’inverse : le S&P/BMV IPC a clôturé novembre à 71 948,00 points (+0,40 % lundi, +3,11 % sur le mois, +11,78 % depuis janvier), près de ses sommets, pendant que Wall Street baissait (BMV via El Economista, 30 nov.).',
+  'resumen.b4':'4 · Aujourd’hui, le Mémo PM n° 2 est sur cette page : notre DCF de base de FEMSA donne 137,46 $ par unité face à un cours de 248,75 $ (27 nov.) — et même notre scénario Bull (194,78 $) n’atteint pas le cours. Le marché paie plus que notre optimisme : lisez le mémo complet, gratuit.',
+  'resumen.b5':'5 · Dans Capital humain, la carte ISSA M2 arrive aujourd’hui : ton corps est une entreprise — direction, opérations et trésorerie en chaîne. À suivre : l’emploi américain de vendredi et la trajectoire de la Fed. Pas un conseil : une lecture avec sources.',
+  'resumen.sources':'Sources (clôture du 30 nov. 2026) : indices américains et soldes de novembre — Reuters via Channel News Asia et Investopedia ; NVDA — données historiques publiques (Finnhub/MarketBeat) ; IPC — BMV via El Economista ; FEMSA — 20-F déposé à la SEC (CIK 1061736) et cours de 248,75 $ du 27 nov. (jeu de données DCF de cette page).',
   'resumen.note':'Résumé à partir de données publiques, avec source et date. Pas un conseil en investissement.',
   'cap.tag':'Fitness × Finance · Gratuit',
   'cap.title':'Votre corps est votre premier capital',
@@ -4336,13 +4542,13 @@ fr: {
   'cap.hook':'Que préférez-vous : dépenser plus en saumon 🍣 ou aller à l’hôpital ?',
   'cap.study':'Je prépare l’ISSA Master Fitness Trainer. Chaque concept de ce cours, je le traduis ici en langage financier.',
   'cap.note':'Métaphore éducative. Ni un conseil médical, ni un conseil financier.',
-  'issa.m2kick':'CONCEPT ISSA EN LANGAGE FINANCIER · MODULE 2 SUR 10','issa.m2title':'Ton corps est une entreprise : direction, opérations et trésorerie en chaîne','issa.m2concept':'Le mouvement est produit par une chaîne de trois systèmes : le squelette donne la structure, le musculaire produit la force et le nerveux donne les ordres. Et une autre chaîne le soutient, la chaîne d’appui : cœur, poumons, digestion et hormones transportent l’oxygène, les nutriments et les signaux dans chaque recoin. Aucun système ne travaille seul.','issa.m2fin':'Ton corps est une entreprise, pas un seul actif. Le système nerveux est la <b>direction</b> (il décide et ordonne) ; le musculaire est les <b>opérations</b> (il produit) ; le squelette est l’<b>usine et l’infrastructure</b> (les actifs fixes) ; et les systèmes d’appui sont la <b>trésorerie et la logistique</b> : le cœur déplace la liquidité — le sang avec l’oxygène et les nutriments — vers chaque zone. Si la trésorerie ne bouge pas, les opérations s’arrêtent même si l’usine est impeccable.','issa.m2fact':'Le cœur pompe de l’ordre de 7 500 litres de sang par jour, environ 2 000 gallons (American Heart Association) : c’est la trésorerie qui ne ferme jamais.','issa.m2why':'<b>Pourquoi c’est important pour toi :</b> Une seule zone arrêtée arrête l’entreprise entière : ton maillon le plus faible fixe le plafond de tout le reste.','issa.m2apply':'<b>Applique-le cette semaine :</b> Trouve ton goulot d’étranglement — l’air, les articulations ou la coordination ? — note-le, et programme ta prochaine séance sur ce maillon.','issa.m2close':'Connais ton organigramme avant d’exiger des résultats de l’entreprise. — Padre Santo','issa.m3kick':'CONCEPT ISSA EN LANGAGE FINANCIER · MODULE 3 SUR 10',
+  'issa.m3kick':'CONCEPT ISSA EN LANGAGE FINANCIER · MODULE 3 SUR 10',
   'issa.m3title':'L\u2019effet de levier du corps : le couple que vous ne comprenez pas vous fait payer des intérêts',
   'issa.m3concept':'Votre bras est un levier. Le coude est le point d\u2019appui, le biceps tire à environ 4–5 cm de lui et la charge agit à environ 30 cm. Cette géométrie s\u2019appelle le couple : force × distance, et elle commande chaque répétition que vous faites.',
   'issa.m3fin':'Vous vivez avec un effet de levier intérieur. Pour tenir 10 kg dans la main, votre biceps produit de l\u2019ordre de 60–70 kg de force : <b>le levier multiplie la charge, il ne la réduit pas</b>. En finance, l\u2019effet de levier multiplie les gains et les pertes ; dans votre corps, il multiplie l\u2019effort et, avec une mauvaise technique, le risque de blessure. La technique, c\u2019est votre gestion de cet effet de levier.',
   'issa.m3fact':'La plupart des leviers de vos membres sont des leviers de troisième classe — ils sacrifient la force au profit de l\u2019amplitude et de la vitesse de mouvement (ISSA CPT, chap. 5).',
   'issa.m3close':'Avant de charger davantage, comprenez votre levier. Les intérêts que fait payer le corps ne se paient pas en argent. — Padre Santo',
-  'resumen.issa':'En Capital humain, les fiches M1, M2 et M3 vivent déjà, dans l'ordre des modules. <a href="#capital-humano">Lire la carte </a>',
+  'resumen.issa':'Capital humain accueille désormais les cartes M1, M2 et M3, dans l’ordre des modules. <a href="#capital-humano">Lire les cartes ↓</a>',
   'issa.m1kick':'CONCEPT ISSA EN LANGAGE FINANCIER · MODULE 1 SUR 10',
   'issa.m1title':'Avant d’investir, connais l’actif : ta santé n’est pas un prix, c’est une tendance',
   'issa.m1concept':'La santé n’est pas un interrupteur : c’est un spectre, et il bouge. Elle a cinq composantes mesurables — composition corporelle, endurance cardiovasculaire, force, endurance musculaire et flexibilité — et ce qui les fait bouger, ce n’est pas la motivation d’un jour, mais le comportement : l’étape de changement où tu te trouves, ton auto-efficacité et les habitudes que tu répètes.',
@@ -4351,6 +4557,14 @@ fr: {
   'issa.m1why':'<b>Pourquoi c’est important pour toi :</b> Sans diagnostic, pas d’investissement : ce que tu ne mesures pas de ton corps se déprécie en silence.',
   'issa.m1apply':'<b>Applique-le cette semaine :</b> Remplis la fiche de ton actif — tes cinq composantes, estimées aujourd’hui — et active un versement automatique : 10 minutes de marche après manger, tous les jours.',
   'issa.m1close':'Tu n’as pas besoin du dépôt héroïque. Tu as besoin du premier versement. — Padre Santo',
+  'issa.m2kick':'CONCEPT ISSA EN LANGAGE FINANCIER · MODULE 2 SUR 10',
+  'issa.m2title':'Ton corps est une entreprise : direction, opérations et trésorerie en chaîne',
+  'issa.m2concept':'Le mouvement est produit par une chaîne de trois systèmes : le squelettique donne la structure, le musculaire produit la force et le nerveux donne les ordres. Et une autre chaîne le soutient : cœur, poumons, digestion et hormones transportent oxygène, nutriments et signaux dans chaque recoin. Aucun système ne travaille seul.',
+  'issa.m2fin':'Ton corps est une entreprise, pas un seul actif. Le système nerveux est la direction (il décide et ordonne) ; le musculaire, les opérations (il produit) ; le squelettique, l’usine et l’infrastructure (actifs immobilisés) ; et les systèmes de soutien sont la trésorerie et la logistique : <b>le cœur fait circuler la liquidité — le sang chargé d’oxygène et de nutriments — vers chaque zone</b>. Si la trésorerie ne circule pas, les opérations s’arrêtent même si l’usine est impeccable.',
+  'issa.m2fact':'Le cœur pompe de l’ordre de 7 500 litres de sang par jour, environ 2 000 gallons (American Heart Association) : c’est la trésorerie qui ne ferme jamais.',
+  'issa.m2why':'<b>Pourquoi c’est important pour toi :</b> Une seule zone arrêtée arrête toute l’entreprise : ton maillon le plus faible fixe le plafond de tout le reste.',
+  'issa.m2apply':'<b>Applique-le cette semaine :</b> Trouve ton goulot d’étranglement — souffle, articulations ou coordination ? — note-le, et programme ta prochaine séance sur ce maillon.',
+  'issa.m2close':'Connais ton organigramme avant d’exiger des résultats de l’entreprise. — Padre Santo',
   'issa.note':'Série éducative : le contenu ISSA est résumé et paraphrasé à des fins de vulgarisation. C\u2019est une métaphore pour apprendre, pas un conseil médical ni un conseil financier.',
   'memo.p6t':'6 · Premium : objectifs de cours validés par le consensus des analystes',
   'memo.p6a':'Le mémo gratuit vous donne notre DCF. Le Premium vous donne ce que pense le marché : l’objectif de cours moyen à 12 mois des analystes qui couvrent chaque entreprise, avec sa fourchette et le nombre d’analystes qui le soutiennent. Nous validons le consensus auprès de plusieurs sources et nous vous disons quand il est solide et quand il est fragile.',
@@ -4399,6 +4613,7 @@ function setLang(lang) {
   dcfRenderQuota();
   tplRenderQuota();
   if (typeof dcfRevRender === 'function') dcfRevRender();
+  if (typeof udcfRender === 'function') udcfRender();
 }
 function initLang() {
   var saved = 'es';
@@ -5014,7 +5229,7 @@ function dcfBuildXlsx() {
     row(10, [dcfCell('A10', 'str', 'WACC', 2), dcfCell('B10', 'num', inp.wacc / 100, 4)]);
     row(11, [dcfCell('A11', 'str', 'Crecimiento terminal', 2), dcfCell('B11', 'num', inp.termGrowth / 100, 4)]);
     row(12, [dcfCell('A12', 'str', 'Deuda neta (' + cur.input + ' millones)', 2), dcfCell('B12', 'num', inp.netDebt, 3)]);
-    row(13, [dcfCell('A13', 'str', 'Unidades en circulación (millones)', 2), dcfCell('B13', 'num', inp.shares, 3)]);
+    row(13, [dcfCell('A13', 'str', 'Acciones diluidas (millones)', 2), dcfCell('B13', 'num', inp.shares, 3)]);
     row(14, [dcfCell('A14', 'str', 'Precio actual (' + cur.disp + ')', 2), dcfCell('B14', 'num', inp.price || 0, 5)]);
     row(16, [dcfCell('A16', 'str', 'Año', 6), dcfCell('B16', 'str', 'FCF (' + cur.input + ' M)', 6), dcfCell('C16', 'str', 'Factor de descuento', 6), dcfCell('D16', 'str', 'VP del FCF (' + cur.input + ' M)', 6)]);
     var fPrev = '$B$4';
@@ -5035,7 +5250,7 @@ function dcfBuildXlsx() {
     row(25, [dcfCell('A25', 'str', 'Valor de empresa (EV)', 2), dcfCell('B25', 'num', Math.round(r.ev * 100) / 100, 3, 'B24+B23')]);
     row(26, [dcfCell('A26', 'str', 'Menos: deuda neta', 2), dcfCell('B26', 'num', inp.netDebt, 3, 'B12')]);
     row(27, [dcfCell('A27', 'str', 'Valor del capital', 2), dcfCell('B27', 'num', Math.round(r.equity * 100) / 100, 3, 'B25-B26')]);
-    row(28, [dcfCell('A28', 'str', 'Unidades en circulación (millones)', 2), dcfCell('B28', 'num', inp.shares, 3, 'B13')]);
+    row(28, [dcfCell('A28', 'str', 'Acciones diluidas (millones)', 2), dcfCell('B28', 'num', inp.shares, 3, 'B13')]);
     row(29, [dcfCell('A29', 'str', 'Valor intrínseco por acción (' + cur.disp + ')', 2), dcfCell('B29', 'num', Math.round(r.intrinsic * cur.fx * 100) / 100, 5, cur.fx === 1 ? 'B27/B28' : 'B27/B28*' + cur.fx)]);
     row(30, [dcfCell('A30', 'str', 'Precio actual (' + cur.disp + ')', 2), dcfCell('B30', 'num', inp.price || 0, 5, 'B14')]);
     if (inp.price > 0) {
@@ -5220,7 +5435,7 @@ function dcfDescargar() {
     var upDispCsv = inp.price > 0 ? intrDispCsv / inp.price - 1 : null;
     var lines = [['INVERIQ - Calculadora DCF'], ['Ticker', inp.ticker], ['FCF base (' + __dcfInputCurrency + ' M)', inp.baseFcf],
       ['WACC', inp.wacc + '%'], ['Crecimiento terminal', inp.termGrowth + '%'],
-      ['Deuda neta (' + __dcfInputCurrency + ' M)', inp.netDebt], ['Unidades en circulación (M)', inp.shares], ['Precio actual (' + __dcfCurrency + ')', inp.price],
+      ['Deuda neta (' + __dcfInputCurrency + ' M)', inp.netDebt], ['Acciones diluidas (M)', inp.shares], ['Precio actual (' + __dcfCurrency + ')', inp.price],
       [], ['Año', 'FCF (' + __dcfInputCurrency + ' M)', 'Factor', 'VP FCF (' + __dcfInputCurrency + ' M)']];
     for (var i = 0; i < 5; i++) lines.push([i + 1, Math.round(r.fcf[i] * 100) / 100, r.factors[i].toFixed(4), Math.round(r.fcf[i] * r.factors[i] * 100) / 100]);
     lines.push(['Valor terminal', Math.round(r.tv * 100) / 100], ['VP valor terminal', Math.round(r.pvTv * 100) / 100],
@@ -5247,9 +5462,443 @@ function dcfDescargar() {
   }
 }
 
+
+/* ---------- DCF Universal: cualquier ticker (NYSE · Nasdaq · BMV) ---------- */
+/* Datos en vivo, sin claves API:
+   - EE. UU.: SEC EDGAR. Ticker→CIK: primero la lista incluida (DCF_TICKERS);
+     si no está, https://www.sec.gov/files/company_tickers.json (la SEC pide
+     un User-Agent descriptivo en sus políticas; el navegador envía el suyo
+     propio, aceptable para este uso estático y de bajo volumen; el mapa se
+     cachea en localStorage). Finanzas: un solo fetch a
+     https://data.sec.gov/api/xbrl/companyfacts/CIK##########.json
+     (data.sec.gov sí envía CORS). Si algo falla → modo manual.
+   - Precio: Yahoo Finance chart público (query1, respaldo query2). Si el
+     navegador lo bloquea (CORS), el precio se escribe a mano.
+   - BMV: precio Yahoo <TICKER>.MX; fundamentales: si la emisora es uno de
+     los ejemplos verificados del IPC se precarga de ahí; si no, modo manual
+     (la BMV no publica un feed gratuito consumible desde el navegador).
+   Escenarios (supuestos INVERIQ, editables): el crecimiento base parte del
+   crecimiento de ingresos del último ejercicio, con tope +30% y piso −5%,
+   y se desvanece en 5 años (×1, ×0.85, ×0.72, ×0.62, ×0.55).
+   Bear = crecimiento −8 pts, WACC +1.5, g terminal −0.5.
+   Bull = crecimiento +8 pts, WACC −1, g terminal +0.5.
+   La matemática es la misma dcfCompute de la calculadora principal. */
+var UDCF_FADE = [1, 0.85, 0.72, 0.62, 0.55];
+var udcfState = null; /* {ticker, market, currency, srcLabel, fyEnd, revenue, scen, res} */
+function udcfClamp(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
+function udcfFadePath(g0) { return UDCF_FADE.map(function(f){ return Math.round(g0 * f * 100) / 100; }); }
+function udcfScenarios(base) {
+  var path = udcfFadePath(base.growth);
+  function mk(growth, wacc, tg) {
+    return { baseFcf: base.baseFcf, growth: growth, wacc: wacc, termGrowth: tg,
+             netDebt: base.netDebt, shares: base.shares, price: base.price };
+  }
+  return {
+    bear: mk(path.map(function(g){ return Math.max(-5, Math.round((g - 8) * 100) / 100); }), Math.round((base.wacc + 1.5) * 100) / 100, Math.round((base.termGrowth - 0.5) * 100) / 100),
+    base: mk(path, base.wacc, base.termGrowth),
+    bull: mk(path.map(function(g){ return Math.round((g + 8) * 100) / 100; }), Math.round((base.wacc - 1) * 100) / 100, Math.round((base.termGrowth + 0.5) * 100) / 100)
+  };
+}
+function udcfSeriesFromFacts(facts, tags, dei) {
+  var tax = facts && facts.facts ? (dei ? facts.facts.dei : facts.facts['us-gaap']) : null;
+  if (!tax) return [];
+  var byEnd = {};
+  tags.forEach(function(tag) {
+    var t = tax[tag]; if (!t || !t.units) return;
+    var unit = t.units.USD ? 'USD' : (t.units.shares ? 'shares' : Object.keys(t.units)[0]);
+    (t.units[unit] || []).forEach(function(p) {
+      if (p.fp !== 'FY' || !/^(10-K|20-F|40-F)/.test(p.form || '')) return;
+      if (!byEnd[p.end] || p.filed > byEnd[p.end].filed) byEnd[p.end] = { end: p.end, val: p.val, filed: p.filed, accn: p.accn };
+    });
+  });
+  return Object.keys(byEnd).sort().map(function(e){ return byEnd[e]; });
+}
+function udcfLastS(s) { return s.length ? s[s.length - 1] : null; }
+function udcfExtractFacts(facts) {
+  var rev = udcfSeriesFromFacts(facts, ['Revenues', 'RevenueFromContractWithCustomerExcludingAssessedTax', 'SalesRevenueNet', 'RevenueFromContractWithCustomerIncludingAssessedTax']);
+  var ocf = udcfLastS(udcfSeriesFromFacts(facts, ['NetCashProvidedByUsedInOperatingActivities', 'NetCashProvidedByUsedInOperatingActivitiesContinuingOperations']));
+  var cxA = udcfLastS(udcfSeriesFromFacts(facts, ['PaymentsToAcquirePropertyPlantAndEquipment']));
+  var cxB = udcfLastS(udcfSeriesFromFacts(facts, ['PaymentsToAcquireProductiveAssets']));
+  var capex = cxA && cxB ? (cxB.end > cxA.end ? cxB : cxA) : (cxA || cxB);
+  var cash = udcfLastS(udcfSeriesFromFacts(facts, ['CashAndCashEquivalentsAtCarryingValue'])) || udcfLastS(udcfSeriesFromFacts(facts, ['CashCashEquivalentsAndShortTermInvestments']));
+  var debtLT = udcfLastS(udcfSeriesFromFacts(facts, ['LongTermDebt']));
+  var cp = udcfLastS(udcfSeriesFromFacts(facts, ['CommercialPaper']));
+  var stb = udcfLastS(udcfSeriesFromFacts(facts, ['ShortTermBorrowings']));
+  var shares = udcfLastS(udcfSeriesFromFacts(facts, ['WeightedAverageNumberOfDilutedSharesOutstanding', 'WeightedAverageNumberOfSharesOutstandingDiluted']));
+  if (!shares) shares = udcfLastS(udcfSeriesFromFacts(facts, ['EntityCommonStockSharesOutstanding'], true));
+  if (!ocf || !capex || !cash || !debtLT || !shares) return null;
+  var debt = debtLT.val;
+  if (cp && cp.end === debtLT.end) debt += cp.val; else if (stb && stb.end === debtLT.end) debt += stb.val;
+  var revLast = udcfLastS(rev), revPrev = rev.length > 1 ? rev[rev.length - 2] : null;
+  return {
+    revenue: revLast ? revLast.val / 1e6 : null,
+    revGrowth: revLast && revPrev && revPrev.val > 0 ? (revLast.val / revPrev.val - 1) * 100 : null,
+    ocf: ocf.val / 1e6, capex: capex.val / 1e6, baseFcf: (ocf.val - capex.val) / 1e6,
+    cash: cash.val / 1e6, debt: debt / 1e6, netDebt: (debt - cash.val) / 1e6,
+    shares: shares.val / 1e6, fyEnd: ocf.end, filed: ocf.filed
+  };
+}
+var __udcfCikMap = null;
+async function udcfResolveCik(ticker) {
+  if (DCF_TICKERS[ticker]) return DCF_TICKERS[ticker];
+  try {
+    if (!__udcfCikMap) {
+      var cached = null;
+      try { cached = JSON.parse(localStorage.getItem('inveriq-cik-map') || 'null'); } catch (e) {}
+      if (cached) { __udcfCikMap = cached; }
+      else {
+        var r = await fetch('https://www.sec.gov/files/company_tickers.json');
+        if (!r.ok) return null;
+        var j = await r.json(); __udcfCikMap = {};
+        Object.keys(j).forEach(function(k){ __udcfCikMap[String(j[k].ticker).toUpperCase()] = j[k].cik_str; });
+        try { localStorage.setItem('inveriq-cik-map', JSON.stringify(__udcfCikMap)); } catch (e2) {}
+      }
+    }
+    return __udcfCikMap[ticker] || null;
+  } catch (e) { return null; }
+}
+async function udcfFetchPrice(symbol) {
+  var hosts = ['query1', 'query2'];
+  for (var i = 0; i < hosts.length; i++) {
+    try {
+      var r = await fetch('https://' + hosts[i] + '.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(symbol) + '?interval=1d&range=5d');
+      if (!r.ok) continue;
+      var j = await r.json();
+      var res = j && j.chart && j.chart.result && j.chart.result[0];
+      if (!res) continue;
+      var p = res.meta && res.meta.regularMarketPrice;
+      if (!(p > 0)) {
+        var cl = res.indicators && res.indicators.quote && res.indicators.quote[0] && res.indicators.quote[0].close;
+        if (cl) for (var k = cl.length - 1; k >= 0; k--) { if (cl[k] > 0) { p = cl[k]; break; } }
+      }
+      if (p > 0) return { price: p, currency: (res.meta && res.meta.currency) || null };
+    } catch (e) {}
+  }
+  return null;
+}
+function udcfFindExample(ticker) {
+  var keys = Object.keys(DCF_EXAMPLES);
+  for (var i = 0; i < keys.length; i++) { if (DCF_EXAMPLES[keys[i]].ticker === ticker) return DCF_EXAMPLES[keys[i]]; }
+  return null;
+}
+function udcfStatus(kind, msg) {
+  var st = document.getElementById('udcfStatus'); if (!st) return;
+  st.className = 'dcf-status ' + kind + ' show'; st.textContent = msg;
+}
+function udcfSet(id, v) { var el = document.getElementById(id); if (el) el.value = (v === null || v === undefined || !isFinite(v)) ? '' : (Math.round(v * 1000) / 1000); }
+function udcfNum(id) { var el = document.getElementById(id); return el ? parseFloat(el.value) : NaN; }
+function udcfSyncFcf() {
+  var ocf = udcfNum('udcfOcf'), cx = udcfNum('udcfCapex');
+  if (isFinite(ocf) && isFinite(cx)) { udcfSet('udcfFcf', ocf - cx); if (udcfState) { udcfState.ocf = ocf; udcfState.capex = cx; } }
+  udcfRecalc();
+}
+function udcfShowFields() { var f = document.getElementById('udcfFields'); if (f) f.style.display = ''; }
+async function udcfAnalyze() {
+  var raw = (document.getElementById('udcfTicker').value || '').trim().toUpperCase();
+  var sel = document.getElementById('udcfMarket').value;
+  if (!raw) { udcfStatus('warn', dcfT('udcf.errTicker')); return; }
+  var ticker = raw.replace(/\.MX$/, '');
+  udcfShowFields();
+  udcfStatus('info', dcfT('udcf.loading', { t: ticker }));
+  if (sel === 'bmv' || /\.MX$/.test(raw)) { await udcfAnalyzeMx(ticker); return; }
+  var cik = await udcfResolveCik(ticker);
+  if (!cik) {
+    if (sel === 'auto') { await udcfAnalyzeMx(ticker); return; }
+    udcfStatus('warn', dcfT('udcf.noCik', { t: ticker }));
+    udcfState = { ticker: ticker, market: 'US', currency: 'USD', srcLabel: 'Manual', fyEnd: null, revenue: null, scen: null, res: null };
+    return;
+  }
+  var facts = null;
+  try {
+    var rf = await fetch('https://data.sec.gov/api/xbrl/companyfacts/CIK' + String(cik).padStart(10, '0') + '.json');
+    if (rf.ok) facts = await rf.json();
+  } catch (e) {}
+  var d = facts ? udcfExtractFacts(facts) : null;
+  if (!d) {
+    udcfStatus('warn', dcfT('udcf.noData', { t: ticker }));
+    udcfState = { ticker: ticker, market: 'US', currency: 'USD', srcLabel: 'Manual', fyEnd: null, revenue: null, ocf: null, capex: null, scen: null, res: null };
+    return;
+  }
+  var px = await udcfFetchPrice(ticker);
+  udcfSet('udcfOcf', d.ocf); udcfSet('udcfCapex', d.capex);
+  udcfSet('udcfFcf', d.baseFcf); udcfSet('udcfCash', d.cash); udcfSet('udcfDebt', d.debt);
+  udcfSet('udcfShares', d.shares); udcfSet('udcfPrice', px ? px.price : NaN);
+  udcfSet('udcfGrowth', d.revGrowth !== null ? udcfClamp(d.revGrowth, -5, 30) : 8);
+  udcfSet('udcfWacc', 9); udcfSet('udcfTermG', 3.5);
+  udcfState = { ticker: ticker, market: 'US', currency: 'USD',
+    srcLabel: 'SEC EDGAR (data.sec.gov), companyfacts CIK ' + String(cik).padStart(10, '0'),
+    fyEnd: d.fyEnd, revenue: d.revenue, ocf: d.ocf, capex: d.capex, scen: null, res: null };
+  udcfStatus(px ? 'ok' : 'info', dcfT(px ? 'udcf.okSec' : 'udcf.okSecNoPrice', { t: ticker, fy: d.fyEnd }));
+  udcfRecalc();
+}
+async function udcfAnalyzeMx(ticker) {
+  var ex = udcfFindExample(ticker);
+  var px = await udcfFetchPrice(ticker + '.MX');
+  if (ex) {
+    var fx = ex.inputCurrency === 'USD' ? ex.fx : 1;
+    udcfSet('udcfOcf', ex.ocf !== undefined ? ex.ocf * fx : NaN); udcfSet('udcfCapex', ex.capex !== undefined ? ex.capex * fx : NaN);
+    udcfSet('udcfFcf', ex.baseFcf * fx);
+    udcfSet('udcfCash', (ex.cash || 0) * fx);
+    udcfSet('udcfDebt', (ex.debt !== undefined ? ex.debt : (ex.netDebt + (ex.cash || 0))) * fx);
+    udcfSet('udcfShares', ex.shares);
+    udcfSet('udcfPrice', px ? px.price : ex.price);
+    udcfSet('udcfGrowth', ex.growth[0]); udcfSet('udcfWacc', ex.wacc); udcfSet('udcfTermG', ex.termGrowth);
+    udcfState = { ticker: ticker, market: 'MX', currency: 'MXN',
+      srcLabel: 'Ejemplo verificado INVERIQ FY2025 — ' + ex.src, fyEnd: 'FY2025', revenue: null, ocf: ex.ocf !== undefined ? ex.ocf * fx : null, capex: ex.capex !== undefined ? ex.capex * fx : null, scen: null, res: null };
+    udcfStatus('ok', dcfT('udcf.okMxEx', { t: ticker }));
+    udcfRecalc();
+    return;
+  }
+  udcfSet('udcfPrice', px ? px.price : NaN);
+  udcfSet('udcfGrowth', 8); udcfSet('udcfWacc', 11); udcfSet('udcfTermG', 3.5);
+  udcfState = { ticker: ticker, market: 'MX', currency: 'MXN',
+    srcLabel: px ? 'Precio: Yahoo Finance (' + ticker + '.MX) · fundamentales: entrada manual' : 'Entrada manual',
+    fyEnd: null, revenue: null, ocf: null, capex: null, scen: null, res: null };
+  udcfStatus('info', dcfT('udcf.manualMode', { t: ticker }));
+}
+function udcfManual() {
+  var raw = (document.getElementById('udcfTicker').value || '').trim().toUpperCase() || '—';
+  var sel = document.getElementById('udcfMarket').value;
+  var mx = sel === 'bmv' || /\.MX$/.test(raw);
+  udcfShowFields();
+  udcfState = { ticker: raw.replace(/\.MX$/, ''), market: mx ? 'MX' : 'US', currency: mx ? 'MXN' : 'USD',
+    srcLabel: 'Entrada manual', fyEnd: null, revenue: null, ocf: null, capex: null, scen: null, res: null };
+  if (!isFinite(udcfNum('udcfWacc'))) { udcfSet('udcfWacc', mx ? 11 : 9); udcfSet('udcfTermG', 3.5); udcfSet('udcfGrowth', 8); }
+  udcfStatus('info', dcfT('udcf.manualMode', { t: udcfState.ticker }));
+  udcfRecalc();
+}
+function udcfRecalc() {
+  if (!udcfState) return;
+  var fcf = udcfNum('udcfFcf'), cash = udcfNum('udcfCash'), debt = udcfNum('udcfDebt'),
+      shares = udcfNum('udcfShares'), price = udcfNum('udcfPrice') || 0,
+      g0 = udcfNum('udcfGrowth'), wacc = udcfNum('udcfWacc'), tg = udcfNum('udcfTermG');
+  if (!isFinite(fcf) || !isFinite(shares) || shares <= 0 || !isFinite(g0) || !isFinite(wacc) || !isFinite(tg) ||
+      !isFinite(cash) || !isFinite(debt)) { udcfState.res = null; udcfRender(); return; }
+  if (wacc - 1 <= tg + 0.5) { udcfStatus('warn', dcfT('udcf.errWacc')); udcfState.res = null; udcfRender(); return; }
+  var scen = udcfScenarios({ baseFcf: fcf, netDebt: debt - cash, shares: shares, price: price, growth: g0, wacc: wacc, termGrowth: tg });
+  udcfState.scen = scen;
+  udcfState.res = { bear: dcfCompute(scen.bear), base: dcfCompute(scen.base), bull: dcfCompute(scen.bull) };
+  udcfRender();
+}
+function udcfRender() {
+  var q = document.getElementById('udcfQuotaLine');
+  if (q && typeof dcfQuotaLeft === 'function') q.textContent = dcfQuotaLeft() > 0 ? dcfT('dcf.quotaLeft') : dcfT('dcf.quotaUsed', { m: dcfQuotaMonthName() });
+  var src = document.getElementById('udcfSource');
+  if (!udcfState || !udcfState.res) {
+    ['Bear', 'Base', 'Bull'].forEach(function(cap) {
+      var v = document.getElementById('udcf' + cap + 'Value'); if (v) v.textContent = '—';
+      var s = document.getElementById('udcf' + cap + 'Sub'); if (s) s.textContent = '—';
+      var a = document.getElementById('udcf' + cap + 'Assump'); if (a) a.innerHTML = '';
+    });
+    if (src) src.textContent = '';
+    var db = document.getElementById('udcfDownloadBtn'); if (db) db.disabled = true;
+    return;
+  }
+  var cur = udcfState.currency;
+  [['bear', 'Bear'], ['base', 'Base'], ['bull', 'Bull']].forEach(function(pair) {
+    var r = udcfState.res[pair[0]], s = udcfState.scen[pair[0]];
+    var v = document.getElementById('udcf' + pair[1] + 'Value'); if (v) v.textContent = dcfFmtUsd(r.intrinsic) + ' ' + cur;
+    var sub = document.getElementById('udcf' + pair[1] + 'Sub');
+    if (sub) {
+      if (r.upside !== null) {
+        var pct = Math.abs(r.upside * 100).toFixed(1) + '%';
+        sub.textContent = r.upside > 0.001 ? dcfT('dcf.upside', { v: pct, p: s.price.toLocaleString('en-US') })
+          : r.upside < -0.001 ? dcfT('dcf.downside', { v: pct, p: s.price.toLocaleString('en-US') }) : dcfT('dcf.atPrice');
+        sub.className = 'dcf-scen-sub ' + (r.upside > 0 ? 'positive' : r.upside < 0 ? 'negative' : '');
+      } else { sub.textContent = dcfT('dcf.noPrice'); sub.className = 'dcf-scen-sub'; }
+    }
+    var a = document.getElementById('udcf' + pair[1] + 'Assump');
+    if (a) {
+      var avg = s.growth.reduce(function(x, y){ return x + y; }, 0) / 5;
+      a.innerHTML =
+        '<li><span>' + dcfT('udcf.g1') + '</span><b>' + s.growth[0].toFixed(1) + '%</b></li>' +
+        '<li><span>' + dcfT('udcf.gAvg') + '</span><b>' + avg.toFixed(1) + '%</b></li>' +
+        '<li><span>WACC</span><b>' + s.wacc.toFixed(1) + '%</b></li>' +
+        '<li><span>' + dcfT('udcf.tgL') + '</span><b>' + s.termGrowth.toFixed(1) + '%</b></li>';
+    }
+  });
+  if (src) src.textContent = dcfT('udcf.srcLine', { s: udcfState.srcLabel, fy: udcfState.fyEnd || '—', c: cur });
+  var db2 = document.getElementById('udcfDownloadBtn'); if (db2) db2.disabled = false;
+}
+
+/* ----- Excel del DCF Universal: Supuestos · Proyección · Valoración ----- */
+/* Mismo escritor XLSX nativo de la página (dcfZip/dcfCell) y la MISMA cuota
+   de descargas DCF (1 gratis al mes, clave 'inveriq-dcf-downloads'). */
+function udcfSheetXml(rows, widths) {
+  var cols = widths.map(function(w, i){ return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '"/>'; }).join('');
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<sheetViews><sheetView workbookViewId="0"/></sheetViews><cols>' + cols + '</cols>' +
+    '<sheetData>' + rows + '</sheetData></worksheet>';
+}
+function udcfBuildXlsx() {
+  var st = udcfState; if (!st || !st.res || !st.scen) return null;
+  var today = new Date().toISOString().slice(0, 10);
+  var cur = st.currency;
+  var fcf = udcfNum('udcfFcf'), cash = udcfNum('udcfCash'), debt = udcfNum('udcfDebt'),
+      shares = udcfNum('udcfShares'), price = udcfNum('udcfPrice') || 0;
+  function rowsOf(build) { var rs = []; build(function(n, cells){ rs.push('<row r="' + n + '">' + cells.join('') + '</row>'); }); return rs.join(''); }
+  var sup = rowsOf(function(row) {
+    row(1, [dcfCell('A1', 'str', 'INVERIQ — DCF Universal · ' + st.ticker, 1)]);
+    row(2, [dcfCell('A2', 'str', 'Fuente: ' + st.srcLabel + ' · Calculado: ' + today + ' · Contenido educativo, no es asesoría de inversión.', 0)]);
+    row(4, [dcfCell('A4', 'str', 'Ticker', 2), dcfCell('B4', 'str', st.ticker, 0)]);
+    row(5, [dcfCell('A5', 'str', 'Mercado', 2), dcfCell('B5', 'str', st.market === 'MX' ? 'BMV' : 'NYSE / Nasdaq', 0)]);
+    row(6, [dcfCell('A6', 'str', 'Moneda', 2), dcfCell('B6', 'str', cur, 0)]);
+    row(7, [dcfCell('A7', 'str', 'Cierre del ejercicio (FY)', 2), dcfCell('B7', 'str', st.fyEnd || '—', 0)]);
+    row(9, [dcfCell('A9', 'str', 'Ingresos (' + cur + ' millones)', 2), st.revenue !== null && isFinite(st.revenue) ? dcfCell('B9', 'num', Math.round(st.revenue * 100) / 100, 3) : dcfCell('B9', 'str', '—', 0)]);
+    var hasOc = st.ocf !== null && isFinite(st.ocf) && st.capex !== null && isFinite(st.capex) && Math.abs(st.ocf - st.capex - fcf) < 0.51;
+    row(10, [dcfCell('A10', 'str', 'Flujo operativo OCF (' + cur + ' M)', 2), hasOc ? dcfCell('B10', 'num', Math.round(st.ocf * 100) / 100, 3) : dcfCell('B10', 'str', '—', 0)]);
+    row(11, [dcfCell('A11', 'str', 'Capex (' + cur + ' M)', 2), hasOc ? dcfCell('B11', 'num', Math.round(st.capex * 100) / 100, 3) : dcfCell('B11', 'str', '—', 0)]);
+    row(12, [dcfCell('A12', 'str', 'FCF base (OCF − capex) (' + cur + ' M)', 2), hasOc ? dcfCell('B12', 'num', Math.round(fcf * 100) / 100, 3, 'B10-B11') : dcfCell('B12', 'num', Math.round(fcf * 100) / 100, 3)]);
+    row(13, [dcfCell('A13', 'str', 'Efectivo (' + cur + ' M)', 2), dcfCell('B13', 'num', Math.round(cash * 100) / 100, 3)]);
+    row(14, [dcfCell('A14', 'str', 'Deuda total (' + cur + ' M)', 2), dcfCell('B14', 'num', Math.round(debt * 100) / 100, 3)]);
+    row(15, [dcfCell('A15', 'str', 'Deuda neta (' + cur + ' M)', 2), dcfCell('B15', 'num', Math.round((debt - cash) * 100) / 100, 3, 'B14-B13')]);
+    row(16, [dcfCell('A16', 'str', 'Acciones diluidas (millones)', 2), dcfCell('B16', 'num', shares, 3)]);
+    row(17, [dcfCell('A17', 'str', 'Precio actual (' + cur + ')', 2), dcfCell('B17', 'num', price, 5)]);
+    row(19, [dcfCell('A19', 'str', 'Supuestos por escenario', 6), dcfCell('B19', 'str', 'Bear', 6), dcfCell('C19', 'str', 'Base', 6), dcfCell('D19', 'str', 'Bull', 6)]);
+    for (var i = 0; i < 5; i++) {
+      var rr = 20 + i;
+      row(rr, [dcfCell('A' + rr, 'str', 'Crecimiento FCF año ' + (i + 1), 2),
+        dcfCell('B' + rr, 'num', st.scen.bear.growth[i] / 100, 4), dcfCell('C' + rr, 'num', st.scen.base.growth[i] / 100, 4), dcfCell('D' + rr, 'num', st.scen.bull.growth[i] / 100, 4)]);
+    }
+    row(25, [dcfCell('A25', 'str', 'WACC', 2), dcfCell('B25', 'num', st.scen.bear.wacc / 100, 4), dcfCell('C25', 'num', st.scen.base.wacc / 100, 4), dcfCell('D25', 'num', st.scen.bull.wacc / 100, 4)]);
+    row(26, [dcfCell('A26', 'str', 'Crecimiento terminal', 2), dcfCell('B26', 'num', st.scen.bear.termGrowth / 100, 4), dcfCell('C26', 'num', st.scen.base.termGrowth / 100, 4), dcfCell('D26', 'num', st.scen.bull.termGrowth / 100, 4)]);
+    row(28, [dcfCell('A28', 'str', 'Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta.', 0)]);
+  });
+  var pro = rowsOf(function(row) {
+    row(1, [dcfCell('A1', 'str', 'INVERIQ — Proyección FCF · ' + st.ticker, 1)]);
+    row(3, [dcfCell('A3', 'str', 'Año', 6), dcfCell('B3', 'str', 'FCF Bear', 6), dcfCell('C3', 'str', 'FCF Base', 6), dcfCell('D3', 'str', 'FCF Bull', 6), dcfCell('E3', 'str', 'VP Bear', 6), dcfCell('F3', 'str', 'VP Base', 6), dcfCell('G3', 'str', 'VP Bull', 6)]);
+    var cols = ['B', 'C', 'D'];
+    for (var i = 0; i < 5; i++) {
+      var rr = 4 + i, cells = [dcfCell('A' + rr, 'num', i + 1, 0)];
+      cols.forEach(function(c, ci) {
+        var f = i === 0 ? 'Supuestos!$B$12*(1+Supuestos!' + c + '20)' : c + (rr - 1) + '*(1+Supuestos!' + c + (20 + i) + ')';
+        var val = [st.res.bear, st.res.base, st.res.bull][ci].fcf[i];
+        cells.push(dcfCell(c + rr, 'num', Math.round(val * 100) / 100, 3, f));
+      });
+      ['E', 'F', 'G'].forEach(function(c, ci) {
+        var fcfCol = cols[ci];
+        var val2 = [st.res.bear, st.res.base, st.res.bull][ci].fcf[i] * [st.res.bear, st.res.base, st.res.bull][ci].factors[i];
+        cells.push(dcfCell(c + rr, 'num', Math.round(val2 * 100) / 100, 3, fcfCol + rr + '/POWER(1+Supuestos!' + fcfCol + '$25,A' + rr + ')'));
+      });
+      row(rr, cells);
+    }
+  });
+  var val = rowsOf(function(row) {
+    row(1, [dcfCell('A1', 'str', 'INVERIQ — Valoración · ' + st.ticker, 1)]);
+    row(3, [dcfCell('A3', 'str', 'Valoración (' + cur + ' M, salvo por acción)', 6), dcfCell('B3', 'str', 'Bear', 6), dcfCell('C3', 'str', 'Base', 6), dcfCell('D3', 'str', 'Bull', 6)]);
+    var cols = ['B', 'C', 'D'], pvCols = ['E', 'F', 'G'], res = [st.res.bear, st.res.base, st.res.bull];
+    function vrow(n, label, style, fn) {
+      var cells = [dcfCell('A' + n, 'str', label, 2)];
+      cols.forEach(function(c, ci) { var o = fn(c, pvCols[ci], res[ci]); cells.push(dcfCell(c + n, 'num', Math.round(o.v * 10000) / 10000, style, o.f)); });
+      row(n, cells);
+    }
+    vrow(4, 'VP del FCF explícito (años 1–5)', 3, function(c, pv, r) { return { v: r.pvExplicit, f: 'SUM(Proyeccion!' + pv + '4:' + pv + '8)' }; });
+    vrow(5, 'Valor terminal (Gordon)', 3, function(c, pv, r) { return { v: r.tv, f: 'Proyeccion!' + c + '8*(1+Supuestos!' + c + '26)/(Supuestos!' + c + '25-Supuestos!' + c + '26)' }; });
+    vrow(6, 'VP del valor terminal', 3, function(c, pv, r) { return { v: r.pvTv, f: c + '5/POWER(1+Supuestos!' + c + '25,5)' }; });
+    vrow(7, 'Valor de empresa (EV)', 3, function(c, pv, r) { return { v: r.ev, f: c + '4+' + c + '6' }; });
+    vrow(8, 'Menos: deuda neta', 3, function(c, pv, r) { return { v: st.scen.base.netDebt, f: 'Supuestos!$B$15' }; });
+    vrow(9, 'Valor del capital', 3, function(c, pv, r) { return { v: r.equity, f: c + '7-' + c + '8' }; });
+    vrow(10, 'Acciones diluidas (millones)', 3, function(c, pv, r) { return { v: st.scen.base.shares, f: 'Supuestos!$B$16' }; });
+    vrow(11, 'Valor intrínseco por acción (' + cur + ')', 5, function(c, pv, r) { return { v: r.intrinsic, f: c + '9/' + c + '10' }; });
+    vrow(12, 'Precio actual (' + cur + ')', 5, function(c, pv, r) { return { v: price, f: 'Supuestos!$B$17' }; });
+    if (price > 0) vrow(13, 'Subida / (bajada) vs precio actual', 4, function(c, pv, r) { return { v: r.upside, f: c + '11/' + c + '12-1' }; });
+    row(15, [dcfCell('A15', 'str', 'Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta.', 0)]);
+  });
+  var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<numFmts count="3"><numFmt numFmtId="165" formatCode="#,##0.00"/><numFmt numFmtId="166" formatCode="0.0%"/><numFmt numFmtId="167" formatCode="$#,##0.00"/></numFmts>' +
+    '<fonts count="3"><font><name val="Calibri"/><sz val="11"/></font><font><name val="Calibri"/><sz val="13"/><b/><color rgb="FFFFFFFF"/></font><font><name val="Calibri"/><sz val="11"/><b/></font></fonts>' +
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F2A44"/><bgColor rgb="FF0F2A44"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEAF0F6"/><bgColor rgb="FFEAF0F6"/></patternFill></fill></fills>' +
+    '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="8">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="1" borderId="0" applyFont="1" applyFill="1"/>' +
+    '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" applyFont="1"/>' +
+    '<xf numFmtId="165" fontId="0" fillId="0" borderId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="166" fontId="0" fillId="0" borderId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="167" fontId="0" fillId="0" borderId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="1" borderId="0" applyFont="1" applyFill="1"/>' +
+    '<xf numFmtId="168" fontId="0" fillId="0" borderId="0" applyNumberFormat="1"/>' +
+    '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+    '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+    '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+    '<Override PartName="/xl/worksheets/sheet3.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+    '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>' +
+    '<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/></Types>';
+  var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>' +
+    '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>';
+  var wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+    '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet2.xml"/>' +
+    '<Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet3.xml"/></Relationships>';
+  var workbook = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+    '<sheets><sheet name="Supuestos" sheetId="1" r:id="rId1"/><sheet name="Proyeccion" sheetId="2" r:id="rId3"/><sheet name="Valoracion" sheetId="3" r:id="rId4"/></sheets></workbook>';
+  var core = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
+    '<dc:title>INVERIQ — DCF Universal ' + dcfXmlEsc(st.ticker) + '</dc:title><dc:creator>INVERIQ</dc:creator><dc:description>Valoración DCF en 3 escenarios. Contenido educativo, no es asesoría de inversión.</dc:description></cp:coreProperties>';
+  var app = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>INVERIQ DCF</Application></Properties>';
+  return dcfZip([
+    { name: '[Content_Types].xml', data: contentTypes },
+    { name: '_rels/.rels', data: rels },
+    { name: 'xl/workbook.xml', data: workbook },
+    { name: 'xl/_rels/workbook.xml.rels', data: wbRels },
+    { name: 'xl/worksheets/sheet1.xml', data: udcfSheetXml(sup, [46, 20, 20, 20]) },
+    { name: 'xl/worksheets/sheet2.xml', data: udcfSheetXml(pro, [8, 18, 18, 18, 18, 18, 18]) },
+    { name: 'xl/worksheets/sheet3.xml', data: udcfSheetXml(val, [46, 20, 20, 20]) },
+    { name: 'xl/styles.xml', data: styles },
+    { name: 'docProps/core.xml', data: core },
+    { name: 'docProps/app.xml', data: app }
+  ]);
+}
+function udcfDescargar() {
+  if (!udcfState || !udcfState.res) return;
+  if (dcfQuotaLeft() <= 0) { dcfQuotaBlocked(); return; }
+  var fname = 'INVERIQ-DCF-' + udcfState.ticker + '-' + new Date().toISOString().slice(0, 10) + '.xlsx';
+  try {
+    var bytes = udcfBuildXlsx();
+    if (!bytes) throw new Error('build failed');
+    var blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = fname;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    udcfStatus('ok', dcfT('udcf.dlOk', { t: udcfState.ticker }));
+    dcfQuotaUse(); udcfRender();
+  } catch (e) {
+    var lines = [['INVERIQ - DCF Universal', udcfState.ticker], ['Fuente', udcfState.srcLabel], ['Moneda', udcfState.currency], [],
+      ['Escenario', 'Valor intrinseco', 'WACC', 'g terminal']];
+    [['bear', 'Bear'], ['base', 'Base'], ['bull', 'Bull']].forEach(function(p) {
+      lines.push([p[1], Math.round(udcfState.res[p[0]].intrinsic * 100) / 100, udcfState.scen[p[0]].wacc + '%', udcfState.scen[p[0]].termGrowth + '%']);
+    });
+    var csv = lines.map(function(r){ return r.join(','); }).join('\n');
+    var blob2 = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var a2 = document.createElement('a');
+    a2.href = URL.createObjectURL(blob2); a2.download = fname.replace('.xlsx', '.csv');
+    document.body.appendChild(a2); a2.click();
+    setTimeout(function(){ URL.revokeObjectURL(a2.href); a2.remove(); }, 1000);
+    udcfStatus('warn', dcfT('udcf.dlCsv'));
+    dcfQuotaUse(); udcfRender();
+  }
+}
+
 /* ---------- Init ---------- */
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { dcfCompute: dcfCompute, dcfBuildXlsx: dcfBuildXlsx, dcfZip: dcfZip, dcfCrc32: dcfCrc32, dcfRevSolveGrowth: dcfRevSolveGrowth, dcfRevSolveWacc: dcfRevSolveWacc, dcfRevBisect: dcfRevBisect };
+  module.exports = { dcfCompute: dcfCompute, dcfBuildXlsx: dcfBuildXlsx, dcfZip: dcfZip, dcfCrc32: dcfCrc32, dcfRevSolveGrowth: dcfRevSolveGrowth, dcfRevSolveWacc: dcfRevSolveWacc, dcfRevBisect: dcfRevBisect, udcfExtractFacts: udcfExtractFacts, udcfScenarios: udcfScenarios, udcfBuildXlsx: udcfBuildXlsx, udcfFadePath: udcfFadePath };
 }
 (function dcfInit() {
   if (typeof document === 'undefined') return; /* node: solo exporta dcfCompute/dcfBuildXlsx */
