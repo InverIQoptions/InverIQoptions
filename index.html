@@ -1129,20 +1129,6 @@
     .udcf-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
     @media (max-width: 1024px) { .udcf-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 640px) { .udcf-grid { grid-template-columns: 1fr 1fr; } }
-    /* ════ CALCULADORA QUANT FASE 1 ════ */
-    .qcf-blue { background: rgba(37,99,235,.16) !important; border-color: #3b82f6 !important; color: #dbeafe !important; }
-    .qcf-blue:focus { border-color: #60a5fa !important; background: rgba(37,99,235,.24) !important; }
-    .qcf-class { font-size: .85rem; line-height: 1.6; border-radius: 10px; padding: 12px 14px; margin: 14px 0 6px; background: rgba(59,130,246,.1); border: 1px solid rgba(59,130,246,.4); color: rgba(255,255,255,.85); display: none; }
-    .qcf-class.show { display: block; }
-    .qcf-field-table { width: 100%; border-collapse: collapse; font-size: .86rem; }
-    .qcf-field-table th, .qcf-field-table td { padding: 9px 8px; border-bottom: 1px solid rgba(255,255,255,.07); vertical-align: middle; color: rgba(255,255,255,.8); }
-    .qcf-field-table th { color: var(--gold); font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; text-align: left; }
-    .qcf-track { position: relative; height: 14px; background: rgba(255,255,255,.06); border-radius: 7px; min-width: 150px; }
-    .qcf-range { position: absolute; top: 2px; height: 10px; border-radius: 5px; background: rgba(201,168,76,.55); }
-    .qcf-point { position: absolute; top: 1px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); border: 2px solid var(--navy); transform: translateX(-50%); }
-    .qcf-price { position: absolute; top: -3px; width: 2px; height: 20px; background: #7be495; transform: translateX(-50%); }
-    .qcf-na { color: rgba(255,255,255,.45); font-size: .8rem; }
-    .qcf-val { color: var(--white); font-weight: 600; white-space: nowrap; }
     #udcfPanel .dcf-btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
 
     /* ════ PM MEMO DE LA SEMANA ════ */
@@ -2226,22 +2212,14 @@
           <div class="dcf-field"><label for="udcfOcf" data-i18n="udcf.ocf">Flujo operativo OCF (millones)</label><input class="dcf-input" type="number" id="udcfOcf" step="1" oninput="udcfSyncFcf()" /></div>
           <div class="dcf-field"><label for="udcfCapex" data-i18n="udcf.capex">Capex (millones)</label><input class="dcf-input" type="number" id="udcfCapex" step="1" oninput="udcfSyncFcf()" /></div>
           <div class="dcf-field"><label for="udcfFcf" data-i18n="udcf.fcf">FCF base (millones)</label><input class="dcf-input" type="number" id="udcfFcf" step="1" oninput="udcfRecalc()" /></div>
-          <div class="dcf-field"><label for="udcfGrowth" data-i18n="udcf.growth">Crecimiento base año 1 (%)</label><input class="dcf-input qcf-blue" type="number" id="udcfGrowth" step="0.1" oninput="udcfRecalc()" /></div>
-          <div class="dcf-field"><label for="udcfWacc" data-i18n="udcf.wacc">WACC base (%)</label><input class="dcf-input qcf-blue" type="number" id="udcfWacc" step="0.1" oninput="udcfRecalc()" /></div>
-          <div class="dcf-field"><label for="udcfTermG" data-i18n="udcf.termG">Crecimiento terminal base (%)</label><input class="dcf-input qcf-blue" type="number" id="udcfTermG" step="0.1" oninput="udcfRecalc()" /></div>
+          <div class="dcf-field"><label for="udcfGrowth" data-i18n="udcf.growth">Crecimiento base año 1 (%)</label><input class="dcf-input" type="number" id="udcfGrowth" step="0.1" oninput="udcfRecalc()" /></div>
+          <div class="dcf-field"><label for="udcfWacc" data-i18n="udcf.wacc">WACC base (%)</label><input class="dcf-input" type="number" id="udcfWacc" step="0.1" oninput="udcfRecalc()" /></div>
+          <div class="dcf-field"><label for="udcfTermG" data-i18n="udcf.termG">Crecimiento terminal base (%)</label><input class="dcf-input" type="number" id="udcfTermG" step="0.1" oninput="udcfRecalc()" /></div>
           <div class="dcf-field"><label for="udcfCash" data-i18n="udcf.cash">Efectivo (millones)</label><input class="dcf-input" type="number" id="udcfCash" step="1" oninput="udcfRecalc()" /></div>
           <div class="dcf-field"><label for="udcfDebt" data-i18n="udcf.debt">Deuda total (millones)</label><input class="dcf-input" type="number" id="udcfDebt" step="1" oninput="udcfRecalc()" /></div>
           <div class="dcf-field"><label for="udcfShares" data-i18n="udcf.shares">Acciones diluidas (millones)</label><input class="dcf-input" type="number" id="udcfShares" step="0.001" oninput="udcfRecalc()" /></div>
           <div class="dcf-field"><label for="udcfPrice" data-i18n="udcf.price">Precio actual por acción</label><input class="dcf-input" type="number" id="udcfPrice" step="0.01" oninput="udcfRecalc()" /></div>
-          <div class="dcf-field"><label for="udcfKe" data-i18n="qcf.ke">Costo de capital Ke (%) — DDM e ingreso residual</label><input class="dcf-input qcf-blue" type="number" id="udcfKe" step="0.1" oninput="udcfRecalc()" /></div>
         </div>
-
-        <div id="qcfFinFields" style="display:none;margin-top:12px" class="udcf-grid">
-          <div class="dcf-field"><label for="udcfNI" data-i18n="qcf.ni">Utilidad neta (millones)</label><input class="dcf-input" type="number" id="udcfNI" step="1" oninput="udcfRecalc()" /></div>
-          <div class="dcf-field"><label for="udcfEquity" data-i18n="qcf.equity">Capital contable (millones)</label><input class="dcf-input" type="number" id="udcfEquity" step="1" oninput="udcfRecalc()" /></div>
-          <div class="dcf-field"><label for="udcfDivTotal" data-i18n="qcf.divTotal">Dividendos pagados (millones)</label><input class="dcf-input" type="number" id="udcfDivTotal" step="1" oninput="udcfRecalc()" /></div>
-        </div>
-        <p class="dcf-hint" data-i18n="qcf.blueHint">Los campos en AZUL son supuestos: muévelos y todo — escenarios y modelos — se recalcula en vivo. Los demás campos son datos reportados.</p>
         <p class="dcf-hint" data-i18n="udcf.hint">Los escenarios se derivan de la fila base: Bear = crecimiento −8 pts, WACC +1.5, g terminal −0.5 · Bull = crecimiento +8 pts, WACC −1, g terminal +0.5. El crecimiento se desvanece en 5 años (×1, ×0.85, ×0.72, ×0.62, ×0.55).</p>
       </div>
       <div class="dcf-scen-grid">
@@ -2262,19 +2240,6 @@
           <div class="dcf-scen-value" id="udcfBullValue">—</div>
           <div class="dcf-scen-sub" id="udcfBullSub">—</div>
           <ul class="dcf-scen-assump" id="udcfBullAssump"></ul>
-        </div>
-      </div>
-      <div id="qcfPanel" style="display:none;margin-top:26px">
-        <div class="sim-chart-title" data-i18n="qcf.title">Football field — las escuelas de valuación, lado a lado</div>
-        <p class="dcf-source" data-i18n="qcf.sub">El DCF nunca va solo: cada modelo dice su valor o dice por qué no aplica (N/A). La línea verde marca el precio actual. Múltiplos de referencia del sector: supuesto INVERIQ.</p>
-        <div class="qcf-class" id="qcfClass" role="status"></div>
-        <div class="sim-table-scroll">
-          <table class="qcf-field-table" id="qcfTable"></table>
-        </div>
-        <div class="dcf-rev-block" style="margin-top:18px">
-          <div class="sim-chart-title" data-i18n="qcf.revTitle">La firma INVERIQ — debería vs. reporta</div>
-          <div class="dcf-rev-out" id="qcfRevOut" role="status"></div>
-          <p class="dcf-source" style="margin-top:10px" data-i18n="qcf.revNote">La valuación inversa no predice nada: revela qué tendría que ser verdad para que el precio de hoy tenga sentido. Contrastar ese «debería» con lo que la empresa «reporta» es buscar ineficiencias, no certezas. Contenido educativo.</p>
         </div>
       </div>
       <div class="dcf-btn-row" style="margin-top:18px">
@@ -2644,16 +2609,16 @@
       <p class="section-subtitle" data-i18n="resumen.sub">Cada día hábil, el cierre del mercado en cinco líneas: qué se movió, por qué importa y qué mirar después. Sin ruido y sin promesas.</p>
     </div>
     <div class="resumen-card">
-      <div class="resumen-date" data-i18n="resumen.date">Cierre del miércoles 9 de diciembre de 2026 · Jueves 10 de diciembre: Día 13 — la primera duda real todavía no llega (y no la inventamos)</div>
+      <div class="resumen-date" data-i18n="resumen.date">Cierre del jueves 10 de diciembre de 2026 · Viernes 11 de diciembre: Día 14 — el conteo honesto de la semana 2: un lead real, por LinkedIn</div>
       <ul class="resumen-list">
-        <li data-i18n="resumen.b1">1 · La Fed subió su tasa 25 puntos base, a 4.00%–4.25%, por voto unánime (12-0), y su mapa de puntos apunta a dos alzas más en 2027 (Reuters, 9 dic). Wall Street cerró plano tras caer cerca de 1.4% en la sesión: S&P 500 7,258.05 (+0.01%), Nasdaq 24,063.38 (+0.16%) y Dow 50,734.94 (−0.01%) (El CEO). Lo ya descontado no mueve; lo que mueve es el mapa de 2027.</li>
-        <li data-i18n="resumen.b2">2 · NVDA rebotó a US$132.82 (+2.28%, Finnhub/Yahoo Finance, 9 dic) y tras el cierre presentó por fin su 10-Q retrasado: dos debilidades materiales en sus controles internos, sin errores en los resultados reportados. La confianza se reconstruye con papeles entregados, no con promesas.</li>
-        <li data-i18n="resumen.b3">3 · México rompió la racha: el S&amp;P/BMV IPC subió a 71,062.25 (+0.27%, BMV vía El CEO) tras cuatro caídas seguidas, y el peso cerró en 19.7740 por dólar (+0.55%, Banxico), también tras cuatro bajas. Volaris fue la mejor del IPC (+3.02%, a $15.36) y Banorte la peor (−1.64%, a $200.40). La inflación de noviembre fue 3.88% anual (Inegi).</li>
-        <li data-i18n="resumen.b4">4 · Día 13: hoy tocaba contestar en público «la duda real más repetida». Revisamos la bandeja de los Días 2 al 13: preguntas reales de prospectos, cero. Así que el FAQ de esta página NO crece hoy: crece solo con dudas reales, nunca inventadas. La primera pregunta que llegue se contesta aquí, con su fecha.</li>
-        <li data-i18n="resumen.b5">5 · Números honestos: leads reales 0, diagnósticos solicitados 0 y contactos por origen todos en cero — todavía no hay contactos que puedan referir a nadie (la lista del Día 14 nace vacía, y se dice). Seguidores de la empresa: 22 al último conteo verificado. En ISSA, el cuestionario del Módulo 4 sigue pendiente y hoy no toca tarjeta. No es asesoría: es lectura con fuentes.</li>
+        <li data-i18n="resumen.b1">1 · Wall Street tuvo su peor día en meses: S&amp;P 500 7,049.49 (−2.87%), Nasdaq 23,334.34 (−3.03%) y Dow 49,148.41 (−3.13%) (El CEO, cierre 10 dic). El alza de la Fed del miércoles y una inflación de EE. UU. estancada en 3.7% anual en noviembre (−0.1% mensual, BLS vía La Jornada) reavivaron el temor a más alzas en 2027. Cuando la tasa sube, el futuro vale menos hoy: por eso cae primero lo que más futuro promete.</li>
+        <li data-i18n="resumen.b2">2 · NVDA cayó a US$125.57 (−5.46%, Finnhub/Yahoo Finance, 10 dic), su nivel más bajo en más de un año (El Financiero): su 10-Q advirtió de posibles multas por controles de exportación. Un papel puede ser buenísimo y aun así cobrarte el riesgo regulatorio que no viste venir.</li>
+        <li data-i18n="resumen.b3">3 · México pagó el mismo miedo: el S&amp;P/BMV IPC cayó a 69,502.22 (−2.20%, BMV vía El CEO), su peor sesión desde el 5 de marzo y su primer cierre bajo 70,000 desde el 24 de noviembre; el peso cerró en 20.0148 por dólar (−1.22%, Banxico), su primer cierre sobre 20 desde abril de 2025. Cemex fue la peor del IPC (−4.50%, a $18.88) y Volaris la única que respiró (+0.52%, a $15.40).</li>
+        <li data-i18n="resumen.b4">4 · Día 14: el conteo de la semana 2, por origen y sin maquillaje. Leads reales en total: 1 — por LinkedIn (Jorge Luis Ojeda, de RealNet, escribió el 10 de diciembre y su respuesta salió hoy). Por formulario, curso CFA, plantillas, DCF y referidos: 0. La meta es 20 por semana: estamos a 1, y se dice así. Descargas de plantillas: sin evidencia global medible (el contador es por navegador), así que el hito de 20 descargas NO se declara alcanzado.</li>
+        <li data-i18n="resumen.b5">5 · Números honestos: diagnósticos solicitados 0; seguidores de la empresa 23, verificados hoy en la página pública (base: 22 el Día 1). En ISSA, el cuestionario del Módulo 4 sigue pendiente: la tarjeta M7 que hoy marcaba el plan se RECORRE — en Capital humano quedan las 3 tarjetas de los módulos aprobados (M1–M3), ni una más. No es asesoría: es lectura con fuentes.</li>
       </ul>
-      <p class="resumen-src" data-i18n="resumen.sources">Fuentes (cierre del 9 dic 2026): índices de EE. UU. e IPC — El CEO con datos de la BMV (S&P 500 7,258.05, +0.01%; IPC 71,062.25, +0.27%); decisión de la Fed y mapa 2027 — Reuters; NVDA — Finnhub/Yahoo Finance (US$132.82, +2.28%) y su 10-Q presentado tras el cierre; peso — Banxico (19.7740 por dólar); Volaris y Banorte — BMV vía El CEO; inflación — Inegi (3.88% anual, noviembre).</p>
-      <p class="resumen-note" data-i18n="resumen.issa">En Capital humano viven las tarjetas M1, M2 y M3, en orden de módulo. La M4, la M5 y la M6 llegan cuando sus cuestionarios estén aprobados: ni un día antes. <a href="#capital-humano">Leer las tarjetas ↓</a></p>
+      <p class="resumen-src" data-i18n="resumen.sources">Fuentes (cierre del 10 dic 2026): índices de EE. UU. e IPC — El CEO con datos de la BMV (S&amp;P 500 7,049.49, −2.87%; IPC 69,502.22, −2.20%); NVDA — Finnhub/Yahoo Finance (US$125.57, −5.46%) y El Financiero; peso — Banxico vía La Jornada (20.0148 por dólar, −1.22%); inflación de EE. UU. — BLS vía La Jornada (3.7% anual, noviembre); Cemex y Volaris — BMV vía El CEO; leads — bandeja inveriqoptionsspv@gmail.com revisada hoy y LinkedIn.</p>
+      <p class="resumen-note" data-i18n="resumen.issa">En Capital humano viven las tarjetas M1, M2 y M3, en orden de módulo. Las tarjetas M4 a M7 llegan cuando sus cuestionarios estén aprobados: ni un día antes. <a href="#capital-humano">Leer las tarjetas ↓</a></p>
       <p class="resumen-note" data-i18n="resumen.note">Resumen con datos públicos, con fuente y fecha. No es asesoría de inversión.</p>
     </div>
   </div>
@@ -3838,6 +3803,9 @@ es: {
   'udcf.errTicker':'Escribe un ticker primero (p. ej. NVDA o WALMEX).',
   'udcf.noCik':'No encontré el CIK de {t} en la SEC. Puedes escribir los datos a mano en los campos de abajo.',
   'udcf.noData':'La SEC no devolvió cifras completas y limpias para {t}. Puedes escribir los datos a mano en los campos de abajo.',
+  'udcf.notFound':'{t} no fue encontrado como empresa (equity). Esta calculadora valúa empresas que cotizan en bolsa; un ETF, fondo u otro instrumento no tiene flujos de empresa que descontar. Prueba con el ticker de una empresa, p. ej. NVDA o WALMEX.',
+  'udcf.financial':'{t} pertenece al sector financiero: bancos y aseguradoras no se valúan con DCF de flujo libre, porque su flujo operativo incluye depósitos y préstamos y el resultado daría cifras engañosas (escenarios invertidos). Su escuela es la financiera — dividendos e ingreso residual — que llega con la nueva versión de la calculadora. Por ahora no mostramos números para {t}.',
+  'udcf.slow':'La fuente de datos no respondió a tiempo para {t}. Inténtalo de nuevo en unos segundos o escribe los datos a mano en los campos de abajo.',
   'udcf.okSec':'Datos de {t} cargados desde la SEC (ejercicio cerrado el {fy}). Precio desde Yahoo Finance. Ajusta los supuestos si quieres y el DCF se recalcula solo.',
   'udcf.okSecNoPrice':'Datos de {t} cargados desde la SEC (ejercicio cerrado el {fy}). El precio en vivo no respondió: escríbelo a mano para ver la subida/bajada.',
   'udcf.okMxEx':'{t} es una emisora verificada del IPC: fundamentales precargados (FY2025) y precio de Yahoo Finance si respondió. Ajusta los supuestos si quieres.',
@@ -3861,48 +3829,6 @@ es: {
   'udcf.download':'Descargar el modelo en Excel (.xlsx)',
   'udcf.dlOk':'Excel de {t} descargado: supuestos, proyección a 5 años y valoración de los 3 escenarios, con fórmulas vivas.',
   'udcf.dlCsv':'El Excel no se pudo generar en este navegador; se descargó un CSV con los valores.',
-
-  'qcf.title':'Football field — las escuelas de valuación, lado a lado',
-  'qcf.sub':'El DCF nunca va solo: cada modelo dice su valor o dice por qué no aplica (N/A). La línea verde marca el precio actual. Múltiplos de referencia del sector: supuesto INVERIQ.',
-  'qcf.blueHint':'Los campos en AZUL son supuestos: muévelos y todo — escenarios y modelos — se recalcula en vivo. Los demás campos son datos reportados.',
-  'qcf.ke':'Costo de capital Ke (%) — DDM e ingreso residual',
-  'qcf.ni':'Utilidad neta (millones)',
-  'qcf.equity':'Capital contable (millones)',
-  'qcf.divTotal':'Dividendos pagados (millones)',
-  'qcf.notFoundEtf':'{t} es un ETF o fondo: no es una empresa operativa y no tiene flujo de caja propio que descontar. Esta calculadora solo valúa acciones de empresas (equity). Prueba con una emisora, p. ej. NVDA o JPM.',
-  'qcf.notFound':'No encontré a {t} como empresa operativa que reporta ante la SEC. Si es un ETF o fondo, esta calculadora no lo valúa: solo acciones de empresas.',
-  'qcf.timeout':'Las fuentes tardaron demasiado en responder. No pasa nada: quedas en modo manual, puedes escribir los datos a mano y ninguna búsqueda se queda cargando ni bloquea la siguiente.',
-  'qcf.classFin':'Sector financiero (SIC {sic} · {desc}): el DCF de flujo libre NO aplica a bancos ni aseguradoras. Mandan el modelo de dividendos (DDM) y el ingreso residual; los escenarios de arriba descuentan dividendos.',
-  'qcf.classTech':'Tecnología (SIC {sic} · {desc}): DCF con crecimiento que se desvanece por etapas, más lento que en otros sectores.',
-  'qcf.classGen':'Sector: {desc} (SIC {sic}). DCF clásico en dos etapas.',
-  'qcf.classUnknown':'La SEC no devolvió el sector de esta emisora: se usa el DCF clásico.',
-  'qcf.modelCol':'Modelo',
-  'qcf.rangeCol':'Rango de valor por acción',
-  'qcf.valueCol':'Valor',
-  'qcf.mDcf':'DCF (3 escenarios)',
-  'qcf.mDdm':'Dividendos (DDM · Gordon)',
-  'qcf.mRi':'Ingreso residual',
-  'qcf.mComps':'Comparables (múltiplos)',
-  'qcf.mGraham':'Graham',
-  'qcf.mPeg':'PEG (Lynch)',
-  'qcf.naFinDcf':'N/A — el flujo libre no es una medida válida en financieras',
-  'qcf.naNoDiv':'N/A — no paga dividendos',
-  'qcf.naNoEps':'N/A — sin EPS reportado',
-  'qcf.naNoBook':'N/A — sin valor en libros por acción',
-  'qcf.naNoRoe':'N/A — sin ROE positivo reportado',
-  'qcf.naNoData':'N/A — faltan datos (modo manual o fuente incompleta)',
-  'qcf.revImpliedG':'Debería: al precio de hoy ({p}), el mercado está descontando un crecimiento del FCF de ≈ {g}% anual (con desvanecimiento por etapas) para que el DCF cierre.',
-  'qcf.revReportedG':'Reporta: los ingresos de la empresa crecieron {g}% en el último ejercicio reportado.',
-  'qcf.revGapPos':'Brecha de {d} pts: el precio pide más crecimiento del que los reportes sostienen. Lectura INVERIQ: el mercado estaría pagando por adelantado un futuro que los números aún no muestran — posible ineficiencia al alza. No es una recomendación de compra o venta.',
-  'qcf.revGapNeg':'Brecha de {d} pts: el precio pide menos crecimiento del que los reportes muestran. Lectura INVERIQ: el mercado estaría descontando menos de lo que los números sostienen — posible ineficiencia a la baja. No es una recomendación de compra o venta.',
-  'qcf.revGapFlat':'Brecha pequeña ({d} pts): el precio y los reportes cuentan casi la misma historia.',
-  'qcf.revImpliedRoe':'Debería: al precio de hoy ({p}), el mercado paga un ROE implícito de ≈ {g}% (P/B justificado).',
-  'qcf.revReportedRoe':'Reporta: el ROE del último ejercicio fue {g}%.',
-  'qcf.revNoPrice':'Escribe el precio actual para ver la lectura «debería vs. reporta».',
-  'qcf.revNoSolve':'Ni con crecimiento extremo el DCF alcanza el precio de hoy con estos supuestos: la brecha es total.',
-  'qcf.revNoRev':'Sin crecimiento reportado comparable (la SEC no devolvió la serie de ingresos), la brecha no se puede medir: solo queda el «debería».',
-  'qcf.revNote':'La valuación inversa no predice nada: revela qué tendría que ser verdad para que el precio de hoy tenga sentido. Contrastar ese «debería» con lo que la empresa «reporta» es buscar ineficiencias, no certezas. Contenido educativo.',
-  'qcf.revTitle':'La firma INVERIQ — debería vs. reporta',
   'nav.memo':'Memo semanal','nav.best':'Lo mejor',
   'dcf.exTitle':'Ejemplos precargados — EE. UU., México e IPC (35)',
   'dcf.exHint':'FEMSA, Bimbo, Peñoles y Grupo México son ejemplos verificados FY2025. Abajo, las 35 emisoras del S&P/BMV IPC, también con datos FY2025 verificados; solo FEMSA presenta ante la SEC.','dcf.ipcTitle':'Todas las emisoras del IPC (35)','dcf.ipcPlaceholder':'Elige una emisora del IPC…','dcf.ipcHint':'Cualquier ticker de la BMV: elige una emisora y la calculadora se llena con su DCF Base FY2025 verificado. Los bancos y aseguradoras usan un proxy (ver la nota); los valores marcados como trough son pisos, no valores razonables; Volaris no tiene veredicto.',
@@ -3986,13 +3912,13 @@ es: {
   'resumen.tag':'Diario · Gratis',
   'resumen.title':'Resumen del mercado — Padre Santo',
   'resumen.sub':'Cada día hábil, el cierre del mercado en cinco líneas: qué se movió, por qué importa y qué mirar después. Sin ruido y sin promesas.',
-  'resumen.date':'Cierre del miércoles 9 de diciembre de 2026 · Jueves 10 de diciembre: Día 13 — la primera duda real todavía no llega (y no la inventamos)',
-  'resumen.b1':'1 · La Fed subió su tasa 25 puntos base, a 4.00%–4.25%, por voto unánime (12-0), y su mapa de puntos apunta a dos alzas más en 2027 (Reuters, 9 dic). Wall Street cerró plano tras caer cerca de 1.4% en la sesión: S&P 500 7,258.05 (+0.01%), Nasdaq 24,063.38 (+0.16%) y Dow 50,734.94 (−0.01%) (El CEO). Lo ya descontado no mueve; lo que mueve es el mapa de 2027.',
-  'resumen.b2':'2 · NVDA rebotó a US$132.82 (+2.28%, Finnhub/Yahoo Finance, 9 dic) y tras el cierre presentó por fin su 10-Q retrasado: dos debilidades materiales en sus controles internos, sin errores en los resultados reportados. La confianza se reconstruye con papeles entregados, no con promesas.',
-  'resumen.b3':'3 · México rompió la racha: el S&P/BMV IPC subió a 71,062.25 (+0.27%, BMV vía El CEO) tras cuatro caídas seguidas, y el peso cerró en 19.7740 por dólar (+0.55%, Banxico), también tras cuatro bajas. Volaris fue la mejor del IPC (+3.02%, a $15.36) y Banorte la peor (−1.64%, a $200.40). La inflación de noviembre fue 3.88% anual (Inegi).',
-  'resumen.b4':'4 · Día 13: hoy tocaba contestar en público «la duda real más repetida». Revisamos la bandeja de los Días 2 al 13: preguntas reales de prospectos, cero. Así que el FAQ de esta página NO crece hoy: crece solo con dudas reales, nunca inventadas. La primera pregunta que llegue se contesta aquí, con su fecha.',
-  'resumen.b5':'5 · Números honestos: leads reales 0, diagnósticos solicitados 0 y contactos por origen todos en cero — todavía no hay contactos que puedan referir a nadie (la lista del Día 14 nace vacía, y se dice). Seguidores de la empresa: 22 al último conteo verificado. En ISSA, el cuestionario del Módulo 4 sigue pendiente y hoy no toca tarjeta. No es asesoría: es lectura con fuentes.',
-  'resumen.sources':'Fuentes (cierre del 9 dic 2026): índices de EE. UU. e IPC — El CEO con datos de la BMV (S&P 500 7,258.05, +0.01%; IPC 71,062.25, +0.27%); decisión de la Fed y mapa 2027 — Reuters; NVDA — Finnhub/Yahoo Finance (US$132.82, +2.28%) y su 10-Q presentado tras el cierre; peso — Banxico (19.7740 por dólar); Volaris y Banorte — BMV vía El CEO; inflación — Inegi (3.88% anual, noviembre).',
+  'resumen.date':'Cierre del jueves 10 de diciembre de 2026 · Viernes 11 de diciembre: Día 14 — el conteo honesto de la semana 2: un lead real, por LinkedIn',
+  'resumen.b1':'1 · Wall Street tuvo su peor día en meses: S&amp;P 500 7,049.49 (−2.87%), Nasdaq 23,334.34 (−3.03%) y Dow 49,148.41 (−3.13%) (El CEO, cierre 10 dic). El alza de la Fed del miércoles y una inflación de EE. UU. estancada en 3.7% anual en noviembre (−0.1% mensual, BLS vía La Jornada) reavivaron el temor a más alzas en 2027. Cuando la tasa sube, el futuro vale menos hoy: por eso cae primero lo que más futuro promete.',
+  'resumen.b2':'2 · NVDA cayó a US$125.57 (−5.46%, Finnhub/Yahoo Finance, 10 dic), su nivel más bajo en más de un año (El Financiero): su 10-Q advirtió de posibles multas por controles de exportación. Un papel puede ser buenísimo y aun así cobrarte el riesgo regulatorio que no viste venir.',
+  'resumen.b3':'3 · México pagó el mismo miedo: el S&amp;P/BMV IPC cayó a 69,502.22 (−2.20%, BMV vía El CEO), su peor sesión desde el 5 de marzo y su primer cierre bajo 70,000 desde el 24 de noviembre; el peso cerró en 20.0148 por dólar (−1.22%, Banxico), su primer cierre sobre 20 desde abril de 2025. Cemex fue la peor del IPC (−4.50%, a $18.88) y Volaris la única que respiró (+0.52%, a $15.40).',
+  'resumen.b4':'4 · Día 14: el conteo de la semana 2, por origen y sin maquillaje. Leads reales en total: 1 — por LinkedIn (Jorge Luis Ojeda, de RealNet, escribió el 10 de diciembre y su respuesta salió hoy). Por formulario, curso CFA, plantillas, DCF y referidos: 0. La meta es 20 por semana: estamos a 1, y se dice así. Descargas de plantillas: sin evidencia global medible (el contador es por navegador), así que el hito de 20 descargas NO se declara alcanzado.',
+  'resumen.b5':'5 · Números honestos: diagnósticos solicitados 0; seguidores de la empresa 23, verificados hoy en la página pública (base: 22 el Día 1). En ISSA, el cuestionario del Módulo 4 sigue pendiente: la tarjeta M7 que hoy marcaba el plan se RECORRE — en Capital humano quedan las 3 tarjetas de los módulos aprobados (M1–M3), ni una más. No es asesoría: es lectura con fuentes.',
+  'resumen.sources':'Fuentes (cierre del 10 dic 2026): índices de EE. UU. e IPC — El CEO con datos de la BMV (S&amp;P 500 7,049.49, −2.87%; IPC 69,502.22, −2.20%); NVDA — Finnhub/Yahoo Finance (US$125.57, −5.46%) y El Financiero; peso — Banxico vía La Jornada (20.0148 por dólar, −1.22%); inflación de EE. UU. — BLS vía La Jornada (3.7% anual, noviembre); Cemex y Volaris — BMV vía El CEO; leads — bandeja inveriqoptionsspv@gmail.com revisada hoy y LinkedIn.',
   'resumen.note':'Resumen con datos públicos, con fuente y fecha. No es asesoría de inversión.',
   'cap.tag':'Fitness × Finanzas · Gratis',
   'cap.title':'Tu cuerpo es tu primer capital',
@@ -4028,7 +3954,7 @@ es: {
   'issa.m3why':'<b>Por qué te importa:</b> Cada repetición con mala palanca es un retiro de tu capital articular, y las articulaciones no se refinancian.',
   'issa.m3apply':'<b>Aplícalo esta semana:</b> Grábate una serie desde un lado y revisa trayectoria, rodilla y espalda antes de subir un solo kilo.',
   'issa.m3close':'Antes de cargar más, entiende tu palanca. El interés que cobra el cuerpo no se paga con dinero. — Padre Santo',
-  'resumen.issa':'En Capital humano viven las tarjetas M1, M2 y M3, en orden de módulo. La M4, la M5 y la M6 llegan cuando sus cuestionarios estén aprobados: ni un día antes. <a href="#capital-humano">Leer las tarjetas ↓</a>',
+  'resumen.issa':'En Capital humano viven las tarjetas M1, M2 y M3, en orden de módulo. Las tarjetas M4 a M7 llegan cuando sus cuestionarios estén aprobados: ni un día antes. <a href="#capital-humano">Leer las tarjetas ↓</a>',
   'issa.m1kick':'CONCEPTO ISSA EN LENGUAJE FINANCIERO · MÓDULO 1 DE 10',
   'issa.m1title':'Antes de invertir, conoce el activo: tu salud no es un precio, es una tendencia',
   'issa.m1concept':'La salud no es un interruptor de encendido y apagado: es un espectro, y se mueve. Tiene cinco componentes medibles — composición corporal, resistencia cardiovascular, fuerza, resistencia muscular y flexibilidad — y lo que los mueve no es la motivación de un día, sino la conducta: la etapa de cambio en la que estás, tu autoeficacia y los hábitos que repites.',
@@ -4223,6 +4149,9 @@ en: {
   'udcf.errTicker':'Type a ticker first (e.g. NVDA or WALMEX).',
   'udcf.noCik':'I could not find the SEC CIK for {t}. You can type the data by hand in the fields below.',
   'udcf.noData':'The SEC did not return complete, clean figures for {t}. You can type the data by hand in the fields below.',
+  'udcf.notFound':'{t} was not found as a company (equity). This calculator values listed companies; an ETF, fund or other instrument has no company cash flows to discount. Try a company ticker, e.g. NVDA or WALMEX.',
+  'udcf.financial':'{t} belongs to the financial sector: banks and insurers are not valued with a free-cash-flow DCF, because their operating cash flow includes deposits and loans and the result would show misleading figures (inverted scenarios). Their school is the financial one — dividends and residual income — which arrives with the new version of the calculator. For now we show no numbers for {t}.',
+  'udcf.slow':'The data source did not respond in time for {t}. Try again in a few seconds or type the data by hand in the fields below.',
   'udcf.okSec':'Data for {t} loaded from the SEC (fiscal year ended {fy}). Price from Yahoo Finance. Adjust the assumptions if you like and the DCF recalculates itself.',
   'udcf.okSecNoPrice':'Data for {t} loaded from the SEC (fiscal year ended {fy}). The live price did not respond: type it by hand to see the upside/downside.',
   'udcf.okMxEx':'{t} is a verified IPC issuer: fundamentals preloaded (FY2025) and Yahoo Finance price if it responded. Adjust the assumptions if you like.',
@@ -4246,48 +4175,6 @@ en: {
   'udcf.download':'Download the model in Excel (.xlsx)',
   'udcf.dlOk':'Excel for {t} downloaded: assumptions, 5-year projection and valuation for all 3 scenarios, with live formulas.',
   'udcf.dlCsv':'The Excel file could not be generated in this browser; a CSV with the values was downloaded instead.',
-
-  'qcf.title':'Football field — the valuation schools, side by side',
-  'qcf.sub':'The DCF never stands alone: each model states its value or says why it does not apply (N/A). The green line marks the current price. Sector reference multiples: INVERIQ assumption.',
-  'qcf.blueHint':'Fields in BLUE are assumptions: move them and everything — scenarios and models — recalculates live. The other fields are reported data.',
-  'qcf.ke':'Cost of equity Ke (%) — DDM and residual income',
-  'qcf.ni':'Net income (millions)',
-  'qcf.equity':'Total equity (millions)',
-  'qcf.divTotal':'Dividends paid (millions)',
-  'qcf.notFoundEtf':'{t} is an ETF or fund: it is not an operating company and has no cash flow of its own to discount. This calculator only values company shares (equity). Try an issuer, e.g. NVDA or JPM.',
-  'qcf.notFound':'I could not find {t} as an operating company reporting to the SEC. If it is an ETF or fund, this calculator does not value it: company shares only.',
-  'qcf.timeout':'The sources took too long to answer. No problem: you are in manual mode, you can type the data by hand, and no search stays loading or blocks the next one.',
-  'qcf.classFin':'Financial sector (SIC {sic} · {desc}): free-cash-flow DCF does NOT apply to banks or insurers. The dividend model (DDM) and residual income rule; the scenarios above discount dividends.',
-  'qcf.classTech':'Technology (SIC {sic} · {desc}): DCF with growth that fades in stages, more slowly than in other sectors.',
-  'qcf.classGen':'Sector: {desc} (SIC {sic}). Classic two-stage DCF.',
-  'qcf.classUnknown':'The SEC did not return this issuer\u2019s sector: the classic DCF is used.',
-  'qcf.modelCol':'Model',
-  'qcf.rangeCol':'Value range per share',
-  'qcf.valueCol':'Value',
-  'qcf.mDcf':'DCF (3 scenarios)',
-  'qcf.mDdm':'Dividends (DDM · Gordon)',
-  'qcf.mRi':'Residual income',
-  'qcf.mComps':'Comparables (multiples)',
-  'qcf.mGraham':'Graham',
-  'qcf.mPeg':'PEG (Lynch)',
-  'qcf.naFinDcf':'N/A — free cash flow is not a valid measure for financials',
-  'qcf.naNoDiv':'N/A — it pays no dividends',
-  'qcf.naNoEps':'N/A — no reported EPS',
-  'qcf.naNoBook':'N/A — no book value per share',
-  'qcf.naNoRoe':'N/A — no positive reported ROE',
-  'qcf.naNoData':'N/A — missing data (manual mode or incomplete source)',
-  'qcf.revImpliedG':'Should: at today\u2019s price ({p}), the market is discounting FCF growth of \u2248 {g}% per year (with staged fading) for the DCF to close.',
-  'qcf.revReportedG':'Reports: the company\u2019s revenue grew {g}% in the last reported fiscal year.',
-  'qcf.revGapPos':'Gap of {d} pts: the price demands more growth than the reports support. INVERIQ reading: the market may be paying in advance for a future the numbers do not yet show — a possible upside inefficiency. This is not a buy or sell recommendation.',
-  'qcf.revGapNeg':'Gap of {d} pts: the price demands less growth than the reports show. INVERIQ reading: the market may be discounting less than the numbers support — a possible downside inefficiency. This is not a buy or sell recommendation.',
-  'qcf.revGapFlat':'Small gap ({d} pts): the price and the reports tell almost the same story.',
-  'qcf.revImpliedRoe':'Should: at today\u2019s price ({p}), the market pays an implied ROE of \u2248 {g}% (justified P/B).',
-  'qcf.revReportedRoe':'Reports: ROE for the last fiscal year was {g}%.',
-  'qcf.revNoPrice':'Type the current price to see the \u201cshould vs. reports\u201d reading.',
-  'qcf.revNoSolve':'Not even with extreme growth does the DCF reach today\u2019s price under these assumptions: the gap is total.',
-  'qcf.revNoRev':'With no comparable reported growth (the SEC did not return the revenue series), the gap cannot be measured: only the \u201cshould\u201d remains.',
-  'qcf.revNote':'Reverse valuation predicts nothing: it reveals what would have to be true for today\u2019s price to make sense. Contrasting that \u201cshould\u201d with what the company \u201creports\u201d is how you hunt for inefficiencies, not certainties. Educational content.',
-  'qcf.revTitle':'The INVERIQ signature — should vs. reports',
   'nav.memo':'Weekly memo','nav.best':'Best of the week',
   'dcf.exTitle':'Preloaded examples — US, Mexico and IPC (35)',
   'dcf.exHint':'FEMSA, Bimbo, Peñoles and Grupo México are verified FY2025 examples. Below, all 35 S&P/BMV IPC issuers, also with verified FY2025 data; only FEMSA files with the SEC.','dcf.ipcTitle':'All IPC issuers (35)','dcf.ipcPlaceholder':'Choose an IPC issuer…','dcf.ipcHint':'Any BMV ticker: choose an issuer and the calculator fills in with its verified FY2025 Base DCF. Banks and insurers use a proxy (see the note); values marked as trough are floors, not fair values; Volaris has no verdict.',
@@ -4371,13 +4258,13 @@ en: {
   'resumen.tag':'Daily · Free',
   'resumen.title':'Market summary — Padre Santo',
   'resumen.sub':'Every business day, the market close in five lines: what moved, why it matters and what to watch next. No noise and no promises.',
-  'resumen.date':'Close of Wednesday, December 9, 2026 · Thursday, December 10: Day 13 — the first real question has not arrived yet (and we will not invent one)',
-  'resumen.b1':'1 · The Fed raised its rate by 25 basis points, to 4.00%–4.25%, by a unanimous 12-0 vote, and its dot plot points to two more hikes in 2027 (Reuters, Dec 9). Wall Street closed flat after falling about 1.4% intraday: S&P 500 7,258.05 (+0.01%), Nasdaq 24,063.38 (+0.16%) and Dow 50,734.94 (−0.01%) (El CEO). What is already priced in does not move markets; the 2027 map does.',
-  'resumen.b2':'2 · NVDA bounced to US$132.82 (+2.28%, Finnhub/Yahoo Finance, Dec 9) and after the close finally filed its delayed 10-Q: two material weaknesses in its internal controls, with no errors in the reported results. Trust is rebuilt with filings delivered, not with promises.',
-  'resumen.b3':'3 · Mexico broke the streak: the S&P/BMV IPC rose to 71,062.25 (+0.27%, BMV via El CEO) after four straight falls, and the peso closed at 19.7740 per dollar (+0.55%, Banxico), also after four down sessions. Volaris was the IPC’s best (+3.02%, to $15.36) and Banorte the worst (−1.64%, to $200.40). November inflation was 3.88% year over year (Inegi).',
-  'resumen.b4':'4 · Day 13: today was the day to answer “the most repeated real question” in public. We reviewed the inbox from Days 2 to 13: real questions from prospects, zero. So this page’s FAQ does NOT grow today: it grows only with real questions, never invented ones. The first question that arrives will be answered here, with its date.',
-  'resumen.b5':'5 · Honest numbers: real leads 0, diagnostics requested 0 and contacts by origin all at zero — there are still no contacts who could refer anyone (the Day 14 list starts empty, and we say so). Company followers: 22 at the last verified count. In ISSA, the Module 4 quiz is still pending and no card is due today. Not advice: reading with sources.',
-  'resumen.sources':'Sources (close of Dec 9, 2026): U.S. indices and IPC — El CEO with BMV data (S&P 500 7,258.05, +0.01%; IPC 71,062.25, +0.27%); Fed decision and 2027 dot plot — Reuters; NVDA — Finnhub/Yahoo Finance (US$132.82, +2.28%) and its 10-Q filed after the close; peso — Banxico (19.7740 per dollar); Volaris and Banorte — BMV via El CEO; inflation — Inegi (3.88% year over year, November).',
+  'resumen.date':'Close of Thursday, December 10, 2026 · Friday, December 11: Day 14 — the honest week-2 count: one real lead, via LinkedIn',
+  'resumen.b1':'1 · Wall Street had its worst day in months: S&amp;P 500 7,049.49 (−2.87%), Nasdaq 23,334.34 (−3.03%) and Dow 49,148.41 (−3.13%) (El CEO, Dec 10 close). Wednesday’s Fed hike and U.S. inflation stuck at 3.7% year over year in November (−0.1% monthly, BLS via La Jornada) revived fears of more hikes in 2027. When rates rise, the future is worth less today: that is why whatever promises the most future falls first.',
+  'resumen.b2':'2 · NVDA fell to US$125.57 (−5.46%, Finnhub/Yahoo Finance, Dec 10), its lowest level in over a year (El Financiero): its 10-Q warned of possible export-control fines. A stock can be excellent and still charge you for the regulatory risk you did not see coming.',
+  'resumen.b3':'3 · Mexico paid for the same fear: the S&amp;P/BMV IPC fell to 69,502.22 (−2.20%, BMV via El CEO), its worst session since March 5 and its first close below 70,000 since November 24; the peso closed at 20.0148 per dollar (−1.22%, Banxico), its first close above 20 since April 2025. Cemex was the IPC’s worst (−4.50%, to $18.88) and Volaris the only one that breathed (+0.52%, to $15.40).',
+  'resumen.b4':'4 · Day 14: the week-2 count, by origin and unvarnished. Total real leads: 1 — via LinkedIn (Jorge Luis Ojeda, of RealNet, wrote on December 10 and his reply went out today). Via form, CFA course, templates, DCF and referrals: 0. The target is 20 per week: we are at 1, and we say so. Template downloads: no measurable global evidence (the counter is per browser), so the 20-download milestone is NOT declared reached.',
+  'resumen.b5':'5 · Honest numbers: diagnostics requested 0; company followers 23, verified today on the public page (baseline: 22 on Day 1). In ISSA, the Module 4 quiz is still pending: the M7 card the plan scheduled for today is POSTPONED — Human Capital keeps the 3 cards of the passed modules (M1–M3), not one more. Not advice: reading with sources.',
+  'resumen.sources':'Sources (close of Dec 10, 2026): U.S. indices and IPC — El CEO with BMV data (S&amp;P 500 7,049.49, −2.87%; IPC 69,502.22, −2.20%); NVDA — Finnhub/Yahoo Finance (US$125.57, −5.46%) and El Financiero; peso — Banxico via La Jornada (20.0148 per dollar, −1.22%); U.S. inflation — BLS via La Jornada (3.7% year over year, November); Cemex and Volaris — BMV via El CEO; leads — inveriqoptionsspv@gmail.com inbox reviewed today and LinkedIn.',
   'resumen.note':'Summary built from public data, with source and date. Not investment advice.',
   'cap.tag':'Fitness × Finance · Free',
   'cap.title':'Your body is your first capital',
@@ -4413,7 +4300,7 @@ en: {
   'issa.m3why':'<b>Why it matters to you:</b> Every rep with poor leverage is a withdrawal from your joint capital, and joints cannot be refinanced.',
   'issa.m3apply':'<b>Apply it this week:</b> Film one set from the side and check path, knee and back before adding a single kilo.',
   'issa.m3close':'Before you load more, understand your lever. The interest the body charges is not paid in money. — Padre Santo',
-  'resumen.issa':'Human Capital holds cards M1, M2 and M3, in module order. The M4, M5 and M6 cards arrive when their quizzes are passed: not a day earlier. <a href="#capital-humano">Read the cards ↓</a>',
+  'resumen.issa':'Human Capital holds cards M1, M2 and M3, in module order. Cards M4 to M7 arrive when their quizzes are passed: not a day earlier. <a href="#capital-humano">Read the cards ↓</a>',
   'issa.m1kick':'ISSA CONCEPT IN FINANCIAL LANGUAGE · MODULE 1 OF 10',
   'issa.m1title':'Before you invest, know the asset: your health is not a price, it is a trend',
   'issa.m1concept':'Health is not an on/off switch: it is a spectrum, and it moves. It has five measurable components — body composition, cardiovascular endurance, strength, muscular endurance and flexibility — and what moves them is not one day’s motivation, but behavior: the stage of change you are in, your self-efficacy and the habits you repeat.',
@@ -4608,6 +4495,9 @@ fr: {
   'udcf.errTicker':'Saisissez d\u2019abord un ticker (p. ex. NVDA ou WALMEX).',
   'udcf.noCik':'Je n\u2019ai pas trouvé le CIK SEC de {t}. Vous pouvez saisir les données à la main dans les champs ci-dessous.',
   'udcf.noData':'La SEC n\u2019a pas renvoyé de chiffres complets et propres pour {t}. Vous pouvez saisir les données à la main dans les champs ci-dessous.',
+  'udcf.notFound':'{t} n\u2019a pas été trouvé comme entreprise (equity). Ce calculateur valorise des sociétés cotées ; un ETF, un fonds ou un autre instrument n\u2019a pas de flux d\u2019entreprise à actualiser. Essayez le ticker d\u2019une entreprise, p. ex. NVDA ou WALMEX.',
+  'udcf.financial':'{t} appartient au secteur financier : les banques et les assureurs ne se valorisent pas avec un DCF de flux libre, car leur flux opérationnel inclut dépôts et prêts et le résultat donnerait des chiffres trompeurs (scénarios inversés). Leur école est la financière — dividendes et revenu résiduel — qui arrive avec la nouvelle version du calculateur. Pour l\u2019instant, nous n\u2019affichons aucun chiffre pour {t}.',
+  'udcf.slow':'La source de données n\u2019a pas répondu à temps pour {t}. Réessayez dans quelques secondes ou saisissez les données à la main dans les champs ci-dessous.',
   'udcf.okSec':'Données de {t} chargées depuis la SEC (exercice clos le {fy}). Prix depuis Yahoo Finance. Ajustez les hypothèses si vous voulez et le DCF se recalcule tout seul.',
   'udcf.okSecNoPrice':'Données de {t} chargées depuis la SEC (exercice clos le {fy}). Le prix en direct n\u2019a pas répondu : saisissez-le à la main pour voir la hausse/baisse.',
   'udcf.okMxEx':'{t} est un émetteur vérifié de l\u2019IPC : fondamentaux préchargés (FY2025) et prix Yahoo Finance s\u2019il a répondu. Ajustez les hypothèses si vous voulez.',
@@ -4631,48 +4521,6 @@ fr: {
   'udcf.download':'Télécharger le modèle en Excel (.xlsx)',
   'udcf.dlOk':'Excel de {t} téléchargé : hypothèses, projection à 5 ans et valorisation des 3 scénarios, avec formules actives.',
   'udcf.dlCsv':'Le fichier Excel n\u2019a pas pu être généré dans ce navigateur ; un CSV avec les valeurs a été téléchargé.',
-
-  'qcf.title':'Football field — les écoles de valorisation, côte à côte',
-  'qcf.sub':'Le DCF ne va jamais seul : chaque modèle donne sa valeur ou explique pourquoi il ne s\u2019applique pas (N/A). La ligne verte marque le prix actuel. Multiples de référence du secteur : hypothèse INVERIQ.',
-  'qcf.blueHint':'Les champs en BLEU sont des hypothèses : bougez-les et tout — scénarios et modèles — se recalcule en direct. Les autres champs sont des données publiées.',
-  'qcf.ke':'Coût des fonds propres Ke (%) — DDM et revenu résiduel',
-  'qcf.ni':'Résultat net (millions)',
-  'qcf.equity':'Capitaux propres (millions)',
-  'qcf.divTotal':'Dividendes versés (millions)',
-  'qcf.notFoundEtf':'{t} est un ETF ou un fonds : ce n\u2019est pas une entreprise opérationnelle et il n\u2019a pas de flux de trésorerie propre à actualiser. Cette calculatrice ne valorise que des actions d\u2019entreprises (equity). Essayez un émetteur, p. ex. NVDA ou JPM.',
-  'qcf.notFound':'Je n\u2019ai pas trouvé {t} comme entreprise opérationnelle déclarant à la SEC. Si c\u2019est un ETF ou un fonds, cette calculatrice ne le valorise pas : actions d\u2019entreprises uniquement.',
-  'qcf.timeout':'Les sources ont mis trop longtemps à répondre. Pas de problème : vous êtes en mode manuel, vous pouvez saisir les données à la main, et aucune recherche ne reste bloquée ni n\u2019empêche la suivante.',
-  'qcf.classFin':'Secteur financier (SIC {sic} · {desc}) : le DCF de flux libre ne s\u2019applique PAS aux banques ni aux assureurs. Le modèle de dividendes (DDM) et le revenu résiduel commandent ; les scénarios ci-dessus actualisent des dividendes.',
-  'qcf.classTech':'Technologie (SIC {sic} · {desc}) : DCF avec une croissance qui s\u2019estompe par étapes, plus lentement que dans d\u2019autres secteurs.',
-  'qcf.classGen':'Secteur : {desc} (SIC {sic}). DCF classique en deux étapes.',
-  'qcf.classUnknown':'La SEC n\u2019a pas renvoyé le secteur de cet émetteur : le DCF classique est utilisé.',
-  'qcf.modelCol':'Modèle',
-  'qcf.rangeCol':'Fourchette de valeur par action',
-  'qcf.valueCol':'Valeur',
-  'qcf.mDcf':'DCF (3 scénarios)',
-  'qcf.mDdm':'Dividendes (DDM · Gordon)',
-  'qcf.mRi':'Revenu résiduel',
-  'qcf.mComps':'Comparables (multiples)',
-  'qcf.mGraham':'Graham',
-  'qcf.mPeg':'PEG (Lynch)',
-  'qcf.naFinDcf':'N/A — le flux libre n\u2019est pas une mesure valide pour les financières',
-  'qcf.naNoDiv':'N/A — ne verse pas de dividendes',
-  'qcf.naNoEps':'N/A — pas d\u2019EPS publié',
-  'qcf.naNoBook':'N/A — pas de valeur comptable par action',
-  'qcf.naNoRoe':'N/A — pas de ROE positif publié',
-  'qcf.naNoData':'N/A — données manquantes (mode manuel ou source incomplète)',
-  'qcf.revImpliedG':'Devrait : au prix d\u2019aujourd\u2019hui ({p}), le marché actualise une croissance du FCF d\u2019environ {g} % par an (avec estompage par étapes) pour que le DCF boucle.',
-  'qcf.revReportedG':'Publie : les revenus de l\u2019entreprise ont crû de {g} % au dernier exercice publié.',
-  'qcf.revGapPos':'Écart de {d} pts : le prix exige plus de croissance que ce que les publications soutiennent. Lecture INVERIQ : le marché paierait d\u2019avance un avenir que les chiffres ne montrent pas encore — possible inefficience à la hausse. Ce n\u2019est pas une recommandation d\u2019achat ou de vente.',
-  'qcf.revGapNeg':'Écart de {d} pts : le prix exige moins de croissance que ce que les publications montrent. Lecture INVERIQ : le marché actualiserait moins que ce que les chiffres soutiennent — possible inefficience à la baisse. Ce n\u2019est pas une recommandation d\u2019achat ou de vente.',
-  'qcf.revGapFlat':'Écart faible ({d} pts) : le prix et les publications racontent presque la même histoire.',
-  'qcf.revImpliedRoe':'Devrait : au prix d\u2019aujourd\u2019hui ({p}), le marché paie un ROE implicite d\u2019environ {g} % (P/B justifié).',
-  'qcf.revReportedRoe':'Publie : le ROE du dernier exercice était de {g} %.',
-  'qcf.revNoPrice':'Saisissez le prix actuel pour voir la lecture « devrait vs. publie ».',
-  'qcf.revNoSolve':'Même avec une croissance extrême, le DCF n\u2019atteint pas le prix d\u2019aujourd\u2019hui avec ces hypothèses : l\u2019écart est total.',
-  'qcf.revNoRev':'Sans croissance publiée comparable (la SEC n\u2019a pas renvoyé la série de revenus), l\u2019écart ne peut pas se mesurer : il ne reste que le « devrait ».',
-  'qcf.revNote':'La valorisation inverse ne prédit rien : elle révèle ce qui devrait être vrai pour que le prix d\u2019aujourd\u2019hui ait du sens. Comparer ce « devrait » à ce que l\u2019entreprise « publie », c\u2019est chercher des inefficiences, pas des certitudes. Contenu éducatif.',
-  'qcf.revTitle':'La signature INVERIQ — devrait vs. publie',
   'nav.memo':'Mémo hebdo','nav.best':'Le meilleur',
   'dcf.exTitle':'Exemples préchargés — É.-U., Mexique et IPC (35)',
   'dcf.exHint':'FEMSA, Bimbo, Peñoles et Grupo México sont des exemples vérifiés FY2025. Ci-dessous, les 35 émetteurs du S&P/BMV IPC, également avec des données FY2025 vérifiées ; seule FEMSA déclare auprès de la SEC.','dcf.ipcTitle':'Tous les émetteurs de l’IPC (35)','dcf.ipcPlaceholder':'Choisissez un émetteur de l’IPC…','dcf.ipcHint':'N’importe quel ticker de la BMV : choisissez un émetteur et la calculatrice se remplit avec son DCF de base FY2025 vérifié. Les banques et assureurs utilisent un proxy (voir la note) ; les valeurs marquées trough sont des planchers, pas des valeurs raisonnables ; Volaris n’a pas de verdict.',
@@ -4756,13 +4604,13 @@ fr: {
   'resumen.tag':'Quotidien · Gratuit',
   'resumen.title':'Résumé du marché — Padre Santo',
   'resumen.sub':'Chaque jour ouvré, la clôture du marché en cinq lignes : ce qui a bougé, pourquoi c’est important et quoi surveiller ensuite. Sans bruit et sans promesses.',
-  'resumen.date':'Clôture du mercredi 9 décembre 2026 · Jeudi 10 décembre : Jour 13 — la première vraie question n’est pas encore arrivée (et on ne l’inventera pas)',
-  'resumen.b1':'1 · La Fed a relevé son taux de 25 points de base, à 4,00 %–4,25 %, par un vote unanime (12-0), et son graphique de points vise deux hausses de plus en 2027 (Reuters, 9 déc.). Wall Street a clôturé à plat après une baisse d’environ 1,4 % en séance : S&P 500 à 7 258,05 (+0,01 %), Nasdaq à 24 063,38 (+0,16 %) et Dow à 50 734,94 (−0,01 %) (El CEO). Ce qui est déjà intégré ne bouge pas ; ce qui bouge, c’est la carte de 2027.',
-  'resumen.b2':'2 · NVDA a rebondi à 132,82 $ US (+2,28 %, Finnhub/Yahoo Finance, 9 déc.) et, après la clôture, a enfin déposé son 10-Q retardé : deux faiblesses importantes dans ses contrôles internes, sans erreurs dans les résultats publiés. La confiance se reconstruit avec des documents déposés, pas avec des promesses.',
-  'resumen.b3':'3 · Le Mexique a cassé la série : le S&P/BMV IPC est monté à 71 062,25 (+0,27 %, BMV via El CEO) après quatre baisses d’affilée, et le peso a clôturé à 19,7740 pour un dollar (+0,55 %, Banxico), aussi après quatre séances de baisse. Volaris a été la meilleure de l’IPC (+3,02 %, à 15,36 $) et Banorte la pire (−1,64 %, à 200,40 $). L’inflation de novembre : 3,88 % sur un an (Inegi).',
-  'resumen.b4':'4 · Jour 13 : aujourd’hui, il fallait répondre en public à « la question réelle la plus répétée ». Nous avons relu la boîte des Jours 2 à 13 : questions réelles de prospects, zéro. La FAQ de cette page ne grandit donc PAS aujourd’hui : elle ne grandit qu’avec de vraies questions, jamais inventées. La première question qui arrivera sera répondue ici, avec sa date.',
-  'resumen.b5':'5 · Chiffres honnêtes : leads réels 0, diagnostics demandés 0 et contacts par origine tous à zéro — il n’y a encore aucun contact qui puisse recommander qui que ce soit (la liste du Jour 14 naît vide, et on le dit). Abonnés de l’entreprise : 22 au dernier comptage vérifié. Côté ISSA, le questionnaire du Module 4 reste en attente et aucune carte n’est due aujourd’hui. Pas un conseil : une lecture avec sources.',
-  'resumen.sources':'Sources (clôture du 9 déc. 2026) : indices américains et IPC — El CEO avec données BMV (S&P 500 7 258,05, +0,01 % ; IPC 71 062,25, +0,27 %) ; décision de la Fed et carte 2027 — Reuters ; NVDA — Finnhub/Yahoo Finance (132,82 $ US, +2,28 %) et son 10-Q déposé après la clôture ; peso — Banxico (19,7740 pour un dollar) ; Volaris et Banorte — BMV via El CEO ; inflation — Inegi (3,88 % sur un an, novembre).',
+  'resumen.date':'Clôture du jeudi 10 décembre 2026 · Vendredi 11 décembre : Jour 14 — le compte honnête de la semaine 2 : un lead réel, via LinkedIn',
+  'resumen.b1':'1 · Wall Street a connu sa pire journée depuis des mois : S&amp;P 500 à 7 049,49 (−2,87 %), Nasdaq à 23 334,34 (−3,03 %) et Dow à 49 148,41 (−3,13 %) (El CEO, clôture du 10 déc.). La hausse de la Fed de mercredi et une inflation américaine bloquée à 3,7 % sur un an en novembre (−0,1 % sur le mois, BLS via La Jornada) ont ravivé la crainte d’autres hausses en 2027. Quand les taux montent, l’avenir vaut moins aujourd’hui : c’est pourquoi ce qui promet le plus d’avenir tombe en premier.',
+  'resumen.b2':'2 · NVDA a chuté à 125,57 $ US (−5,46 %, Finnhub/Yahoo Finance, 10 déc.), son plus bas depuis plus d’un an (El Financiero) : son 10-Q a averti de possibles amendes liées aux contrôles d’exportation. Un titre peut être excellent et vous faire quand même payer le risque réglementaire que vous n’aviez pas vu venir.',
+  'resumen.b3':'3 · Le Mexique a payé la même peur : le S&amp;P/BMV IPC est tombé à 69 502,22 (−2,20 %, BMV via El CEO), sa pire séance depuis le 5 mars et sa première clôture sous les 70 000 depuis le 24 novembre ; le peso a clôturé à 20,0148 pour un dollar (−1,22 %, Banxico), sa première clôture au-dessus de 20 depuis avril 2025. Cemex a été la pire de l’IPC (−4,50 %, à 18,88 $) et Volaris la seule à respirer (+0,52 %, à 15,40 $).',
+  'resumen.b4':'4 · Jour 14 : le compte de la semaine 2, par origine et sans maquillage. Leads réels au total : 1 — via LinkedIn (Jorge Luis Ojeda, de RealNet, a écrit le 10 décembre et sa réponse est partie aujourd’hui). Via formulaire, cours CFA, modèles, DCF et recommandations : 0. L’objectif est de 20 par semaine : nous sommes à 1, et on le dit. Téléchargements de modèles : aucune preuve globale mesurable (le compteur est par navigateur), donc le jalon des 20 téléchargements n’est PAS déclaré atteint.',
+  'resumen.b5':'5 · Chiffres honnêtes : diagnostics demandés 0 ; abonnés de l’entreprise 23, vérifiés aujourd’hui sur la page publique (base : 22 le Jour 1). Côté ISSA, le questionnaire du Module 4 reste en attente : la carte M7 prévue aujourd’hui par le plan est REPORTÉE — Capital humain garde les 3 cartes des modules approuvés (M1–M3), pas une de plus. Pas un conseil : une lecture avec sources.',
+  'resumen.sources':'Sources (clôture du 10 déc. 2026) : indices américains et IPC — El CEO avec données BMV (S&amp;P 500 7 049,49, −2,87 % ; IPC 69 502,22, −2,20 %) ; NVDA — Finnhub/Yahoo Finance (125,57 $ US, −5,46 %) et El Financiero ; peso — Banxico via La Jornada (20,0148 pour un dollar, −1,22 %) ; inflation américaine — BLS via La Jornada (3,7 % sur un an, novembre) ; Cemex et Volaris — BMV via El CEO ; leads — boîte inveriqoptionsspv@gmail.com relue aujourd’hui et LinkedIn.',
   'resumen.note':'Résumé à partir de données publiques, avec source et date. Pas un conseil en investissement.',
   'cap.tag':'Fitness × Finance · Gratuit',
   'cap.title':'Votre corps est votre premier capital',
@@ -4798,7 +4646,7 @@ fr: {
   'issa.m3why':'<b>Pourquoi c’est important pour toi :</b> Chaque répétition avec un mauvais levier est un retrait de ton capital articulaire, et les articulations ne se refinancent pas.',
   'issa.m3apply':'<b>Applique-le cette semaine :</b> Filme-toi sur une série, de côté, et vérifie trajectoire, genou et dos avant d’ajouter un seul kilo.',
   'issa.m3close':'Avant de charger davantage, comprenez votre levier. Les intérêts que fait payer le corps ne se paient pas en argent. — Padre Santo',
-  'resumen.issa':'Capital humain accueille les cartes M1, M2 et M3, dans l’ordre des modules. Les cartes M4, M5 et M6 arriveront quand leurs questionnaires seront approuvés : pas un jour avant. <a href="#capital-humano">Lire les cartes ↓</a>',
+  'resumen.issa':'Capital humain accueille les cartes M1, M2 et M3, dans l’ordre des modules. Les cartes M4 à M7 arriveront quand leurs questionnaires seront approuvés : pas un jour avant. <a href="#capital-humano">Lire les cartes ↓</a>',
   'issa.m1kick':'CONCEPT ISSA EN LANGAGE FINANCIER · MODULE 1 SUR 10',
   'issa.m1title':'Avant d’investir, connais l’actif : ta santé n’est pas un prix, c’est une tendance',
   'issa.m1concept':'La santé n’est pas un interrupteur : c’est un spectre, et il bouge. Elle a cinq composantes mesurables — composition corporelle, endurance cardiovasculaire, force, endurance musculaire et flexibilité — et ce qui les fait bouger, ce n’est pas la motivation d’un jour, mais le comportement : l’étape de changement où tu te trouves, ton auto-efficacité et les habitudes que tu répètes.',
@@ -5863,8 +5711,8 @@ var UDCF_FADE = [1, 0.85, 0.72, 0.62, 0.55];
 var udcfState = null; /* {ticker, market, currency, srcLabel, fyEnd, revenue, scen, res} */
 function udcfClamp(x, lo, hi) { return Math.min(hi, Math.max(lo, x)); }
 function udcfFadePath(g0) { return UDCF_FADE.map(function(f){ return Math.round(g0 * f * 100) / 100; }); }
-function udcfScenarios(base, fade) {
-  var path = fade ? fade.map(function(f){ return Math.round(base.growth * f * 100) / 100; }) : udcfFadePath(base.growth);
+function udcfScenarios(base) {
+  var path = udcfFadePath(base.growth);
   function mk(growth, wacc, tg) {
     return { baseFcf: base.baseFcf, growth: growth, wacc: wacc, termGrowth: tg,
              netDebt: base.netDebt, shares: base.shares, price: base.price };
@@ -6053,104 +5901,130 @@ function udcfSyncFcf() {
   udcfRecalc();
 }
 function udcfShowFields() { var f = document.getElementById('udcfFields'); if (f) f.style.display = ''; }
+/* ---------- Parche de piso mínimo (2026-12-09) ----------
+   A) Ninguna búsqueda se queda en "Cargando…": token de secuencia + reloj
+      de ~15 s con mensaje honesto; una búsqueda nueva sustituye a la
+      anterior y los resultados tardíos ya no escriben encima.
+   B) Guardia de financieras: bancos y aseguradoras no se valúan con DCF
+      de flujo libre (daría escenarios invertidos); aviso sin números.
+   C) El modo Automático cae a la ruta BMV si el ticker es una emisora
+      verificada del IPC precargada (p. ej. WALMEX). */
+var UDCF_DEADLINE_MS = 15000;
+var __udcfSeq = 0;
+var UDCF_ETF_TICKERS = { SPY: 1, QQQ: 1, DIA: 1, IWM: 1, VOO: 1, IVV: 1, VTI: 1, RSP: 1, MDY: 1, IJH: 1, IJR: 1, SCHD: 1, JEPI: 1, GLD: 1, SLV: 1, USO: 1, UNG: 1, TLT: 1, IEF: 1, SHY: 1, AGG: 1, BND: 1, HYG: 1, LQD: 1, EEM: 1, EFA: 1, VEA: 1, VWO: 1, VNQ: 1, XLK: 1, XLF: 1, XLE: 1, XLV: 1, XLI: 1, XLY: 1, XLP: 1, XLB: 1, XLU: 1, XLRE: 1, ARKK: 1, SMH: 1, SOXX: 1, KRE: 1, XBI: 1, IBIT: 1, FBTC: 1 };
+function udcfClearFields() {
+  ['udcfOcf', 'udcfCapex', 'udcfFcf', 'udcfGrowth', 'udcfWacc', 'udcfTermG', 'udcfCash', 'udcfDebt', 'udcfShares', 'udcfPrice'].forEach(function(id){ udcfSet(id, NaN); });
+}
+function udcfBlankState(ticker, market, currency) {
+  udcfClearFields();
+  udcfState = { ticker: ticker, market: market, currency: currency, srcLabel: '—', fyEnd: null, revenue: null, ocf: null, capex: null, scen: null, res: null };
+  udcfRender();
+}
 async function udcfAnalyze() {
   var raw = (document.getElementById('udcfTicker').value || '').trim().toUpperCase();
   var sel = document.getElementById('udcfMarket').value;
   if (!raw) { udcfStatus('warn', dcfT('udcf.errTicker')); return; }
   var ticker = raw.replace(/\.MX$/, '');
-  var mySeq = ++__qcfSeq;
-  /* PUERTA 1: ETF/fondo conocido → "not found" inmediato, sin tocar la red. */
-  if (qcfIsEtf(ticker)) {
-    udcfShowFields();
-    udcfState = { ticker: ticker, market: 'US', currency: 'USD', srcLabel: '—', fyEnd: null, revenue: null, ocf: null, capex: null, scen: null, res: null, route: 'fund', bucket: 'fund', metrics: {}, revGrowthHist: null };
-    udcfStatus('warn', dcfT('qcf.notFoundEtf', { t: ticker }));
-    udcfRender();
-    return;
-  }
   udcfShowFields();
   udcfStatus('info', dcfT('udcf.loading', { t: ticker }));
-  /* Se limpia el resultado anterior: nada viejo se queda pegado en pantalla
-     y una búsqueda atorada nunca bloquea la siguiente (token + watchdog). */
-  udcfState = { ticker: ticker, market: sel === 'bmv' ? 'MX' : 'US', currency: sel === 'bmv' ? 'MXN' : 'USD',
-    srcLabel: '…', fyEnd: null, revenue: null, ocf: null, capex: null, scen: null, res: null,
-    route: 'general', bucket: 'general', metrics: {}, revGrowthHist: null };
-  udcfRender();
-  var timer = setTimeout(function() {
-    if (mySeq === __qcfSeq) {
-      __qcfSeq++; /* invalida la búsqueda atorada */
-      udcfState = { ticker: ticker, market: 'US', currency: 'USD', srcLabel: 'Manual', fyEnd: null, revenue: null, ocf: null, capex: null, scen: null, res: null, route: 'general', bucket: 'general', metrics: {}, revGrowthHist: null };
-      udcfStatus('warn', dcfT('qcf.timeout'));
-      udcfRender();
-    }
-  }, 90000);
-  try { await udcfAnalyzeRun(ticker, sel, raw, mySeq); } catch (e) {}
-  clearTimeout(timer);
+  var ctrl = { seq: ++__udcfSeq, settled: false };
+  var watchdog = setTimeout(function() {
+    if (ctrl.settled || ctrl.seq !== __udcfSeq) return;
+    ctrl.settled = true; __udcfSeq++;
+    udcfBlankState(ticker, sel === 'bmv' ? 'MX' : 'US', sel === 'bmv' ? 'MXN' : 'USD');
+    udcfStatus('warn', dcfT('udcf.slow', { t: ticker }));
+  }, UDCF_DEADLINE_MS);
+  try { await udcfAnalyzeRun(ticker, sel, raw, ctrl); } catch (e) {}
+  ctrl.settled = true;
+  clearTimeout(watchdog);
 }
-async function udcfAnalyzeRun(ticker, sel, raw, mySeq) {
-  if (sel === 'bmv' || /\.MX$/.test(raw)) { await udcfAnalyzeMx(ticker); return; }
+async function udcfAnalyzeRun(ticker, sel, raw, ctrl) {
+  function alive() { return !ctrl.settled && ctrl.seq === __udcfSeq; }
+  if (sel === 'bmv' || /\.MX$/.test(raw)) { await udcfAnalyzeMx(ticker, ctrl); return; }
+  /* Automático: emisora verificada del IPC precargada y sin ruta SEC
+     directa (p. ej. WALMEX) → ruta BMV inmediata, sin esperar al mapa CIK. */
+  if (sel === 'auto' && !DCF_TICKERS[ticker]) {
+    var exAuto = udcfFindExample(ticker);
+    if (exAuto && exAuto.currency === 'MXN') { await udcfAnalyzeMx(ticker, ctrl); return; }
+  }
+  /* ETF y fondos conocidos: no son empresas; no hay flujos que descontar. */
+  if (UDCF_ETF_TICKERS[ticker]) {
+    udcfBlankState(ticker, 'US', 'USD');
+    udcfStatus('warn', dcfT('udcf.notFound', { t: ticker }));
+    return;
+  }
   var cik = await udcfResolveCik(ticker);
+  if (!alive()) return;
   if (cik === null) cik = await udcfResolveCik(ticker); /* un reintento: el mapa es un solo archivo y los relays fallan a ratos */
-  if (mySeq !== __qcfSeq) return;
+  if (!alive()) return;
   if (!cik) {
-    if (sel === 'auto' && cik === -1) { await udcfAnalyzeMx(ticker); return; }
-    udcfStatus('warn', cik === -1 ? dcfT('qcf.notFound', { t: ticker }) : dcfT('udcf.noCik', { t: ticker }));
-    udcfState = { ticker: ticker, market: 'US', currency: 'USD', srcLabel: 'Manual', fyEnd: null, revenue: null, scen: null, res: null, route: 'general', bucket: 'general', metrics: {}, revGrowthHist: null };
-    udcfRender();
+    if (sel === 'auto' && cik === -1) { await udcfAnalyzeMx(ticker, ctrl); return; }
+    if (cik === -1) {
+      udcfBlankState(ticker, 'US', 'USD');
+      udcfStatus('warn', dcfT('udcf.notFound', { t: ticker }));
+      return;
+    }
+    udcfStatus('warn', dcfT('udcf.noCik', { t: ticker }));
+    udcfState = { ticker: ticker, market: 'US', currency: 'USD', srcLabel: 'Manual', fyEnd: null, revenue: null, scen: null, res: null };
     return;
   }
-  var pad = String(cik).padStart(10, '0');
-  /* PUERTA 2: sector por SIC (submissions de la SEC). Un fondo (SIC 6722/
-     6726/6733 o nombre con ETF) recibe el mismo "not found" inmediato. */
-  var sub = await udcfFetchJson('https://data.sec.gov/submissions/CIK' + pad + '.json', 20000, function(x){ return !!(x && x.name); });
-  if (mySeq !== __qcfSeq) return;
-  var cls = sub ? qcfClassifySic(sub.sic) : { route: 'general', bucket: 'general' };
-  if (sub && /(^|\b)(ETF|EXCHANGE[ -]TRADED)/i.test(sub.name || '')) cls = { route: 'fund', bucket: 'fund' };
-  if (cls.route === 'fund') {
-    udcfState = { ticker: ticker, market: 'US', currency: 'USD', srcLabel: '—', fyEnd: null, revenue: null, ocf: null, capex: null, scen: null, res: null, route: 'fund', bucket: 'fund', metrics: {}, revGrowthHist: null };
-    udcfStatus('warn', dcfT('qcf.notFoundEtf', { t: ticker }));
-    udcfRender();
+  /* Tipo de entidad y SIC desde submissions de EDGAR: detecta fondos
+     (entityType "investment") y bancos antes de pedir las cifras. */
+  var subm = await udcfFetchJson('https://data.sec.gov/submissions/CIK' + String(cik).padStart(10, '0') + '.json', 8000, function(x){ return !!(x && x.cik); });
+  if (!alive()) return;
+  var sic = subm ? parseInt(subm.sic, 10) : NaN;
+  if (subm && subm.entityType === 'investment') {
+    udcfBlankState(ticker, 'US', 'USD');
+    udcfStatus('warn', dcfT('udcf.notFound', { t: ticker }));
     return;
   }
-  var facts = await udcfFetchJson('https://data.sec.gov/api/xbrl/companyfacts/CIK' + pad + '.json', 45000, function(x){ return !!(x && x.facts); });
+  if (isFinite(sic) && ((sic >= 6020 && sic <= 6036) || sic === 6081 || sic === 6082 || sic === 6091 || sic === 6099 || sic === 6712)) {
+    udcfBlankState(ticker, 'US', 'USD');
+    udcfStatus('warn', dcfT('udcf.financial', { t: ticker }));
+    return;
+  }
+  var facts = await udcfFetchJson('https://data.sec.gov/api/xbrl/companyfacts/CIK' + String(cik).padStart(10, '0') + '.json', 45000, function(x){ return !!(x && x.facts); });
+  if (!alive()) return;
   var factsVia = 'companyfacts';
-  if (!facts) { facts = await udcfFetchFactsByConcepts(cik); factsVia = 'companyconcept'; }
-  if (mySeq !== __qcfSeq) return;
+  if (!facts) { facts = await udcfFetchFactsByConcepts(cik); factsVia = 'companyconcept'; if (!alive()) return; }
   var d = facts ? udcfExtractFacts(facts) : null;
   if (!d) {
+    if (subm && subm.entityType && subm.entityType !== 'operating') {
+      udcfBlankState(ticker, 'US', 'USD');
+      udcfStatus('warn', dcfT('udcf.notFound', { t: ticker }));
+      return;
+    }
     udcfStatus('warn', dcfT('udcf.noData', { t: ticker }));
-    udcfState = { ticker: ticker, market: 'US', currency: 'USD', srcLabel: 'Manual', fyEnd: null, revenue: null, ocf: null, capex: null, scen: null, res: null, route: cls.route, bucket: cls.bucket, sic: sub ? sub.sic : null, sicDesc: sub ? sub.sicDescription : null, metrics: {}, revGrowthHist: null };
-    udcfRender();
+    udcfState = { ticker: ticker, market: 'US', currency: 'USD', srcLabel: 'Manual', fyEnd: null, revenue: null, ocf: null, capex: null, scen: null, res: null };
     return;
   }
-  var metrics = udcfExtractMetrics(facts);
-  if (!(metrics.dps > 0) && metrics.divTotal > 0 && d.shares > 0) metrics.dps = metrics.divTotal / d.shares;
+  /* Guardia de financieras: con SIC financiero (6000–6999), un FCF base
+     negativo produciría escenarios invertidos; sin SIC disponible, el
+     patrón de datos (FCF negativo y capex en 0) es la señal de respaldo. */
+  var sicFin = isFinite(sic) && sic >= 6000 && sic <= 6999;
+  if ((sicFin && d.baseFcf <= 0) || (!isFinite(sic) && d.baseFcf <= 0 && d.capex === 0)) {
+    udcfBlankState(ticker, 'US', 'USD');
+    udcfStatus('warn', dcfT('udcf.financial', { t: ticker }));
+    return;
+  }
   var px = await udcfFetchPrice(ticker);
-  if (mySeq !== __qcfSeq) return;
+  if (!alive()) return;
   udcfSet('udcfOcf', d.ocf); udcfSet('udcfCapex', d.capex);
   udcfSet('udcfFcf', d.baseFcf); udcfSet('udcfCash', d.cash); udcfSet('udcfDebt', d.debt);
   udcfSet('udcfShares', d.shares); udcfSet('udcfPrice', px ? px.price : NaN);
-  udcfSet('udcfNI', metrics.ni); udcfSet('udcfEquity', metrics.equity); udcfSet('udcfDivTotal', metrics.divTotal);
-  if (cls.route === 'financial') {
-    /* Escuela financiera: el crecimiento base es el de los DIVIDENDOS y la
-       tasa es el costo de capital Ke. El FCF de un banco no se descuenta. */
-    udcfSet('udcfGrowth', 3); udcfSet('udcfWacc', 9); udcfSet('udcfTermG', 3); udcfSet('udcfKe', 9);
-  } else {
-    udcfSet('udcfGrowth', d.revGrowth !== null ? udcfClamp(d.revGrowth, -5, 30) : 8);
-    udcfSet('udcfWacc', 9); udcfSet('udcfTermG', 3.5); udcfSet('udcfKe', 9);
-  }
+  udcfSet('udcfGrowth', d.revGrowth !== null ? udcfClamp(d.revGrowth, -5, 30) : 8);
+  udcfSet('udcfWacc', 9); udcfSet('udcfTermG', 3.5);
   udcfState = { ticker: ticker, market: 'US', currency: 'USD',
-    srcLabel: 'SEC EDGAR (data.sec.gov), ' + factsVia + ' CIK ' + pad,
-    fyEnd: d.fyEnd, revenue: d.revenue, ocf: d.ocf, capex: d.capex, scen: null, res: null,
-    route: cls.route, bucket: cls.bucket, sic: sub ? sub.sic : null, sicDesc: sub ? sub.sicDescription : null,
-    metrics: metrics, revGrowthHist: d.revGrowth };
+    srcLabel: 'SEC EDGAR (data.sec.gov), ' + factsVia + ' CIK ' + String(cik).padStart(10, '0'),
+    fyEnd: d.fyEnd, revenue: d.revenue, ocf: d.ocf, capex: d.capex, scen: null, res: null };
   udcfStatus(px ? 'ok' : 'info', dcfT(px ? 'udcf.okSec' : 'udcf.okSecNoPrice', { t: ticker, fy: d.fyEnd }));
   udcfRecalc();
 }
 var UDCF_MX_ALIAS = { FEMSA: 'FEMSAUBD', AMX: 'AMXB', GFNORTE: 'GFNORTEO', BIMBO: 'BIMBOA' };
-async function udcfAnalyzeMx(ticker) {
+async function udcfAnalyzeMx(ticker, ctrl) {
+  function alive() { return !ctrl || (!ctrl.settled && ctrl.seq === __udcfSeq); }
   var canon = UDCF_MX_ALIAS[ticker] || ticker;
   var ex = udcfFindExample(canon);
-  var px = await udcfFetchPrice(canon + '.MX');
   if (ex) {
     var fx = ex.inputCurrency === 'USD' ? ex.fx : 1;
     udcfSet('udcfOcf', ex.ocf !== undefined ? ex.ocf * fx : NaN); udcfSet('udcfCapex', ex.capex !== undefined ? ex.capex * fx : NaN);
@@ -6158,22 +6032,32 @@ async function udcfAnalyzeMx(ticker) {
     udcfSet('udcfCash', (ex.cash || 0) * fx);
     udcfSet('udcfDebt', (ex.debt !== undefined ? ex.debt : (ex.netDebt + (ex.cash || 0))) * fx);
     udcfSet('udcfShares', ex.shares);
-    udcfSet('udcfPrice', px ? px.price : ex.price);
+    udcfSet('udcfPrice', ex.price);
     udcfSet('udcfGrowth', ex.growth[0]); udcfSet('udcfWacc', ex.wacc); udcfSet('udcfTermG', ex.termGrowth);
     udcfState = { ticker: canon, market: 'MX', currency: 'MXN',
       srcLabel: 'Ejemplo verificado INVERIQ FY2025 — ' + ex.src, fyEnd: 'FY2025', revenue: null, ocf: ex.ocf !== undefined ? ex.ocf * fx : null, capex: ex.capex !== undefined ? ex.capex * fx : null, scen: null, res: null };
     udcfStatus('ok', dcfT('udcf.okMxEx', { t: canon }));
     udcfRecalc();
+    /* El precio en vivo llega después y solo actualiza el precio: la
+       emisora verificada ya resolvió con su precio precargado. */
+    var px = await udcfFetchPrice(canon + '.MX');
+    if (px && alive()) { udcfSet('udcfPrice', px.price); udcfRecalc(); }
     return;
   }
-  udcfSet('udcfPrice', px ? px.price : NaN);
   udcfSet('udcfGrowth', 8); udcfSet('udcfWacc', 11); udcfSet('udcfTermG', 3.5);
   udcfState = { ticker: ticker, market: 'MX', currency: 'MXN',
-    srcLabel: px ? 'Precio: Yahoo Finance (' + ticker + '.MX) · fundamentales: entrada manual' : 'Entrada manual',
+    srcLabel: 'Entrada manual',
     fyEnd: null, revenue: null, ocf: null, capex: null, scen: null, res: null };
   udcfStatus('info', dcfT('udcf.manualMode', { t: ticker }));
+  var px2 = await udcfFetchPrice(canon + '.MX');
+  if (px2 && alive()) {
+    udcfSet('udcfPrice', px2.price);
+    udcfState.srcLabel = 'Precio: Yahoo Finance (' + ticker + '.MX) · fundamentales: entrada manual';
+    udcfRecalc();
+  }
 }
 function udcfManual() {
+  __udcfSeq++; /* el modo manual sustituye a cualquier búsqueda en curso */
   var raw = (document.getElementById('udcfTicker').value || '').trim().toUpperCase() || '—';
   var sel = document.getElementById('udcfMarket').value;
   var mx = sel === 'bmv' || /\.MX$/.test(raw);
@@ -6189,58 +6073,12 @@ function udcfRecalc() {
   var fcf = udcfNum('udcfFcf'), cash = udcfNum('udcfCash'), debt = udcfNum('udcfDebt'),
       shares = udcfNum('udcfShares'), price = udcfNum('udcfPrice') || 0,
       g0 = udcfNum('udcfGrowth'), wacc = udcfNum('udcfWacc'), tg = udcfNum('udcfTermG');
-  /* ── Escuela financiera: se descuentan DIVIDENDOS (DDM con la misma forma
-     de salida que dcfCompute), nunca el flujo libre de un banco. ── */
-  if (udcfState.route === 'financial') {
-    var ni = udcfNum('udcfNI'), eq = udcfNum('udcfEquity'), dv = udcfNum('udcfDivTotal');
-    udcfState.metrics = udcfState.metrics || {};
-    if (isFinite(ni)) udcfState.metrics.ni = ni;
-    if (isFinite(eq)) udcfState.metrics.equity = eq;
-    if (isFinite(dv)) udcfState.metrics.divTotal = dv;
-    var ke = udcfNum('udcfKe'); if (!isFinite(ke)) ke = wacc;
-    udcfState.res = null; udcfState.scen = null;
-    if (isFinite(dv) && dv > 0 && isFinite(shares) && shares > 0 && isFinite(g0) && isFinite(ke) && isFinite(tg) && (ke - 1) > tg + 0.5) {
-      var mkF = function(g, k, t) {
-        return { baseFcf: dv, growth: udcfFadePath(Math.round(g * 100) / 100), wacc: Math.round(k * 100) / 100,
-                 termGrowth: Math.round(t * 100) / 100, netDebt: 0, shares: shares, price: price };
-      };
-      var scenF = { bear: mkF(g0 - 8, ke + 1.5, tg - 0.5), base: mkF(g0, ke, tg), bull: mkF(g0 + 8, ke - 1, tg + 0.5) };
-      udcfState.scen = scenF;
-      udcfState.res = { bear: dcfCompute(scenF.bear), base: dcfCompute(scenF.base), bull: dcfCompute(scenF.bull) };
-    } else {
-      /* Sin dividendos: los escenarios salen del ingreso residual (Ke ±). */
-      var mF = udcfState.metrics;
-      var bvpsF = (mF.equity > 0 && shares > 0) ? mF.equity / shares : null;
-      var roeF = (mF.ni > 0 && mF.equity > 0) ? mF.ni / mF.equity * 100 : null;
-      if (bvpsF && roeF && isFinite(ke) && isFinite(tg) && ke > tg) {
-        var mkR = function(k) {
-          var v = qcfResidualIncome(bvpsF, roeF, k, tg); if (v === null) return null;
-          return { fcf: [0, 0, 0, 0, 0],
-            factors: [1, 2, 3, 4, 5].map(function(i){ return 1 / Math.pow(1 + k / 100, i); }),
-            pvExplicit: 0, tv: 0, pvTv: 0, ev: v * shares, equity: v * shares, intrinsic: v,
-            fcfPerShare: 0, upside: price > 0 ? v / price - 1 : null };
-        };
-        var rB = mkR(ke + 1.5), rBa = mkR(ke), rBu = mkR(ke - 1);
-        if (rB && rBa && rBu) {
-          var mkS = function(k) { return { baseFcf: 0, growth: [0, 0, 0, 0, 0], wacc: k, termGrowth: tg, netDebt: 0, shares: shares, price: price }; };
-          udcfState.scen = { bear: mkS(ke + 1.5), base: mkS(ke), bull: mkS(ke - 1) };
-          udcfState.res = { bear: rB, base: rBa, bull: rBu };
-        }
-      }
-    }
-    qcfComputeModels();
-    udcfRender();
-    return;
-  }
-  /* ── DCF clásico / tecnología (desvanecimiento por etapas) ── */
   if (!isFinite(fcf) || !isFinite(shares) || shares <= 0 || !isFinite(g0) || !isFinite(wacc) || !isFinite(tg) ||
-      !isFinite(cash) || !isFinite(debt)) { udcfState.res = null; qcfComputeModels(); udcfRender(); return; }
-  if (wacc - 1 <= tg + 0.5) { udcfStatus('warn', dcfT('udcf.errWacc')); udcfState.res = null; qcfComputeModels(); udcfRender(); return; }
-  var scen = udcfScenarios({ baseFcf: fcf, netDebt: debt - cash, shares: shares, price: price, growth: g0, wacc: wacc, termGrowth: tg },
-    udcfState.route === 'tech' ? QCF_FADE_TECH : null);
+      !isFinite(cash) || !isFinite(debt)) { udcfState.res = null; udcfRender(); return; }
+  if (wacc - 1 <= tg + 0.5) { udcfStatus('warn', dcfT('udcf.errWacc')); udcfState.res = null; udcfRender(); return; }
+  var scen = udcfScenarios({ baseFcf: fcf, netDebt: debt - cash, shares: shares, price: price, growth: g0, wacc: wacc, termGrowth: tg });
   udcfState.scen = scen;
   udcfState.res = { bear: dcfCompute(scen.bear), base: dcfCompute(scen.base), bull: dcfCompute(scen.bull) };
-  qcfComputeModels();
   udcfRender();
 }
 function udcfRender() {
@@ -6255,7 +6093,6 @@ function udcfRender() {
     });
     if (src) src.textContent = '';
     var db = document.getElementById('udcfDownloadBtn'); if (db) db.disabled = true;
-    qcfRender();
     return;
   }
   var cur = udcfState.currency;
@@ -6283,248 +6120,6 @@ function udcfRender() {
   });
   if (src) src.textContent = dcfT('udcf.srcLine', { s: udcfState.srcLabel, fy: udcfState.fyEnd || '—', c: cur });
   var db2 = document.getElementById('udcfDownloadBtn'); if (db2) db2.disabled = false;
-  qcfRender();
-}
-
-
-/* ════════════ CALCULADORA QUANT · FASE 1 (2026-12-09) ════════════
-   Puerta de clasificación (equity / ETF-fondo / sector por SIC de EDGAR),
-   escuelas por sector y football field de modelos. Las funciones qcf* de
-   valuación son puras (testeables en node); el render vive en qcfRender. */
-var QCF_ETF = { SPY:1, QQQ:1, DIA:1, IWM:1, VOO:1, IVV:1, VTI:1, VEA:1, VWO:1, EEM:1, EFA:1,
-  GLD:1, SLV:1, USO:1, UNG:1, TLT:1, IEF:1, SHY:1, BND:1, AGG:1, LQD:1, HYG:1, JNK:1,
-  XLF:1, XLK:1, XLE:1, XLV:1, XLI:1, XLP:1, XLY:1, XLB:1, XLU:1, XLRE:1, XLC:1,
-  SMH:1, SOXX:1, ARKK:1, ARKQ:1, ARKW:1, ARKG:1, ARKF:1, KWEB:1, FXI:1, EWZ:1, EWW:1,
-  SCHD:1, JEPI:1, QYLD:1, TQQQ:1, SQQQ:1, SPXL:1, UPRO:1, LABU:1, TECL:1, FNGU:1,
-  VT:1, VXUS:1, BNDX:1, EMB:1, VNQ:1, ICLN:1, TAN:1, IBIT:1, ETHA:1, GBTC:1, BITO:1 };
-var QCF_FADE_TECH = [1, 0.92, 0.84, 0.76, 0.68]; /* tecnología: el crecimiento se desvanece más lento */
-var __qcfSeq = 0; /* token de búsqueda: una búsqueda nueva invalida la anterior */
-function qcfIsEtf(t) { return !!QCF_ETF[String(t || '').toUpperCase()]; }
-function qcfClassifySic(sic) {
-  var s = parseInt(sic, 10);
-  if (!isFinite(s)) return { route: 'general', bucket: 'general' };
-  if (s === 6722 || s === 6726 || s === 6733) return { route: 'fund', bucket: 'fund' };
-  if (s === 6798 || (s >= 6000 && s <= 6999)) return { route: 'financial', bucket: 'financial' };
-  if ((s >= 3570 && s <= 3579) || s === 3674 || (s >= 7370 && s <= 7379)) return { route: 'tech', bucket: 'tech' };
-  var bucket = 'general';
-  if ((s >= 1300 && s <= 1399) || (s >= 2900 && s <= 2999) || s === 1381) bucket = 'energy';
-  else if ((s >= 2833 && s <= 2836) || (s >= 3841 && s <= 3845) || (s >= 8000 && s <= 8099)) bucket = 'healthcare';
-  else if ((s >= 2000 && s <= 2099) || (s >= 5000 && s <= 5999)) bucket = 'consumer';
-  else if ((s >= 1000 && s <= 1299) || (s >= 1400 && s <= 1499) || (s >= 1600 && s <= 1799) ||
-           (s >= 3300 && s <= 3569) || (s >= 3580 && s <= 3999) || (s >= 4000 && s <= 4899)) bucket = 'industrial';
-  return { route: 'general', bucket: bucket };
-}
-/* Múltiplos de referencia por sector (supuesto INVERIQ, no datos de mercado en vivo) */
-var QCF_MULT = {
-  tech:      { pe: 28, evEbitda: 20,   ps: 6,   pb: 7 },
-  financial: { pe: 12, evEbitda: null, ps: 2.5, pb: 1.4 },
-  consumer:  { pe: 22, evEbitda: 13,   ps: 1.8, pb: 4 },
-  industrial:{ pe: 19, evEbitda: 11,   ps: 1.5, pb: 3 },
-  energy:    { pe: 12, evEbitda: 6,    ps: 1.2, pb: 1.6 },
-  healthcare:{ pe: 24, evEbitda: 16,   ps: 4,   pb: 5 },
-  general:   { pe: 20, evEbitda: 12,   ps: 2.2, pb: 3.2 }
-};
-/* ---------- Métricas extra desde companyfacts (para los modelos) ---------- */
-function udcfLastVal(facts, tags, dei) {
-  var s = udcfSeriesFromFacts(facts, tags, dei);
-  var l = udcfLastS(s);
-  return l ? l.val : null;
-}
-function udcfExtractMetrics(facts) {
-  if (!facts || !facts.facts) return {};
-  var ni = udcfLastVal(facts, ['NetIncomeLoss']);
-  var eq = udcfLastVal(facts, ['StockholdersEquity']);
-  var eps = udcfLastVal(facts, ['EarningsPerShareDiluted']);
-  var dps = udcfLastVal(facts, ['CommonStockDividendsPerShareDeclared']);
-  var divT = udcfLastVal(facts, ['PaymentsOfDividendsCommonStock', 'PaymentsOfDividends', 'PaymentsOfDividendsPreferredStockAndCommonStock']);
-  var opInc = udcfLastVal(facts, ['OperatingIncomeLoss']);
-  var dna = udcfLastVal(facts, ['DepreciationDepletionAndAmortization', 'DepreciationAmortizationAndAccretion', 'DepreciationAndAmortization']);
-  return {
-    ni: ni !== null ? ni / 1e6 : null,                 /* millones */
-    equity: eq !== null ? eq / 1e6 : null,             /* millones */
-    eps: eps,                                          /* por acción */
-    dps: dps,                                          /* por acción */
-    divTotal: divT !== null ? divT / 1e6 : null,       /* millones */
-    ebitda: (opInc !== null && dna !== null) ? (opInc + dna) / 1e6 : null
-  };
-}
-/* ---------- Modelos (funciones puras) ---------- */
-function qcfDdm(dps, ke, g) {
-  if (!(dps > 0) || !(ke > g)) return null;
-  return dps * (1 + g / 100) / ((ke - g) / 100);
-}
-function qcfResidualIncome(bvps, roe, ke, g) {
-  if (!(bvps > 0) || !(roe > 0) || !(ke > g)) return null;
-  return bvps * (roe - g) / (ke - g);
-}
-function qcfComparables(m, bucket, netDebt, shares) {
-  var refs = QCF_MULT[bucket] || QCF_MULT.general;
-  var vals = {};
-  if (refs.pe && m.eps > 0) vals.pe = refs.pe * m.eps;
-  if (refs.evEbitda && m.ebitda > 0 && shares > 0 && isFinite(netDebt)) vals.evEbitda = (refs.evEbitda * m.ebitda - netDebt) / shares;
-  if (refs.ps && m.revenue > 0 && shares > 0) vals.ps = refs.ps * m.revenue / shares;
-  if (refs.pb && m.bvps > 0) vals.pb = refs.pb * m.bvps;
-  var arr = Object.keys(vals).map(function(k){ return vals[k]; }).filter(function(v){ return isFinite(v) && v > 0; });
-  if (!arr.length) return null;
-  arr.sort(function(a, b){ return a - b; });
-  var mid = arr.length % 2 ? arr[(arr.length - 1) / 2] : (arr[arr.length / 2 - 1] + arr[arr.length / 2]) / 2;
-  return { vals: vals, lo: arr[0], hi: arr[arr.length - 1], mid: mid, refs: refs };
-}
-function qcfGraham(eps, bvps) { return (eps > 0 && bvps > 0) ? Math.sqrt(22.5 * eps * bvps) : null; }
-function qcfPeg(eps, gPct) { return (eps > 0 && gPct > 0) ? eps * gPct : null; }
-function qcfBisect(f, target, lo, hi) {
-  var flo = f(lo) - target, fhi = f(hi) - target;
-  if (!isFinite(flo) || !isFinite(fhi) || flo * fhi > 0) return null;
-  for (var i = 0; i < 60; i++) {
-    var mid = (lo + hi) / 2, fm = f(mid) - target;
-    if (Math.abs(fm) < Math.max(0.01, Math.abs(target) * 0.0005)) return mid;
-    if ((fm < 0) === (flo < 0)) { lo = mid; flo = fm; } else { hi = mid; }
-  }
-  return (lo + hi) / 2;
-}
-function qcfImpliedGrowth(base, price) {
-  if (!(price > 0) || !(base.baseFcf > 0) || !(base.shares > 0) || !(base.wacc > base.termGrowth)) return null;
-  function val(g) {
-    return dcfCompute({ baseFcf: base.baseFcf, growth: udcfFadePath(g), wacc: base.wacc,
-      termGrowth: base.termGrowth, netDebt: base.netDebt, shares: base.shares, price: price }).intrinsic;
-  }
-  return qcfBisect(val, price, -20, 120);
-}
-function qcfImpliedRoe(price, bvps, ke, g) {
-  if (!(price > 0) || !(bvps > 0) || !(ke > g)) return null;
-  return g + (price / bvps) * (ke - g);
-}
-/* ---------- Orquestación de modelos sobre el estado actual ---------- */
-function qcfReverseReading(st, ctx) {
-  var price = ctx.price;
-  if (!(price > 0)) return { kind: 'none', reason: 'noPrice' };
-  if (st.route === 'financial') {
-    var ir = qcfImpliedRoe(price, ctx.bvps, ctx.ke, ctx.tg);
-    if (ir === null) return { kind: 'none', reason: 'noData' };
-    return { kind: 'roe', implied: ir, reported: ctx.roe };
-  }
-  var fcf = udcfNum('udcfFcf'), shares = udcfNum('udcfShares'),
-      cash = udcfNum('udcfCash'), debt = udcfNum('udcfDebt'), wacc = udcfNum('udcfWacc');
-  if (!isFinite(fcf) || !(shares > 0) || !isFinite(wacc) || !isFinite(ctx.tg)) return { kind: 'none', reason: 'noData' };
-  var ig = qcfImpliedGrowth({ baseFcf: fcf, wacc: wacc, termGrowth: ctx.tg,
-    netDebt: (isFinite(debt) && isFinite(cash)) ? debt - cash : 0, shares: shares }, price);
-  if (ig === null) return { kind: 'none', reason: 'noSolve' };
-  return { kind: 'growth', implied: ig, reported: (st.revGrowthHist !== undefined ? st.revGrowthHist : null) };
-}
-function qcfComputeModels() {
-  var st = udcfState;
-  if (!st) return null;
-  var m = st.metrics || {};
-  var price = udcfNum('udcfPrice') || 0;
-  var wacc = udcfNum('udcfWacc');
-  var ke = udcfNum('udcfKe'); if (!isFinite(ke)) ke = wacc;
-  var tg = udcfNum('udcfTermG');
-  var shares = udcfNum('udcfShares'), cash = udcfNum('udcfCash'), debt = udcfNum('udcfDebt');
-  var netDebt = (isFinite(debt) && isFinite(cash)) ? debt - cash : NaN;
-  var bvps = (m.equity > 0 && shares > 0) ? m.equity / shares : null;
-  var roe = (m.ni > 0 && m.equity > 0) ? m.ni / m.equity * 100 : null;
-  var models = {};
-  if (st.route === 'financial') models.dcf = { na: 'qcf.naFinDcf' };
-  else if (st.res) models.dcf = { lo: Math.min(st.res.bear.intrinsic, st.res.base.intrinsic, st.res.bull.intrinsic),
-    hi: Math.max(st.res.bear.intrinsic, st.res.base.intrinsic, st.res.bull.intrinsic), mid: st.res.base.intrinsic };
-  else models.dcf = { na: 'qcf.naNoData' };
-  var dpsEff = (m.dps > 0) ? m.dps : ((m.divTotal > 0 && shares > 0) ? m.divTotal / shares : null);
-  var ddm = qcfDdm(dpsEff, ke, tg);
-  models.ddm = (ddm !== null) ? { mid: ddm } : { na: dpsEff ? 'qcf.naNoData' : 'qcf.naNoDiv' };
-  var ri = qcfResidualIncome(bvps, roe, ke, tg);
-  models.ri = (ri !== null) ? { mid: ri } : { na: bvps ? 'qcf.naNoRoe' : 'qcf.naNoBook' };
-  var comps = qcfComparables({ eps: m.eps, ebitda: m.ebitda, revenue: st.revenue, bvps: bvps }, st.bucket || 'general', netDebt, shares);
-  models.comps = comps ? { lo: comps.lo, hi: comps.hi, mid: comps.mid } : { na: 'qcf.naNoData' };
-  var gr = qcfGraham(m.eps, bvps);
-  models.graham = (gr !== null) ? { mid: gr } : { na: (m.eps > 0) ? 'qcf.naNoBook' : 'qcf.naNoEps' };
-  var peg = qcfPeg(m.eps, st.revGrowthHist);
-  models.peg = (peg !== null) ? { mid: peg } : { na: 'qcf.naNoEps' };
-  models.reverse = qcfReverseReading(st, { price: price, ke: ke, tg: tg, bvps: bvps, roe: roe });
-  st.models = models; st._ke = ke; st._bvps = bvps; st._roe = roe;
-  return models;
-}
-/* ---------- Render del football field + la firma ---------- */
-function qcfRender() {
-  var panel = document.getElementById('qcfPanel'); if (!panel) return;
-  var finF = document.getElementById('qcfFinFields');
-  var st = udcfState;
-  if (!st || !st.ticker || st.route === 'fund') { panel.style.display = 'none'; if (finF) finF.style.display = 'none'; return; }
-  if (finF) finF.style.display = (st.route === 'financial') ? '' : 'none';
-  panel.style.display = '';
-  var cls = document.getElementById('qcfClass');
-  if (cls) {
-    var txt = '';
-    if (st.route === 'financial') txt = dcfT('qcf.classFin', { sic: st.sic || '—', desc: st.sicDesc || '' });
-    else if (st.route === 'tech') txt = dcfT('qcf.classTech', { sic: st.sic || '—', desc: st.sicDesc || '' });
-    else if (st.sic) txt = dcfT('qcf.classGen', { sic: st.sic, desc: st.sicDesc || '' });
-    else txt = dcfT('qcf.classUnknown');
-    cls.textContent = txt; cls.className = 'qcf-class show';
-  }
-  var models = st.models;
-  var table = document.getElementById('qcfTable');
-  if (table) {
-    var price = udcfNum('udcfPrice') || 0;
-    var cur = st.currency || 'USD';
-    var rows = [['dcf', 'qcf.mDcf'], ['ddm', 'qcf.mDdm'], ['ri', 'qcf.mRi'], ['comps', 'qcf.mComps'], ['graham', 'qcf.mGraham'], ['peg', 'qcf.mPeg']];
-    var vals = [];
-    rows.forEach(function(r) {
-      var mo = models && models[r[0]];
-      if (mo && !mo.na) { if (isFinite(mo.lo)) vals.push(mo.lo); if (isFinite(mo.hi)) vals.push(mo.hi); if (isFinite(mo.mid)) vals.push(mo.mid); }
-    });
-    if (price > 0) vals.push(price);
-    var lo = vals.length ? Math.min.apply(null, vals) : 0, hi = vals.length ? Math.max.apply(null, vals) : 1;
-    if (!(hi > lo)) { hi = lo + 1; }
-    var pad = (hi - lo) * 0.06; lo -= pad; hi += pad;
-    function pct(v) { return Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100)); }
-    var html = '<tr><th>' + dcfT('qcf.modelCol') + '</th><th>' + dcfT('qcf.rangeCol') + '</th><th>' + dcfT('qcf.valueCol') + '</th></tr>';
-    rows.forEach(function(r) {
-      var mo = models && models[r[0]];
-      html += '<tr><td>' + dcfT(r[1]) + '</td>';
-      if (!mo || mo.na) {
-        html += '<td><span class="qcf-na">' + dcfT(mo && mo.na ? mo.na : 'qcf.naNoData') + '</span></td><td class="qcf-na">—</td>';
-      } else {
-        var track = '';
-        if (isFinite(mo.lo) && isFinite(mo.hi) && mo.hi > mo.lo) {
-          track += '<div class="qcf-range" style="left:' + pct(mo.lo).toFixed(1) + '%;width:' + Math.max(1.5, pct(mo.hi) - pct(mo.lo)).toFixed(1) + '%"></div>';
-        }
-        if (isFinite(mo.mid)) track += '<div class="qcf-point" style="left:' + pct(mo.mid).toFixed(1) + '%"></div>';
-        if (price > 0) track += '<div class="qcf-price" style="left:' + pct(price).toFixed(1) + '%"></div>';
-        var vtxt = isFinite(mo.lo) && isFinite(mo.hi) && mo.hi > mo.lo
-          ? dcfFmtUsd(mo.lo) + ' – ' + dcfFmtUsd(mo.hi)
-          : dcfFmtUsd(mo.mid);
-        html += '<td><div class="qcf-track">' + track + '</div></td><td class="qcf-val">' + vtxt + ' ' + cur + '</td>';
-      }
-      html += '</tr>';
-    });
-    table.innerHTML = html;
-  }
-  var out = document.getElementById('qcfRevOut');
-  if (out) {
-    var rev = models && models.reverse;
-    var price2 = udcfNum('udcfPrice') || 0;
-    var cur2 = st.currency || 'USD';
-    var lines = [];
-    if (!rev || rev.kind === 'none') {
-      lines.push(dcfT(rev && rev.reason === 'noSolve' ? 'qcf.revNoSolve' : 'qcf.revNoPrice'));
-    } else if (rev.kind === 'growth') {
-      lines.push(dcfT('qcf.revImpliedG', { p: dcfFmtUsd(price2) + ' ' + cur2, g: rev.implied.toFixed(1) }));
-      if (rev.reported === null || rev.reported === undefined) lines.push(dcfT('qcf.revNoRev'));
-      else {
-        lines.push(dcfT('qcf.revReportedG', { g: rev.reported.toFixed(1) }));
-        var gap = rev.implied - rev.reported, ad = Math.abs(gap).toFixed(1);
-        lines.push(dcfT(Math.abs(gap) < 2 ? 'qcf.revGapFlat' : (gap > 0 ? 'qcf.revGapPos' : 'qcf.revGapNeg'), { d: ad }));
-      }
-    } else if (rev.kind === 'roe') {
-      lines.push(dcfT('qcf.revImpliedRoe', { p: dcfFmtUsd(price2) + ' ' + cur2, g: rev.implied.toFixed(1) }));
-      if (rev.reported === null || rev.reported === undefined) lines.push(dcfT('qcf.revNoRev'));
-      else {
-        lines.push(dcfT('qcf.revReportedRoe', { g: rev.reported.toFixed(1) }));
-        var gap2 = rev.implied - rev.reported, ad2 = Math.abs(gap2).toFixed(1);
-        lines.push(dcfT(Math.abs(gap2) < 2 ? 'qcf.revGapFlat' : (gap2 > 0 ? 'qcf.revGapPos' : 'qcf.revGapNeg'), { d: ad2 }));
-      }
-    }
-    out.innerHTML = lines.map(function(l){ return '<div>' + l + '</div>'; }).join('');
-  }
 }
 
 /* ----- Excel del DCF Universal: Supuestos · Proyección · Valoración ----- */
@@ -6704,7 +6299,7 @@ function udcfDescargar() {
 
 /* ---------- Init ---------- */
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { dcfCompute: dcfCompute, dcfBuildXlsx: dcfBuildXlsx, dcfZip: dcfZip, dcfCrc32: dcfCrc32, dcfRevSolveGrowth: dcfRevSolveGrowth, dcfRevSolveWacc: dcfRevSolveWacc, dcfRevBisect: dcfRevBisect, udcfExtractFacts: udcfExtractFacts, udcfScenarios: udcfScenarios, udcfBuildXlsx: udcfBuildXlsx, udcfFadePath: udcfFadePath, qcfIsEtf: qcfIsEtf, qcfClassifySic: qcfClassifySic, qcfDdm: qcfDdm, qcfResidualIncome: qcfResidualIncome, qcfComparables: qcfComparables, qcfGraham: qcfGraham, qcfPeg: qcfPeg, qcfImpliedGrowth: qcfImpliedGrowth, qcfImpliedRoe: qcfImpliedRoe, udcfExtractMetrics: udcfExtractMetrics };
+  module.exports = { dcfCompute: dcfCompute, dcfBuildXlsx: dcfBuildXlsx, dcfZip: dcfZip, dcfCrc32: dcfCrc32, dcfRevSolveGrowth: dcfRevSolveGrowth, dcfRevSolveWacc: dcfRevSolveWacc, dcfRevBisect: dcfRevBisect, udcfExtractFacts: udcfExtractFacts, udcfScenarios: udcfScenarios, udcfBuildXlsx: udcfBuildXlsx, udcfFadePath: udcfFadePath };
 }
 (function dcfInit() {
   if (typeof document === 'undefined') return; /* node: solo exporta dcfCompute/dcfBuildXlsx */
