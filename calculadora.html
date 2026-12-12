@@ -1154,6 +1154,10 @@
     .qcf-price { position: absolute; top: -3px; width: 2px; height: 20px; background: #7be495; transform: translateX(-50%); }
     .qcf-na { color: rgba(255,255,255,.45); font-size: .8rem; }
     .qcf-val { color: var(--white); font-weight: 600; white-space: nowrap; }
+    .qcf-cases { margin-top: 26px; }
+    .qcf-cases .dcf-btn { margin: 6px 6px 0 0; }
+    #qcfGateModal { position: fixed; inset: 0; z-index: 1200; display: none; align-items: center; justify-content: center; padding: 18px; }
+    #qcfGateModal.visible { display: flex; }
     #udcfPanel .dcf-btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
 
     /* ════ PM MEMO DE LA SEMANA ════ */
@@ -1548,6 +1552,15 @@
         <p class="dcf-source" style="margin-top:10px" data-i18n="qcf.newsNote">Noticia no es recomendación: el panel informa y el modelo recalcula solo cuando la noticia es material y tiene fuente citada. Cada ajuste deja bitácora con fecha y motivo.</p>
       </div>
       <div class="dcf-btn-row" style="margin-top:18px">
+        <div style="margin-top:14px">
+        <button class="dcf-btn" type="button" id="qcfSaveCaseBtn" onclick="qcfSaveCase()" data-i18n="qcf.saveCase">Guardar esta valuación en la biblioteca de casos</button>
+        <p class="tpl-gate-status" id="qcfCaseStatus" role="status"></p>
+      </div>
+      <div id="qcfCasesPanel" class="qcf-cases">
+        <div class="sim-chart-title" data-i18n="qcf.casesTitle">Biblioteca de casos — Quant Lab</div>
+        <p class="dcf-source" data-i18n="qcf.casesSub">Casos de ejemplo INVERIQ (validados) y las valuaciones que tú guardes en este navegador. Guardar un caso es gratis y no pide datos; descargar el Excel de una valuación es gratis con el formulario de datos.</p>
+        <div id="qcfCasesList"></div>
+      </div>
         <button class="dcf-btn dcf-btn-green" type="button" id="udcfDownloadBtn" onclick="udcfDescargar()" disabled data-i18n="udcf.download">Descargar el modelo en Excel (.xlsx)</button>
       </div>
       <p class="dcf-source" id="udcfQuotaLine" style="margin-top:8px"></p>
@@ -5780,9 +5793,8 @@ function udcfBuildXlsx() {
     { name: 'docProps/app.xml', data: app }
   ]);
 }
-function udcfDescargar() {
+function qcfLegacyDownload() {
   if (!udcfState || !udcfState.res) return;
-  if (dcfQuotaLeft() <= 0) { dcfQuotaBlocked(); return; }
   var fname = 'INVERIQ-DCF-' + udcfState.ticker + '-' + new Date().toISOString().slice(0, 10) + '.xlsx';
   try {
     var bytes = udcfBuildXlsx();
@@ -5793,7 +5805,7 @@ function udcfDescargar() {
     document.body.appendChild(a); a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     udcfStatus('ok', dcfT('udcf.dlOk', { t: udcfState.ticker }));
-    dcfQuotaUse(); udcfRender();
+    udcfRender();
   } catch (e) {
     var lines = [['INVERIQ - DCF Universal', udcfState.ticker], ['Fuente', udcfState.srcLabel], ['Moneda', udcfState.currency], [],
       ['Escenario', 'Valor intrinseco', 'WACC', 'g terminal']];
@@ -5807,13 +5819,326 @@ function udcfDescargar() {
     document.body.appendChild(a2); a2.click();
     setTimeout(function(){ URL.revokeObjectURL(a2.href); a2.remove(); }, 1000);
     udcfStatus('warn', dcfT('udcf.dlCsv'));
-    dcfQuotaUse(); udcfRender();
+    udcfRender();
   }
 }
 
+/* ════════════ FASE 4 · DESCARGAS EXCEL + BIBLIOTECA DE CASOS ════════════
+   Spec (Fer, 2026-12-09): cada valuación baja en Excel con fórmulas vivas e
+   inputs azules, GRATIS llenando solo el formulario de datos (sin cuota: la
+   cuota quedó en pausa por decisión de Fer). Los casos se guardan en la
+   biblioteca de casos del navegador del visitante (localStorage). Ningún
+   número se inventa: modelo que no aplica baja como N/A con su motivo. */
+(function qcf4I18n() {
+  if (typeof I18N === 'undefined') return;
+  var add = {
+    es: { 'qcf.saveCase': 'Guardar esta valuación en la biblioteca de casos', 'qcf.casesTitle': 'Biblioteca de casos — Quant Lab',
+      'qcf.casesSub': 'Casos de ejemplo INVERIQ (validados) y las valuaciones que tú guardes en este navegador. Guardar un caso es gratis y no pide datos; descargar el Excel de una valuación es gratis con el formulario de datos.',
+      'qcf.casesNone': 'Todavía no guardas ningún caso: valúa un ticker y pulsa «Guardar esta valuación».',
+      'qcf.caseSeed': 'Ejemplo INVERIQ', 'qcf.caseMine': 'Tu caso', 'qcf.caseLoad': 'Cargar', 'qcf.caseXlsx': 'Excel', 'qcf.caseDel': 'Borrar',
+      'qcf.caseSaved': 'Caso de {t} guardado en tu biblioteca (este navegador).', 'qcf.caseNeed': 'Primero valúa un ticker: sin valuación no hay caso que guardar.',
+      'qcf.gateTitle': 'Descarga gratis con tus datos', 'qcf.gateSub': 'El Excel de <strong>{t}</strong> es gratis: deja tus datos y la descarga se libera al instante. Sin datos bancarios, sin cuota.',
+      'qcf.gateBtn': 'Liberar mi descarga', 'qcf.gateSending': 'Registrando tus datos…',
+      'qcf.gateOk': 'Listo, {n}: tu Excel ya se descargó, con fórmulas vivas e inputs en azul.',
+      'qcf.gateErr': 'No pudimos registrar tus datos. Revisa tu conexión e inténtalo de nuevo: sin registro no se libera la descarga.',
+      'qcf.gateNote': 'Tus datos llegan directo a INVERIQ y solo se usan para atenderte. Nada de spam.' },
+    en: { 'qcf.saveCase': 'Save this valuation to the case library', 'qcf.casesTitle': 'Case library — Quant Lab',
+      'qcf.casesSub': 'INVERIQ example cases (validated) plus the valuations you save in this browser. Saving a case is free and asks for no data; downloading a valuation’s Excel is free with the data form.',
+      'qcf.casesNone': 'You have not saved any case yet: value a ticker and press “Save this valuation”.',
+      'qcf.caseSeed': 'INVERIQ example', 'qcf.caseMine': 'Your case', 'qcf.caseLoad': 'Load', 'qcf.caseXlsx': 'Excel', 'qcf.caseDel': 'Delete',
+      'qcf.caseSaved': 'Case {t} saved to your library (this browser).', 'qcf.caseNeed': 'Value a ticker first: with no valuation there is no case to save.',
+      'qcf.gateTitle': 'Free download with your details', 'qcf.gateSub': 'The Excel for <strong>{t}</strong> is free: leave your details and the download unlocks instantly. No bank details, no quota.',
+      'qcf.gateBtn': 'Unlock my download', 'qcf.gateSending': 'Saving your details…',
+      'qcf.gateOk': 'Done, {n}: your Excel has downloaded, with live formulas and blue inputs.',
+      'qcf.gateErr': 'We could not save your details. Check your connection and try again: without registration the download does not unlock.',
+      'qcf.gateNote': 'Your details go straight to INVERIQ and are only used to serve you. No spam, ever.' },
+    fr: { 'qcf.saveCase': 'Enregistrer cette valorisation dans la bibliothèque de cas', 'qcf.casesTitle': 'Bibliothèque de cas — Quant Lab',
+      'qcf.casesSub': 'Cas d’exemple INVERIQ (validés) et les valorisations que vous enregistrez dans ce navigateur. Enregistrer un cas est gratuit et sans données; télécharger l’Excel d’une valorisation est gratuit avec le formulaire.',
+      'qcf.casesNone': 'Vous n’avez encore aucun cas: valorisez un ticker et appuyez sur «Enregistrer cette valorisation».',
+      'qcf.caseSeed': 'Exemple INVERIQ', 'qcf.caseMine': 'Votre cas', 'qcf.caseLoad': 'Charger', 'qcf.caseXlsx': 'Excel', 'qcf.caseDel': 'Supprimer',
+      'qcf.caseSaved': 'Cas {t} enregistré dans votre bibliothèque (ce navigateur).', 'qcf.caseNeed': 'Valorisez d’abord un ticker: sans valorisation, aucun cas à enregistrer.',
+      'qcf.gateTitle': 'Téléchargement gratuit avec vos coordonnées', 'qcf.gateSub': 'L’Excel de <strong>{t}</strong> est gratuit: laissez vos coordonnées et le téléchargement se débloque aussitôt. Aucune donnée bancaire, aucun quota.',
+      'qcf.gateBtn': 'Débloquer mon téléchargement', 'qcf.gateSending': 'Enregistrement de vos coordonnées…',
+      'qcf.gateOk': 'C’est fait, {n}: votre Excel est téléchargé, avec formules actives et entrées en bleu.',
+      'qcf.gateErr': 'Nous n’avons pas pu enregistrer vos coordonnées. Vérifiez votre connexion et réessayez: sans enregistrement, pas de téléchargement.',
+      'qcf.gateNote': 'Vos coordonnées vont directement à INVERIQ et ne servent qu’à vous répondre. Aucun spam.' }
+  };
+  Object.keys(add).forEach(function(l) { if (I18N[l]) Object.keys(add[l]).forEach(function(k) { I18N[l][k] = add[l][k]; }); });
+})();
+
+var QCF_CASES_KEY = 'inveriq_quant_cases_v1';
+var QCF_SEED_CASES = [
+  { seed: true, ticker: 'WALMEX', date: '2026-12-09', market: 'MX', currency: 'MXN', route: 'general', price: null,
+    srcLabel: 'Dataset BMV INVERIQ · StockAnalysis.com (TTM, crawl 2026-12-09)', base: 38.10, bear: 20.10, bull: 69.16,
+    note: 'Ejemplo validado en la Fase 2 (harness): DCF 20.10 < 38.10 < 69.16; comparables 58.05–108.36.' },
+  { seed: true, ticker: 'GFNORTEO', date: '2026-12-09', market: 'MX', currency: 'MXN', route: 'financial', price: 201.42,
+    srcLabel: 'Dataset BMV INVERIQ · StockAnalysis.com (TTM, crawl 2026-12-09)', base: 217.97, bear: 137.22, bull: 340.86,
+    note: 'Escuela financiera (sin DCF de flujo libre): DDM 224.54; ingreso residual 245.78; reverse ROE implícito 20.1% vs reportado 23.8%.' },
+  { seed: true, ticker: 'FUNO11', date: '2026-12-09', market: 'MX', currency: 'MXN', route: 'fibra', price: 36.65,
+    srcLabel: 'Dataset BMV INVERIQ · StockAnalysis.com (TTM, crawl 2026-12-09)', base: 32.04, bear: 20.43, bull: 49.40,
+    note: 'Escuela FIBRA (distribuciones + NAV): DDM 32.32; comparables 48.34–58.27; reverse: crecimiento implícito de distribuciones 3.4% vs reportado 14.4%.' }
+];
+var qcfGatePending = null; /* {snap} */
+
+function qcfCasesLoad() {
+  try { var raw = localStorage.getItem(QCF_CASES_KEY); var arr = raw ? JSON.parse(raw) : []; return Array.isArray(arr) ? arr : []; }
+  catch (e) { return []; }
+}
+function qcfCasesStore(arr) { try { localStorage.setItem(QCF_CASES_KEY, JSON.stringify(arr)); } catch (e) {} }
+
+function qcfSnapshot() {
+  var st = udcfState; if (!st || !st.ticker || st.route === 'fund' || st.route === 'flagged') return null;
+  if (!st.models) qcfComputeModels();
+  var m = st.metrics || {};
+  var shares = udcfNum('udcfShares'), cash = udcfNum('udcfCash'), debt = udcfNum('udcfDebt');
+  var dpsEff = (m.dps > 0) ? m.dps : ((m.divTotal > 0 && shares > 0) ? m.divTotal / shares : null);
+  var scen = null;
+  if (st.res && st.scen) scen = { bear: { g: st.scen.bear.growth, wacc: st.scen.bear.wacc, tg: st.scen.bear.termGrowth, v: st.res.bear.intrinsic },
+    base: { g: st.scen.base.growth, wacc: st.scen.base.wacc, tg: st.scen.base.termGrowth, v: st.res.base.intrinsic },
+    bull: { g: st.scen.bull.growth, wacc: st.scen.bull.wacc, tg: st.scen.bull.termGrowth, v: st.res.bull.intrinsic } };
+  var models = {};
+  ['dcf', 'ddm', 'ri', 'comps', 'graham', 'peg'].forEach(function(k) {
+    var mm = (st.models || {})[k];
+    if (!mm) models[k] = { na: 'qcf.naNoData' };
+    else if (mm.na) models[k] = { na: mm.na };
+    else models[k] = { lo: (mm.lo !== undefined ? mm.lo : mm.mid), hi: (mm.hi !== undefined ? mm.hi : mm.mid), mid: mm.mid };
+  });
+  var revEl = document.getElementById('qcfRevOut');
+  return { id: 'c' + Date.now(), ticker: st.ticker, date: new Date().toISOString().slice(0, 10),
+    market: st.market, currency: st.currency, route: st.route, srcLabel: st.srcLabel || '—', fyEnd: st.fyEnd || null,
+    price: udcfNum('udcfPrice') || 0,
+    baseKind: (st.route === 'financial' || st.route === 'fibra') ? 'dividendos' : 'fcf',
+    baseValue: (st.route === 'financial' || st.route === 'fibra') ? (isFinite(udcfNum('udcfDivTotal')) ? udcfNum('udcfDivTotal') : null) : (isFinite(udcfNum('udcfFcf')) ? udcfNum('udcfFcf') : null),
+    cash: isFinite(cash) ? cash : null, debt: isFinite(debt) ? debt : null, shares: isFinite(shares) ? shares : null,
+    revenue: (st.revenue !== null && isFinite(st.revenue)) ? st.revenue : null,
+    dps: dpsEff, eps: (m.eps > 0 ? m.eps : null), bvps: (st._bvps > 0 ? st._bvps : null), roe: (st._roe > 0 ? st._roe : null),
+    ke: isFinite(st._ke) ? st._ke : null, scen: scen, models: models,
+    reverseText: revEl ? String(revEl.textContent || '').replace(/\s+/g, ' ').trim() : '',
+    news: (typeof qcfNewsFor === 'function') ? qcfNewsFor(st.ticker) : [] };
+}
+
+function qcfSaveCase() {
+  var snap = qcfSnapshot();
+  var el = document.getElementById('qcfCaseStatus');
+  if (!snap) { if (el) { el.textContent = dcfT('qcf.caseNeed'); el.style.display = 'block'; } return false; }
+  var arr = qcfCasesLoad(); arr.unshift(snap); qcfCasesStore(arr); qcfRenderCases();
+  if (el) { el.textContent = dcfT('qcf.caseSaved', { t: snap.ticker }); el.style.display = 'block'; }
+  return true;
+}
+
+function qcfRenderCases() {
+  var box = document.getElementById('qcfCasesList'); if (!box) return;
+  var esc = (typeof qcfNewsEsc === 'function') ? qcfNewsEsc : function(s) { return String(s == null ? '' : s); };
+  var fmt = function(v) { return (v === null || v === undefined || !isFinite(v)) ? '—' : (Math.round(v * 100) / 100).toLocaleString('es-MX'); };
+  var html = '';
+  QCF_SEED_CASES.forEach(function(c, i) {
+    html += '<div class="dcf-rev-out" style="margin-bottom:10px"><strong>' + esc(c.ticker) + '</strong> · ' + dcfT('qcf.caseSeed') + ' · ' + c.date +
+      '<br>Bear ' + fmt(c.bear) + ' · Base ' + fmt(c.base) + ' · Bull ' + fmt(c.bull) + ' ' + c.currency +
+      '<br><span class="qcf-na">' + esc(c.note) + '</span>' +
+      '<br><button class="dcf-btn" type="button" onclick="qcfLoadSeed(' + i + ')">' + dcfT('qcf.caseLoad') + '</button></div>';
+  });
+  var mine = qcfCasesLoad();
+  if (!mine.length) html += '<div class="dcf-rev-out">' + dcfT('qcf.casesNone') + '</div>';
+  mine.forEach(function(c) {
+    var base = c.scen && c.scen.base ? c.scen.base.v : null;
+    html += '<div class="dcf-rev-out" style="margin-bottom:10px"><strong>' + esc(c.ticker) + '</strong> · ' + dcfT('qcf.caseMine') + ' · ' + c.date +
+      (base !== null ? '<br>Base ' + fmt(base) + ' ' + c.currency : '') +
+      '<br><span class="qcf-na">' + esc(c.srcLabel) + '</span>' +
+      '<br><button class="dcf-btn" type="button" onclick="qcfLoadCase(\'' + c.id + '\')">' + dcfT('qcf.caseLoad') + '</button> ' +
+      '<button class="dcf-btn" type="button" onclick="qcfExportCase(\'' + c.id + '\')">' + dcfT('qcf.caseXlsx') + '</button> ' +
+      '<button class="dcf-btn" type="button" onclick="qcfDeleteCase(\'' + c.id + '\')">' + dcfT('qcf.caseDel') + '</button></div>';
+  });
+  box.innerHTML = html;
+}
+function qcfLoadSeed(i) { var c = QCF_SEED_CASES[i]; if (!c) return; var inp = document.getElementById('udcfTicker'); if (inp) inp.value = c.ticker; if (typeof udcfAnalyze === 'function') udcfAnalyze(); }
+function qcfLoadCase(id) { var c = qcfCasesLoad().filter(function(x) { return x.id === id; })[0]; if (!c) return; var inp = document.getElementById('udcfTicker'); if (inp) inp.value = c.ticker; if (typeof udcfAnalyze === 'function') udcfAnalyze(); }
+function qcfDeleteCase(id) { qcfCasesStore(qcfCasesLoad().filter(function(x) { return x.id !== id; })); qcfRenderCases(); }
+function qcfExportCase(id) { var c = qcfCasesLoad().filter(function(x) { return x.id === id; })[0]; if (c) qcfGateOpen(c); }
+
+/* ---------- Excel completo de la valuación (fórmulas vivas) ---------- */
+function qcf4SheetXml(rows, widths) { return udcfSheetXml(rows, widths); }
+function qcfBuildXlsxFromSnapshot(s) {
+  if (!s || !s.scen) return null;
+  var cur = s.currency, today = new Date().toISOString().slice(0, 10);
+  function rowsOf(build) { var rs = []; build(function(n, cells) { rs.push('<row r="' + n + '">' + cells.join('') + '</row>'); }); return rs.join(''); }
+  var isDiv = s.baseKind === 'dividendos';
+  var netDebt = isDiv ? 0 : ((s.debt !== null && s.cash !== null) ? s.debt - s.cash : 0);
+  var sup = rowsOf(function(row) {
+    row(1, [dcfCell('A1', 'str', 'INVERIQ — Calculadora Quant · ' + s.ticker, 1)]);
+    row(2, [dcfCell('A2', 'str', 'Fuente: ' + s.srcLabel + ' · Generado: ' + today + ' · Contenido educativo, no es asesoría de inversión.', 0)]);
+    row(4, [dcfCell('A4', 'str', 'Ticker', 2), dcfCell('B4', 'str', s.ticker, 0)]);
+    row(5, [dcfCell('A5', 'str', 'Mercado', 2), dcfCell('B5', 'str', s.market === 'MX' ? 'BMV' : 'NYSE / Nasdaq', 0)]);
+    row(6, [dcfCell('A6', 'str', 'Moneda', 2), dcfCell('B6', 'str', cur, 0)]);
+    row(7, [dcfCell('A7', 'str', 'Escuela / ruta', 2), dcfCell('B7', 'str', s.route, 0)]);
+    row(8, [dcfCell('A8', 'str', 'Cierre del ejercicio (FY)', 2), dcfCell('B8', 'str', s.fyEnd || '—', 0)]);
+    row(9, [dcfCell('A9', 'str', 'Precio actual (' + cur + ')', 2), dcfCell('B9', 'num', s.price || 0, 8)]);
+    row(10, [dcfCell('A10', 'str', (isDiv ? 'Dividendos totales base' : 'FCF base') + ' (' + cur + ' millones)', 2), s.baseValue !== null ? dcfCell('B10', 'num', s.baseValue, 8) : dcfCell('B10', 'str', '—', 0)]);
+    row(11, [dcfCell('A11', 'str', 'Efectivo (' + cur + ' M)', 2), s.cash !== null ? dcfCell('B11', 'num', s.cash, 3) : dcfCell('B11', 'str', '—', 0)]);
+    row(12, [dcfCell('A12', 'str', 'Deuda total (' + cur + ' M)', 2), s.debt !== null ? dcfCell('B12', 'num', s.debt, 3) : dcfCell('B12', 'str', '—', 0)]);
+    row(13, [dcfCell('A13', 'str', 'Deuda neta (' + cur + ' M)', 2), dcfCell('B13', 'num', netDebt, 3, 'B12-B11')]);
+    row(14, [dcfCell('A14', 'str', 'Acciones / CBFIs (millones)', 2), s.shares !== null ? dcfCell('B14', 'num', s.shares, 8) : dcfCell('B14', 'str', '—', 0)]);
+    row(15, [dcfCell('A15', 'str', 'DPS (' + cur + ')', 2), s.dps !== null ? dcfCell('B15', 'num', s.dps, 8) : dcfCell('B15', 'str', '—', 0)]);
+    row(16, [dcfCell('A16', 'str', 'EPS (' + cur + ')', 2), s.eps !== null ? dcfCell('B16', 'num', s.eps, 3) : dcfCell('B16', 'str', '—', 0)]);
+    row(17, [dcfCell('A17', 'str', 'BVPS (' + cur + ')', 2), s.bvps !== null ? dcfCell('B17', 'num', s.bvps, 3) : dcfCell('B17', 'str', '—', 0)]);
+    row(18, [dcfCell('A18', 'str', 'ROE reportado', 2), s.roe !== null ? dcfCell('B18', 'num', s.roe / 100, 9) : dcfCell('B18', 'str', '—', 0)]);
+    row(19, [dcfCell('A19', 'str', 'Ke (costo de capital)', 2), s.ke !== null ? dcfCell('B19', 'num', s.ke / 100, 9) : dcfCell('B19', 'str', '—', 0)]);
+    row(20, [dcfCell('A20', 'str', 'Las celdas en AZUL son supuestos editables: cámbialas y todo el modelo se recalcula.', 0)]);
+    row(21, [dcfCell('A21', 'str', 'Supuestos por escenario', 6), dcfCell('B21', 'str', 'Bear', 6), dcfCell('C21', 'str', 'Base', 6), dcfCell('D21', 'str', 'Bull', 6)]);
+    for (var i = 0; i < 5; i++) { var rr = 22 + i;
+      row(rr, [dcfCell('A' + rr, 'str', 'Crecimiento año ' + (i + 1), 2),
+        dcfCell('B' + rr, 'num', s.scen.bear.g[i] / 100, 9), dcfCell('C' + rr, 'num', s.scen.base.g[i] / 100, 9), dcfCell('D' + rr, 'num', s.scen.bull.g[i] / 100, 9)]); }
+    row(27, [dcfCell('A27', 'str', isDiv ? 'Ke por escenario' : 'WACC', 2), dcfCell('B27', 'num', s.scen.bear.wacc / 100, 9), dcfCell('C27', 'num', s.scen.base.wacc / 100, 9), dcfCell('D27', 'num', s.scen.bull.wacc / 100, 9)]);
+    row(28, [dcfCell('A28', 'str', 'Crecimiento terminal', 2), dcfCell('B28', 'num', s.scen.bear.tg / 100, 9), dcfCell('C28', 'num', s.scen.base.tg / 100, 9), dcfCell('D28', 'num', s.scen.bull.tg / 100, 9)]);
+  });
+  var esc = rowsOf(function(row) {
+    row(1, [dcfCell('A1', 'str', 'INVERIQ — Escenarios · ' + s.ticker + (isDiv ? ' (dividendos descontados)' : ' (DCF)'), 1)]);
+    row(3, [dcfCell('A3', 'str', 'Año', 6), dcfCell('B3', 'str', 'Flujo Bear', 6), dcfCell('C3', 'str', 'Flujo Base', 6), dcfCell('D3', 'str', 'Flujo Bull', 6), dcfCell('E3', 'str', 'VP Bear', 6), dcfCell('F3', 'str', 'VP Base', 6), dcfCell('G3', 'str', 'VP Bull', 6)]);
+    var cols = ['B', 'C', 'D'];
+    /* El motor en vivo proyecta con dcfCompute; aquí se reconstruye el flujo
+       año a año desde el snapshot para que las fórmulas queden vivas. */
+    var flows = { bear: [], base: [], bull: [] };
+    ['bear', 'base', 'bull'].forEach(function(k) { var prev = s.baseValue; for (var i = 0; i < 5; i++) { prev = prev * (1 + s.scen[k].g[i] / 100); flows[k].push(prev); } });
+    for (var i = 0; i < 5; i++) { var rr2 = 4 + i, cells = [dcfCell('A' + rr2, 'num', i + 1, 0)];
+      cols.forEach(function(c, ci) { var k = ['bear', 'base', 'bull'][ci];
+        var f = i === 0 ? 'Supuestos!$B$10*(1+Supuestos!' + c + '22)' : c + (rr2 - 1) + '*(1+Supuestos!' + c + (22 + i) + ')';
+        cells.push(dcfCell(c + rr2, 'num', Math.round(flows[k][i] * 100) / 100, 3, f)); });
+      ['E', 'F', 'G'].forEach(function(c, ci) { var fc = cols[ci], k2 = ['bear', 'base', 'bull'][ci];
+        var pv = flows[k2][i] / Math.pow(1 + s.scen[k2].wacc / 100, i + 1);
+        cells.push(dcfCell(c + rr2, 'num', Math.round(pv * 100) / 100, 3, fc + rr2 + '/POWER(1+Supuestos!' + fc + '$27,A' + rr2 + ')')); });
+      row(rr2, cells); }
+    row(10, [dcfCell('A10', 'str', 'Valor por acción (' + cur + ')', 2), dcfCell('B10', 'num', s.scen.bear.v, 3), dcfCell('C10', 'num', s.scen.base.v, 3), dcfCell('D10', 'num', s.scen.bull.v, 3)]);
+    row(11, [dcfCell('A11', 'str', 'Nota: el valor por acción es el calculado por el motor en vivo de la calculadora (incluye su valor terminal de Gordon y, en DCF, la deuda neta). Las columnas de flujo y VP son la proyección viva ligada a Supuestos.', 0)]);
+  });
+  var mod = rowsOf(function(row) {
+    row(1, [dcfCell('A1', 'str', 'INVERIQ — Football field · ' + s.ticker, 1)]);
+    row(3, [dcfCell('A3', 'str', 'Modelo', 6), dcfCell('B3', 'str', 'Valor / rango por acción (' + cur + ')', 6), dcfCell('C3', 'str', 'Detalle', 6)]);
+    var r = 4;
+    function mrow(label, model, formula) {
+      if (!model || model.na) { row(r, [dcfCell('A' + r, 'str', label, 2), dcfCell('B' + r, 'str', 'N/A — ' + dcfT(model ? model.na : 'qcf.naNoData'), 0)]); }
+      else if (formula) { row(r, [dcfCell('A' + r, 'str', label, 2), dcfCell('B' + r, 'num', model.mid, 3, formula)]); }
+      else { row(r, [dcfCell('A' + r, 'str', label, 2), dcfCell('B' + r, 'num', model.mid, 3), dcfCell('C' + r, 'str', 'Rango: ' + (Math.round(model.lo * 100) / 100) + ' – ' + (Math.round(model.hi * 100) / 100), 0)]); }
+      r++; }
+    mrow('Escenarios (Bear/Base/Bull)', { mid: s.scen.base.v, lo: s.scen.bear.v, hi: s.scen.bull.v }, 'Escenarios!C10');
+    mrow('Dividendos (DDM · Gordon)', s.models.ddm, (s.dps !== null && s.ke !== null) ? 'Supuestos!B15*(1+Supuestos!C28)/(Supuestos!B19-Supuestos!C28)' : null);
+    mrow('Ingreso residual', s.models.ri, (s.bvps !== null && s.roe !== null && s.ke !== null) ? 'Supuestos!B17*(Supuestos!B18-Supuestos!C28)/(Supuestos!B19-Supuestos!C28)' : null);
+    mrow('Comparables (múltiplos)', s.models.comps, null);
+    mrow('Graham', s.models.graham, (s.eps !== null && s.bvps !== null) ? 'SQRT(22.5*Supuestos!B16*Supuestos!B17)' : null);
+    mrow('PEG (Lynch)', s.models.peg, null);
+    row(r + 1, [dcfCell('A' + (r + 1), 'str', 'Debería vs. reporta (la firma INVERIQ)', 2)]);
+    row(r + 2, [dcfCell('A' + (r + 2), 'str', s.reverseText || '—', 0)]);
+  });
+  var newsRows = (s.news || []).length ? s.news : null;
+  var not = rowsOf(function(row) {
+    row(1, [dcfCell('A1', 'str', 'INVERIQ — Noticias que afectan a ' + s.ticker, 1)]);
+    if (!newsRows) { row(3, [dcfCell('A3', 'str', 'Sin noticias materiales registradas para este ticker en el dataset de noticias INVERIQ: la valuación no se ha tocado por noticias.', 0)]); return; }
+    var rr = 3;
+    newsRows.forEach(function(e) { row(rr, [dcfCell('A' + rr, 'str', e.fechaEvento + ' · ' + e.titular, 2)]); rr++;
+      row(rr, [dcfCell('A' + rr, 'str', 'Fuente: ' + e.fuente + ' · Supuesto que toca: ' + e.supuesto + ' · Actualizado el ' + e.actualizadoEl + ' · Motivo: ' + e.motivo, 0)]); rr++; });
+  });
+  var fue = rowsOf(function(row) {
+    row(1, [dcfCell('A1', 'str', 'INVERIQ — Fuentes y honestidad', 1)]);
+    row(3, [dcfCell('A3', 'str', 'Fuente de los datos', 2), dcfCell('B3', 'str', s.srcLabel, 0)]);
+    row(4, [dcfCell('A4', 'str', 'Fecha de generación', 2), dcfCell('B4', 'str', today, 0)]);
+    row(5, [dcfCell('A5', 'str', 'Descarga', 2), dcfCell('B5', 'str', 'Gratis con formulario de datos (decisión de Fer, 2026-12-09: sin cuota en esta fase).', 0)]);
+    row(6, [dcfCell('A6', 'str', 'Regla INVERIQ', 2), dcfCell('B6', 'str', 'Ningún dato sin fuente y fecha; ningún modelo inventa cifras: N/A con motivo cuando no aplica. Contenido educativo; no es asesoría de inversión ni recomendación de compra o venta.', 0)]);
+  });
+  var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<numFmts count="3"><numFmt numFmtId="165" formatCode="#,##0.00"/><numFmt numFmtId="166" formatCode="0.0%"/><numFmt numFmtId="167" formatCode="$#,##0.00"/></numFmts>' +
+    '<fonts count="3"><font><name val="Calibri"/><sz val="11"/></font><font><name val="Calibri"/><sz val="13"/><b/><color rgb="FFFFFFFF"/></font><font><name val="Calibri"/><sz val="11"/><b/></font></fonts>' +
+    '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F2A44"/><bgColor rgb="FF0F2A44"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEAF0F6"/><bgColor rgb="FFEAF0F6"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFDCE6F7"/><bgColor rgb="FFDCE6F7"/></patternFill></fill></fills>' +
+    '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="10">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="1" borderId="0" applyFont="1" applyFill="1"/>' +
+    '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" applyFont="1"/>' +
+    '<xf numFmtId="165" fontId="0" fillId="0" borderId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="166" fontId="0" fillId="0" borderId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="167" fontId="0" fillId="0" borderId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="1" borderId="0" applyFont="1" applyFill="1"/>' +
+    '<xf numFmtId="168" fontId="0" fillId="0" borderId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="165" fontId="0" fillId="3" borderId="0" applyNumberFormat="1" applyFill="1"/>' +
+    '<xf numFmtId="166" fontId="0" fillId="3" borderId="0" applyNumberFormat="1" applyFill="1"/>' +
+    '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  var names = ['Supuestos', 'Escenarios', 'Modelos', 'Noticias', 'Fuentes'];
+  var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+    names.map(function(n, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'; }).join('') +
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/><Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/></Types>';
+  var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>';
+  var wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdS" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+    names.map(function(n, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join('') + '</Relationships>';
+  var workbook = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+    names.map(function(n, i) { return '<sheet name="' + n + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join('') + '</sheets></workbook>';
+  var core = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>INVERIQ — Quant ' + dcfXmlEsc(s.ticker) + '</dc:title><dc:creator>INVERIQ</dc:creator></cp:coreProperties>';
+  var app = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>INVERIQ Quant</Application></Properties>';
+  return dcfZip([
+    { name: '[Content_Types].xml', data: contentTypes }, { name: '_rels/.rels', data: rels },
+    { name: 'xl/workbook.xml', data: workbook }, { name: 'xl/_rels/workbook.xml.rels', data: wbRels },
+    { name: 'xl/worksheets/sheet1.xml', data: qcf4SheetXml(sup, [46, 22, 22, 22]) },
+    { name: 'xl/worksheets/sheet2.xml', data: qcf4SheetXml(esc, [52, 18, 18, 18, 18, 18, 18]) },
+    { name: 'xl/worksheets/sheet3.xml', data: qcf4SheetXml(mod, [34, 30, 30]) },
+    { name: 'xl/worksheets/sheet4.xml', data: qcf4SheetXml(not, [110]) },
+    { name: 'xl/worksheets/sheet5.xml', data: qcf4SheetXml(fue, [22, 90]) },
+    { name: 'xl/styles.xml', data: styles }, { name: 'docProps/core.xml', data: core }, { name: 'docProps/app.xml', data: app }
+  ]);
+}
+function qcfDownloadSnapshot(s) {
+  var bytes = qcfBuildXlsxFromSnapshot(s); if (!bytes) return false;
+  var fname = 'INVERIQ-Quant-' + s.ticker + '-' + s.date + '.xlsx';
+  var blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+  var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname;
+  document.body.appendChild(a); a.click();
+  setTimeout(function() { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  return true;
+}
+
+/* ---------- Puerta de datos (gratis, sin cuota) ---------- */
+function qcfGateValidate(nombre, email, wa) {
+  return !!(nombre && nombre.trim().length >= 2 && /.+@.+\..+/.test(email || '') && (wa || '').replace(/\D/g, '').length >= 8);
+}
+function qcfGateOpen(snap) {
+  var s = snap || qcfSnapshot();
+  if (!s) { udcfStatus('warn', dcfT('qcf.caseNeed')); return; }
+  qcfGatePending = s;
+  var modal = document.getElementById('qcfGateModal'); if (!modal) { qcfGateSubmitFallback(s); return; }
+  var sub = document.getElementById('qcfGateSub'); if (sub) sub.innerHTML = dcfT('qcf.gateSub', { t: s.ticker });
+  var st = document.getElementById('qcfGateStatus'); if (st) { st.className = 'tpl-gate-status'; st.textContent = ''; }
+  modal.classList.add('visible'); modal.style.display = 'flex';
+}
+function qcfGateClose() { var modal = document.getElementById('qcfGateModal'); if (modal) { modal.classList.remove('visible'); modal.style.display = 'none'; } }
+function qcfGateSubmitFallback(s) { if (qcfDownloadSnapshot(s)) udcfStatus('ok', dcfT('udcf.dlOk', { t: s.ticker })); }
+async function qcfGateSubmit(ev) {
+  if (ev && ev.preventDefault) ev.preventDefault();
+  var s = qcfGatePending; if (!s) return false;
+  var nombre = (document.getElementById('qcf-gate-nombre').value || '').trim();
+  var email = (document.getElementById('qcf-gate-email').value || '').trim();
+  var wa = (document.getElementById('qcf-gate-whatsapp').value || '').trim();
+  var honey = (document.getElementById('qcf-gate-website').value || '').trim();
+  var st = document.getElementById('qcfGateStatus'), btn = document.getElementById('qcfGateBtn');
+  function fail() { if (st) { st.className = 'tpl-gate-status err'; st.textContent = dcfT('qcf.gateErr'); } if (btn) btn.disabled = false; }
+  if (honey) { qcfGateClose(); return false; } /* bot: no se descarga ni se delata el filtro */
+  if (!qcfGateValidate(nombre, email, wa)) { fail(); return false; }
+  if (btn) { btn.disabled = true; btn.textContent = dcfT('qcf.gateSending'); }
+  try {
+    var r = await fetch('https://formsubmit.co/ajax/inveriqoptionsspv@gmail.com', { method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ nombre: nombre, email: email, whatsapp: wa, ticker: s.ticker,
+        _subject: 'Descarga Quant INVERIQ — ' + s.ticker + ' (' + nombre + ')', _template: 'table', _honey: '', _captcha: 'false' }) });
+    var data = await r.json();
+    if (!data || !data.success) throw new Error('sin confirmación');
+    if (qcfDownloadSnapshot(s)) { if (st) { st.className = 'tpl-gate-status ok'; st.textContent = dcfT('qcf.gateOk', { n: nombre }); } setTimeout(qcfGateClose, 1200); }
+    else fail();
+  } catch (e) { fail(); }
+  if (btn) { btn.disabled = false; btn.innerHTML = '<span>' + dcfT('qcf.gateBtn') + '</span>'; }
+  return false;
+}
+document.addEventListener('DOMContentLoaded', function() { qcfRenderCases(); });
+
+function udcfDescargar() { qcfGateOpen(); }
 /* ---------- Init ---------- */
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { dcfCompute: dcfCompute, dcfBuildXlsx: dcfBuildXlsx, dcfZip: dcfZip, dcfCrc32: dcfCrc32, dcfRevSolveGrowth: dcfRevSolveGrowth, dcfRevSolveWacc: dcfRevSolveWacc, dcfRevBisect: dcfRevBisect, udcfExtractFacts: udcfExtractFacts, udcfScenarios: udcfScenarios, udcfBuildXlsx: udcfBuildXlsx, udcfFadePath: udcfFadePath, qcfIsEtf: qcfIsEtf, qcfClassifySic: qcfClassifySic, qcfDdm: qcfDdm, qcfResidualIncome: qcfResidualIncome, qcfComparables: qcfComparables, qcfGraham: qcfGraham, qcfPeg: qcfPeg, qcfImpliedGrowth: qcfImpliedGrowth, qcfImpliedRoe: qcfImpliedRoe, udcfExtractMetrics: udcfExtractMetrics };
+  module.exports = { dcfCompute: dcfCompute, dcfBuildXlsx: dcfBuildXlsx, dcfZip: dcfZip, dcfCrc32: dcfCrc32, dcfRevSolveGrowth: dcfRevSolveGrowth, dcfRevSolveWacc: dcfRevSolveWacc, dcfRevBisect: dcfRevBisect, udcfExtractFacts: udcfExtractFacts, udcfScenarios: udcfScenarios, udcfBuildXlsx: udcfBuildXlsx, udcfFadePath: udcfFadePath, qcfIsEtf: qcfIsEtf, qcfClassifySic: qcfClassifySic, qcfDdm: qcfDdm, qcfResidualIncome: qcfResidualIncome, qcfComparables: qcfComparables, qcfGraham: qcfGraham, qcfPeg: qcfPeg, qcfImpliedGrowth: qcfImpliedGrowth, qcfImpliedRoe: qcfImpliedRoe, udcfExtractMetrics: udcfExtractMetrics, qcfSnapshot: qcfSnapshot, qcfBuildXlsxFromSnapshot: qcfBuildXlsxFromSnapshot, qcfSaveCase: qcfSaveCase, qcfCasesLoad: qcfCasesLoad, qcfGateValidate: qcfGateValidate, QCF_SEED_CASES: QCF_SEED_CASES };
 }
 (function dcfInit() {
   if (typeof document === 'undefined') return; /* node: solo exporta dcfCompute/dcfBuildXlsx */
@@ -5843,7 +6168,43 @@ if (typeof module !== 'undefined' && module.exports) {
 })();
 
 </script>
-<!-- INVERIQ chat widget — paste before </body> in index.html. No backend, no data leaves the page except WhatsApp/mailto links the visitor taps. -->
+<!-- INVERIQ chat widget — paste before 
+<div id="qcfGateModal" role="dialog" aria-modal="true">
+  <div class="tpl-gate-overlay" onclick="qcfGateClose()"></div>
+  <div class="tpl-gate-box">
+    <div class="tpl-gate-header">
+      <div>
+        <h3 data-i18n="qcf.gateTitle">Descarga gratis con tus datos</h3>
+        <p id="qcfGateSub"></p>
+      </div>
+      <button type="button" class="tpl-gate-close" onclick="qcfGateClose()" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="tpl-gate-body">
+      <form onsubmit="return qcfGateSubmit(event)">
+        <div class="form-group">
+          <label for="qcf-gate-nombre" data-i18n="tpl.gateName">Nombre completo *</label>
+          <input type="text" id="qcf-gate-nombre" autocomplete="name" required />
+        </div>
+        <div class="form-group">
+          <label for="qcf-gate-email" data-i18n="tpl.gateEmail">Correo electrónico *</label>
+          <input type="email" id="qcf-gate-email" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label for="qcf-gate-whatsapp" data-i18n="tpl.gateWa">WhatsApp *</label>
+          <input type="tel" id="qcf-gate-whatsapp" autocomplete="tel" required />
+        </div>
+        <div class="form-group" style="position:absolute;left:-9999px;top:-9999px" aria-hidden="true">
+          <label for="qcf-gate-website">Sitio web</label>
+          <input type="text" id="qcf-gate-website" tabindex="-1" autocomplete="off" />
+        </div>
+        <button type="submit" class="btn btn-primary form-submit" id="qcfGateBtn"><span data-i18n="qcf.gateBtn">Liberar mi descarga</span></button>
+        <p class="tpl-gate-status" id="qcfGateStatus" role="status"></p>
+        <p class="tpl-gate-note" data-i18n="qcf.gateNote">Tus datos llegan directo a INVERIQ y solo se usan para atenderte. Nada de spam.</p>
+      </form>
+    </div>
+  </div>
+</div>
+</body> in index.html. No backend, no data leaves the page except WhatsApp/mailto links the visitor taps. -->
 <style>
 #iqChatBtn{position:fixed;right:18px;bottom:18px;z-index:9999;width:60px;height:60px;border-radius:50%;border:0;background:#0b2a4a;color:#fff;font-size:28px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 #iqChatPanel{position:fixed;right:18px;bottom:90px;z-index:9999;width:min(360px,calc(100vw - 36px));height:480px;max-height:70vh;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;font-family:inherit}
