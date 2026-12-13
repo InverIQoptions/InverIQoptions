@@ -6140,6 +6140,23 @@ async function qcfGateSubmit(ev) {
   return false;
 }
 document.addEventListener('DOMContentLoaded', function() { qcfRenderCases(); });
+/* Deep-link desde el Screener: calculadora.html?ticker=WALMEX
+   Precarga el ticker, lo analiza con el mismo motor (udcfAnalyze) y
+   baja hasta el panel. Ticker saneado: solo A-Z 0-9 . & - , max 14. */
+document.addEventListener('DOMContentLoaded', function() {
+  try {
+    var q = new URLSearchParams(window.location.search).get('ticker');
+    if (!q) return;
+    var t = q.trim().toUpperCase().replace(/\.MX$/, '');
+    if (!/^[A-Z0-9.&\-]{1,14}$/.test(t)) return;
+    var inp = document.getElementById('udcfTicker');
+    if (!inp) return;
+    inp.value = t;
+    var panel = document.getElementById('udcfPanel');
+    if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (typeof udcfAnalyze === 'function') udcfAnalyze();
+  } catch (e) {}
+});
 
 function udcfDescargar() { qcfGateOpen(); }
 /* ---------- Init ---------- */

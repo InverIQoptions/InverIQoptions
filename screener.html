@@ -218,7 +218,7 @@
         <tbody id="scrBody"></tbody>
       </table>
     </div>
-    <p class="scr-note" data-i18n="scr.noteLink"><strong>Nota:</strong> el botón «Valuar →» abre la calculadora; escribe ahí el ticker en su buscador para ver la valuación completa (la calculadora aún no acepta el ticker por URL).</p>
+    <p class="scr-note" data-i18n="scr.noteLink"><strong>Nota:</strong> el botón «Valuar →» abre la calculadora con esa emisora ya cargada y su valuación completa en curso.</p>
     <p class="scr-note" data-i18n="scr.noteData"><strong>Datos:</strong> dataset curado por INVERIQ (fuente y fecha por emisora en el dataset; precios al 2026-12-09). El valor base es el escenario Base del motor de valuación de la calculadora INVERIQ con los supuestos del dataset; las emisoras con bandera de datos no confiables no reciben valuación. Campo sin dato confiable = N/A, nunca una cifra inventada.</p>
     <p class="scr-note" data-i18n="scr.noteLegal"><strong>Aviso:</strong> herramienta analítica y educativa. No es asesoría de inversión personalizada ni recomendación de compra o venta.</p>
   </div>
@@ -276,7 +276,7 @@ var I18N = {
     'scr.valuar':'Valuar →','scr.flag':'DATOS','scr.count':'emisoras visibles',
     'scr.sector.consumer':'Consumo','scr.sector.industrial':'Industrial','scr.sector.financial':'Financiero','scr.sector.healthcare':'Salud','scr.sector.fibra':'FIBRA','scr.sector.general':'Otros','scr.sector.financiera':'Financiero',
     'scr.school.general':'General','scr.school.financiera':'Financiera','scr.school.fibra':'FIBRA','scr.school.flagged':'Bandera',
-    'scr.noteLink':'Nota: el botón «Valuar →» abre la calculadora; escribe ahí el ticker en su buscador para ver la valuación completa (la calculadora aún no acepta el ticker por URL).',
+    'scr.noteLink':'Nota: el botón «Valuar →» abre la calculadora con esa emisora ya cargada y su valuación completa en curso.',
     'scr.noteData':'Datos: dataset curado por INVERIQ (fuente y fecha por emisora en el dataset; precios al 2026-12-09). El valor base es el escenario Base del motor de valuación de la calculadora INVERIQ con los supuestos del dataset; las emisoras con bandera de datos no confiables no reciben valuación. Campo sin dato confiable = N/A, nunca una cifra inventada.',
     'scr.noteLegal':'Aviso: herramienta analítica y educativa. No es asesoría de inversión personalizada ni recomendación de compra o venta.',
     'footer.brand':'Firma especializada en consultoría contable, asesoría financiera y herramientas de gestión para PYMES. Tu éxito es nuestra misión.',
@@ -297,7 +297,7 @@ var I18N = {
     'scr.valuar':'Value →','scr.flag':'DATA','scr.count':'issuers shown',
     'scr.sector.consumer':'Consumer','scr.sector.industrial':'Industrials','scr.sector.financial':'Financials','scr.sector.healthcare':'Healthcare','scr.sector.fibra':'FIBRA','scr.sector.general':'Other','scr.sector.financiera':'Financials',
     'scr.school.general':'General','scr.school.financiera':'Financial','scr.school.fibra':'FIBRA','scr.school.flagged':'Flagged',
-    'scr.noteLink':'Note: the “Value →” button opens the calculator; type the ticker in its search box to see the full valuation (the calculator does not yet accept a ticker via URL).',
+    'scr.noteLink':'Note: the “Value →” button opens the calculator with that issuer already loaded and its full valuation running.',
     'scr.noteData':'Data: INVERIQ curated dataset (source and date per issuer in the dataset; prices as of 2026-12-09). The base value is the Base scenario of the INVERIQ calculator valuation engine using the dataset assumptions; issuers flagged for unreliable data receive no valuation. A field with no reliable data shows N/A — never an invented figure.',
     'scr.noteLegal':'Notice: analytical and educational tool. Not personalized investment advice or a buy/sell recommendation.',
     'footer.brand':'Firm specialized in accounting consulting, financial advisory and management tools for SMEs. Your success is our mission.',
@@ -318,7 +318,7 @@ var I18N = {
     'scr.valuar':'Évaluer →','scr.flag':'DONNÉES','scr.count':'émetteurs affichés',
     'scr.sector.consumer':'Consommation','scr.sector.industrial':'Industrie','scr.sector.financial':'Finance','scr.sector.healthcare':'Santé','scr.sector.fibra':'FIBRA','scr.sector.general':'Autres','scr.sector.financiera':'Finance',
     'scr.school.general':'Générale','scr.school.financiera':'Financière','scr.school.fibra':'FIBRA','scr.school.flagged':'Signalé',
-    'scr.noteLink':'Note : le bouton « Évaluer → » ouvre la calculatrice ; saisissez le ticker dans sa recherche pour voir l’évaluation complète (la calculatrice n’accepte pas encore le ticker par URL).',
+    'scr.noteLink':'Note : le bouton « Évaluer → » ouvre la calculatrice avec cet émetteur déjà chargé et son évaluation complète en cours.',
     'scr.noteData':'Données : jeu de données sélectionné par INVERIQ (source et date par émetteur dans le jeu de données ; prix au 2026-12-09). La valeur de base est le scénario Base du moteur d’évaluation de la calculatrice INVERIQ avec les hypothèses du jeu de données ; les émetteurs signalés pour données non fiables ne reçoivent aucune évaluation. Un champ sans donnée fiable affiche N/A — jamais un chiffre inventé.',
     'scr.noteLegal':'Avis : outil analytique et éducatif. Ce n’est pas un conseil en investissement personnalisé ni une recommandation d’achat ou de vente.',
     'footer.brand':'Cabinet spécialisé en conseil comptable, conseil financier et outils de gestion pour PME. Votre réussite est notre mission.',
@@ -403,7 +403,7 @@ function renderTable() {
       '<td style="text-align:left">' + t('scr.school.' + r.escuela) + '</td>' +
       cell(r.precio, 2) + cell(r.mktcap, 0) + cell(r.pe, 2) + cell(r.roe, 1) + cell(r.dy, 2) + cell(r.base, 2) +
       vsCell +
-      '<td><a class="valuar" href="calculadora.html">' + t('scr.valuar') + '</a></td>' +
+      '<td><a class="valuar" href="calculadora.html?ticker=' + encodeURIComponent(r.t) + '#udcfPanel">' + t('scr.valuar') + '</a></td>' +
       '</tr>';
   }
   document.getElementById('scrBody').innerHTML = html;
