@@ -90,6 +90,7 @@
     .mark-chip { display:inline-flex; align-items:center; gap:7px; font-size:.8rem; font-weight:600; color:var(--gray-600); background:#fff; border:1px dashed #c6cdd9; border-radius:50px; padding:8px 14px; cursor:pointer; font-family:'Inter',sans-serif; transition:var(--transition); }
     .mark-chip:hover { border-color:var(--gold); color:var(--navy); }
     .mark-chip.active { background:var(--navy); color:#fff; border:1px solid var(--navy); }
+    .push-status { font-size:.8rem; color:var(--gray-600); max-width:520px; line-height:1.35; }
     .scr-count { font-size:.85rem; color:var(--gray-600); }
     .scr-count strong { color:var(--navy); }
     /* Tabla */
@@ -307,6 +308,8 @@
       <button class="btn-search-big" id="btnSearch">🔍 <span data-i18n="scr.btnSearch">Buscar con mis criterios</span></button>
       <button class="btn btn-ghost" id="btnReset" data-i18n="scr.btnReset">Limpiar filtros</button>
       <button type="button" class="mark-chip" id="btnMark" aria-pressed="false" title="MARK VI.1" data-i18n="scr.markChip">🏆 Campeonatos MARK</button>
+      <button type="button" class="mark-chip" id="btnPushKing" aria-pressed="false" title="Web Push — motor MARK">🔔 Avísame cuando haya un nuevo rey</button>
+      <span class="push-status" id="pushKingStatus" role="status"></span>
       <span class="scr-count" id="scrCount"></span>
     </div>
   </div>
@@ -535,6 +538,7 @@ function setLang(lang) {
   fillBmvSectors();
   renderTable();
   if (MARK_ON) renderMark();
+  if (window.inveriqPushSetLang) window.inveriqPushSetLang(lang);
 }
 function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
 
@@ -940,6 +944,10 @@ function initScreener() {
   var saved = 'es';
   try { saved = localStorage.getItem('inveriq-lang') || 'es'; } catch (e) {}
   setLang(saved);
+  // Deep link de las notificaciones push: ?vista=mark abre Campeonatos MARK.
+  try {
+    if (new URLSearchParams(location.search).get('vista') === 'mark') setMark(true);
+  } catch (e) {}
 }
 document.addEventListener('DOMContentLoaded', initScreener);
 </script>

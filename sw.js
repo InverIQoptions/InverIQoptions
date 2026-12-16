@@ -1,12 +1,15 @@
-/* INVERIQ PWA — service worker v1
+/* INVERIQ PWA — service worker v2
    Estrategia:
    - Precaché del núcleo (páginas + datasets locales) al instalar: la
      Calculadora DCF y el Screener funcionan offline con su dataset local.
    - Navegaciones: network-first con respaldo en caché.
    - Recursos propios: stale-while-revalidate.
    - CDN estático (Chart.js, Google Fonts): cache-first.
-   - APIs de datos en vivo (SEC, Yahoo, proxies): solo red, nunca caché. */
-var CACHE_CORE = 'inveriq-core-v1';
+   - APIs de datos en vivo (SEC, Yahoo, proxies): solo red, nunca caché.
+   - Web Push (v2): avisos del mercado generados por INVERIQ (p. ej.
+     «🔔 Nuevo rey» del motor MARK). Tocar el aviso abre la app en el
+     screener, vista Campeonatos. */
+var CACHE_CORE = 'inveriq-core-v2';
 var CACHE_CDN = 'inveriq-cdn-v1';
 
 var CORE_ASSETS = [
@@ -110,4 +113,45 @@ self.addEventListener('fetch', function (event) {
   }
 
   // Resto (APIs de datos en vivo): solo red, sin caché.
+});
+
+/* ================= Web Push =================
+   El payload lo genera nuestro pipeline (push-send.py) con este formato:
+   { "title": "🔔 Nuevo rey en INVERIQ", "body": "...", "url": "/screener.html?vista=mark",
+     "tag": "inveriq-nuevo-rey", "icon": "/icon-192.png" }
+   Todo campo es opcional: sin payload se muestra un aviso genérico. */
+self.addEventListener('push', function (event) {
+  var data = {};
+  if (event.data) {
+    try { data = event.data.json(); } catch (e) {
+      try { data = { body: event.data.text() }; } catch (e2) { data = {}; }
+    }
+  }
+  var title = data.title || 'INVERIQ';
+  var options = {
+    body: data.body || 'Hay novedades del mercado en tu app INVERIQ.',
+    icon: data.icon || '/icon-192.png',
+    badge: '/favicon-192.png',
+    tag: data.tag || 'inveriq-push',
+    data: { url: data.url || '/screener.html?vista=mark' }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', function (event) {
+  event.notification.close();
+  var target = (event.notification.data && event.notification.data.url) || '/screener.html?vista=mark';
+  var targetUrl = new URL(target, self.location.origin).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (wins) {
+      // Si la app ya está abierta, enfocarla y llevarla a la vista del aviso.
+      for (var i = 0; i < wins.length; i++) {
+        if (wins[i].url.indexOf(self.location.origin) === 0 && 'focus' in wins[i]) {
+          wins[i].navigate(targetUrl).catch(function () {});
+          return wins[i].focus();
+        }
+      }
+      if (self.clients.openWindow) return self.clients.openWindow(targetUrl);
+    })
+  );
 });
