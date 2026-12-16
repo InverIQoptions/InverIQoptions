@@ -7,6 +7,12 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#050B18">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="INVERIQ">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Seguridad (29 nov 2026): política de contenido y referrer. Ver SECURITY-NOTES.md.
        Nota honesta: 'unsafe-inline' es necesario porque la página usa scripts inline y
@@ -1313,6 +1319,7 @@
         <li><a href="screener.html" data-i18n="nav.screener">Screener</a></li>
         <li><a href="mercado.html" data-section="resumen-mercado" data-i18n="nav.market">Mercado</a></li>
         <li><a href="plantillas.html" data-section="plantillas" data-i18n="nav.plantillas">Plantillas</a></li>
+        <li><a href="fitness.html" data-i18n="nav.fitness">Fitness</a></li>
         <li><a href="index.html#agenda" data-section="agenda" data-i18n="nav.agenda">Agenda</a></li>
         <li><a href="index.html#contacto" data-section="contacto" class="btn btn-primary" data-i18n="nav.contact">Contacto</a></li>
       </ul>
@@ -1923,6 +1930,7 @@
           <li><a href="#servicios">Asesoría Financiera</a></li>
           <li><a href="#servicios">Plantillas Excel Pro</a></li>
           <li><a href="mercado.html#blog">Blog de Recursos</a></li>
+          <li><a href="fitness.html">InverIQfitness</a></li>
           <li><a href="#contacto">Consultoría Gratuita</a></li>
         </ul>
       </div>
@@ -2512,7 +2520,7 @@ var I18N = {
     'nav.calc':'Calculadora',
     'nav.screener':'Screener',
     'nav.market':'Mercado',
-    'nav.plantillas':'Plantillas',
+    'nav.plantillas':'Plantillas','nav.fitness':'Fitness',
     'nav.agenda':'Agenda',
     'nav.contact':'Contacto',
     'hero.badge':'Consultoría Especializada para PYMES',
@@ -2692,7 +2700,7 @@ var I18N = {
     'nav.calc':'Calculator',
     'nav.screener':'Screener',
     'nav.market':'Market',
-    'nav.plantillas':'Templates',
+    'nav.plantillas':'Templates','nav.fitness':'Fitness',
     'nav.agenda':'Book a session',
     'nav.contact':'Contact',
     'hero.badge':'Specialized Consulting for SMEs',
@@ -2872,7 +2880,7 @@ var I18N = {
     'nav.calc':'Calculateur',
     'nav.screener':'Screener',
     'nav.market':'Marché',
-    'nav.plantillas':'Modèles',
+    'nav.plantillas':'Modèles','nav.fitness':'Fitness',
     'nav.agenda':'Rendez-vous',
     'nav.contact':'Contact',
     'hero.badge':'Conseil spécialisé pour les PME',
@@ -3343,7 +3351,10 @@ document.addEventListener('keydown', function(e){ if (e.key === 'Escape') tplGat
 <script>
 (function(){function run(){initLang();}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
 </script>
-<!-- INVERIQ chat widget — paste before </body> in index.html. No backend, no data leaves the page except WhatsApp/mailto links the visitor taps. -->
+<!-- INVERIQ chat widget — paste before   <button id="pwaInstallBtn" class="btn btn-primary" type="button">Instalar</button>
+  <button id="pwaInstallClose" class="pwa-install-close" type="button" aria-label="Cerrar">&times;</button>
+</div>
+</body> in index.html. No backend, no data leaves the page except WhatsApp/mailto links the visitor taps. -->
 <style>
 #iqChatBtn{position:fixed;right:18px;bottom:18px;z-index:9999;width:60px;height:60px;border-radius:50%;border:0;background:#0b2a4a;color:#fff;font-size:28px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 #iqChatPanel{position:fixed;right:18px;bottom:90px;z-index:9999;width:min(360px,calc(100vw - 36px));height:480px;max-height:70vh;background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;font-family:inherit}
@@ -3480,5 +3491,22 @@ document.querySelectorAll('.iqChips button').forEach(function(b){b.addEventListe
     }
   })();
 </script>
+<style>
+  .pwa-install{position:fixed;left:12px;right:12px;bottom:12px;z-index:1200;display:flex;align-items:center;gap:12px;background:#050B18;border:1px solid #F5C518;border-radius:14px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.45);color:#E8EEF7;font-family:'Inter',sans-serif}
+  .pwa-install[hidden]{display:none}
+  .pwa-install-icon{width:44px;height:44px;border-radius:10px;flex:0 0 auto}
+  .pwa-install-text{display:flex;flex-direction:column;gap:2px;font-size:.85rem;line-height:1.35;flex:1 1 auto}
+  .pwa-install-text strong{color:#F5C518;font-size:.92rem}
+  .pwa-install .btn{flex:0 0 auto;padding:10px 18px}
+  .pwa-install-close{background:none;border:none;color:#E8EEF7;font-size:1.4rem;line-height:1;cursor:pointer;padding:4px 6px;flex:0 0 auto}
+  @media (max-width:560px){.pwa-install{flex-wrap:wrap}.pwa-install .btn{width:100%}}
+</style>
+<div id="pwaInstall" class="pwa-install" hidden role="region" aria-label="Instala la app de INVERIQ">
+  <img src="/icon-192.png" alt="INVERIQ" class="pwa-install-icon">
+  <div class="pwa-install-text">
+    <strong>Instala la app de INVERIQ</strong>
+    <span id="pwaInstallMsg">Calculadora DCF, Screener e InverIQfitness en tu pantalla de inicio — también sin conexión.</span>
+  </div>
+<script src="/pwa.js" defer></script>
 </body>
 </html>

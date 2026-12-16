@@ -7,6 +7,12 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#050B18">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="INVERIQ">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Seguridad (29 nov 2026): política de contenido y referrer. Ver SECURITY-NOTES.md.
        Nota honesta: 'unsafe-inline' es necesario porque la página usa scripts inline y
@@ -1317,6 +1323,7 @@
         <li><a href="screener.html" data-i18n="nav.screener">Screener</a></li>
         <li><a href="mercado.html" data-section="resumen-mercado" data-i18n="nav.market">Mercado</a></li>
         <li><a href="plantillas.html" data-section="plantillas" data-i18n="nav.plantillas">Plantillas</a></li>
+        <li><a href="fitness.html" data-i18n="nav.fitness">Fitness</a></li>
         <li><a href="index.html#agenda" data-section="agenda" data-i18n="nav.agenda">Agenda</a></li>
         <li><a href="index.html#contacto" data-section="contacto" class="btn btn-primary" data-i18n="nav.contact">Contacto</a></li>
       </ul>
@@ -2516,7 +2523,7 @@
 /* ---------- i18n: diccionario ES/EN/FR ---------- */
 var I18N = {
 es: {
-  'nav.home':'Inicio','nav.calc':'Calculadora','nav.screener':'Screener','nav.market':'Mercado','nav.plantillas':'Plantillas','nav.agenda':'Agenda','nav.services':'Servicios','nav.prices':'Precios','nav.about':'Nosotros','nav.amib':'AMIB','nav.blog':'Blog','nav.profile':'Perfil','nav.simulator':'Simulador','nav.study':'Estudiar gratis','nav.templates':'Plantillas gratis','nav.dcf':'Calculadora DCF','nav.contact':'Contacto',
+  'nav.home':'Inicio','nav.calc':'Calculadora','nav.screener':'Screener','nav.market':'Mercado','nav.plantillas':'Plantillas','nav.fitness':'Fitness','nav.agenda':'Agenda','nav.services':'Servicios','nav.prices':'Precios','nav.about':'Nosotros','nav.amib':'AMIB','nav.blog':'Blog','nav.profile':'Perfil','nav.simulator':'Simulador','nav.study':'Estudiar gratis','nav.templates':'Plantillas gratis','nav.dcf':'Calculadora DCF','nav.contact':'Contacto',
   'hero.badge':'Consultoría Especializada para PYMES',
   'hero.title':'Decisiones financieras<br>que impulsan el<br><em>crecimiento real</em>',
   'hero.desc':'Transformamos la contabilidad y las finanzas de tu empresa en ventajas competitivas. Asesoría estratégica, precisión contable y herramientas Excel de alto impacto.',
@@ -2965,7 +2972,7 @@ es: {
   'best.note':'Curaduría Padre Santo: enlaces a los medios originales, con atribución. INVERIQ no reproduce sus artículos; la lectura en una línea es nuestra.'
 },
 en: {
-  'nav.home':'Home','nav.calc':'Calculator','nav.screener':'Screener','nav.market':'Market','nav.plantillas':'Templates','nav.agenda':'Book a session','nav.services':'Services','nav.prices':'Pricing','nav.about':'About','nav.amib':'AMIB','nav.blog':'Blog','nav.profile':'Profile','nav.simulator':'Simulator','nav.study':'Study free','nav.templates':'Free templates','nav.dcf':'DCF Calculator','nav.contact':'Contact',
+  'nav.home':'Home','nav.calc':'Calculator','nav.screener':'Screener','nav.market':'Market','nav.plantillas':'Templates','nav.fitness':'Fitness','nav.agenda':'Book a session','nav.services':'Services','nav.prices':'Pricing','nav.about':'About','nav.amib':'AMIB','nav.blog':'Blog','nav.profile':'Profile','nav.simulator':'Simulator','nav.study':'Study free','nav.templates':'Free templates','nav.dcf':'DCF Calculator','nav.contact':'Contact',
   'hero.badge':'Specialized Consulting for SMEs',
   'hero.title':'Financial decisions<br>that drive<br><em>real growth</em>',
   'hero.desc':'We turn your company\u2019s accounting and finance into competitive advantages. Strategic advice, accounting precision and high-impact Excel tools.',
@@ -3414,7 +3421,7 @@ en: {
   'best.note':'Padre Santo curation: links to the original media, with attribution. INVERIQ does not reproduce their articles; the one-line take is ours.'
 },
 fr: {
-  'nav.home':'Accueil','nav.calc':'Calculateur','nav.screener':'Screener','nav.market':'Marché','nav.plantillas':'Modèles','nav.agenda':'Rendez-vous','nav.services':'Services','nav.prices':'Tarifs','nav.about':'À propos','nav.amib':'AMIB','nav.blog':'Blog','nav.profile':'Profil','nav.simulator':'Simulateur','nav.study':'Étudier gratuitement','nav.templates':'Modèles gratuits','nav.dcf':'Calculatrice DCF','nav.contact':'Contact',
+  'nav.home':'Accueil','nav.calc':'Calculateur','nav.screener':'Screener','nav.market':'Marché','nav.plantillas':'Modèles','nav.fitness':'Fitness','nav.agenda':'Rendez-vous','nav.services':'Services','nav.prices':'Tarifs','nav.about':'À propos','nav.amib':'AMIB','nav.blog':'Blog','nav.profile':'Profil','nav.simulator':'Simulateur','nav.study':'Étudier gratuitement','nav.templates':'Modèles gratuits','nav.dcf':'Calculatrice DCF','nav.contact':'Contact',
   'hero.badge':'Conseil spécialisé pour les PME',
   'hero.title':'Des décisions financières<br>qui stimulent<br><em>la croissance réelle</em>',
   'hero.desc':'Nous transformons la comptabilité et les finances de votre entreprise en avantages concurrentiels. Conseil stratégique, précision comptable et outils Excel à fort impact.',
@@ -6286,5 +6293,6 @@ form.addEventListener('submit',function(e){e.preventDefault();var q=input.value;
 document.querySelectorAll('.iqChips button').forEach(function(b){b.addEventListener('click',function(){send(b.getAttribute('data-q'));});});
 })();
 </script>
+<script src="/pwa.js" defer></script>
 </body>
 </html>

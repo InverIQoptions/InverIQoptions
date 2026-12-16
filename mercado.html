@@ -7,6 +7,12 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#050B18">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="INVERIQ">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Seguridad (29 nov 2026): política de contenido y referrer. Ver SECURITY-NOTES.md.
        Nota honesta: 'unsafe-inline' es necesario porque la página usa scripts inline y
@@ -1313,6 +1319,7 @@
         <li><a href="screener.html" data-i18n="nav.screener">Screener</a></li>
         <li><a href="mercado.html" data-section="resumen-mercado" data-i18n="nav.market">Mercado</a></li>
         <li><a href="plantillas.html" data-section="plantillas" data-i18n="nav.plantillas">Plantillas</a></li>
+        <li><a href="fitness.html" data-i18n="nav.fitness">Fitness</a></li>
         <li><a href="index.html#agenda" data-section="agenda" data-i18n="nav.agenda">Agenda</a></li>
         <li><a href="index.html#contacto" data-section="contacto" class="btn btn-primary" data-i18n="nav.contact">Contacto</a></li>
       </ul>
@@ -1978,7 +1985,7 @@ var I18N = {
     'nav.calc':'Calculadora',
     'nav.screener':'Screener',
     'nav.market':'Mercado',
-    'nav.plantillas':'Plantillas',
+    'nav.plantillas':'Plantillas','nav.fitness':'Fitness',
     'nav.agenda':'Agenda',
     'nav.contact':'Contacto',
     'tpl.gateSub':'Déjanos tus datos y la descarga de <strong>{t}</strong> se libera al instante. Sin datos, no hay descarga.',
@@ -2139,7 +2146,7 @@ var I18N = {
     'nav.calc':'Calculator',
     'nav.screener':'Screener',
     'nav.market':'Market',
-    'nav.plantillas':'Templates',
+    'nav.plantillas':'Templates','nav.fitness':'Fitness',
     'nav.agenda':'Book a session',
     'nav.contact':'Contact',
     'tpl.gateSub':'Leave your details and the download of <strong>{t}</strong> unlocks instantly. No details, no download.',
@@ -2300,7 +2307,7 @@ var I18N = {
     'nav.calc':'Calculateur',
     'nav.screener':'Screener',
     'nav.market':'Marché',
-    'nav.plantillas':'Modèles',
+    'nav.plantillas':'Modèles','nav.fitness':'Fitness',
     'nav.agenda':'Rendez-vous',
     'nav.contact':'Contact',
     'tpl.gateSub':'Laissez vos coordonnées et le téléchargement de <strong>{t}</strong> se débloque aussitôt. Sans coordonnées, pas de téléchargement.',
@@ -2811,5 +2818,6 @@ form.addEventListener('submit',function(e){e.preventDefault();var q=input.value;
 document.querySelectorAll('.iqChips button').forEach(function(b){b.addEventListener('click',function(){send(b.getAttribute('data-q'));});});
 })();
 </script>
+<script src="/pwa.js" defer></script>
 </body>
 </html>

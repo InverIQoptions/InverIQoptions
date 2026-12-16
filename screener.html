@@ -7,6 +7,12 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#050B18">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="INVERIQ">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formsubmit.co https://www.google-analytics.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -123,6 +129,7 @@
         <li><a href="screener.html" class="active" data-i18n="nav.screener">Screener</a></li>
         <li><a href="mercado.html" data-i18n="nav.market">Mercado</a></li>
         <li><a href="plantillas.html" data-i18n="nav.plantillas">Plantillas</a></li>
+        <li><a href="fitness.html" data-i18n="nav.fitness">Fitness</a></li>
         <li><a href="index.html#agenda" data-i18n="nav.agenda">Agenda</a></li>
         <li><a href="index.html#contacto" class="btn-primary" data-i18n="nav.contact">Contacto</a></li>
       </ul>
@@ -262,7 +269,7 @@ var SCR_DATA = [{"t":"WALMEX","nombre":"Wal-Mart de México","sector":"consumer"
 
 var I18N = {
   es: {
-    'nav.home':'Inicio','nav.calc':'Calculadora','nav.screener':'Screener','nav.market':'Mercado','nav.plantillas':'Plantillas','nav.agenda':'Agenda','nav.contact':'Contacto',
+    'nav.home':'Inicio','nav.calc':'Calculadora','nav.screener':'Screener','nav.market':'Mercado','nav.plantillas':'Plantillas','nav.fitness':'Fitness','nav.agenda':'Agenda','nav.contact':'Contacto',
     'scr.tag':'Herramienta INVERIQ · BMV','scr.title':'Screener de acciones de la BMV',
     'scr.sub1':'Las 100 emisoras de nuestro universo curado, en una tabla densa estilo Finviz.',
     'scr.sub2':'El diferenciador: cada emisora muestra su descuento o premio frente al valor base DCF de nuestra calculadora',
@@ -283,7 +290,7 @@ var I18N = {
     'footer.tools':'Herramientas','footer.company':'Empresa','footer.about':'Quiénes somos','footer.plans':'Planes y precios','footer.rights':'© 2026 InveriQOptions Consulting. Todos los derechos reservados.'
   },
   en: {
-    'nav.home':'Home','nav.calc':'Calculator','nav.screener':'Screener','nav.market':'Market','nav.plantillas':'Templates','nav.agenda':'Book a session','nav.contact':'Contact',
+    'nav.home':'Home','nav.calc':'Calculator','nav.screener':'Screener','nav.market':'Market','nav.plantillas':'Templates','nav.fitness':'Fitness','nav.agenda':'Book a session','nav.contact':'Contact',
     'scr.tag':'INVERIQ Tool · BMV','scr.title':'BMV Stock Screener',
     'scr.sub1':'The 100 issuers in our curated universe, in a dense Finviz-style table.',
     'scr.sub2':'The differentiator: every issuer shows its discount or premium versus the DCF base value from our calculator',
@@ -304,7 +311,7 @@ var I18N = {
     'footer.tools':'Tools','footer.company':'Company','footer.about':'About us','footer.plans':'Plans & pricing','footer.rights':'© 2026 InveriQOptions Consulting. All rights reserved.'
   },
   fr: {
-    'nav.home':'Accueil','nav.calc':'Calculatrice','nav.screener':'Screener','nav.market':'Marché','nav.plantillas':'Modèles','nav.agenda':'Rendez-vous','nav.contact':'Contact',
+    'nav.home':'Accueil','nav.calc':'Calculatrice','nav.screener':'Screener','nav.market':'Marché','nav.plantillas':'Modèles','nav.fitness':'Fitness','nav.agenda':'Rendez-vous','nav.contact':'Contact',
     'scr.tag':'Outil INVERIQ · BMV','scr.title':'Screener d’actions de la BMV',
     'scr.sub1':'Les 100 émetteurs de notre univers sélectionné, dans un tableau dense style Finviz.',
     'scr.sub2':'Le différenciateur : chaque émetteur affiche sa décote ou sa prime par rapport à la valeur de base DCF de notre calculatrice',
@@ -441,5 +448,6 @@ function initScreener() {
 }
 document.addEventListener('DOMContentLoaded', initScreener);
 </script>
+<script src="/pwa.js" defer></script>
 </body>
 </html>
