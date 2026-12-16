@@ -2702,7 +2702,7 @@ es: {
   'dcf.secBlocked':'El navegador bloqueó la lectura directa de los datos de la SEC (EDGAR). Esto es lo esperado: los endpoints XBRL de la SEC no envían el permiso CORS que el navegador exige, aunque los datos son públicos y gratuitos. No es un error de la página. Copia los valores del 10-K más reciente y pégalos en el formulario:',
   'dcf.secCopyList':'<li><b>Flujo operativo (OCF)</b> y <b>capex</b> — del estado de flujos de efectivo del 10-K (OCF menos capex = FCF base).</li><li><b>Efectivo y equivalentes</b> y <b>deuda a largo plazo</b> — del balance general (la deuda a largo plazo ya incluye los vencimientos corrientes; súmale el papel comercial si lo hay).</li><li><b>Acciones diluidas promedio ponderadas</b> — de la portada / notas del 10-K.</li>',
   'dcf.secLinks':'Ver el 10-K en EDGAR:',
-  'dcf.secCached':'Datos cargados desde la copia guardada en este navegador (SEC EDGAR, 10-K presentado el {filed}).',
+  'dcf.secCached':'Datos cargados desde la copia guardada en este navegador (SEC EDGAR, 10-K presentado el {filed}).','dcf.secSnapshot':'La SEC no respondió en vivo: se cargó el snapshot INVERIQ del {d} (fundamentales del último 10-K y precio de esa fecha). Verifica los valores en el formulario antes de calcular.',
   'dcf.errWacc':'El WACC debe ser mayor que el crecimiento terminal.',
   'dcf.errInputs':'Revisa los valores: FCF base, WACC, acciones y deuda neta deben ser números válidos y las acciones mayores que cero.',
   'dcf.dlOk':'Tu DCF se descargó como archivo .xlsx (con fórmulas vivas: puedes cambiar los supuestos en Excel y se recalcula solo).',
@@ -2721,7 +2721,7 @@ es: {
   'udcf.manualBtn':'Modo manual',
   'udcf.loading':'Cargando datos de {t}…',
   'udcf.errTicker':'Escribe un ticker primero (p. ej. NVDA o WALMEX).',
-  'udcf.noCik':'No encontré el CIK de {t} en la SEC. Puedes escribir los datos a mano en los campos de abajo.',
+  'udcf.noCik':'No encontré el CIK de {t} en la SEC (las fuentes no respondieron a tiempo). Toca «Analizar ticker» otra vez para reintentar, o escribe los datos a mano en los campos de abajo.',
   'udcf.noData':'La SEC no devolvió cifras completas y limpias para {t}. Puedes escribir los datos a mano en los campos de abajo.',
   'udcf.notFound':'{t} no fue encontrado como empresa (equity). Esta calculadora valúa empresas que cotizan en bolsa; un ETF, fondo u otro instrumento no tiene flujos de empresa que descontar. Prueba con el ticker de una empresa, p. ej. NVDA o WALMEX.',
   'udcf.financial':'{t} pertenece al sector financiero: bancos y aseguradoras no se valúan con DCF de flujo libre, porque su flujo operativo incluye depósitos y préstamos y el resultado daría cifras engañosas (escenarios invertidos). Su escuela es la financiera — dividendos e ingreso residual — que llega con la nueva versión de la calculadora. Por ahora no mostramos números para {t}.',
@@ -3151,7 +3151,7 @@ en: {
   'dcf.secBlocked':'The browser blocked direct reading of SEC (EDGAR) data. This is expected: the SEC\u2019s XBRL endpoints do not send the CORS permission the browser requires, even though the data is public and free. This is not a page error. Copy the values from the latest 10-K and paste them into the form:',
   'dcf.secCopyList':'<li><b>Operating cash flow (OCF)</b> and <b>capex</b> — from the 10-K cash-flow statement (OCF minus capex = base FCF).</li><li><b>Cash and equivalents</b> and <b>long-term debt</b> — from the balance sheet (long-term debt already includes current maturities; add commercial paper if any).</li><li><b>Weighted-average diluted shares</b> — from the 10-K cover / notes.</li>',
   'dcf.secLinks':'See the 10-K on EDGAR:',
-  'dcf.secCached':'Data loaded from the copy saved in this browser (SEC EDGAR, 10-K filed {filed}).',
+  'dcf.secCached':'Data loaded from the copy saved in this browser (SEC EDGAR, 10-K filed {filed}).','dcf.secSnapshot':'The SEC did not answer live: the INVERIQ snapshot dated {d} was loaded instead (latest 10-K fundamentals and that date\u2019s price). Check the values in the form before calculating.',
   'dcf.errWacc':'WACC must be greater than terminal growth.',
   'dcf.errInputs':'Check the values: base FCF, WACC, shares and net debt must be valid numbers and shares must be greater than zero.',
   'dcf.dlOk':'Your DCF was downloaded as an .xlsx file (with live formulas: change the assumptions in Excel and it recalculates).',
@@ -3170,7 +3170,7 @@ en: {
   'udcf.manualBtn':'Manual mode',
   'udcf.loading':'Loading data for {t}…',
   'udcf.errTicker':'Type a ticker first (e.g. NVDA or WALMEX).',
-  'udcf.noCik':'I could not find the SEC CIK for {t}. You can type the data by hand in the fields below.',
+  'udcf.noCik':'I could not find the SEC CIK for {t} (the data sources did not answer in time). Tap "Analyze ticker" again to retry, or type the data by hand in the fields below.',
   'udcf.noData':'The SEC did not return complete, clean figures for {t}. You can type the data by hand in the fields below.',
   'udcf.notFound':'{t} was not found as a company (equity). This calculator values listed companies; an ETF, fund or other instrument has no company cash flows to discount. Try a company ticker, e.g. NVDA or WALMEX.',
   'udcf.financial':'{t} belongs to the financial sector: banks and insurers are not valued with a free-cash-flow DCF, because their operating cash flow includes deposits and loans and the result would show misleading figures (inverted scenarios). Their school is the financial one — dividends and residual income — which arrives with the new version of the calculator. For now we show no numbers for {t}.',
@@ -3600,7 +3600,7 @@ fr: {
   'dcf.secBlocked':'Le navigateur a bloqué la lecture directe des données de la SEC (EDGAR). C\u2019est le comportement attendu : les endpoints XBRL de la SEC n\u2019envoient pas l\u2019autorisation CORS exigée par le navigateur, même si les données sont publiques et gratuites. Ce n\u2019est pas une erreur de la page. Copiez les valeurs du dernier 10-K et collez-les dans le formulaire :',
   'dcf.secCopyList':'<li><b>Flux opérationnel (OCF)</b> et <b>capex</b> — dans le tableau des flux de trésorerie du 10-K (OCF moins capex = FCF de base).</li><li><b>Trésorerie et équivalents</b> et <b>dette à long terme</b> — dans le bilan (la dette à long terme inclut déjà les échéances courantes ; ajoutez le papier commercial le cas échéant).</li><li><b>Actions diluées moyennes pondérées</b> — sur la page de garde / dans les notes du 10-K.</li>',
   'dcf.secLinks':'Voir le 10-K sur EDGAR :',
-  'dcf.secCached':'Données chargées depuis la copie enregistrée dans ce navigateur (SEC EDGAR, 10-K déposé le {filed}).',
+  'dcf.secCached':'Données chargées depuis la copie enregistrée dans ce navigateur (SEC EDGAR, 10-K déposé le {filed}).','dcf.secSnapshot':'La SEC n\u2019a pas répondu en direct : le snapshot INVERIQ du {d} a été chargé (fondamentaux du dernier 10-K et prix à cette date). Vérifiez les valeurs dans le formulaire avant de calculer.',
   'dcf.errWacc':'Le WACC doit être supérieur à la croissance terminale.',
   'dcf.errInputs':'Vérifiez les valeurs : le FCF de base, le WACC, les actions et la dette nette doivent être des nombres valides et les actions supérieures à zéro.',
   'dcf.dlOk':'Votre DCF a été téléchargé en fichier .xlsx (avec des formules actives : changez les hypothèses dans Excel et il se recalcule).',
@@ -3619,7 +3619,7 @@ fr: {
   'udcf.manualBtn':'Mode manuel',
   'udcf.loading':'Chargement des données de {t}…',
   'udcf.errTicker':'Saisissez d\u2019abord un ticker (p. ex. NVDA ou WALMEX).',
-  'udcf.noCik':'Je n\u2019ai pas trouvé le CIK SEC de {t}. Vous pouvez saisir les données à la main dans les champs ci-dessous.',
+  'udcf.noCik':'Je n\u2019ai pas trouvé le CIK SEC de {t} (les sources n\u2019ont pas répondu à temps). Touchez à nouveau « Analyser le ticker » pour réessayer, ou saisissez les données à la main dans les champs ci-dessous.',
   'udcf.noData':'La SEC n\u2019a pas renvoyé de chiffres complets et propres pour {t}. Vous pouvez saisir les données à la main dans les champs ci-dessous.',
   'udcf.notFound':'{t} n\u2019a pas été trouvé comme entreprise (equity). Ce calculateur valorise des sociétés cotées ; un ETF, un fonds ou un autre instrument n\u2019a pas de flux d\u2019entreprise à actualiser. Essayez le ticker d\u2019une entreprise, p. ex. NVDA ou WALMEX.',
   'udcf.financial':'{t} appartient au secteur financier : les banques et les assureurs ne se valorisent pas avec un DCF de flux libre, car leur flux opérationnel inclut dépôts et prêts et le résultat donnerait des chiffres trompeurs (scénarios inversés). Leur école est la financière — dividendes et revenu résiduel — qui arrive avec la nouvelle version du calculateur. Pour l\u2019instant, nous n\u2019affichons aucun chiffre pour {t}.',
@@ -4300,8 +4300,34 @@ function dcfCalcular() {
    navegador: company_tickers.json tampoco envía CORS).
    FEMSA (FMX / FEMSAUBD, CIK 1061736) es la única mexicana con filing en la
    SEC (20-F, normas IFRS): la carga automática con tags US-GAAP puede no
-   encontrar las cifras; el ejemplo precargado es la vía verificada. */
-var DCF_TICKERS = { AAPL:320193, MSFT:789019, NVDA:1045810, AMZN:1018724, GOOGL:1652044, GOOG:1652044, META:1326801, TSLA:1318605, JPM:19617, V:1403161, MA:1141391, UNH:731766, HD:354950, PG:80424, JNJ:200406, XOM:34088, CVX:93410, BAC:70858, WMT:104169, DIS:1744489, NFLX:1065280, AMD:2488, INTC:50863, CRM:1108524, ORCL:1341439, ABBV:1551152, KO:21344, PEP:77476, COST:909832, AVGO:1730168, FMX:1061736, FEMSAUBD:1061736 };
+   encontrar las cifras; el ejemplo precargado es la vía verificada.
+   AMPLIADA 2026-12-16: portafolio de cobertura completo (MU, SNDK) + las
+   acciones US más consultadas; cada CIK verificado contra el
+   company_tickers.json oficial de la SEC de esa fecha (XOM se actualizó:
+   el ticker pasó a ExxonMobil Holdings Corp, CIK 2115436). Esta lista es
+   la PRIMERA línea de resolución en ambas calculadoras: si el ticker está
+   aquí, jamás se espera a la red para saber su CIK. */
+var DCF_TICKERS = { AAPL:320193, MSFT:789019, NVDA:1045810, AMZN:1018724, GOOGL:1652044, GOOG:1652044, META:1326801, TSLA:1318605, JPM:19617, V:1403161, MA:1141391, UNH:731766, HD:354950, PG:80424, JNJ:200406, XOM:2115436, CVX:93410, BAC:70858, WMT:104169, DIS:1744489, NFLX:1065280, AMD:2488, INTC:50863, CRM:1108524, ORCL:1341439, ABBV:1551152, KO:21344, PEP:77476, COST:909832, AVGO:1730168, FMX:1061736, FEMSAUBD:1061736,
+  MU:723125, SNDK:2023554, PLTR:1321655, UBER:1543151, ABNB:1559720, COIN:1679788, MSTR:1050446, SMCI:1375365, ARM:1973239, TSM:1046179, BABA:1577552, SHOP:1594805, PYPL:1633917, ADBE:796343, QCOM:804328, TXN:97476, AMAT:6951, LRCX:707549, KLAC:319201, MRVL:1835632, CRWD:1535527, PANW:1327567, NOW:1373715, SNOW:1640147, DDOG:1561550, NET:1477333, LLY:59478, MRK:310158, PFE:78003, TMO:97745, AMGN:318154, GILD:882095, ISRG:1035267, BKNG:1075531, SBUX:829224, NKE:320187, MCD:63908, LOW:60667, CAT:18230, BA:12927, GE:40545, HON:773840, UNP:100885, GS:886982, MS:895421, BLK:2012383, SCHW:316709, AXP:4962, C:831001, WFC:72971, XYZ:1512673, 'BRK-B':1067983, 'BRK.B':1067983, BRKB:1067983 };
+/* ---------- Snapshot INVERIQ del portafolio de cobertura (respaldo local) ----------
+   Fundamentales del último 10-K (extraídos de SEC EDGAR con la MISMA lógica
+   de udcfExtractFacts) y precio de cierre Nasdaq, capturados el 2026-12-16.
+   Se usa SOLO cuando la lectura en vivo de la SEC no responde (los relays
+   CORS gratuitos se caen o limitan por IP): la fuente en pantalla lo declara
+   ("Snapshot INVERIQ · datos SEC EDGAR al 2026-12-16"). Unidades: millones
+   de USD; acciones en millones; precio en USD. */
+var UDCF_SNAPSHOT_ASOF = '2026-12-16';
+var UDCF_SNAPSHOTS = {
+  MU:    { name:'Micron Technology, Inc.', revenue:133188, revGrowth:256.33, ocf:89675, capex:30712, baseFcf:58963, cash:38364, debt:2792, netDebt:-35572, shares:1143, fyEnd:'2026-09-03', filed:'2026-10-09', price:805.26 },
+  NVDA:  { name:'NVIDIA CORP', revenue:215938, revGrowth:65.47, ocf:102718, capex:6042, baseFcf:96676, cash:10605, debt:8468, netDebt:-2137, shares:24514, fyEnd:'2026-01-25', filed:'2026-02-25', price:123.78 },
+  SNDK:  { name:'Sandisk Corporation', revenue:20248, revGrowth:175.3, ocf:11671, capex:177, baseFcf:11494, cash:4762, debt:0, netDebt:-4762, shares:155, fyEnd:'2026-07-03', filed:'2026-08-17', price:92.4 },
+  AMD:   { name:'ADVANCED MICRO DEVICES INC', revenue:34639, revGrowth:34.34, ocf:7709, capex:974, baseFcf:6735, cash:5539, debt:1, netDebt:-5538, shares:1636, fyEnd:'2025-12-27', filed:'2026-02-04', price:458.91 },
+  GOOGL: { name:'Alphabet Inc.', revenue:402836, revGrowth:15.09, ocf:164713, capex:91447, baseFcf:73266, cash:30708, debt:49085, netDebt:18377, shares:12230, fyEnd:'2025-12-31', filed:'2026-02-05', price:266.17 },
+  META:  { name:'Meta Platforms, Inc.', revenue:200966, revGrowth:22.17, ocf:115800, capex:69691, baseFcf:46109, cash:35873, debt:58744, netDebt:22871, shares:2574, fyEnd:'2025-12-31', filed:'2026-01-29', price:679.34 },
+  AAPL:  { name:'Apple Inc.', revenue:478834, revGrowth:15.06, ocf:145097, capex:9041, baseFcf:136056, cash:36305, debt:80111, netDebt:43806, shares:14720.306, fyEnd:'2026-09-26', filed:'2026-11-03', price:326 },
+  AMZN:  { name:'AMAZON.COM, INC.', revenue:716924, revGrowth:12.38, ocf:139514, capex:131819, baseFcf:7695, cash:86810, debt:69291, netDebt:-17519, shares:10827, fyEnd:'2025-12-31', filed:'2026-02-06', price:249.89 },
+  TSLA:  { name:'Tesla, Inc.', revenue:94827, revGrowth:-2.93, ocf:14747, capex:8527, baseFcf:6220, cash:16513, debt:6584, netDebt:-9929, shares:3528, fyEnd:'2025-12-31', filed:'2026-01-29', price:366.11 }
+};
 var DCF_TAGS = {
   ocf: 'NetCashProvidedByUsedInOperatingActivities',
   capex: 'PaymentsToAcquirePropertyPlantAndEquipment',
@@ -4331,6 +4357,23 @@ function dcfSecFallback(cik, ticker, tenKLink) {
     '<a href="' + list + '" target="_blank" rel="noopener noreferrer">EDGAR — 10-K list</a>' +
     (tenKLink ? ' · <a href="' + tenKLink + '" target="_blank" rel="noopener noreferrer">10-K (último)</a>' : '') + '</p>';
 }
+/* Transporte del cargador inferior: la lectura directa de data.sec.gov
+   está bloqueada por CORS en el navegador (verificado en vivo 2026-12-16),
+   así que pasa por la misma cadena de relays con timeout y fecha límite
+   de la calculadora universal (udcfFetchJson). Si esa función no
+   existiera, fetch directo con timeout de 15 s: jamás se queda colgado. */
+async function dcfSecFetchJson(url, validFn) {
+  if (typeof udcfFetchJson === 'function') return await udcfFetchJson(url, 12000, validFn, 20000);
+  try {
+    var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var to = ctl ? setTimeout(function(){ ctl.abort(); }, 15000) : null;
+    var r = await fetch(url, ctl ? { signal: ctl.signal } : undefined);
+    if (to) clearTimeout(to);
+    if (!r.ok) return null;
+    var j = await r.json();
+    return (j && (!validFn || validFn(j))) ? j : null;
+  } catch (e) { return null; }
+}
 async function dcfLoadSEC() {
   var st = document.getElementById('dcfSecStatus');
   var ticker = (document.getElementById('dcfTicker').value || '').trim().toUpperCase();
@@ -4348,9 +4391,8 @@ async function dcfLoadSEC() {
   } catch (e) {}
   var tenKLink = null, meta10k = null;
   try {
-    var sub = await fetch('https://data.sec.gov/submissions/CIK' + cik + '.json');
-    if (sub.ok) {
-      var sj = await sub.json();
+    var sj = await dcfSecFetchJson('https://data.sec.gov/submissions/CIK' + cik + '.json', function(x){ return !!(x && x.filings && x.filings.recent); });
+    if (sj) {
       var f = sj.filings && sj.filings.recent;
       if (f) {
         for (var i = 0; i < f.form.length; i++) {
@@ -4370,19 +4412,19 @@ async function dcfLoadSEC() {
     var results = {};
     for (var k = 0; k < keys.length; k++) {
       var tag = DCF_TAGS[keys[k]];
-      var resp = await fetch(base + tag + '.json');
-      if (!resp.ok) { if (keys[k] === 'cp') { results.cp = null; continue; } throw new Error('HTTP ' + resp.status + ' ' + tag); }
+      var cj = await dcfSecFetchJson(base + tag + '.json', function(x){ return !!(x && x.units); });
+      if (!cj) { if (keys[k] === 'cp') { results.cp = null; continue; } throw new Error('sin respuesta de la SEC ' + tag); }
       var unit = keys[k] === 'shares' ? 'shares' : 'USD';
-      results[keys[k]] = dcfPickLatestFY(await resp.json(), unit);
+      results[keys[k]] = dcfPickLatestFY(cj, unit);
       if (!results[keys[k]] && keys[k] !== 'cp' && keys[k] !== 'capex') throw new Error('no FY 10-K point for ' + tag);
       if (keys[k] === 'capex') {
         /* Algunas empresas (p. ej. NVDA) reportan el capex como
            PaymentsToAcquireProductiveAssets y el tag estándar queda
            desactualizado (NVDA: último 10-K 2012). Se usa el más reciente de los dos. */
         try {
-          var altResp = await fetch(base + 'PaymentsToAcquireProductiveAssets.json');
-          if (altResp.ok) {
-            var alt = dcfPickLatestFY(await altResp.json(), 'USD');
+          var altJ = await dcfSecFetchJson(base + 'PaymentsToAcquireProductiveAssets.json', function(x){ return !!(x && x.units); });
+          if (altJ) {
+            var alt = dcfPickLatestFY(altJ, 'USD');
             if (alt && (!results.capex || alt.end > results.capex.end)) results.capex = alt;
           }
         } catch (eAlt) {}
@@ -4391,8 +4433,8 @@ async function dcfLoadSEC() {
     }
     var stbVal = 0;
     try {
-      var stbResp = await fetch(base + DCF_TAGS.stb + '.json');
-      if (stbResp.ok) { var stb = dcfPickLatestFY(await stbResp.json(), 'USD'); if (stb) stbVal = stb.val; }
+      var stbJ = await dcfSecFetchJson(base + DCF_TAGS.stb + '.json', function(x){ return !!(x && x.units); });
+      if (stbJ) { var stb = dcfPickLatestFY(stbJ, 'USD'); if (stb) stbVal = stb.val; }
     } catch (e2) {}
     var debtTotal = results.debt.val + (results.cp ? results.cp.val : stbVal);
     var values = {
@@ -4404,7 +4446,20 @@ async function dcfLoadSEC() {
     try { localStorage.setItem('inveriq-dcf-' + cik, JSON.stringify({ values: values, meta: meta })); } catch (e3) {}
     dcfFillFromSec(values, meta, false);
   } catch (err) {
-    dcfSecFallback(cik, ticker, tenKLink);
+    /* Última línea antes del aviso de bloqueo: el snapshot local del
+       portafolio de cobertura (datos SEC con fecha declarada). No se
+       guarda en la caché de cargas en vivo: no es una carga en vivo. */
+    var snap = (typeof UDCF_SNAPSHOTS !== 'undefined' && UDCF_SNAPSHOTS[ticker]) ? UDCF_SNAPSHOTS[ticker] : null;
+    if (snap) {
+      dcfFillFromSec({ ocf: snap.ocf, capex: snap.capex, cash: snap.cash, debt: snap.debt, shares: snap.shares, filed: snap.filed },
+        { name: snap.name, filed: snap.filed, accn: 'snapshot INVERIQ ' + UDCF_SNAPSHOT_ASOF }, false);
+      st.className = 'dcf-status info show';
+      st.textContent = dcfT('dcf.secSnapshot', { d: UDCF_SNAPSHOT_ASOF });
+      var srcEl = document.getElementById('dcfSource');
+      if (srcEl) srcEl.textContent = dcfT('dcf.secSnapshot', { d: UDCF_SNAPSHOT_ASOF });
+    } else {
+      dcfSecFallback(cik, ticker, tenKLink);
+    }
   }
 }
 function dcfFillFromSec(values, meta, fromCache) {
@@ -4866,22 +4921,30 @@ function dcfDescargar() {
 
 /* ---------- DCF Universal: cualquier ticker (NYSE · Nasdaq · BMV) ---------- */
 /* Datos en vivo, sin claves API:
-   - TRANSPORTE (verificado en vivo, 2026-12-01): ni data.sec.gov ni
-     www.sec.gov ni Yahoo Finance envían cabeceras CORS, así que el
-     navegador bloquea TODO fetch directo desde la página (la respuesta
-     llega, pero JS no puede leerla). Por eso cada lectura pasa por
-     udcfFetchJson: 1) directo (por si la SEC/Yahoo añaden CORS algún
-     día), 2) relays CORS públicos y gratuitos, sin clave (allorigins,
-     codetabs, cors.lol). La ruta que funciona queda "pegada" el resto
-     de la sesión (r.jina.ai, allorigins, codetabs, cors.lol; cada uno
-     puede caerse o limitar por IP, por eso van en cadena). Si todo
-     falla → modo manual.
-   - EE. UU.: SEC EDGAR. Ticker→CIK: primero la lista incluida (DCF_TICKERS);
-     si no está, https://www.sec.gov/files/company_tickers.json (vía el
+   - TRANSPORTE (verificado en vivo, 2026-12-01; re-verificado 2026-12-16):
+     ni data.sec.gov ni www.sec.gov ni Yahoo Finance envían cabeceras
+     CORS, así que el navegador bloquea TODO fetch directo desde la
+     página (la respuesta llega, pero JS no puede leerla). Por eso cada
+     lectura pasa por udcfFetchJson: 1) directo (por si la SEC/Yahoo
+     añaden CORS algún día), 2) relays CORS públicos y gratuitos, sin
+     clave. La ruta que funciona queda "pegada" el resto de la sesión.
+     RE-VERIFICACIÓN 2026-12-16: los cuatro relays fallaron a la vez en
+     producción (jina 429, codetabs 521, cors.lol 401, allorigins 520/522)
+     y MU no resolvió su CIK en el teléfono del usuario. Correcciones:
+     cada llamada lleva timeout corto por intento Y fecha límite total
+     (nada espera 90 s), el orden pone primero los relays que fallan
+     rápido, y existen dos redes locales: el mapa CIK incluido
+     (DCF_TICKERS) y el snapshot de fundamentales del portafolio de
+     cobertura (UDCF_SNAPSHOTS). Si todo falla → modo manual.
+   - EE. UU.: SEC EDGAR. Ticker→CIK: primero la lista incluida (DCF_TICKERS,
+     ampliada 2026-12-16 con el portafolio de cobertura completo y las US
+     más consultadas, CIK verificados contra el archivo oficial); si no
+     está, https://www.sec.gov/files/company_tickers.json (vía el
      mismo transporte; el mapa se cachea en localStorage). Finanzas:
      companyfacts completo y, si ningún relay puede con el archivo
      (~4 MB), ensamblado desde companyconcept (archivos pequeños por
-     concepto, misma forma de datos).
+     concepto, misma forma de datos); si tampoco, snapshot local para el
+     portafolio de cobertura.
    - Precio: Yahoo Finance chart público (query1, respaldo query2). Si el
      navegador lo bloquea (CORS), el precio se escribe a mano.
    - BMV: precio Yahoo <TICKER>.MX; fundamentales: si la emisora es uno de
@@ -4960,20 +5023,36 @@ function udcfExtractFacts(facts) {
   };
 }
 /* ---------- Transporte con relays CORS (ver nota de cabecera) ---------- */
+/* Orden por evidencia (2026-12-16, relays probados uno por uno): primero
+   las rutas que, cuando caen, fallan RÁPIDO (codetabs, r.jina.ai, cors.lol)
+   y al final allorigins, cuyo fallo tarda 13–20 s y quemaría cualquier
+   presupuesto de tiempo. La ruta que funciona queda "pegada" en la sesión,
+   así que el orden solo pesa en la primera llamada. */
 var UDCF_ROUTES = [
   function(u){ return u; },
-  function(u){ return 'https://r.jina.ai/' + u; },
-  function(u){ return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u); },
   function(u){ return 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u); },
-  function(u){ return 'https://api.cors.lol/?url=' + encodeURIComponent(u); }
+  function(u){ return 'https://r.jina.ai/' + u; },
+  function(u){ return 'https://api.cors.lol/?url=' + encodeURIComponent(u); },
+  function(u){ return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u); }
 ];
 var __udcfRoute = 0; /* índice de la ruta que funcionó: se prueba primero */
-async function udcfFetchJson(url, timeoutMs, validFn) {
+/* deadlineMs (opcional): presupuesto TOTAL de la llamada entre todas las
+   rutas. Cada intento usa el menor entre timeoutMs y el tiempo restante;
+   agotado el presupuesto se devuelve null en vez de seguir esperando.
+   Ninguna llamada puede quedarse cargando para siempre. */
+async function udcfFetchJson(url, timeoutMs, validFn, deadlineMs) {
+  var t0 = Date.now();
   for (var k = 0; k < UDCF_ROUTES.length; k++) {
     var idx = (__udcfRoute + k) % UDCF_ROUTES.length;
+    var perTry = timeoutMs || 25000;
+    if (deadlineMs) {
+      var left = deadlineMs - (Date.now() - t0);
+      if (left <= 0) break;
+      perTry = Math.min(perTry, left);
+    }
     try {
       var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-      var to = ctl ? setTimeout(function(){ ctl.abort(); }, timeoutMs || 25000) : null;
+      var to = ctl ? setTimeout(function(){ ctl.abort(); }, perTry) : null;
       var r = await fetch(UDCF_ROUTES[idx](url), ctl ? { signal: ctl.signal } : undefined);
       if (to) clearTimeout(to);
       if (!r.ok) continue;
@@ -5005,13 +5084,14 @@ var UDCF_CONCEPTS = [
   ['dei', 'EntityCommonStockSharesOutstanding']
 ];
 async function udcfFetchFactsByConcepts(cik) {
+  var __conceptsT0 = Date.now();
   var pad = String(cik).padStart(10, '0');
   var facts = { cik: Number(cik), facts: { 'us-gaap': {}, dei: {} } };
   var got = 0;
   for (var i = 0; i < UDCF_CONCEPTS.length; i += 5) {
     var batch = UDCF_CONCEPTS.slice(i, i + 5);
     var results = await Promise.all(batch.map(function(tc) {
-      return udcfFetchJson('https://data.sec.gov/api/xbrl/companyconcept/CIK' + pad + '/' + tc[0] + '/' + tc[1] + '.json', 20000, function(x){ return !!(x && x.units); });
+      return udcfFetchJson('https://data.sec.gov/api/xbrl/companyconcept/CIK' + pad + '/' + tc[0] + '/' + tc[1] + '.json', 12000, function(x){ return !!(x && x.units); }, 20000);
     }));
     batch.forEach(function(tc, j) {
       var r = results[j];
@@ -5019,12 +5099,15 @@ async function udcfFetchFactsByConcepts(cik) {
     });
   }
   /* Segunda pasada solo para los conceptos que ningún relay entregó:
-     con relays inestables es la diferencia entre un campo en 0 y el dato. */
+     con relays inestables es la diferencia entre un campo en 0 y el dato.
+     Con guarda de tiempo: si la primera pasada ya quemó ~45 s, se corta
+     aquí y el flujo sigue (snapshot o mensaje honesto), nunca colgado. */
+  if (Date.now() - __conceptsT0 > 45000) return got ? facts : null;
   var missing = UDCF_CONCEPTS.filter(function(tc){ return !facts.facts[tc[0]][tc[1]]; });
   for (var m = 0; m < missing.length; m += 5) {
     var mb = missing.slice(m, m + 5);
     var mr = await Promise.all(mb.map(function(tc) {
-      return udcfFetchJson('https://data.sec.gov/api/xbrl/companyconcept/CIK' + pad + '/' + tc[0] + '/' + tc[1] + '.json', 20000, function(x){ return !!(x && x.units); });
+      return udcfFetchJson('https://data.sec.gov/api/xbrl/companyconcept/CIK' + pad + '/' + tc[0] + '/' + tc[1] + '.json', 12000, function(x){ return !!(x && x.units); }, 20000);
     }));
     mb.forEach(function(tc, j) {
       var r = mr[j];
@@ -5042,7 +5125,7 @@ async function udcfResolveCik(ticker) {
       try { cached = JSON.parse(localStorage.getItem('inveriq-cik-map') || 'null'); } catch (e) {}
       if (cached) { __udcfCikMap = cached; }
       else {
-        var j = await udcfFetchJson('https://www.sec.gov/files/company_tickers.json', 30000, function(x){ return !!(x && x['0'] && x['0'].ticker); });
+        var j = await udcfFetchJson('https://www.sec.gov/files/company_tickers.json', 12000, function(x){ return !!(x && x['0'] && x['0'].ticker); }, 30000);
         if (!j) return null;
         __udcfCikMap = {};
         Object.keys(j).forEach(function(k){ __udcfCikMap[String(j[k].ticker).toUpperCase()] = j[k].cik_str; });
@@ -5056,7 +5139,7 @@ async function udcfFetchPrice(symbol) {
   var hosts = ['query1', 'query2'];
   for (var i = 0; i < hosts.length; i++) {
     try {
-      var j = await udcfFetchJson('https://' + hosts[i] + '.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(symbol) + '?interval=1d&range=5d', 20000, function(x){ return !!(x && x.chart); });
+      var j = await udcfFetchJson('https://' + hosts[i] + '.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(symbol) + '?interval=1d&range=5d', 10000, function(x){ return !!(x && x.chart); }, 12000);
       if (!j) continue;
       var res = j && j.chart && j.chart.result && j.chart.result[0];
       if (!res) continue;
@@ -5116,7 +5199,7 @@ async function udcfAnalyze() {
       udcfStatus('warn', dcfT('qcf.timeout'));
       udcfRender();
     }
-  }, 90000);
+  }, 75000);
   try { await udcfAnalyzeRun(ticker, sel, raw, mySeq); } catch (e) {}
   clearTimeout(timer);
 }
@@ -5179,7 +5262,9 @@ async function udcfAnalyzeRun(ticker, sel, raw, mySeq) {
   if (bmvKey) { await udcfAnalyzeBmv(bmvKey); return; }
   if (sel === 'bmv' || /\.MX$/.test(raw)) { await udcfAnalyzeMx(ticker); return; }
   var cik = await udcfResolveCik(ticker);
-  if (cik === null) cik = await udcfResolveCik(ticker); /* un reintento: el mapa es un solo archivo y los relays fallan a ratos */
+  /* Sin segundo intento completo: la cadena ya rota las 5 rutas con fecha
+     límite (30 s máx.). Si las fuentes no responden, el mensaje invita a
+     reintentar con un toque en vez de duplicar la espera. */
   if (mySeq !== __qcfSeq) return;
   if (!cik) {
     if (sel === 'auto' && cik === -1) { await udcfAnalyzeMx(ticker); return; }
@@ -5189,9 +5274,10 @@ async function udcfAnalyzeRun(ticker, sel, raw, mySeq) {
     return;
   }
   var pad = String(cik).padStart(10, '0');
+  var runT0 = Date.now();
   /* PUERTA 2: sector por SIC (submissions de la SEC). Un fondo (SIC 6722/
      6726/6733 o nombre con ETF) recibe el mismo "not found" inmediato. */
-  var sub = await udcfFetchJson('https://data.sec.gov/submissions/CIK' + pad + '.json', 20000, function(x){ return !!(x && x.name); });
+  var sub = await udcfFetchJson('https://data.sec.gov/submissions/CIK' + pad + '.json', 12000, function(x){ return !!(x && x.name); }, 20000);
   if (mySeq !== __qcfSeq) return;
   var cls = sub ? qcfClassifySic(sub.sic) : { route: 'general', bucket: 'general' };
   if (sub && /(^|\b)(ETF|EXCHANGE[ -]TRADED)/i.test(sub.name || '')) cls = { route: 'fund', bucket: 'fund' };
@@ -5201,20 +5287,35 @@ async function udcfAnalyzeRun(ticker, sel, raw, mySeq) {
     udcfRender();
     return;
   }
-  var facts = await udcfFetchJson('https://data.sec.gov/api/xbrl/companyfacts/CIK' + pad + '.json', 45000, function(x){ return !!(x && x.facts); });
+  var facts = await udcfFetchJson('https://data.sec.gov/api/xbrl/companyfacts/CIK' + pad + '.json', 20000, function(x){ return !!(x && x.facts); }, 30000);
   var factsVia = 'companyfacts';
-  if (!facts) { facts = await udcfFetchFactsByConcepts(cik); factsVia = 'companyconcept'; }
+  /* El ensamblado por conceptos es la ruta lenta (decenas de archivos):
+     solo se intenta si NO hay snapshot local para el ticker (el snapshot
+     es inmediato y determinista) y si aún queda presupuesto de tiempo. */
+  var hasSnap = (typeof UDCF_SNAPSHOTS !== 'undefined' && !!UDCF_SNAPSHOTS[ticker]);
+  if (!facts && !hasSnap && (Date.now() - runT0) < 32000) { facts = await udcfFetchFactsByConcepts(cik); if (facts) factsVia = 'companyconcept'; }
   if (mySeq !== __qcfSeq) return;
   var d = facts ? udcfExtractFacts(facts) : null;
+  /* Respaldo local: si la SEC en vivo no respondió por ninguna ruta, el
+     portafolio de cobertura se valúa con el snapshot INVERIQ (datos SEC
+     con fecha declarada en la fuente), nunca con un error seco. */
+  var snap = null;
+  if (!d && hasSnap) {
+    snap = UDCF_SNAPSHOTS[ticker];
+    d = { revenue: snap.revenue, revGrowth: snap.revGrowth, ocf: snap.ocf, capex: snap.capex, baseFcf: snap.baseFcf,
+          cash: snap.cash, debt: snap.debt, netDebt: snap.netDebt, shares: snap.shares, fyEnd: snap.fyEnd, filed: snap.filed };
+    factsVia = 'snapshot';
+  }
   if (!d) {
     udcfStatus('warn', dcfT('udcf.noData', { t: ticker }));
     udcfState = { ticker: ticker, market: 'US', currency: 'USD', srcLabel: 'Manual', fyEnd: null, revenue: null, ocf: null, capex: null, scen: null, res: null, route: cls.route, bucket: cls.bucket, sic: sub ? sub.sic : null, sicDesc: sub ? sub.sicDescription : null, metrics: {}, revGrowthHist: null };
     udcfRender();
     return;
   }
-  var metrics = udcfExtractMetrics(facts);
+  var metrics = facts ? udcfExtractMetrics(facts) : {};
   if (!(metrics.dps > 0) && metrics.divTotal > 0 && d.shares > 0) metrics.dps = metrics.divTotal / d.shares;
   var px = await udcfFetchPrice(ticker);
+  if (!px && snap) px = { price: snap.price, currency: 'USD' };
   if (mySeq !== __qcfSeq) return;
   udcfSet('udcfOcf', d.ocf); udcfSet('udcfCapex', d.capex);
   udcfSet('udcfFcf', d.baseFcf); udcfSet('udcfCash', d.cash); udcfSet('udcfDebt', d.debt);
@@ -5229,7 +5330,9 @@ async function udcfAnalyzeRun(ticker, sel, raw, mySeq) {
     udcfSet('udcfWacc', 9); udcfSet('udcfTermG', 3.5); udcfSet('udcfKe', 9);
   }
   udcfState = { ticker: ticker, market: 'US', currency: 'USD',
-    srcLabel: 'SEC EDGAR (data.sec.gov), ' + factsVia + ' CIK ' + pad,
+    srcLabel: factsVia === 'snapshot'
+      ? 'Snapshot INVERIQ · datos SEC EDGAR (10-K al ' + d.fyEnd + ') y precio Nasdaq, capturados el ' + UDCF_SNAPSHOT_ASOF + ' · CIK ' + pad
+      : 'SEC EDGAR (data.sec.gov), ' + factsVia + ' CIK ' + pad,
     fyEnd: d.fyEnd, revenue: d.revenue, ocf: d.ocf, capex: d.capex, scen: null, res: null,
     route: cls.route, bucket: cls.bucket, sic: sub ? sub.sic : null, sicDesc: sub ? sub.sicDescription : null,
     metrics: metrics, revGrowthHist: d.revGrowth };
