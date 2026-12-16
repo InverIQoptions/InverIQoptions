@@ -87,7 +87,9 @@
     .btn-search-big.pending { animation:pulseGold 1.2s ease-in-out infinite; }
     .btn-search-big.pending::after { content:' ●'; color:var(--red); }
     @keyframes pulseGold { 0%{ box-shadow:0 0 0 0 rgba(201,168,76,.55);} 70%{ box-shadow:0 0 0 12px rgba(201,168,76,0);} 100%{ box-shadow:0 0 0 0 rgba(201,168,76,0);} }
-    .mark-chip { display:inline-flex; align-items:center; gap:7px; font-size:.8rem; font-weight:600; color:var(--gray-600); background:#fff; border:1px dashed #c6cdd9; border-radius:50px; padding:8px 14px; cursor:not-allowed; }
+    .mark-chip { display:inline-flex; align-items:center; gap:7px; font-size:.8rem; font-weight:600; color:var(--gray-600); background:#fff; border:1px dashed #c6cdd9; border-radius:50px; padding:8px 14px; cursor:pointer; font-family:'Inter',sans-serif; transition:var(--transition); }
+    .mark-chip:hover { border-color:var(--gold); color:var(--navy); }
+    .mark-chip.active { background:var(--navy); color:#fff; border:1px solid var(--navy); }
     .scr-count { font-size:.85rem; color:var(--gray-600); }
     .scr-count strong { color:var(--navy); }
     /* Tabla */
@@ -117,6 +119,37 @@
     .gap-panel { border:1px dashed #c6cdd9; border-radius:var(--radius); padding:26px; background:var(--gray-50); max-width:900px; }
     .gap-panel h3 { font-family:'Playfair Display',serif; color:var(--navy); margin-bottom:10px; }
     .gap-panel p { font-size:.9rem; color:var(--gray-600); margin-bottom:8px; }
+    /* Campeonatos MARK */
+    .mark-panel { max-width:1000px; }
+    .mark-head h3 { font-family:'Playfair Display',serif; color:var(--navy); font-size:1.5rem; margin-bottom:6px; }
+    .mark-meta { font-size:.84rem; color:var(--gray-600); margin-bottom:18px; max-width:900px; }
+    .mark-meta strong { color:var(--navy); }
+    .champ-hero { background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 100%); color:#fff; border-radius:var(--radius); padding:24px 26px; box-shadow:var(--shadow-md); margin-bottom:6px; }
+    .champ-hero .champ-tag { font-size:.7rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); }
+    .champ-hero .champ-tk { font-family:'Playfair Display',serif; font-size:2.2rem; line-height:1.1; margin:6px 0 2px; }
+    .champ-hero .champ-name { color:rgba(255,255,255,.85); font-size:1rem; }
+    .champ-stats { display:flex; flex-wrap:wrap; gap:12px 28px; margin-top:14px; }
+    .champ-stats .cs b { display:block; font-size:.66rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-light); font-weight:600; }
+    .champ-stats .cs span { font-size:1.05rem; font-weight:600; font-variant-numeric:tabular-nums; }
+    .poke { display:inline-block; font-size:.7rem; font-weight:700; color:var(--navy); background:var(--gold-pale); border:1px solid var(--gold); border-radius:50px; padding:1px 9px; white-space:nowrap; }
+    .cov-strip { display:flex; flex-wrap:wrap; gap:10px; margin:4px 0 8px; }
+    .cov-box { flex:1 1 130px; background:var(--gray-50); border:1px solid var(--gray-100); border-radius:var(--radius); padding:11px 14px; }
+    .cov-box b { display:block; font-size:1.12rem; color:var(--navy); font-variant-numeric:tabular-nums; }
+    .cov-box span { font-size:.68rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--gray-600); }
+    .mark-h4 { font-family:'Playfair Display',serif; color:var(--navy); font-size:1.15rem; margin:22px 0 10px; }
+    details.ind-det { border:1px solid var(--gray-100); border-radius:var(--radius); margin-bottom:8px; background:#fff; }
+    details.ind-det summary { cursor:pointer; padding:11px 14px; font-size:.9rem; display:flex; flex-wrap:wrap; gap:6px 12px; align-items:center; list-style:none; }
+    details.ind-det summary::-webkit-details-marker { display:none; }
+    details.ind-det summary .ind-name { font-weight:600; color:var(--navy); }
+    details.ind-det summary .ind-champ { font-weight:700; color:var(--navy); }
+    details.ind-det summary .ind-none { color:var(--gray-400); font-weight:600; }
+    .ind-body { padding:2px 14px 14px; font-size:.86rem; color:var(--gray-600); }
+    .ind-body .kv { display:flex; flex-wrap:wrap; gap:6px 22px; margin-top:6px; }
+    .ind-body .kv b { color:var(--navy); font-variant-numeric:tabular-nums; }
+    .podio-row { font-size:.88rem; color:var(--gray-600); padding:7px 2px; border-bottom:1px solid var(--gray-100); }
+    .podio-row b { color:var(--navy); }
+    .mark-note { font-size:.84rem; color:var(--gray-600); background:var(--gray-50); border:1px dashed #c6cdd9; border-radius:var(--radius); padding:16px 18px; margin-top:20px; max-width:900px; }
+    .mark-note strong { color:var(--navy); }
     /* Footer */
     footer { background:var(--navy); color:rgba(255,255,255,.65); padding:56px 0 26px; margin-top:0; }
     .footer-grid { display:flex; flex-wrap:wrap; gap:36px; justify-content:space-between; }
@@ -273,7 +306,7 @@
     <div class="search-row">
       <button class="btn-search-big" id="btnSearch">🔍 <span data-i18n="scr.btnSearch">Buscar con mis criterios</span></button>
       <button class="btn btn-ghost" id="btnReset" data-i18n="scr.btnReset">Limpiar filtros</button>
-      <span class="mark-chip" title="MARK VI.1" data-i18n="scr.markChip">🏆 Campeonatos MARK · próximamente</span>
+      <button type="button" class="mark-chip" id="btnMark" aria-pressed="false" title="MARK VI.1" data-i18n="scr.markChip">🏆 Campeonatos MARK</button>
       <span class="scr-count" id="scrCount"></span>
     </div>
   </div>
@@ -291,6 +324,9 @@
       <h3 data-i18n="scr.euTitle">Europa — cobertura en preparación</h3>
       <p data-i18n="scr.euBody1">Aún no publicamos el universo europeo porque ninguna bolsa de la región ofrece hoy una lista oficial completa y gratuita de equities descargable: Euronext vende su reference data (Datashop/SFTP), y Xetra/Deutsche Börse, LSE y SIX no exponen una descarga pública completa verificable (verificado el 2026-12-16).</p>
       <p data-i18n="scr.euBody2">La arquitectura de este screener ya está lista para Europa (dataset por bolsa, con país, ISIN y detección de cotización múltiple): en cuanto exista una fuente oficial gratuita — o se apruebe un proveedor — las filas europeas aparecerán aquí sin rediseñar la página. No publicamos datos de relleno.</p>
+    </div>
+    <div class="mark-panel" id="markPanel" style="display:none">
+      <div id="markContent"></div>
     </div>
     <p class="scr-note" id="noteLink" data-i18n="scr.noteLink"><strong>Nota:</strong> el botón «Valuar →» abre la calculadora con esa emisora ya cargada y su valuación completa en curso.</p>
     <p class="scr-note" id="noteData"></p>
@@ -345,7 +381,21 @@ var I18N = {
     'scr.schoolGeneral':'General','scr.schoolFin':'Financiera','scr.schoolFibra':'FIBRA','scr.schoolFlag':'Con bandera de datos',
     'scr.fPeMax':'P/E máx.','scr.fRoeMin':'ROE mín. %','scr.fDyMin':'Div. yield mín. %','scr.fVsMin':'Descuento vs base mín. %',
     'scr.btnRank':'Ordenar por descuento vs base','scr.btnSearch':'Buscar con mis criterios','scr.btnReset':'Limpiar filtros',
-    'scr.markChip':'🏆 Campeonatos MARK · próximamente',
+    'scr.markChip':'🏆 Campeonatos MARK',
+    'scr.markTitle':'Campeonatos MARK VI.1',
+    'scr.markIntro':'El motor propietario de INVERIQ corre su torneo Industria × Tamaño sobre el registry completo y corona un campeón por industria y uno por sector. La corrida se actualiza a diario.',
+    'scr.markRun':'Corrida del motor','scr.markSource':'Fuente','scr.markRegistryDate':'registry del',
+    'scr.markModeFull':'modo completo (factores replicados desde el propio registry)',
+    'scr.markSectorChamp':'Campeón del sector','scr.markRunnerUp':'Podio del sector','scr.markIndustryChamps':'Campeones por industria',
+    'scr.markNoChamp':'Sin campeón — evidencia insuficiente',
+    'scr.markNoChampBody':'Ningún competidor alcanzó la evidencia mínima del torneo (Ready ≥ 0.40). El motor no fabrica campeones: MISSING ≠ ZERO.',
+    'scr.markCov':'Cobertura de la corrida','scr.markUniverse':'Universo','scr.markEligible':'Elegibles','scr.markReady':'Ready','scr.markCaptured':'En deep dive','scr.markIndChamp':'Industrias con campeón','scr.markEvidence':'Evidencia media del registry',
+    'scr.markFds':'FDS Integrated','scr.markFdsBase':'FDS Base','scr.markAlloc':'Allocation','scr.markRisk':'Riesgo','scr.markRiskConf':'Conf. riesgo','scr.markCap':'Cap. (USD millones)',
+    'scr.markStats':'{e} elegibles · {r} ready · {c} en deep dive',
+    'scr.markProvisional':'Allocation provisional: el pilar Geo/Reg del riesgo es input del analista por diseño del motor y aún no se captura.',
+    'scr.markScopeTitle':'Alcance honesto de esta vista',
+    'scr.markScopeBody':'Hoy los campeonatos se alimentan únicamente del registry completo de 60 métricas del sector financiero (universo XLF del workbook MARK VI.1). Los demás sectores se coronarán cuando ese registry los cubra, lo que depende de contratar un proveedor de fundamentales — una decisión de gasto aún pendiente. No publicamos campeones simulados de sectores sin datos.',
+    'scr.markLoading':'Cargando campeonatos…','scr.markError':'No se pudieron cargar los datos de campeonatos. Inténtalo de nuevo más tarde.',
     'scr.fExchange':'Bolsa','scr.fPriceMax':'Precio máx. (USD)','scr.fCapMin':'Cap. mín. (USD millones)','scr.fChgMin':'Cambio mín. %','scr.fCountry':'País',
     'scr.cTicker':'Ticker','scr.cName':'Empresa','scr.cSector':'Sector','scr.cSchool':'Escuela','scr.cPrice':'Precio (MXN)','scr.cCap':'Cap. (MXN millones)',
     'scr.cPe':'P/E','scr.cRoe':'ROE %','scr.cDy':'Div. yield %','scr.cBase':'Valor base DCF (MXN)','scr.cVs':'vs. base %','scr.cAction':'Valuación',
@@ -377,7 +427,21 @@ var I18N = {
     'scr.schoolGeneral':'General','scr.schoolFin':'Financial','scr.schoolFibra':'FIBRA (REIT)','scr.schoolFlag':'Data-flagged',
     'scr.fPeMax':'Max P/E','scr.fRoeMin':'Min ROE %','scr.fDyMin':'Min dividend yield %','scr.fVsMin':'Min discount vs base %',
     'scr.btnRank':'Sort by discount vs base','scr.btnSearch':'Search with my criteria','scr.btnReset':'Clear filters',
-    'scr.markChip':'🏆 MARK Championships · coming soon',
+    'scr.markChip':'🏆 MARK Championships',
+    'scr.markTitle':'MARK VI.1 Championships',
+    'scr.markIntro':'INVERIQ’s proprietary engine runs its Industry × Size tournament over the full registry and crowns one champion per industry and one per sector. The run is refreshed daily.',
+    'scr.markRun':'Engine run','scr.markSource':'Source','scr.markRegistryDate':'registry dated',
+    'scr.markModeFull':'full mode (factors replicated from the registry itself)',
+    'scr.markSectorChamp':'Sector champion','scr.markRunnerUp':'Sector podium','scr.markIndustryChamps':'Champions by industry',
+    'scr.markNoChamp':'No champion — insufficient evidence',
+    'scr.markNoChampBody':'No competitor reached the tournament’s minimum evidence (Ready ≥ 0.40). The engine does not fabricate champions: MISSING ≠ ZERO.',
+    'scr.markCov':'Run coverage','scr.markUniverse':'Universe','scr.markEligible':'Eligible','scr.markReady':'Ready','scr.markCaptured':'In deep dive','scr.markIndChamp':'Industries with a champion','scr.markEvidence':'Average registry evidence',
+    'scr.markFds':'FDS Integrated','scr.markFdsBase':'FDS Base','scr.markAlloc':'Allocation','scr.markRisk':'Risk','scr.markRiskConf':'Risk conf.','scr.markCap':'Mkt cap (USD millions)',
+    'scr.markStats':'{e} eligible · {r} ready · {c} in deep dive',
+    'scr.markProvisional':'Provisional Allocation: the Geo/Reg risk pillar is analyst input by the engine’s design and is not captured yet.',
+    'scr.markScopeTitle':'Honest scope of this view',
+    'scr.markScopeBody':'Today the championships are fed solely by the full 60-metric registry of the financial sector (the XLF universe of the MARK VI.1 workbook). Other sectors will be crowned once that registry covers them, which depends on contracting a fundamentals provider — a spending decision still pending. We do not publish simulated champions for sectors without data.',
+    'scr.markLoading':'Loading championships…','scr.markError':'Championship data could not be loaded. Please try again later.',
     'scr.fExchange':'Exchange','scr.fPriceMax':'Max price (USD)','scr.fCapMin':'Min cap (USD millions)','scr.fChgMin':'Min change %','scr.fCountry':'Country',
     'scr.cTicker':'Ticker','scr.cName':'Company','scr.cSector':'Sector','scr.cSchool':'School','scr.cPrice':'Price (MXN)','scr.cCap':'Mkt cap (MXN millions)',
     'scr.cPe':'P/E','scr.cRoe':'ROE %','scr.cDy':'Div. yield %','scr.cBase':'DCF base value (MXN)','scr.cVs':'vs base %','scr.cAction':'Valuation',
@@ -409,7 +473,21 @@ var I18N = {
     'scr.schoolGeneral':'Générale','scr.schoolFin':'Financière','scr.schoolFibra':'FIBRA','scr.schoolFlag':'Données signalées',
     'scr.fPeMax':'P/E max.','scr.fRoeMin':'ROE min. %','scr.fDyMin':'Rendement div. min. %','scr.fVsMin':'Décote vs base min. %',
     'scr.btnRank':'Trier par décote vs base','scr.btnSearch':'Rechercher avec mes critères','scr.btnReset':'Effacer les filtres',
-    'scr.markChip':'🏆 Championnats MARK · bientôt',
+    'scr.markChip':'🏆 Championnats MARK',
+    'scr.markTitle':'Championnats MARK VI.1',
+    'scr.markIntro':'Le moteur propriétaire d’INVERIQ fait courir son tournoi Industrie × Taille sur le registre complet et couronne un champion par industrie et un par secteur. L’exécution est actualisée chaque jour.',
+    'scr.markRun':'Exécution du moteur','scr.markSource':'Source','scr.markRegistryDate':'registre du',
+    'scr.markModeFull':'mode complet (facteurs répliqués depuis le registre lui-même)',
+    'scr.markSectorChamp':'Champion du secteur','scr.markRunnerUp':'Podium du secteur','scr.markIndustryChamps':'Champions par industrie',
+    'scr.markNoChamp':'Aucun champion — preuves insuffisantes',
+    'scr.markNoChampBody':'Aucun concurrent n’a atteint la preuve minimale du tournoi (Ready ≥ 0,40). Le moteur ne fabrique pas de champions : MISSING ≠ ZERO.',
+    'scr.markCov':'Couverture de l’exécution','scr.markUniverse':'Univers','scr.markEligible':'Éligibles','scr.markReady':'Ready','scr.markCaptured':'En deep dive','scr.markIndChamp':'Industries avec champion','scr.markEvidence':'Preuve moyenne du registre',
+    'scr.markFds':'FDS Integrated','scr.markFdsBase':'FDS Base','scr.markAlloc':'Allocation','scr.markRisk':'Risque','scr.markRiskConf':'Conf. risque','scr.markCap':'Cap. (millions USD)',
+    'scr.markStats':'{e} éligibles · {r} ready · {c} en deep dive',
+    'scr.markProvisional':'Allocation provisoire : le pilier Géo/Rég du risque est une saisie de l’analyste par conception du moteur et n’est pas encore capturé.',
+    'scr.markScopeTitle':'Portée honnête de cette vue',
+    'scr.markScopeBody':'Aujourd’hui, les championnats sont alimentés uniquement par le registre complet de 60 métriques du secteur financier (univers XLF du classeur MARK VI.1). Les autres secteurs seront couronnés lorsque ce registre les couvrira, ce qui dépend de la souscription d’un fournisseur de données fondamentales — une décision de dépense encore en attente. Nous ne publions pas de champions simulés pour les secteurs sans données.',
+    'scr.markLoading':'Chargement des championnats…','scr.markError':'Impossible de charger les données des championnats. Réessayez plus tard.',
     'scr.fExchange':'Bourse','scr.fPriceMax':'Prix max. (USD)','scr.fCapMin':'Cap. min. (millions USD)','scr.fChgMin':'Variation min. %','scr.fCountry':'Pays',
     'scr.cTicker':'Ticker','scr.cName':'Société','scr.cSector':'Secteur','scr.cSchool':'École','scr.cPrice':'Prix (MXN)','scr.cCap':'Cap. (millions MXN)',
     'scr.cPe':'P/E','scr.cRoe':'ROE %','scr.cDy':'Rend. div. %','scr.cBase':'Valeur de base DCF (MXN)','scr.cVs':'vs base %','scr.cAction':'Évaluation',
@@ -456,6 +534,7 @@ function setLang(lang) {
   }
   fillBmvSectors();
   renderTable();
+  if (MARK_ON) renderMark();
 }
 function toggleMenu() { document.getElementById('navLinks').classList.toggle('open'); }
 
@@ -704,6 +783,14 @@ function resetCriteria() {
 }
 function setUniv(u) {
   UNIV = u;
+  if (MARK_ON) {
+    MARK_ON = false;
+    $('btnMark').classList.remove('active');
+    $('btnMark').setAttribute('aria-pressed', 'false');
+    $('markPanel').style.display = 'none';
+    var cg = document.querySelector('.controls-grid');
+    if (cg) cg.style.display = '';
+  }
   var tabs = document.querySelectorAll('.utab');
   tabs.forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-univ') === u); });
   document.querySelectorAll('[data-show]').forEach(function(el) {
@@ -722,9 +809,109 @@ function setUniv(u) {
   renderTable();
 }
 function applySearch() {
+  if (MARK_ON) setMark(false);
   APPLIED = getCriteria();
   $('btnSearch').classList.remove('pending');
   renderTable();
+}
+/* ================= Campeonatos MARK ================= */
+var MARK = null, MARK_ERR = false, MARK_ON = false;
+function n2(v, dec) { var s = fmtNum(v, dec); return s === null ? 'N/A' : s; }
+function covBox(v, label) { return '<div class="cov-box"><b>' + v + '</b><span>' + label + '</span></div>'; }
+function kvStats(cc) {
+  return '<div class="kv"><span>' + t('scr.markFds') + ' <b>' + n2(cc.fds_integrated, 2) + '</b></span>' +
+    '<span>' + t('scr.markFdsBase') + ' <b>' + n2(cc.fds_base, 2) + '</b></span>' +
+    '<span>' + t('scr.markAlloc') + ' <b>' + n2(cc.allocation, 2) + '</b></span>' +
+    '<span>' + t('scr.markRisk') + ' <b>' + n2(cc.risk_score, 2) + '</b></span>' +
+    '<span>' + t('scr.markRiskConf') + ' <b>' + n2(cc.risk_confidence, 2) + '</b></span>' +
+    '<span>' + t('scr.markCap') + ' <b>' + n2(cc.market_cap_usd_m, 0) + '</b></span></div>';
+}
+function renderMark() {
+  var box = $('markContent');
+  if (!MARK) {
+    box.innerHTML = '<p class="scr-note">' + (MARK_ERR ? t('scr.markError') : t('scr.markLoading')) + '</p>';
+    return;
+  }
+  var s = MARK.sectores[0], c = MARK.cobertura, ch = s.campeon, h = '';
+  h += '<div class="mark-head"><h3>🏆 ' + t('scr.markTitle') + '</h3>' +
+    '<p class="mark-meta">' + t('scr.markIntro') + '<br>' +
+    '<strong>' + t('scr.markRun') + ':</strong> ' + esc(String(MARK.generado).replace('T', ' ').slice(0, 16)) + ' · ' + t('scr.markModeFull') + '<br>' +
+    '<strong>' + t('scr.markSource') + ':</strong> ' + esc(MARK.fuente.descripcion) + ' (' + t('scr.markRegistryDate') + ' ' + esc(MARK.fuente.fecha_registry) + ')</p></div>';
+  if (ch) {
+    h += '<div class="champ-hero"><span class="champ-tag">' + t('scr.markSectorChamp') + ' · ' + esc(s.sector) + ' (' + esc(s.benchmark) + ')</span>' +
+      '<div class="champ-tk">' + esc(ch.ticker) + '</div>' +
+      '<div class="champ-name">' + (ch.empresa ? esc(ch.empresa) : 'N/A') + ' · ' + esc(ch.industria) + ' · <span class="poke">' + esc(ch.pokemon) + '</span></div>' +
+      '<div class="champ-stats">' +
+      '<div class="cs"><b>' + t('scr.markFds') + '</b><span>' + n2(ch.fds_integrated, 2) + '</span></div>' +
+      '<div class="cs"><b>' + t('scr.markAlloc') + '</b><span>' + n2(ch.allocation, 2) + '</span></div>' +
+      '<div class="cs"><b>' + t('scr.markRisk') + '</b><span>' + n2(ch.risk_score, 2) + '</span></div>' +
+      '<div class="cs"><b>' + t('scr.markCap') + '</b><span>' + n2(ch.market_cap_usd_m, 0) + '</span></div>' +
+      '</div></div>';
+  }
+  h += '<h4 class="mark-h4">' + t('scr.markCov') + '</h4><div class="cov-strip">' +
+    covBox(fmtNum(c.universo_filas, 0), t('scr.markUniverse')) +
+    covBox(fmtNum(c.elegibles, 0), t('scr.markEligible')) +
+    covBox(fmtNum(c.ready, 0), t('scr.markReady')) +
+    covBox(fmtNum(c.capturados, 0), t('scr.markCaptured')) +
+    covBox(c.industrias_con_campeon + '/' + c.industrias_total, t('scr.markIndChamp')) +
+    covBox(n2(c.disponibilidad_media_pct, 1) + '%', t('scr.markEvidence')) + '</div>' +
+    '<p class="scr-note">' + t('scr.markProvisional') + '</p>';
+  if (s.podio && s.podio.length > 1) {
+    h += '<h4 class="mark-h4">' + t('scr.markRunnerUp') + '</h4>';
+    s.podio.slice(1).forEach(function(p) {
+      h += '<div class="podio-row">#' + p.sector_rank + ' <b>' + esc(p.ticker) + '</b> · ' + esc(p.industria) +
+        ' · ' + t('scr.markFds') + ' ' + n2(p.fds_integrated, 2) + ' · ' + t('scr.markAlloc') + ' ' + n2(p.allocation, 2) + '</div>';
+    });
+  }
+  h += '<h4 class="mark-h4">' + t('scr.markIndustryChamps') + '</h4>';
+  s.industrias.forEach(function(ind) {
+    var stats = t('scr.markStats').replace('{e}', fmtNum(ind.elegibles, 0)).replace('{r}', fmtNum(ind.ready, 0)).replace('{c}', fmtNum(ind.capturados, 0));
+    if (ind.campeon) {
+      var cc = ind.campeon;
+      h += '<details class="ind-det"><summary><span class="ind-name">' + esc(ind.industria) + '</span>' +
+        '<span class="ind-champ">🏆 ' + esc(cc.ticker) + '</span><span class="poke">' + esc(cc.pokemon) + '</span></summary>' +
+        '<div class="ind-body">' + (cc.empresa ? esc(cc.empresa) + ' · ' : '') + stats + kvStats(cc) + '</div></details>';
+    } else {
+      h += '<details class="ind-det"><summary><span class="ind-name">' + esc(ind.industria) + '</span>' +
+        '<span class="ind-none">' + t('scr.markNoChamp') + '</span></summary>' +
+        '<div class="ind-body">' + stats + '<br>' + t('scr.markNoChampBody') + '</div></details>';
+    }
+  });
+  h += '<div class="mark-note"><strong>' + t('scr.markScopeTitle') + ':</strong> ' + t('scr.markScopeBody') + '</div>';
+  box.innerHTML = h;
+}
+function loadMark() {
+  fetch('mark-campeones.json', { cache: 'no-cache' }).then(function(res) {
+    if (!res.ok) throw new Error('http ' + res.status);
+    return res.json();
+  }).then(function(d) {
+    MARK = d;
+    if (MARK_ON) renderMark();
+  }).catch(function() {
+    MARK_ERR = true;
+    if (MARK_ON) renderMark();
+  });
+}
+function setMark(on) {
+  MARK_ON = on;
+  var btn = $('btnMark');
+  btn.classList.toggle('active', on);
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  $('markPanel').style.display = on ? '' : 'none';
+  var grid = document.querySelector('.controls-grid');
+  if (grid) grid.style.display = on ? 'none' : '';
+  if (on) {
+    $('tableWrap').style.display = 'none';
+    $('noteLink').style.display = 'none';
+    $('noteData').style.display = 'none';
+    $('scrCount').innerHTML = '';
+    renderMark();
+    if (!MARK && !MARK_ERR) loadMark();
+  } else if (UNIV !== 'europa') {
+    $('tableWrap').style.display = '';
+    $('noteData').style.display = '';
+    renderTable();
+  }
 }
 function initScreener() {
   fillBmvSectors();
@@ -737,7 +924,9 @@ function initScreener() {
     el.addEventListener('keydown', function(e) { if (e.key === 'Enter') { e.preventDefault(); applySearch(); } });
   });
   $('btnSearch').addEventListener('click', applySearch);
+  $('btnMark').addEventListener('click', function() { setMark(!MARK_ON); });
   $('btnReset').addEventListener('click', function() {
+    if (MARK_ON) setMark(false);
     resetCriteria();
     sortCfg[UNIV] = { k: 't', d: 1 };
     renderTable();
