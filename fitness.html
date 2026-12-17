@@ -699,6 +699,156 @@
       .cookie-btn-save, .cookie-btn-all-modal { flex: 1; text-align: center; justify-content: center; }
     }
 
+    /* ════ ELIGE TU ENTRENAMIENTO (InverIQfitness · 2026-12-17, local sin publicar) ════ */
+    #entrenamiento { background: linear-gradient(160deg, #050B18 0%, var(--navy) 55%, var(--navy-light) 100%); }
+    #entrenamiento .section-title { color: var(--white); }
+    #entrenamiento .section-subtitle { color: rgba(255,255,255,.65); max-width: 680px; }
+    .wt-shell { max-width: 980px; margin: 0 auto; }
+    .wt-card {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(201,168,76,.25);
+      border-radius: 16px; padding: 30px 28px; margin-bottom: 28px;
+    }
+    .wt-card h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--white); margin-bottom: 8px;
+    }
+    .wt-card h3 .wt-gold { color: var(--gold); }
+    .wt-card p.wt-lead { font-size: .92rem; color: rgba(255,255,255,.65); line-height: 1.65; margin-bottom: 18px; }
+    .wt-honest {
+      border-left: 3px solid var(--gold); background: rgba(201,168,76,.08);
+      padding: 14px 18px; border-radius: 0 10px 10px 0;
+      font-size: .85rem; color: rgba(255,255,255,.72); line-height: 1.6; margin-bottom: 18px;
+    }
+    .wt-honest strong { color: var(--gold-light); }
+
+    /* Mapa de desbloqueo por módulos */
+    .wt-modules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .wt-mod {
+      border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 20px;
+      background: rgba(255,255,255,.03); position: relative;
+    }
+    .wt-mod.done { border-color: rgba(201,168,76,.55); }
+    .wt-mod-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .wt-mod-num { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); line-height: 1; }
+    .wt-state {
+      font-size: .64rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      border-radius: 50px; padding: 4px 10px; white-space: nowrap;
+    }
+    .wt-state.ok { background: rgba(201,168,76,.18); color: var(--gold-light); border: 1px solid rgba(201,168,76,.5); }
+    .wt-state.mid { background: rgba(255,255,255,.07); color: rgba(255,255,255,.75); border: 1px solid rgba(255,255,255,.25); }
+    .wt-mod h4 { font-size: .95rem; color: var(--white); margin-bottom: 6px; }
+    .wt-mod .wt-chaps { font-size: .74rem; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 8px; }
+    .wt-mod p { font-size: .83rem; color: rgba(255,255,255,.62); line-height: 1.55; }
+    @media (max-width: 900px) { .wt-modules { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .wt-modules { grid-template-columns: 1fr; } }
+
+    /* Formulario selector */
+    .wt-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 640px) { .wt-form-grid { grid-template-columns: 1fr; } }
+    .wt-field label {
+      display: block; font-size: .78rem; font-weight: 600; letter-spacing: .08em;
+      text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 8px;
+    }
+    .wt-field select, .wt-field input[type="number"] {
+      width: 100%; padding: 12px 14px; border-radius: 8px;
+      background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.14);
+      color: var(--white); font-family: 'Inter', sans-serif; font-size: .93rem; outline: none;
+    }
+    .wt-field select:focus, .wt-field input[type="number"]:focus { border-color: var(--gold); }
+    .wt-field select option { color: #1e2640; }
+    .wt-photo-zone {
+      margin-top: 18px; border: 1.5px dashed rgba(201,168,76,.45); border-radius: 12px;
+      padding: 20px; background: rgba(201,168,76,.05);
+    }
+    .wt-photo-zone h4 { color: var(--gold-light); font-size: .95rem; margin-bottom: 6px; }
+    .wt-photo-zone p { font-size: .84rem; color: rgba(255,255,255,.6); line-height: 1.55; margin-bottom: 12px; }
+    .wt-photo-preview { max-width: 260px; border-radius: 10px; border: 1px solid rgba(201,168,76,.4); display: none; margin-bottom: 12px; }
+    .wt-inv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; margin-top: 6px; }
+    @media (max-width: 640px) { .wt-inv-grid { grid-template-columns: 1fr; } }
+    .wt-inv-item { display: flex; align-items: center; gap: 10px; font-size: .88rem; color: rgba(255,255,255,.78); cursor: pointer; padding: 6px 0; }
+    .wt-inv-item input { accent-color: var(--gold); width: 17px; height: 17px; flex-shrink: 0; }
+    .wt-inv-item input:disabled { opacity: .5; }
+    .wt-file-label {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      background: transparent; color: var(--gold); border: 1.5px solid var(--gold);
+      padding: 10px 20px; border-radius: 8px; font-size: .87rem; font-weight: 600;
+    }
+    .wt-file-label:hover { background: rgba(201,168,76,.12); }
+    .wt-photo-status { font-size: .8rem; color: rgba(255,255,255,.5); margin-top: 10px; font-style: italic; }
+    .wt-submit { margin-top: 24px; width: 100%; justify-content: center; padding: 15px; font-size: 1rem; }
+
+    /* Resultado: rutina */
+    .wt-warmup {
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px; padding: 18px 20px; margin-bottom: 22px;
+      font-size: .88rem; color: rgba(255,255,255,.72); line-height: 1.65;
+    }
+    .wt-warmup strong { color: var(--gold-light); }
+    .wt-day { border: 1px solid rgba(201,168,76,.3); border-radius: 14px; margin-bottom: 20px; overflow: hidden; }
+    .wt-day-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      background: rgba(201,168,76,.1); padding: 16px 20px;
+    }
+    .wt-day-head h4 { font-family: 'Playfair Display', serif; color: var(--white); font-size: 1.08rem; }
+    .wt-day-head .wt-layers { font-size: .72rem; color: var(--gold-light); letter-spacing: .06em; text-transform: uppercase; }
+    table.wt-table { width: 100%; border-collapse: collapse; }
+    table.wt-table th {
+      text-align: left; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+      color: rgba(255,255,255,.45); padding: 12px 20px 8px; font-weight: 600;
+    }
+    table.wt-table td { padding: 10px 20px; font-size: .9rem; color: rgba(255,255,255,.82); border-top: 1px solid rgba(255,255,255,.06); vertical-align: top; }
+    table.wt-table td.wt-exname { color: var(--white); font-weight: 500; }
+    .wt-sub-note { display: block; font-size: .78rem; color: var(--gold-light); margin-top: 4px; line-height: 1.5; }
+    .wt-omit-note { display: block; font-size: .78rem; color: rgba(255,255,255,.45); margin-top: 4px; font-style: italic; }
+    .wt-start-btn {
+      background: var(--gold); color: var(--navy); border: none; border-radius: 7px;
+      padding: 9px 18px; font-family: 'Inter', sans-serif; font-size: .84rem; font-weight: 700; cursor: pointer;
+    }
+    .wt-start-btn:hover { background: var(--gold-light); }
+    .wt-progression { font-size: .9rem; color: rgba(255,255,255,.72); line-height: 1.7; }
+    .wt-progression strong { color: var(--gold-light); }
+    .wt-alert {
+      border: 1.5px solid #e0655f; background: rgba(224,101,95,.1); color: #f3c1bd;
+      border-radius: 10px; padding: 14px 18px; font-size: .88rem; line-height: 1.6; margin-bottom: 18px;
+    }
+
+    /* Sesión activa / bitácora */
+    .wt-session-ex { border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }
+    .wt-session-ex h5 { color: var(--white); font-size: .95rem; margin-bottom: 10px; }
+    .wt-set-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+    .wt-set-row .wt-set-num { font-size: .8rem; color: rgba(255,255,255,.45); width: 52px; }
+    .wt-set-row input {
+      width: 92px; padding: 9px 10px; border-radius: 7px;
+      background: rgba(255,255,255,.07); border: 1.5px solid rgba(255,255,255,.14);
+      color: var(--white); font-family: 'Inter', sans-serif; font-size: .9rem; outline: none;
+    }
+    .wt-set-row input:focus { border-color: var(--gold); }
+    .wt-set-row .wt-unit { font-size: .78rem; color: rgba(255,255,255,.45); }
+    .wt-mini-btn {
+      background: transparent; border: 1.5px solid rgba(255,255,255,.25); color: rgba(255,255,255,.7);
+      border-radius: 7px; padding: 7px 14px; font-family: 'Inter', sans-serif; font-size: .8rem; cursor: pointer;
+    }
+    .wt-mini-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+    .wt-mini-btn.gold { border-color: var(--gold); color: var(--navy); background: var(--gold); font-weight: 700; }
+    .wt-mini-btn.gold:hover { background: var(--gold-light); color: var(--navy); }
+    .wt-actions-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+    .wt-empty { font-size: .88rem; color: rgba(255,255,255,.5); font-style: italic; }
+    .wt-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    @media (max-width: 700px) { .wt-stats-grid { grid-template-columns: 1fr 1fr; } }
+    .wt-stat { background: rgba(255,255,255,.04); border: 1px solid rgba(201,168,76,.25); border-radius: 12px; padding: 16px; text-align: center; }
+    .wt-stat .wt-stat-num { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); line-height: 1.1; }
+    .wt-stat .wt-stat-label { font-size: .7rem; letter-spacing: .09em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-top: 5px; }
+    .wt-chart-wrap { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 16px; margin-bottom: 18px; }
+    .wt-chart-wrap h5 { color: rgba(255,255,255,.75); font-size: .85rem; margin-bottom: 10px; font-weight: 600; }
+    table.wt-vol { width: 100%; border-collapse: collapse; }
+    table.wt-vol td, table.wt-vol th { padding: 8px 10px; font-size: .86rem; color: rgba(255,255,255,.75); border-top: 1px solid rgba(255,255,255,.07); text-align: left; }
+    table.wt-vol th { color: rgba(255,255,255,.45); font-size: .7rem; text-transform: uppercase; letter-spacing: .09em; border-top: none; }
+    .wt-karv-grid { display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px; align-items: end; margin-bottom: 16px; }
+    @media (max-width: 640px) { .wt-karv-grid { grid-template-columns: 1fr; } }
+    table.wt-zones { width: 100%; border-collapse: collapse; }
+    table.wt-zones td, table.wt-zones th { padding: 9px 12px; font-size: .88rem; color: rgba(255,255,255,.8); border-top: 1px solid rgba(255,255,255,.07); text-align: left; }
+    table.wt-zones th { color: rgba(255,255,255,.45); font-size: .7rem; text-transform: uppercase; letter-spacing: .09em; border-top: none; }
+    .wt-zones .wt-z2 { color: var(--gold-light); font-weight: 600; }
+
     /* ════ PERFILAMIENTO ════ */
     #perfilamiento { background: var(--navy-mid); }
 
@@ -1353,6 +1503,7 @@
       <div class="hero-actions">
         <a href="#serie" class="btn btn-primary"><span>Ver la serie</span></a>
         <a href="https://www.instagram.com/inveriqfitness/" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><span>@inveriqfitness</span></a>
+        <a href="#entrenamiento" class="btn btn-outline"><span>Elige tu entrenamiento</span></a>
       </div>
     </div>
   </div>
@@ -1406,6 +1557,211 @@
         </ul>
         <a href="https://www.instagram.com/inveriqfitness/" target="_blank" rel="noopener noreferrer" class="service-link">Ir a Instagram <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ ELIGE TU ENTRENAMIENTO -->
+<section id="entrenamiento" class="section">
+  <div class="container">
+    <div class="wt-shell">
+      <span class="section-tag">InverIQfitness · Herramienta</span>
+      <h2 class="section-title">Elige tu entrenamiento</h2>
+      <p class="section-subtitle">La app arma tu semana con la ciencia del curso ISSA Master Trainer, módulo a módulo, conforme se va aprendiendo. Sin humo: cada capa dice de qué módulo sale y en qué punto va el estudio.</p>
+
+      <!-- Mapa de desbloqueo ISSA -->
+      <div class="wt-card">
+        <h3>El mapa de la casa: <span class="wt-gold">qué aporta cada módulo</span></h3>
+        <p class="wt-lead">El motor de recomendaciones está organizado por los módulos del curso. Esto es un mapa de estudio en curso, no una certificación terminada: el estado de cada módulo es el real.</p>
+        <div class="wt-modules">
+          <div class="wt-mod done">
+            <div class="wt-mod-head"><span class="wt-mod-num">M1</span><span class="wt-state ok">Aprobado</span></div>
+            <h4>Fundamentos del fitness</h4>
+            <div class="wt-chaps">Capítulos 1–2</div>
+            <p>Salud, acondicionamiento físico y entrenamiento personalizado. Aporta la base de toda rutina: los componentes del fitness (fuerza, resistencia, flexibilidad, composición corporal) y la estructura de la semana.</p>
+          </div>
+          <div class="wt-mod done">
+            <div class="wt-mod-head"><span class="wt-mod-num">M2</span><span class="wt-state ok">Aprobado</span></div>
+            <h4>Anatomía y biomecánica</h4>
+            <div class="wt-chaps">Capítulos 3–4</div>
+            <p>Qué músculo hace qué y cómo se mueve el cuerpo. Aporta el énfasis por grupo muscular, los patrones de movimiento y los puntos de control (checkpoints) de la cadena cinética en cada ejercicio.</p>
+          </div>
+          <div class="wt-mod done">
+            <div class="wt-mod-head"><span class="wt-mod-num">M3</span><span class="wt-state ok">Aprobado</span></div>
+            <h4>Sistemas del cuerpo</h4>
+            <div class="wt-chaps">Capítulo 5</div>
+            <p>Cómo responde el cuerpo al ejercicio. Aporta la lógica de progresión: sobrecarga gradual, adaptación y recuperación entre sesiones — la rutina sube de nivel solo cuando el cuerpo ya se adaptó.</p>
+          </div>
+          <div class="wt-mod">
+            <div class="wt-mod-head"><span class="wt-mod-num">M4</span><span class="wt-state mid">En curso</span></div>
+            <h4>Evaluación y técnica</h4>
+            <div class="wt-chaps">Capítulo 6</div>
+            <p>Quiz presentado en vivo; la plataforma aún lo registra como pendiente, así que esta capa se marca en curso. Aporta el cuidado de la técnica: entrada sin peso, rampa progresiva y series de trabajo solo cuando el movimiento ya se siente.</p>
+          </div>
+          <div class="wt-mod">
+            <div class="wt-mod-head"><span class="wt-mod-num">M5</span><span class="wt-state mid">Quiz presentado · resultado pendiente</span></div>
+            <h4>Evaluaciones y diseño de programas</h4>
+            <div class="wt-chaps">Capítulos 7–9</div>
+            <p>Evaluar antes de recetar. Por eso el selector primero pregunta por lesiones y experiencia, y recién entonces recomienda: ningún programa serio nace sin evaluación previa.</p>
+          </div>
+          <div class="wt-mod">
+            <div class="wt-mod-head"><span class="wt-mod-num">M6</span><span class="wt-state mid">Estudiado · examen por confirmar</span></div>
+            <h4>Flexibilidad y cardio</h4>
+            <div class="wt-chaps">Capítulos 10–11</div>
+            <p>Estudiado a fondo con su kit completo; el examen queda por confirmar. Aporta el cardio por zonas con la fórmula de Karvonen y las rutinas de flexibilidad que cierran cada semana.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selector -->
+      <div class="wt-card">
+        <h3>Arma tu semana</h3>
+        <p class="wt-lead">Primero la evaluación (Módulo 5: evaluar antes de recomendar), después tu contexto. El motor usa <strong>solo</strong> el equipo que tengas confirmado y te explica cada sustitución.</p>
+        <form id="wt-form" novalidate>
+          <div class="wt-form-grid">
+            <div class="wt-field">
+              <label for="wt-lesion">Evaluación previa · ¿Lesión o dolor actual?</label>
+              <select id="wt-lesion">
+                <option value="no">No, ninguno</option>
+                <option value="leve">Sí, leve (molestia ocasional)</option>
+                <option value="limitante">Sí, me limita al entrenar</option>
+              </select>
+            </div>
+            <div class="wt-field">
+              <label for="wt-objetivo">Objetivo principal</label>
+              <select id="wt-objetivo">
+                <option value="fuerza">Fuerza</option>
+                <option value="musculo" selected>Ganar músculo</option>
+                <option value="grasa">Bajar grasa</option>
+                <option value="cardio">Cardio / condición</option>
+                <option value="movilidad">Movilidad y salud</option>
+              </select>
+            </div>
+            <div class="wt-field">
+              <label for="wt-nivel">Nivel</label>
+              <select id="wt-nivel">
+                <option value="principiante">Principiante (menos de 6 meses)</option>
+                <option value="intermedio" selected>Intermedio (6 meses – 2 años)</option>
+                <option value="avanzado">Avanzado (más de 2 años)</option>
+              </select>
+            </div>
+            <div class="wt-field">
+              <label for="wt-dias">Días por semana</label>
+              <select id="wt-dias">
+                <option value="2">2 días</option>
+                <option value="3" selected>3 días</option>
+                <option value="4">4 días</option>
+                <option value="5">5 días</option>
+                <option value="6">6 días</option>
+              </select>
+            </div>
+            <div class="wt-field">
+              <label for="wt-tiempo">Tiempo por sesión</label>
+              <select id="wt-tiempo">
+                <option value="30">30 minutos</option>
+                <option value="45">45 minutos</option>
+                <option value="60" selected>60 minutos</option>
+                <option value="90">90 minutos</option>
+              </select>
+            </div>
+            <div class="wt-field">
+              <label for="wt-equipo">Equipo disponible</label>
+              <select id="wt-equipo">
+                <option value="gym">Gimnasio completo</option>
+                <option value="mancuernas">Mancuernas en casa</option>
+                <option value="corporal">Solo peso corporal</option>
+                <option value="foto">📷 Foto de mi gym (inventario a confirmar)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="wt-photo-zone" id="wt-photo-zone" style="display:none;">
+            <h4>📷 El inventario de tu gym, confirmado por ti</h4>
+            <p>Sube la foto de tu gimnasio y marca lo que realmente hay. La detección automática de equipo con IA llega con la capa conectada de la casa (V2); en esta versión el inventario lo confirmas tú en pantalla — y ese inventario confirmado es el que usa el motor, ni un aparato más.</p>
+            <img id="wt-photo-preview" class="wt-photo-preview" alt="Foto de tu gimnasio" />
+            <div>
+              <label class="wt-file-label" for="wt-photo-input">Tomar o subir foto</label>
+              <input type="file" id="wt-photo-input" accept="image/*" style="display:none;" />
+            </div>
+            <p class="wt-photo-status" id="wt-photo-status">Sin foto todavía. El inventario marcado abajo es lo que cuenta.</p>
+            <div class="wt-inv-grid" id="wt-inv-grid">
+              <label class="wt-inv-item"><input type="checkbox" data-inv="rack"> Rack / jaula de sentadilla</label>
+              <label class="wt-inv-item"><input type="checkbox" data-inv="barra"> Barra con discos</label>
+              <label class="wt-inv-item"><input type="checkbox" data-inv="banca"> Banca (plana / ajustable)</label>
+              <label class="wt-inv-item"><input type="checkbox" data-inv="poleas"> Poleas / cables</label>
+              <label class="wt-inv-item"><input type="checkbox" data-inv="maquinas"> Máquinas guiadas</label>
+              <label class="wt-inv-item"><input type="checkbox" data-inv="kettlebell"> Kettlebells</label>
+              <label class="wt-inv-item"><input type="checkbox" data-inv="dominadas"> Barra de dominadas</label>
+              <label class="wt-inv-item"><input type="checkbox" data-inv="mancuernas"> Mancuernas</label>
+              <label class="wt-inv-item"><input type="checkbox" data-inv="corporal" checked disabled> Peso corporal (siempre)</label>
+            </div>
+            <div class="wt-field" style="margin-top:14px; max-width:320px;">
+              <label for="wt-inv-manc-rango">Si hay mancuernas, ¿hasta qué peso?</label>
+              <select id="wt-inv-manc-rango">
+                <option value="10">Hasta 10 kg</option>
+                <option value="20" selected>Hasta 20 kg</option>
+                <option value="30">Hasta 30 kg</option>
+                <option value="45">Hasta 45 kg</option>
+                <option value="60">Más de 45 kg</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary wt-submit">Generar mi entrenamiento</button>
+        </form>
+      </div>
+
+      <!-- Resultado -->
+      <div id="wt-resultado"></div>
+
+      <!-- Ejemplos vivos -->
+      <div class="wt-card">
+        <h3>Dos piezas de la casa, <span class="wt-gold">tal cual se entrenan</span></h3>
+        <p class="wt-lead"><strong style="color:var(--gold-light);">Protocolo de pantorrilla (Módulo 2 · cadena cinética, checkpoint #1).</strong> La pantorrilla son dos músculos y se entrenan distinto: el <strong>gemelo</strong> cruza la rodilla, así que se trabaja con la rodilla <strong>extendida</strong> (elevación de talones de pie, en escalón); el <strong>sóleo</strong> es profundo y monoarticular, así que se trabaja con la rodilla <strong>flexionada</strong> (elevación sentado). Ejemplo de la casa: de pie con barra en escalón, rampa 60 kg × 10 y 80 kg × 8, trabajo 4 × 10–12 a 100–110 kg, tempo 2010, 2–3 sesiones por semana — y el sóleo después, sentado, 3 × 12–15.</p>
+        <p class="wt-lead" style="margin-bottom:0;"><strong style="color:var(--gold-light);">Calentamiento, siempre (Módulo 4).</strong> 5–10 minutos general y luego específico: automasaje (SMR) y movilidad dinámica antes de entrenar; el estiramiento estático largo va <strong>después</strong>, nunca antes. Cada ejercicio entra sin peso, se sube en rampa y recién entonces llegan las series de trabajo.</p>
+      </div>
+
+      <!-- Karvonen -->
+      <div class="wt-card">
+        <h3>Cardio por zonas · <span class="wt-gold">fórmula de Karvonen (Módulo 6)</span></h3>
+        <p class="wt-lead">Karvonen usa tu frecuencia en reposo, no solo la máxima: FC objetivo = FC reposo + % × (FC máxima − FC reposo). La FC máxima se estima como 220 − edad — es una <strong>estimación</strong>, no una medición. Ejemplo de la casa: con 30 años y 60 lpm en reposo, la reserva es 130 y la Zona 2 (60–70 %) cae en <strong>138–151 lpm</strong>.</p>
+        <div class="wt-karv-grid">
+          <div class="wt-field">
+            <label for="wt-karv-edad">Tu edad</label>
+            <input type="number" id="wt-karv-edad" value="30" min="10" max="90" />
+          </div>
+          <div class="wt-field">
+            <label for="wt-karv-reposo">FC en reposo (lpm)</label>
+            <input type="number" id="wt-karv-reposo" value="60" min="35" max="110" />
+          </div>
+          <button type="button" class="btn btn-primary" id="wt-karv-btn">Calcular mis zonas</button>
+        </div>
+        <div id="wt-karv-out"></div>
+      </div>
+
+      <!-- Sesión activa -->
+      <div class="wt-card" id="wt-sesion-card" style="display:none;">
+        <h3>Sesión en curso · <span class="wt-gold" id="wt-sesion-titulo"></span></h3>
+        <p class="wt-lead">Llena serie por serie: repeticiones y peso en kg. Al terminar, la sesión se guarda en tu bitácora de este dispositivo.</p>
+        <div id="wt-sesion-body"></div>
+        <div class="wt-actions-row">
+          <button type="button" class="wt-mini-btn gold" id="wt-sesion-guardar">Terminar y guardar sesión</button>
+          <button type="button" class="wt-mini-btn" id="wt-sesion-descartar">Descartar sesión</button>
+        </div>
+      </div>
+
+      <!-- Bitácora y progresión -->
+      <div class="wt-card">
+        <h3>Tu bitácora y tu progreso</h3>
+        <div class="wt-honest"><strong>Honestidad de la casa:</strong> tus datos viven en tu teléfono — se guardan en el almacenamiento local de esta app, en este dispositivo. No hay cuentas ni nube: nadie más los ve, pero si borras los datos del navegador se borra la bitácora. Exporta tu respaldo en JSON cuando quieras.</div>
+        <div id="wt-progreso"></div>
+        <div class="wt-actions-row">
+          <button type="button" class="wt-mini-btn" id="wt-export">Exportar bitácora (JSON)</button>
+          <label class="wt-mini-btn" for="wt-import-input" style="display:inline-flex; align-items:center; cursor:pointer;">Importar bitácora (JSON)</label>
+          <input type="file" id="wt-import-input" accept="application/json,.json" style="display:none;" />
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -1484,6 +1840,560 @@
     var m = document.getElementById('navLinks');
     if (m) m.classList.toggle('open');
   }
+</script>
+<script>
+/* ════════════════════════════════════════════════════════════════════
+   InverIQfitness · «Elige tu entrenamiento» (2026-12-17, V1 local)
+   Motor organizado por módulos ISSA 1–6. Sin backend: la bitácora vive
+   en localStorage del dispositivo.
+   IQFIT-ENGINE-START (lógica pura, verificable sin DOM)
+   ════════════════════════════════════════════════════════════════════ */
+var IQFIT = (function () {
+  var EQUIP_LABELS = {
+    rack: 'rack', barra: 'barra', mancuernas: 'mancuernas', banca: 'banca',
+    poleas: 'poleas', maquinas: 'máquinas', kettlebell: 'kettlebell',
+    dominadas: 'barra de dominadas', corporal: 'peso corporal'
+  };
+
+  /* Cada ejercicio declara: patrón de movimiento, grupo muscular, tipo,
+     conjuntos de equipo aceptables (reqSets: basta cumplir UNO completo)
+     y sustituciones equivalentes en orden de preferencia. */
+  var EXERCISES = [
+    { id: 'sentadilla', nombre: 'Sentadilla con barra', patron: 'Sentadilla', grupo: 'Cuádriceps', tipo: 'compuesto', reqSets: [['rack', 'barra']], subs: ['goblet'] },
+    { id: 'goblet', nombre: 'Sentadilla goblet', patron: 'Sentadilla', grupo: 'Cuádriceps', tipo: 'compuesto', reqSets: [['mancuernas'], ['kettlebell']], subs: ['bulgara'] },
+    { id: 'bulgara', nombre: 'Sentadilla búlgara', patron: 'Sentadilla', grupo: 'Cuádriceps y glúteo', tipo: 'unilateral', reqSets: [['mancuernas'], ['corporal']], subs: ['zancada'] },
+    { id: 'zancada', nombre: 'Zancadas', patron: 'Sentadilla', grupo: 'Cuádriceps y glúteo', tipo: 'unilateral', reqSets: [['mancuernas'], ['corporal']], subs: ['sentadilla-corporal'] },
+    { id: 'sentadilla-corporal', nombre: 'Sentadilla con peso corporal', patron: 'Sentadilla', grupo: 'Cuádriceps', tipo: 'compuesto', reqSets: [['corporal']], subs: [] },
+    { id: 'peso-muerto', nombre: 'Peso muerto con barra', patron: 'Bisagra de cadera', grupo: 'Isquios y glúteo', tipo: 'compuesto', reqSets: [['barra']], subs: ['pm-mancuernas'] },
+    { id: 'pm-mancuernas', nombre: 'Peso muerto rumano con mancuernas', patron: 'Bisagra de cadera', grupo: 'Isquios y glúteo', tipo: 'compuesto', reqSets: [['mancuernas'], ['kettlebell']], subs: ['puente-gluteo'] },
+    { id: 'puente-gluteo', nombre: 'Puente de glúteo', patron: 'Bisagra de cadera', grupo: 'Glúteo', tipo: 'accesorio', reqSets: [['corporal']], subs: [] },
+    { id: 'hip-thrust', nombre: 'Hip thrust', patron: 'Bisagra de cadera', grupo: 'Glúteo', tipo: 'accesorio', reqSets: [['barra', 'banca'], ['mancuernas', 'banca']], subs: ['puente-gluteo'] },
+    { id: 'press-banca', nombre: 'Press de banca con barra', patron: 'Empuje horizontal', grupo: 'Pecho', tipo: 'compuesto', reqSets: [['barra', 'banca']], subs: ['press-mancuernas'] },
+    { id: 'press-mancuernas', nombre: 'Press con mancuernas', patron: 'Empuje horizontal', grupo: 'Pecho', tipo: 'compuesto', reqSets: [['mancuernas', 'banca'], ['mancuernas']], subs: ['flexiones'] },
+    { id: 'flexiones', nombre: 'Flexiones', patron: 'Empuje horizontal', grupo: 'Pecho', tipo: 'compuesto', reqSets: [['corporal']], subs: [] },
+    { id: 'press-militar', nombre: 'Press militar con barra', patron: 'Empuje vertical', grupo: 'Hombro', tipo: 'compuesto', reqSets: [['barra']], subs: ['press-hombro-manc'] },
+    { id: 'press-hombro-manc', nombre: 'Press de hombro con mancuernas', patron: 'Empuje vertical', grupo: 'Hombro', tipo: 'compuesto', reqSets: [['mancuernas']], subs: ['flexiones-pica'] },
+    { id: 'flexiones-pica', nombre: 'Flexiones en pica', patron: 'Empuje vertical', grupo: 'Hombro', tipo: 'accesorio', reqSets: [['corporal']], subs: [] },
+    { id: 'remo-barra', nombre: 'Remo con barra', patron: 'Tirón horizontal', grupo: 'Espalda', tipo: 'compuesto', reqSets: [['barra']], subs: ['remo-mancuerna'] },
+    { id: 'remo-mancuerna', nombre: 'Remo con mancuerna a una mano', patron: 'Tirón horizontal', grupo: 'Espalda', tipo: 'compuesto', reqSets: [['mancuernas', 'banca'], ['mancuernas']], subs: ['remo-invertido'] },
+    { id: 'remo-invertido', nombre: 'Remo invertido (mesa firme o barra baja)', patron: 'Tirón horizontal', grupo: 'Espalda', tipo: 'compuesto', reqSets: [['corporal']], subs: [] },
+    { id: 'jalon', nombre: 'Jalón al pecho en polea', patron: 'Tirón vertical', grupo: 'Dorsales', tipo: 'compuesto', reqSets: [['poleas']], subs: ['dominadas'] },
+    { id: 'dominadas', nombre: 'Dominadas', patron: 'Tirón vertical', grupo: 'Dorsales', tipo: 'compuesto', reqSets: [['dominadas']], subs: ['remo-invertido'] },
+    { id: 'prensa', nombre: 'Prensa de piernas', patron: 'Sentadilla', grupo: 'Cuádriceps', tipo: 'compuesto', reqSets: [['maquinas']], subs: ['sentadilla'] },
+    { id: 'curl-femoral-maq', nombre: 'Curl femoral en máquina', patron: 'Flexión de rodilla', grupo: 'Isquios', tipo: 'accesorio', reqSets: [['maquinas']], subs: ['curl-femoral-corporal'] },
+    { id: 'curl-femoral-corporal', nombre: 'Curl femoral deslizante (peso corporal)', patron: 'Flexión de rodilla', grupo: 'Isquios', tipo: 'accesorio', reqSets: [['corporal']], subs: [] },
+    { id: 'curl-biceps', nombre: 'Curl de bíceps', patron: 'Flexión de codo', grupo: 'Bíceps', tipo: 'accesorio', reqSets: [['barra'], ['mancuernas'], ['poleas'], ['kettlebell']], subs: [] },
+    { id: 'extension-triceps', nombre: 'Extensión de tríceps', patron: 'Extensión de codo', grupo: 'Tríceps', tipo: 'accesorio', reqSets: [['poleas'], ['mancuernas']], subs: ['fondos-banca'] },
+    { id: 'fondos-banca', nombre: 'Fondos en banca', patron: 'Extensión de codo', grupo: 'Tríceps', tipo: 'accesorio', reqSets: [['banca'], ['corporal']], subs: [] },
+    { id: 'laterales', nombre: 'Elevaciones laterales', patron: 'Abducción de hombro', grupo: 'Hombro lateral', tipo: 'accesorio', reqSets: [['mancuernas'], ['poleas']], subs: [] },
+    { id: 'pantorrilla-gemelo', nombre: 'Elevación de talones de pie — gemelo (rodilla extendida)', patron: 'Flexión plantar', grupo: 'Pantorrilla · gemelo', tipo: 'pantorrilla', reqSets: [['maquinas'], ['barra'], ['mancuernas'], ['corporal']], subs: [], nota: 'Protocolo de la casa: en escalón, tempo 2010. Checkpoint #1 de la cadena cinética (M2).' },
+    { id: 'pantorrilla-soleo', nombre: 'Elevación de talones sentado — sóleo (rodilla flexionada)', patron: 'Flexión plantar', grupo: 'Pantorrilla · sóleo', tipo: 'pantorrilla', reqSets: [['maquinas'], ['mancuernas'], ['corporal']], subs: [], nota: 'El sóleo es profundo y monoarticular: solo se aísla con la rodilla flexionada (M2).' },
+    { id: 'plancha', nombre: 'Plancha y core', patron: 'Anti-extensión', grupo: 'Core', tipo: 'core', reqSets: [['corporal']], subs: [] }
+  ];
+  var BY_ID = {};
+  EXERCISES.forEach(function (e) { BY_ID[e.id] = e; });
+
+  function setOk(inv, set) {
+    for (var i = 0; i < set.length; i++) { if (!inv[set[i]]) return false; }
+    return true;
+  }
+  function canDo(ex, inv) {
+    for (var i = 0; i < ex.reqSets.length; i++) { if (setOk(inv, ex.reqSets[i])) return true; }
+    return false;
+  }
+  function missingLabels(ex, inv) {
+    var best = null;
+    ex.reqSets.forEach(function (set) {
+      var miss = set.filter(function (k) { return !inv[k]; });
+      if (!best || miss.length < best.length) best = miss;
+    });
+    return (best || []).map(function (k) { return EQUIP_LABELS[k] || k; });
+  }
+  /* Resuelve un ejercicio contra el inventario caminando su cadena de
+     sustituciones (mismo patrón de movimiento y grupo muscular). */
+  function resolve(id, inv, visited) {
+    visited = visited || {};
+    if (visited[id]) return null;
+    visited[id] = true;
+    var ex = BY_ID[id];
+    if (!ex) return null;
+    if (canDo(ex, inv)) return { ex: ex, sustituido: false, faltaba: [] };
+    for (var i = 0; i < ex.subs.length; i++) {
+      var r = resolve(ex.subs[i], inv, visited);
+      if (r) {
+        return { ex: r.ex, sustituido: true, faltaba: missingLabels(ex, inv), patron: ex.patron, grupo: ex.grupo };
+      }
+    }
+    return null;
+  }
+
+  var SCHEMES = {
+    fuerza:   { compuesto: [4, '4–6', '3–4 min'], accesorio: [3, '8–10', '2 min'], unilateral: [3, '6–8 por lado', '2 min'], pantorrilla: [4, '10–12', '90 s'], core: [3, '30–45 s', '60 s'] },
+    musculo:  { compuesto: [4, '6–8', '2–3 min'], accesorio: [3, '10–12', '60–90 s'], unilateral: [3, '8–10 por lado', '90 s'], pantorrilla: [4, '10–12', '60–90 s'], core: [3, '40 s', '60 s'] },
+    grasa:    { compuesto: [3, '8–10', '60 s'], accesorio: [3, '12–15', '45 s'], unilateral: [3, '10 por lado', '45 s'], pantorrilla: [3, '12–15', '45 s'], core: [3, '40 s', '40 s'] },
+    cardio:   { compuesto: [3, '6–8', '2 min'], accesorio: [2, '10–12', '60 s'], unilateral: [2, '8 por lado', '60 s'], pantorrilla: [3, '10–12', '60 s'], core: [3, '40 s', '60 s'] },
+    movilidad:{ compuesto: [2, '8–10 (técnica, sin fallo)', '90 s'], accesorio: [2, '10–12', '60 s'], unilateral: [2, '8 por lado', '60 s'], pantorrilla: [3, '12–15 lento', '60 s'], core: [3, '30 s', '60 s'] }
+  };
+
+  var TEMPLATES = {
+    fullA:  { nombre: 'Cuerpo completo A', capas: 'M1 · M2 · M3', slots: ['sentadilla', 'press-banca', 'remo-barra', 'pantorrilla-gemelo', 'plancha'] },
+    fullB:  { nombre: 'Cuerpo completo B', capas: 'M1 · M2 · M3', slots: ['peso-muerto', 'press-militar', 'jalon', 'bulgara', 'pantorrilla-soleo'] },
+    empuje: { nombre: 'Empuje (pecho · hombro · tríceps)', capas: 'M1 · M2 · M3', slots: ['press-banca', 'press-militar', 'laterales', 'extension-triceps'] },
+    tiron:  { nombre: 'Tirón (espalda · bíceps)', capas: 'M1 · M2 · M3', slots: ['remo-barra', 'jalon', 'curl-biceps', 'plancha'] },
+    pierna: { nombre: 'Pierna completa', capas: 'M1 · M2 · M3', slots: ['sentadilla', 'hip-thrust', 'bulgara', 'curl-femoral-maq', 'pantorrilla-gemelo', 'pantorrilla-soleo'] },
+    torsoA: { nombre: 'Torso A', capas: 'M1 · M2 · M3', slots: ['press-banca', 'remo-barra', 'press-militar', 'curl-biceps', 'extension-triceps'] },
+    torsoB: { nombre: 'Torso B', capas: 'M1 · M2 · M3', slots: ['jalon', 'press-mancuernas', 'remo-mancuerna', 'laterales', 'extension-triceps'] },
+    piernaA:{ nombre: 'Pierna A (cuádriceps)', capas: 'M1 · M2 · M3', slots: ['sentadilla', 'hip-thrust', 'curl-femoral-maq', 'pantorrilla-gemelo'] },
+    piernaB:{ nombre: 'Pierna B (posterior)', capas: 'M1 · M2 · M3', slots: ['peso-muerto', 'bulgara', 'prensa', 'pantorrilla-soleo'] },
+    fuerzaMant: { nombre: 'Fuerza de mantenimiento', capas: 'M1 · M2 · M3', slots: ['sentadilla', 'press-banca', 'remo-barra', 'plancha'] },
+    movilidadDia: { nombre: 'Movilidad y fuerza ligera', capas: 'M1 · M2 · M6', slots: ['bulgara', 'puente-gluteo', 'remo-invertido', 'plancha'], cierre: 'Cierre de flexibilidad (M6): estiramientos estáticos DESPUÉS de entrenar, 2 × 30 s por grupo (cadera, isquios, pecho, dorsal). El estático largo nunca va antes de la fuerza.' }
+  };
+
+  function splitFor(objetivo, nivel, dias) {
+    if (objetivo === 'cardio') {
+      var seq = ['fuerzaMant', 'CARDIO_Z2', 'fuerzaMant', 'CARDIO_INT', 'fuerzaMant', 'CARDIO_Z2'];
+      return seq.slice(0, dias);
+    }
+    if (objetivo === 'movilidad') {
+      var m = [];
+      for (var i = 0; i < dias; i++) m.push(i === dias - 1 && dias >= 4 ? 'CARDIO_Z2' : 'movilidadDia');
+      return m;
+    }
+    if (dias <= 2) return ['fullA', 'fullB'];
+    if (dias === 3) return nivel === 'principiante' ? ['fullA', 'fullB', 'fullA'] : ['empuje', 'tiron', 'pierna'];
+    if (dias === 4) return ['torsoA', 'piernaA', 'torsoB', 'piernaB'];
+    if (dias === 5) return ['empuje', 'tiron', 'pierna', 'torsoA', 'piernaB'];
+    return ['empuje', 'tiron', 'piernaA', 'empuje', 'tiron', 'piernaB'];
+  }
+
+  var PROGRESSION = {
+    fuerza: 'Progresión (M3): cuando completes el rango alto de repeticiones en todas las series de un compuesto con buena técnica, sube 2.5 kg la siguiente sesión. Los descansos largos (3–4 min) son parte del método, no flojera: protegen la siguiente serie.',
+    musculo: 'Progresión (M3): busca primero el rango alto de repeticiones (p. ej. 4 × 8) en todas las series; al lograrlo, sube la carga 2.5 kg (o el siguiente par de mancuernas) y vuelve al rango bajo. Anota todo en la bitácora: lo que no se mide, no progresa.',
+    grasa: 'Progresión (M3 + M6): la carga se mantiene y progresa el acondicionamiento — cada semana suma 2–3 minutos al finisher de Zona 2 o acorta 5 s los descansos de accesorios. La grasa se baja en la cocina y en el cardio constante, no castigando la técnica.',
+    cardio: 'Progresión (M6): 80 % de tu semana de cardio en Zona 2 y una sesión de intervalos. Cada 2 semanas suma 5 minutos a la sesión larga de Zona 2. La fuerza de mantenimiento protege el músculo mientras sube el motor.',
+    movilidad: 'Progresión (M3 + M6): aquí progresa el rango de movimiento, no el peso. Mismo ejercicio, mejor posición, respiración completa. La flexibilidad estática va siempre después de entrenar o en sesión propia, nunca antes de la fuerza.'
+  };
+
+  function buildRoutine(input) {
+    var inv = input.inventario || { corporal: true };
+    inv.corporal = true;
+    var scheme = SCHEMES[input.objetivo] || SCHEMES.musculo;
+    var maxItems = input.tiempo <= 30 ? 3 : (input.tiempo <= 45 ? 4 : 99);
+    var keys = splitFor(input.objetivo, input.nivel, input.dias);
+    var out = { dias: [], notas: [], progresion: PROGRESSION[input.objetivo] || '', alerta: null };
+
+    if (input.lesion === 'limitante') {
+      out.alerta = 'Tu evaluación previa marca una lesión que te limita. Esta rutina baja la intensidad, pero no sustituye la valoración de un profesional de la salud: si hay dolor agudo, primero se atiende eso.';
+    } else if (input.lesion === 'leve') {
+      out.notas.push('Evaluación previa (M5): registraste molestia leve. Regla de la casa: dolor que cambia tu técnica = se baja la carga o se cambia el ejercicio ese día. Sin heroísmos.');
+    }
+    if (input.nivel === 'principiante' && input.objetivo !== 'movilidad') {
+      out.notas.push('Nivel principiante: las primeras 2 semanas resta 1 serie a cada compuesto y trabaja la rampa sin peso hasta sentir el músculo objetivo (M4).');
+    }
+
+    keys.forEach(function (key, di) {
+      if (key === 'CARDIO_Z2' || key === 'CARDIO_INT') {
+        var esInt = key === 'CARDIO_INT';
+        out.dias.push({
+          nombre: esInt ? 'Cardio · Intervalos' : 'Cardio · Zona 2 continua',
+          capas: 'M6',
+          items: [{
+            nombre: esInt ? 'Intervalos: 6–8 × 2 min en Zona 4 con 2 min suaves entre cada uno' : 'Cardio continuo en Zona 2 (puedes hablar, no cantar)',
+            patron: 'Cardiorespiratorio', grupo: 'Motor', series: 1,
+            reps: esInt ? '25–35 min totales' : (input.tiempo >= 60 ? '40–50 min' : '25–35 min'),
+            descanso: '—', sustituido: false, nota: 'Zonas calculadas con Karvonen (abajo tienes la calculadora).'
+          }],
+          cierre: null
+        });
+        return;
+      }
+      var tpl = TEMPLATES[key];
+      var items = [];
+      tpl.slots.slice(0, maxItems).forEach(function (slotId) {
+        var primary = BY_ID[slotId];
+        var r = resolve(slotId, inv);
+        if (!r) {
+          items.push({ nombre: primary.nombre, patron: primary.patron, grupo: primary.grupo, omitido: true, omitNota: 'Omitido: tu inventario confirmado no cubre este patrón (' + primary.patron.toLowerCase() + ') ni sus sustituciones equivalentes.' });
+          return;
+        }
+        var sch = scheme[r.ex.tipo].slice();
+        if (input.nivel === 'principiante' && (r.ex.tipo === 'compuesto' || r.ex.tipo === 'accesorio')) sch[0] = Math.max(2, sch[0] - 1);
+        if (input.nivel === 'avanzado' && r.ex.tipo === 'compuesto') sch[0] = sch[0] + 1;
+        if (input.lesion === 'limitante') sch[0] = Math.max(2, sch[0] - 1);
+        var item = {
+          nombre: r.ex.nombre, patron: r.ex.patron, grupo: r.ex.grupo,
+          series: sch[0], reps: sch[1], descanso: sch[2],
+          sustituido: r.sustituido, nota: r.ex.nota || null
+        };
+        if (r.sustituido) {
+          item.subNota = 'Sustitución: sin ' + (r.faltaba.join(' ni ') || 'el equipo original') + ' en tu inventario → ' + r.ex.nombre + ' (mismo patrón: ' + r.patron.toLowerCase() + ', mismo grupo: ' + r.grupo.toLowerCase() + ').';
+        }
+        items.push(item);
+      });
+      if (input.objetivo === 'grasa' && input.tiempo >= 45) {
+        items.push({ nombre: 'Finisher de cardio Zona 2', patron: 'Cardiorespiratorio', grupo: 'Motor', series: 1, reps: '10–15 min', descanso: '—', sustituido: false, nota: 'Calcula tu Zona 2 con Karvonen, abajo.' });
+      }
+      if (tpl.slots.length > maxItems) {
+        out.notas.push('Día ' + (di + 1) + ' (' + tpl.nombre + '): la sesión se recortó a ' + maxItems + ' ejercicios por tu tiempo disponible (' + input.tiempo + ' min).');
+      }
+      out.dias.push({ nombre: tpl.nombre, capas: tpl.capas, items: items, cierre: tpl.cierre || null });
+    });
+    return out;
+  }
+
+  /* Karvonen: FC objetivo = FCreposo + % × (FCmáx − FCreposo); FCmáx ≈ 220 − edad (estimación). */
+  function karvonen(edad, reposo) {
+    var fcmax = 220 - edad;
+    var reserva = fcmax - reposo;
+    var defs = [
+      ['Zona 1 · Recuperación', 0.50, 0.60], ['Zona 2 · Base aeróbica', 0.60, 0.70],
+      ['Zona 3 · Tempo', 0.70, 0.80], ['Zona 4 · Umbral', 0.80, 0.90], ['Zona 5 · Máxima', 0.90, 1.00]
+    ];
+    return {
+      fcmax: fcmax, reserva: reserva,
+      zonas: defs.map(function (d) {
+        return { nombre: d[0], min: Math.round(reposo + d[1] * reserva), max: Math.round(reposo + d[2] * reserva) };
+      })
+    };
+  }
+
+  /* 1RM estimado, fórmula de Epley: kg × (1 + reps/30). Es una estimación. */
+  function epley(kg, reps) {
+    if (!kg || !reps) return 0;
+    if (reps <= 1) return Math.round(kg * 10) / 10;
+    return Math.round(kg * (1 + reps / 30) * 10) / 10;
+  }
+
+  return {
+    EQUIP_LABELS: EQUIP_LABELS, EXERCISES: EXERCISES, BY_ID: BY_ID,
+    resolve: resolve, buildRoutine: buildRoutine, karvonen: karvonen, epley: epley
+  };
+})();
+/* IQFIT-ENGINE-END */
+</script>
+<script>
+/* ════ UI de «Elige tu entrenamiento» (DOM + localStorage) ════ */
+(function () {
+  if (typeof document === 'undefined') return;
+  var LS_LOG = 'iqfit_log_v1', LS_FOTO = 'iqfit_foto_v1', LS_INV = 'iqfit_inv_v1',
+      LS_RUTINA = 'iqfit_rutina_v1', LS_ACTIVA = 'iqfit_activa_v1';
+  function $(id) { return document.getElementById(id); }
+  function load(key, fb) { try { var v = localStorage.getItem(key); return v ? JSON.parse(v) : fb; } catch (e) { return fb; } }
+  function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function hoy() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+
+  /* ── Inventario según modo ── */
+  function inventarioActual() {
+    var modo = $('wt-equipo').value;
+    var inv = { corporal: true };
+    if (modo === 'gym') {
+      ['rack', 'barra', 'mancuernas', 'banca', 'poleas', 'maquinas', 'kettlebell', 'dominadas'].forEach(function (k) { inv[k] = true; });
+    } else if (modo === 'mancuernas') {
+      inv.mancuernas = true;
+    } else if (modo === 'foto') {
+      document.querySelectorAll('#wt-inv-grid input[data-inv]').forEach(function (cb) { if (cb.checked) inv[cb.getAttribute('data-inv')] = true; });
+      inv.mancMax = parseInt($('wt-inv-manc-rango').value, 10) || 20;
+    }
+    return inv;
+  }
+  $('wt-equipo').addEventListener('change', function () {
+    $('wt-photo-zone').style.display = this.value === 'foto' ? 'block' : 'none';
+  });
+  document.querySelectorAll('#wt-inv-grid input[data-inv]').forEach(function (cb) {
+    cb.addEventListener('change', function () {
+      var inv = {}; document.querySelectorAll('#wt-inv-grid input[data-inv]').forEach(function (c) { inv[c.getAttribute('data-inv')] = c.checked; });
+      save(LS_INV, inv);
+    });
+  });
+
+  /* ── Foto del gym ──
+     V2 (capa conectada con Muse, la misma del chat del sitio): aquí se
+     enchufa la detección automática de equipo desde la foto. En V1 la
+     función devuelve null y el inventario se confirma a mano. */
+  function iqfitDetectarEquipoDesdeFoto(dataUrl) { return null; }
+  $('wt-photo-input').addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 900, esc2 = Math.min(1, max / Math.max(img.width, img.height));
+        var cv = document.createElement('canvas');
+        cv.width = Math.round(img.width * esc2); cv.height = Math.round(img.height * esc2);
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        var dataUrl = cv.toDataURL('image/jpeg', 0.72);
+        var prev = $('wt-photo-preview');
+        prev.src = dataUrl; prev.style.display = 'block';
+        var guardada = save(LS_FOTO, dataUrl);
+        var det = iqfitDetectarEquipoDesdeFoto(dataUrl);
+        $('wt-photo-status').textContent = det
+          ? 'Equipo detectado automáticamente: revísalo y corrígelo abajo.'
+          : (guardada
+              ? 'Foto guardada en este dispositivo. Ahora confirma el inventario con las casillas: eso es lo que usará el motor.'
+              : 'La foto no cupo en el almacenamiento local de este dispositivo, pero puedes confirmar el inventario con las casillas: eso es lo que usará el motor.');
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+  (function restoreFotoInv() {
+    var inv = load(LS_INV, null);
+    if (inv) document.querySelectorAll('#wt-inv-grid input[data-inv]').forEach(function (cb) { if (inv[cb.getAttribute('data-inv')]) cb.checked = true; });
+    var foto = null; try { foto = localStorage.getItem(LS_FOTO); } catch (e) {}
+    if (foto) { var p = $('wt-photo-preview'); try { p.src = JSON.parse(foto); } catch (e) { p.src = foto; } p.style.display = 'block'; $('wt-photo-status').textContent = 'Foto guardada en este dispositivo. Confirma o corrige el inventario abajo.'; }
+  })();
+
+  /* ── Generar rutina ── */
+  var lastRoutine = load(LS_RUTINA, null);
+  $('wt-form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var input = {
+      objetivo: $('wt-objetivo').value, nivel: $('wt-nivel').value,
+      dias: parseInt($('wt-dias').value, 10), tiempo: parseInt($('wt-tiempo').value, 10),
+      lesion: $('wt-lesion').value, inventario: inventarioActual()
+    };
+    lastRoutine = IQFIT.buildRoutine(input);
+    save(LS_RUTINA, lastRoutine);
+    renderRoutine(lastRoutine);
+  });
+
+  function renderRoutine(r) {
+    var h = '';
+    if (r.alerta) h += '<div class="wt-alert">' + esc(r.alerta) + '</div>';
+    h += '<div class="wt-card"><h3>Tu semana</h3>';
+    h += '<div class="wt-warmup"><strong>Calentamiento de la casa (M4), en cada sesión:</strong> 5–10 min general (caminar, bici suave) → automasaje (SMR) y movilidad dinámica → cada ejercicio entra <strong>sin peso</strong>, sube en rampa y recién entonces trabaja. Estiramiento estático largo: <strong>después</strong>, nunca antes.</div>';
+    r.dias.forEach(function (d, di) {
+      h += '<div class="wt-day"><div class="wt-day-head"><h4>Día ' + (di + 1) + ' · ' + esc(d.nombre) + '</h4><span class="wt-layers">Capas ' + esc(d.capas) + '</span>';
+      h += '<button type="button" class="wt-start-btn" data-start="' + di + '">Iniciar como sesión</button></div>';
+      h += '<table class="wt-table"><thead><tr><th>Ejercicio</th><th>Series × reps</th><th>Descanso</th></tr></thead><tbody>';
+      d.items.forEach(function (it) {
+        h += '<tr><td class="wt-exname">' + esc(it.nombre);
+        if (it.subNota) h += '<span class="wt-sub-note">' + esc(it.subNota) + '</span>';
+        if (it.omitNota) h += '<span class="wt-omit-note">' + esc(it.omitNota) + '</span>';
+        if (it.nota) h += '<span class="wt-omit-note" style="font-style:normal;">' + esc(it.nota) + '</span>';
+        h += '</td><td>' + (it.omitido ? '—' : esc(it.series) + ' × ' + esc(it.reps)) + '</td><td>' + (it.omitido ? '—' : esc(it.descanso)) + '</td></tr>';
+      });
+      h += '</tbody></table>';
+      if (d.cierre) h += '<div style="padding:14px 20px; font-size:.86rem; color:rgba(255,255,255,.65); border-top:1px solid rgba(255,255,255,.07);">' + esc(d.cierre) + '</div>';
+      h += '</div>';
+    });
+    if (r.notas && r.notas.length) {
+      h += '<div class="wt-warmup">' + r.notas.map(function (n) { return esc(n); }).join('<br>') + '</div>';
+    }
+    h += '<p class="wt-progression">' + esc(r.progresion) + '</p>';
+    h += '<p class="wt-progression" style="margin-top:10px;">Combustible (M1): proteína de 1.6–2.2 g por kg de peso corporal al día, repartida en tus comidas. El músculo es un activo: se construye con estímulo, materia prima y descanso.</p>';
+    h += '</div>';
+    $('wt-resultado').innerHTML = h;
+    document.querySelectorAll('[data-start]').forEach(function (b) {
+      b.addEventListener('click', function () { iniciarSesion(parseInt(this.getAttribute('data-start'), 10)); });
+    });
+    $('wt-resultado').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ── Sesión activa ── */
+  var activa = load(LS_ACTIVA, null);
+  function ultimoPeso(nombre) {
+    var log = load(LS_LOG, []);
+    for (var i = log.length - 1; i >= 0; i--) {
+      var exs = log[i].ejercicios || [];
+      for (var j = 0; j < exs.length; j++) {
+        if (exs[j].nombre === nombre) {
+          var mx = 0; (exs[j].series || []).forEach(function (s) { if (s.kg > mx) mx = s.kg; });
+          if (mx) return mx;
+        }
+      }
+    }
+    return '';
+  }
+  function iniciarSesion(di) {
+    if (!lastRoutine || !lastRoutine.dias[di]) return;
+    var d = lastRoutine.dias[di];
+    activa = {
+      fecha: hoy(), dia: d.nombre,
+      ejercicios: d.items.filter(function (it) { return !it.omitido; }).map(function (it) {
+        var n = typeof it.series === 'number' ? it.series : 3;
+        var sets = [], pesoPrev = ultimoPeso(it.nombre);
+        for (var k = 0; k < n; k++) sets.push({ reps: '', kg: pesoPrev });
+        return { nombre: it.nombre, repsObjetivo: it.reps, series: sets };
+      })
+    };
+    save(LS_ACTIVA, activa);
+    renderActiva();
+  }
+  function renderActiva() {
+    var card = $('wt-sesion-card');
+    if (!activa) { card.style.display = 'none'; return; }
+    card.style.display = 'block';
+    $('wt-sesion-titulo').textContent = activa.dia + ' · ' + activa.fecha;
+    var h = '';
+    activa.ejercicios.forEach(function (ex, ei) {
+      h += '<div class="wt-session-ex"><h5>' + esc(ex.nombre) + ' <span style="color:rgba(255,255,255,.4); font-weight:400; font-size:.8rem;">objetivo: ' + esc(ex.repsObjetivo) + ' reps</span></h5>';
+      ex.series.forEach(function (s, si) {
+        h += '<div class="wt-set-row"><span class="wt-set-num">Serie ' + (si + 1) + '</span>'
+          + '<input type="number" min="0" step="1" placeholder="reps" data-ex="' + ei + '" data-set="' + si + '" data-f="reps" value="' + esc(s.reps) + '">'
+          + '<span class="wt-unit">reps</span>'
+          + '<input type="number" min="0" step="0.5" placeholder="kg" data-ex="' + ei + '" data-set="' + si + '" data-f="kg" value="' + esc(s.kg) + '">'
+          + '<span class="wt-unit">kg</span></div>';
+      });
+      h += '<button type="button" class="wt-mini-btn" data-addset="' + ei + '">+ Serie</button></div>';
+    });
+    $('wt-sesion-body').innerHTML = h;
+    document.querySelectorAll('#wt-sesion-body input').forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        var ex = activa.ejercicios[parseInt(this.getAttribute('data-ex'), 10)];
+        var s = ex.series[parseInt(this.getAttribute('data-set'), 10)];
+        s[this.getAttribute('data-f')] = this.value === '' ? '' : parseFloat(this.value);
+        save(LS_ACTIVA, activa);
+      });
+    });
+    document.querySelectorAll('[data-addset]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        activa.ejercicios[parseInt(this.getAttribute('data-addset'), 10)].series.push({ reps: '', kg: '' });
+        save(LS_ACTIVA, activa); renderActiva();
+      });
+    });
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('wt-sesion-guardar').addEventListener('click', function () {
+    if (!activa) return;
+    var limpia = {
+      fecha: activa.fecha, dia: activa.dia,
+      ejercicios: activa.ejercicios.map(function (ex) {
+        return { nombre: ex.nombre, series: ex.series.filter(function (s) { return s.reps !== '' && s.reps != null && !isNaN(s.reps); }).map(function (s) { return { reps: Number(s.reps), kg: Number(s.kg) || 0 }; }) };
+      }).filter(function (ex) { return ex.series.length > 0; })
+    };
+    if (!limpia.ejercicios.length) { alert('Llena al menos una serie con repeticiones antes de guardar.'); return; }
+    var log = load(LS_LOG, []);
+    log.push(limpia);
+    save(LS_LOG, log);
+    activa = null; save(LS_ACTIVA, null);
+    renderActiva(); renderProgreso();
+    alert('Sesión guardada en tu bitácora de este dispositivo. 💪');
+  });
+  $('wt-sesion-descartar').addEventListener('click', function () {
+    if (confirm('¿Descartar la sesión en curso?')) { activa = null; save(LS_ACTIVA, null); renderActiva(); }
+  });
+
+  /* ── Progresión ── */
+  function statsEjercicio(log, nombre) {
+    var sesiones = [], ultimo = null, mejor = null, mejor1RM = 0;
+    log.forEach(function (ses) {
+      (ses.ejercicios || []).forEach(function (ex) {
+        if (ex.nombre !== nombre) return;
+        var topKg = 0, topSet = null, vol = 0, rm = 0;
+        ex.series.forEach(function (s) {
+          vol += (s.kg || 0) * (s.reps || 0);
+          if (s.kg > topKg || (s.kg === topKg && topSet && s.reps > topSet.reps)) { topKg = s.kg; topSet = s; }
+          var e = IQFIT.epley(s.kg, s.reps); if (e > rm) rm = e;
+        });
+        sesiones.push({ fecha: ses.fecha, topKg: topKg, topSet: topSet, volumen: vol, rm: rm });
+        ultimo = topSet;
+        if (topSet && (!mejor || topSet.kg > mejor.kg || (topSet.kg === mejor.kg && topSet.reps > mejor.reps))) mejor = topSet;
+        if (rm > mejor1RM) mejor1RM = rm;
+      });
+    });
+    return { sesiones: sesiones, ultimo: ultimo, mejor: mejor, mejor1RM: mejor1RM };
+  }
+  function semanaKey(fecha) {
+    var d = new Date(fecha + 'T12:00:00');
+    var day = (d.getDay() + 6) % 7; d.setDate(d.getDate() - day);
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function renderProgreso(selEx) {
+    var box = $('wt-progreso');
+    var log = load(LS_LOG, []);
+    if (!log.length) { box.innerHTML = '<p class="wt-empty">Todavía no hay sesiones registradas. Genera tu entrenamiento arriba y pulsa «Iniciar como sesión» en un día: aquí verás tu progreso.</p>'; return; }
+    var nombres = [];
+    log.forEach(function (ses) { (ses.ejercicios || []).forEach(function (ex) { if (nombres.indexOf(ex.nombre) < 0) nombres.push(ex.nombre); }); });
+    nombres.sort();
+    var sel = selEx && nombres.indexOf(selEx) >= 0 ? selEx : nombres[0];
+    var st = statsEjercicio(log, sel);
+    var h = '<div class="wt-field" style="max-width:340px; margin-bottom:18px;"><label for="wt-prog-ex">Ejercicio</label><select id="wt-prog-ex">'
+      + nombres.map(function (n) { return '<option value="' + esc(n) + '"' + (n === sel ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select></div>';
+    h += '<div class="wt-stats-grid">'
+      + '<div class="wt-stat"><div class="wt-stat-num">' + (st.ultimo ? esc(st.ultimo.kg) + ' kg' : '—') + '</div><div class="wt-stat-label">Último peso (serie top)</div></div>'
+      + '<div class="wt-stat"><div class="wt-stat-num">' + (st.mejor ? esc(st.mejor.kg) + ' × ' + esc(st.mejor.reps) : '—') + '</div><div class="wt-stat-label">Mejor serie</div></div>'
+      + '<div class="wt-stat"><div class="wt-stat-num">' + (st.mejor1RM ? esc(st.mejor1RM) + ' kg' : '—') + '</div><div class="wt-stat-label">1RM estimado (Epley)</div></div>'
+      + '<div class="wt-stat"><div class="wt-stat-num">' + st.sesiones.length + '</div><div class="wt-stat-label">Sesiones registradas</div></div></div>';
+    h += '<p style="font-size:.78rem; color:rgba(255,255,255,.45); margin-bottom:16px;">El 1RM es una <strong>estimación</strong> con la fórmula de Epley a partir de tu mejor serie — sirve para seguir tu progreso, no es un máximo probado en el rack.</p>';
+    if (st.sesiones.length > 1) {
+      var W = 640, H = 150, pad = 28;
+      var vals = st.sesiones.map(function (s) { return s.rm; });
+      var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals);
+      if (mx === mn) { mx += 1; mn -= 1; }
+      var pts = st.sesiones.map(function (s, i) {
+        var x = pad + (W - 2 * pad) * (st.sesiones.length === 1 ? 0.5 : i / (st.sesiones.length - 1));
+        var y = H - pad - (H - 2 * pad) * ((s.rm - mn) / (mx - mn));
+        return x.toFixed(1) + ',' + y.toFixed(1);
+      }).join(' ');
+      h += '<div class="wt-chart-wrap"><h5>1RM estimado por sesión · ' + esc(sel) + '</h5>'
+        + '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%; height:auto;" role="img" aria-label="Gráfica de progreso">'
+        + '<polyline points="' + pts + '" fill="none" stroke="#c9a84c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'
+        + st.sesiones.map(function (s, i) { var p = pts.split(' ')[i].split(','); return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#e2c06b"/>'; }).join('')
+        + '</svg><p style="font-size:.76rem; color:rgba(255,255,255,.4);">' + esc(st.sesiones[0].fecha) + ' → ' + esc(st.sesiones[st.sesiones.length - 1].fecha) + ' · de ' + esc(vals[0]) + ' a ' + esc(vals[vals.length - 1]) + ' kg estimados</p></div>';
+    }
+    var semanas = {};
+    log.forEach(function (ses) {
+      var k = semanaKey(ses.fecha), v = 0;
+      (ses.ejercicios || []).forEach(function (ex) { ex.series.forEach(function (s) { v += (s.kg || 0) * (s.reps || 0); }); });
+      semanas[k] = (semanas[k] || 0) + v;
+    });
+    var ks = Object.keys(semanas).sort().slice(-6);
+    h += '<div class="wt-chart-wrap"><h5>Volumen por semana (todos los ejercicios)</h5><table class="wt-vol"><thead><tr><th>Semana (desde)</th><th>Volumen total</th></tr></thead><tbody>'
+      + ks.map(function (k) { return '<tr><td>' + esc(k) + '</td><td>' + esc(Math.round(semanas[k]).toLocaleString('es-MX')) + ' kg</td></tr>'; }).join('')
+      + '</tbody></table></div>';
+    box.innerHTML = h;
+    $('wt-prog-ex').addEventListener('change', function () { renderProgreso(this.value); });
+  }
+
+  /* ── Exportar / importar ── */
+  $('wt-export').addEventListener('click', function () {
+    var log = load(LS_LOG, []);
+    var blob = new Blob([JSON.stringify({ app: 'InverIQfitness', version: 1, exportado: hoy(), sesiones: log }, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'bitacora-inveriqfitness.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+  $('wt-import-input').addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var data = JSON.parse(reader.result);
+        var sesiones = Array.isArray(data) ? data : data.sesiones;
+        if (!Array.isArray(sesiones)) throw new Error('formato');
+        if (!confirm('Esto reemplazará la bitácora actual de este dispositivo por la del archivo (' + sesiones.length + ' sesiones). ¿Continuar?')) return;
+        save(LS_LOG, sesiones);
+        renderProgreso();
+        alert('Bitácora importada: ' + sesiones.length + ' sesiones.');
+      } catch (e) { alert('No se pudo importar: el archivo no es una bitácora válida de InverIQfitness.'); }
+    };
+    reader.readAsText(file);
+    this.value = '';
+  });
+
+  /* ── Karvonen ── */
+  function renderKarv() {
+    var edad = parseInt($('wt-karv-edad').value, 10) || 30;
+    var reposo = parseInt($('wt-karv-reposo').value, 10) || 60;
+    var k = IQFIT.karvonen(edad, reposo);
+    $('wt-karv-out').innerHTML = '<p style="font-size:.86rem; color:rgba(255,255,255,.6); margin-bottom:12px;">FC máxima estimada: <strong style="color:var(--gold-light);">' + k.fcmax + ' lpm</strong> · Reserva: <strong style="color:var(--gold-light);">' + k.reserva + ' lpm</strong></p>'
+      + '<table class="wt-zones"><thead><tr><th>Zona</th><th>Rango (lpm)</th></tr></thead><tbody>'
+      + k.zonas.map(function (z, i) { return '<tr><td class="' + (i === 1 ? 'wt-z2' : '') + '">' + esc(z.nombre) + (i === 1 ? ' ← tu base semanal' : '') + '</td><td>' + z.min + ' – ' + z.max + '</td></tr>'; }).join('')
+      + '</tbody></table>';
+  }
+  $('wt-karv-btn').addEventListener('click', renderKarv);
+
+  /* Arranque */
+  if (lastRoutine) renderRoutine(lastRoutine);
+  renderActiva();
+  renderProgreso();
+  renderKarv();
+})();
 </script>
 <script src="/pwa.js" defer></script>
 </body>
