@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#050B18">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co mailto:; object-src 'none'; base-uri 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Aviso de Privacidad | InveriQOptions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0d1f3c;
+      --navy-mid:   #162848;
+      --navy-light: #1e3560;
+      --gold:       #c9a84c;
+      --gold-light: #e2c06b;
+      --gold-pale:  #f5e8c0;
+      --white:      #ffffff;
+      --gray-50:    #f8f9fc;
+      --gray-100:   #eef0f5;
+      --gray-400:   #9aa3b2;
+      --gray-600:   #5a6480;
+      --gray-800:   #1e2640;
+      --radius:     10px;
+      --transition: .25s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--gray-800); background: var(--white); line-height: 1.65; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+
+    /* ════ ENCABEZADO ════ */
+    .topbar { background: var(--navy); padding: 18px 0; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; text-decoration: none; }
+    .logo-img { max-width: 140px; height: auto; display: block; object-fit: contain; mix-blend-mode: lighten; }
+    .topbar a.back { color: rgba(255,255,255,.8); text-decoration: none; font-size: .88rem; font-weight: 500; transition: var(--transition); }
+    .topbar a.back:hover { color: var(--gold); }
+
+    /* ════ CONTENIDO ════ */
+    .legal-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a3a6e 100%);
+      padding: 72px 0 56px; position: relative; overflow: hidden;
+    }
+    .legal-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 70% 50%, rgba(201,168,76,.12) 0%, transparent 55%);
+    }
+    .legal-hero .container { position: relative; }
+    .section-tag {
+      display: inline-block; font-size: .72rem; font-weight: 600;
+      letter-spacing: .15em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
+    }
+    .legal-hero h1 {
+      font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 4vw, 2.8rem);
+      color: var(--white); line-height: 1.15; margin-bottom: 14px;
+    }
+    .legal-hero p { font-size: 1rem; color: rgba(255,255,255,.7); max-width: 620px; }
+
+    .legal-body { padding: 64px 0 80px; background: var(--white); }
+    .legal-doc { max-width: 820px; }
+    .legal-doc h2 {
+      font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--navy);
+      margin: 40px 0 12px; line-height: 1.25;
+    }
+    .legal-doc h2:first-child { margin-top: 0; }
+    .legal-doc p { font-size: .95rem; color: var(--gray-600); margin-bottom: 14px; line-height: 1.75; }
+    .legal-doc ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; }
+    .legal-doc ul li { display: flex; align-items: flex-start; gap: 10px; font-size: .93rem; color: var(--gray-600); line-height: 1.65; }
+    .legal-doc ul li::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex-shrink: 0; margin-top: 8px; }
+    .legal-doc a { color: var(--navy); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .legal-doc a:hover { color: var(--gold); }
+    .legal-doc strong { color: var(--gray-800); }
+    .legal-updated {
+      margin-top: 44px; padding: 18px 22px; background: var(--gray-50);
+      border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0;
+      font-size: .88rem; color: var(--gray-600);
+    }
+
+    /* ════ FOOTER ════ */
+    footer { background: var(--navy); color: rgba(255,255,255,.65); padding: 70px 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1.2fr; gap: 50px; padding-bottom: 60px; }
+    .footer-brand .logo { margin-bottom: 18px; }
+    .footer-brand p { font-size: .88rem; line-height: 1.7; color: rgba(255,255,255,.55); max-width: 280px; }
+    .footer-socials { display: flex; gap: 10px; margin-top: 24px; }
+    .social-btn { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; transition: var(--transition); text-decoration: none; }
+    .social-btn svg { width: 16px; height: 16px; fill: rgba(255,255,255,.6); transition: fill var(--transition); }
+    .social-btn:hover { background: var(--gold); }
+    .social-btn:hover svg { fill: var(--navy); }
+    .footer-col h5 { font-size: .85rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--white); margin-bottom: 20px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: .88rem; color: rgba(255,255,255,.55); text-decoration: none; transition: color var(--transition); }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-contact-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .footer-contact-list li { display: flex; gap: 10px; align-items: flex-start; font-size: .85rem; }
+    .footer-contact-list li svg { width: 15px; height: 15px; stroke: var(--gold); fill: none; stroke-width: 2; flex-shrink: 0; margin-top: 2px; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding: 22px 0; display: flex; align-items: center; justify-content: space-between; font-size: .8rem; color: rgba(255,255,255,.35); }
+    .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+    @media (max-width: 768px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════ ENCABEZADO -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png.png" alt="InveriQOptions" class="logo-img" />
+      </a>
+      <a class="back" href="index.html">← Volver al inicio</a>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════ TÍTULO -->
+  <section class="legal-hero">
+    <div class="container">
+      <span class="section-tag">Privacidad</span>
+      <h1>Aviso de Privacidad</h1>
+      <p>Cómo recabamos, usamos y protegemos los datos personales que nos compartes en este sitio, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP).</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ CONTENIDO -->
+  <section class="legal-body">
+    <div class="container">
+      <div class="legal-doc">
+
+        <h2>1. Responsable de tus datos personales</h2>
+        <p><strong>INVERIQOPTIONS CONSULTING (INVERIQ)</strong>, con domicilio fiscal en Lago Gran Oso 234, Pensil Norte, Miguel Hidalgo, Ciudad de México, es el responsable del tratamiento de los datos personales que se recaban a través de este sitio web.</p>
+        <p>Para cualquier asunto relacionado con tus datos personales, puedes escribirnos a <a href="mailto:inveriqoptionsspv@gmail.com">inveriqoptionsspv@gmail.com</a>.</p>
+
+        <h2>2. Datos personales que recabamos</h2>
+        <p>En este sitio solo recabamos los datos que tú mismo nos proporcionas:</p>
+        <ul>
+          <li>Nombre.</li>
+          <li>Correo electrónico.</li>
+          <li>Teléfono o número de WhatsApp.</li>
+          <li>Los datos e información que escribas en los formularios de contacto y de diagnóstico, y en el chat de visitantes de este sitio.</li>
+        </ul>
+        <p>No recabamos datos personales sensibles a través de este sitio.</p>
+
+        <h2>3. Finalidades primarias</h2>
+        <p>Usamos tus datos personales para las finalidades que dan origen a la relación contigo:</p>
+        <ul>
+          <li>Contactarte en respuesta a tu solicitud.</li>
+          <li>Agendar tu primera sesión con INVERIQ.</li>
+          <li>Elaborar los diagnósticos y propuestas que nos solicites.</li>
+          <li>Dar seguimiento a los servicios que contrates con nosotros.</li>
+        </ul>
+
+        <h2>4. Finalidades secundarias</h2>
+        <p>Este sitio utiliza <strong>Google Analytics</strong> para medir estadísticas de visitas y entender, de forma agregada, cómo se usa el sitio y cómo mejorarlo. Esta finalidad es secundaria: no es necesaria para prestarte el servicio.</p>
+        <p>Si no deseas que tus datos se usen para esta finalidad, puedes oponerte escribiéndonos a <a href="mailto:inveriqoptionsspv@gmail.com">inveriqoptionsspv@gmail.com</a>, o desactivar las cookies analíticas en el centro de privacidad de este sitio. Tu negativa no será motivo para negarte ningún servicio.</p>
+
+        <h2>5. Transferencias y encargados</h2>
+        <p><strong>No vendemos ni cedemos tus datos personales.</strong> Solo tienen acceso a ellos los proveedores tecnológicos que operan este sitio en nuestro nombre y por nuestras instrucciones (por ejemplo, el procesador de los formularios y la herramienta de analítica), en su carácter de encargados y únicamente para operar el servicio. No realizamos transferencias adicionales sin tu consentimiento, salvo las excepciones previstas en la LFPDPPP.</p>
+
+        <h2>6. Derechos ARCO</h2>
+        <p>Tienes derecho a <strong>Acceder</strong> a tus datos personales, <strong>Rectificarlos</strong> si son inexactos, <strong>Cancelarlos</strong> cuando consideres que no se requieren para alguna de las finalidades señaladas, y <strong>Oponerte</strong> a su tratamiento para fines específicos (derechos ARCO).</p>
+        <p>Para ejercerlos, envía tu solicitud a <a href="mailto:inveriqoptionsspv@gmail.com">inveriqoptionsspv@gmail.com</a>, indicando tu nombre, el derecho que deseas ejercer y la descripción de los datos de que se trate. Responderemos en los plazos que marca la LFPDPPP (un máximo de 20 días hábiles para comunicarte la determinación adoptada).</p>
+
+        <h2>7. Revocación del consentimiento</h2>
+        <p>En cualquier momento puedes revocar el consentimiento que nos hayas otorgado para el tratamiento de tus datos personales, escribiéndonos a <a href="mailto:inveriqoptionsspv@gmail.com">inveriqoptionsspv@gmail.com</a>. La revocación no tendrá efectos retroactivos.</p>
+
+        <h2>8. Cookies</h2>
+        <p>Este sitio utiliza cookies propias y de terceros (Google Analytics) para su funcionamiento, para recordar tus preferencias de privacidad y para la finalidad secundaria descrita en el punto 4. Puedes aceptarlas, rechazar las no esenciales o personalizarlas en el aviso de cookies de este sitio.</p>
+
+        <h2>9. Cambios a este aviso</h2>
+        <p>Cualquier cambio a este Aviso de Privacidad se publicará en esta misma página, con su fecha de actualización. Te recomendamos revisarla periódicamente.</p>
+
+        <div class="legal-updated">
+          Última actualización: <strong>18 de diciembre de 2026</strong>.
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="images/logo.png.png" alt="InveriQOptions" class="logo-img" style="max-width:130px;" />
+          </a>
+          <p>Firma especializada en consultoría contable, asesoría financiera y herramientas de gestión para PYMES. Tu éxito es nuestra misión.</p>
+          <div class="footer-socials">
+            <a href="https://www.linkedin.com/company/inveriqoptions-consulting" class="social-btn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://wa.me/525539595584" class="social-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Servicios</h5>
+          <ul class="footer-links">
+            <li><a href="index.html#servicios">Consultoría Contable</a></li>
+            <li><a href="index.html#servicios">Asesoría Financiera</a></li>
+            <li><a href="plantillas.html">Plantillas Excel Pro</a></li>
+            <li><a href="mercado.html#blog">Blog de Recursos</a></li>
+            <li><a href="fitness.html">InverIQfitness</a></li>
+            <li><a href="index.html#contacto">Consultoría Gratuita</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Empresa</h5>
+          <ul class="footer-links">
+            <li><a href="index.html#nosotros">Quiénes somos</a></li>
+            <li><a href="index.html#servicios-precios">Planes y precios</a></li>
+            <li><a href="index.html#faq">Preguntas frecuentes</a></li>
+            <li><a href="privacidad.html">Aviso de Privacidad</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contacto</h5>
+          <ul class="footer-contact-list">
+            <li><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><span>55 2685 5030</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>inveriqoptionsspv@gmail.com</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Lago Gran Oso 234, Miguel Hidalgo, CDMX 11430</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 InveriQOptions. Todos los derechos reservados.</span>
+        <span>Diseñado para <a href="index.html">PYMES que crecen</a></span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
