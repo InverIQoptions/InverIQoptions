@@ -90,6 +90,45 @@
     .mark-chip { display:inline-flex; align-items:center; gap:7px; font-size:.8rem; font-weight:600; color:var(--gray-600); background:#fff; border:1px dashed #c6cdd9; border-radius:50px; padding:8px 14px; cursor:pointer; font-family:'Inter',sans-serif; transition:var(--transition); }
     .mark-chip:hover { border-color:var(--gold); color:var(--navy); }
     .mark-chip.active { background:var(--navy); color:#fff; border:1px solid var(--navy); }
+    /* ===== Panel Screener-Core (CORE15): 3 niveles, chips, linaje ===== */
+    .core-filters { background:#fff; border-bottom:1px solid var(--gray-100); padding:22px 0 12px; }
+    .mf-title { font-family:'Playfair Display',serif; color:var(--navy); font-size:1.3rem; margin-bottom:4px; }
+    .mf-sub { font-size:.85rem; color:var(--gray-600); margin-bottom:14px; max-width:1020px; }
+    .mf-search { position:relative; max-width:560px; margin-bottom:10px; }
+    .mf-search input { width:100%; padding:10px 14px; border:1px solid var(--gray-100); border-radius:50px; font-size:.9rem; }
+    .mf-results { position:absolute; left:0; right:0; top:calc(100% + 4px); background:#fff; border:1px solid var(--gray-100); border-radius:var(--radius); box-shadow:var(--shadow-md); z-index:60; overflow:hidden; }
+    .mf-result { display:block; width:100%; text-align:left; background:#fff; border:none; border-bottom:1px solid var(--gray-100); padding:9px 14px; font-size:.84rem; cursor:pointer; color:var(--gray-800); }
+    .mf-result:hover { background:var(--gray-50); }
+    .mf-result .mf-st { float:right; font-size:.7rem; font-weight:700; color:#8a6d1f; }
+    .mf-result .mf-st.gap { color:var(--red); }
+    .mf-chips { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 16px; }
+    .mf-chip { background:var(--navy); color:#fff; border-radius:50px; padding:5px 8px 5px 14px; font-size:.8rem; display:inline-flex; align-items:center; gap:8px; }
+    .mf-chip button { background:rgba(255,255,255,.18); color:#fff; border:none; border-radius:50%; width:20px; height:20px; cursor:pointer; line-height:1; }
+    .mf-chips-empty { font-size:.8rem; color:var(--gray-600); }
+    .mf-level { border:1px solid var(--gray-100); border-radius:var(--radius); padding:16px; background:var(--gray-50); margin-bottom:16px; }
+    .mf-level > h4 { color:var(--navy); font-size:.82rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px; }
+    .mf-level > h4 .mf-badge { color:var(--gold); }
+    .mf-level .mf-lvl-note { font-size:.8rem; color:var(--gray-600); margin-bottom:12px; max-width:1020px; }
+    .mf-groups { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    @media (max-width:900px){ .mf-groups { grid-template-columns:1fr; } }
+    .mf-group { border:1px solid var(--gray-100); border-radius:var(--radius); padding:14px; background:#fff; }
+    .mf-group h5 { color:var(--navy); font-size:.76rem; letter-spacing:.06em; text-transform:uppercase; margin-bottom:10px; }
+    .mf-cov { display:block; font-size:.64rem; font-weight:700; color:#8a6d1f; letter-spacing:.03em; }
+    .mf-info { background:none; border:none; color:var(--gold); font-size:.68rem; font-weight:700; cursor:pointer; padding:0; margin-left:6px; text-decoration:underline; }
+    .mf-gaps { margin-top:12px; border-top:1px dashed #c6cdd9; padding-top:10px; }
+    .mf-gaps h6 { font-size:.68rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--red); margin-bottom:6px; }
+    .mf-gap { font-size:.76rem; color:var(--gray-600); margin-bottom:6px; line-height:1.45; }
+    .mf-gap b { color:var(--navy); }
+    .mf-gap .mf-info { color:var(--red); }
+    .mf-none { font-size:.82rem; color:var(--gray-600); }
+    .mf-lineage { border:1px solid var(--gold); background:#fffdf4; border-radius:var(--radius); padding:14px 16px; margin-bottom:16px; font-size:.84rem; color:var(--gray-800); }
+    .mf-lineage h5 { color:var(--navy); font-size:.9rem; margin-bottom:6px; }
+    .mf-lineage p { margin-bottom:4px; }
+    .mf-lineage b { color:var(--navy); }
+    .mf-fvf { display:flex; flex-wrap:wrap; gap:10px; align-items:flex-end; }
+    .mf-fvf .ctl { min-width:170px; }
+    .mf-note { font-size:.78rem; color:var(--gray-600); margin-top:12px; max-width:1020px; }
+
     .push-status { font-size:.8rem; color:var(--gray-600); max-width:520px; line-height:1.35; }
     .scr-count { font-size:.85rem; color:var(--gray-600); }
     .scr-count strong { color:var(--navy); }
@@ -315,6 +354,50 @@
   </div>
 </section>
 
+
+<section class="core-filters" id="coreSection">
+  <div class="container">
+    <h3 class="mf-title">Panel de filtros MARK — 3 niveles</h3>
+    <p class="mf-sub">Orden invertido al de Finviz: primero el <b>campeonato</b>, después el <b>pilar/familia</b>, al final el <b>campo crudo</b>. Un filtro solo se activa si su cobertura real en el universo activo es &ge; 50%; el resto se declara en «Sin cobertura de datos aún» — ningún filtro mudo (MISSING != ZERO también en la interfaz). Los filtros se aplican con «Buscar con mis criterios», igual que el panel principal, y conviven con él.</p>
+    <div class="mf-search">
+      <input type="search" id="mfSearch" placeholder="+ Buscar un filtro (ej. EV/EBITDA, RSI, FDS, volumen…)" aria-label="Buscar un filtro" />
+      <div class="mf-results" id="mfResults" style="display:none"></div>
+    </div>
+    <div class="mf-chips" id="mfChips"><span class="mf-chips-empty">Sin filtros MARK activos — los que actives aparecerán aquí como chips.</span></div>
+    <div class="mf-lineage" id="mfLineage" style="display:none"></div>
+
+    <div class="mf-level" id="mfLevel1">
+      <h4><span class="mf-badge">◆</span> Nivel 1 · Campeonato MARK</h4>
+      <p class="mf-lvl-note" id="mfN1Note">Estatus y scores de la corrida MARK VI.1 vigente (sector Financials / XLF, <span id="mfN1Count">…</span> nombres con ficha de campeonato en <i>mark-campeones.json</i>). Solo aplica al universo EE. UU.: una fila sin ficha de campeonato queda fuera <b>solo</b> cuando activas un filtro de este nivel, y el contador de resultados lo declara.</p>
+      <div class="controls-grid" id="mfN1Grid">
+        <div class="ctl"><label for="fN1Status">Estatus de campeonato<button type="button" class="mf-info" data-lin="n1_status">ⓘ linaje</button></label>
+          <select id="fN1Status" class="crit n1-crit"><option value="">Cualquiera</option><option value="sector">🏆 Campeón de sector</option><option value="industria">🏆 Campeón de industria</option><option value="podio">Podio sectorial 2–5 (near miss)</option></select></div>
+        <div class="ctl"><label for="fN1Fds">FDS Integrated mín.<button type="button" class="mf-info" data-lin="n1_fds">ⓘ linaje</button></label>
+          <input type="number" id="fN1Fds" class="crit n1-crit" step="0.1" placeholder="—" /></div>
+        <div class="ctl"><label for="fN1Alloc">Allocation Score mín.<button type="button" class="mf-info" data-lin="n1_alloc">ⓘ linaje</button></label>
+          <input type="number" id="fN1Alloc" class="crit n1-crit" step="0.1" placeholder="—" /></div>
+        <div class="ctl"><label for="fN1Risk">Risk Score máx.<button type="button" class="mf-info" data-lin="n1_risk">ⓘ linaje</button></label>
+          <input type="number" id="fN1Risk" class="crit n1-crit" step="0.1" placeholder="—" /></div>
+        <div class="ctl"><label for="fN1Class">Clase de tamaño (Pokémon)<button type="button" class="mf-info" data-lin="n1_class">ⓘ linaje</button></label>
+          <select id="fN1Class" class="crit n1-crit"><option value="">Cualquiera</option><option value="EGG">EGG (&lt;300M)</option><option value="CHARMANDER">CHARMANDER (300M–2B)</option><option value="CHARMELEON">CHARMELEON (2–10B)</option><option value="CHARIZARD">CHARIZARD (10–200B)</option><option value="BLACK">BLACK CHARIZARD (≥200B)</option></select></div>
+      </div>
+      <div class="mf-gaps" id="mfN1Gaps"></div>
+    </div>
+
+    <div class="mf-level" id="mfLevel23">
+      <h4><span class="mf-badge">◆</span> Nivel 2 · Pilar / Familia &nbsp;→&nbsp; Nivel 3 · Campo crudo</h4>
+      <p class="mf-lvl-note">Los campos crudos (Nivel 3) viven agrupados por su pilar del Torneo/FDS o su familia de la Matriz Técnica (Nivel 2). Los <b>sub-scores de pilar por fila</b> (ej. «Quality FDS ≥ 7» nombre por nombre) aún no son filtrables: los datasets del screener no traen scores de pilar por fila — se declaran brecha y se desbloquean corriendo <i>mark_engine.py</i> sobre un snapshot fundamental del universo. Cada campo muestra su cobertura y su ficha de linaje (ⓘ).</p>
+      <div class="mf-groups" id="mfGroups"></div>
+      <div class="mf-group" style="margin-top:14px">
+        <h5>Condición campo contra campo (estilo TradingView)</h5>
+        <div class="mf-fvf" id="mfFvf"></div>
+        <p class="mf-note">Es la forma nativa de los factores derivados F39 (SMA20 vs SMA50) y F40 (SMA50 vs SMA200) de la Matriz: comparar dos campos entre sí. En <b>EE. UU.</b> F39/F40 ya están cableados (dataset Yahoo 2026-12-19: los % vs SMA permiten derivarlos con exactitud, y aquí puedes comparar los niveles SMA20/SMA50/SMA200 reconstruidos); en <b>BMV</b> siguen en brecha declarada — su dataset no trae medias móviles. La condición funciona hoy sobre los campos disponibles — ej. <b>Precio &gt; Valor base DCF</b> en BMV. Si a una fila le falta cualquiera de los dos campos, queda fuera <b>solo</b> con esta condición activa, y el contador lo declara.</p>
+      </div>
+    </div>
+    <p class="mf-note">Coberturas calculadas sobre los datasets actuales del screener (BMV 100 · EE. UU. 5,666 · Asia 6,485). Las métricas BMV derivadas se calculan del dataset fundamental propio de BMV, campo por campo con fuente y fecha; denominador ≤ 0 o insumo ausente = sin dato (nunca cero). Asia no trae precios ni volumen en las listas oficiales explotadas: sus grupos muestran solo brechas declaradas.</p>
+  </div>
+</section>
+
 <main class="scr-main">
   <div class="container">
     <div class="table-wrap" id="tableWrap">
@@ -371,8 +454,7 @@
   </div>
 </footer>
 <script>
-var SCR_DATA = [{"t":"WALMEX","nombre":"Wal-Mart de México","sector":"consumer","escuela":"general","precio":51.68,"mktcap":884245,"pe":18.13,"roe":19.8,"dy":2.24,"base":38.1,"vs":-26.3},{"t":"AMXB","nombre":"América Móvil","sector":"general","escuela":"general","precio":25,"mktcap":1493250,"pe":16.45,"roe":19.5,"dy":2.16,"base":36.19,"vs":44.8},{"t":"GMEXICOB","nombre":"Grupo México","sector":"industrial","escuela":"general","precio":202.42,"mktcap":1593045,"pe":12.1,"roe":23.9,"dy":2.69,"base":226.79,"vs":12},{"t":"FEMSAUBD","nombre":"FEMSA","sector":"consumer","escuela":"general","precio":250.91,"mktcap":850585,"pe":23.78,"roe":11.5,"dy":5.85,"base":317.49,"vs":26.5},{"t":"CEMEXCPO","nombre":"Cemex","sector":"industrial","escuela":"general","precio":19.9,"mktcap":288351,"pe":25.84,"roe":4.7,"dy":0.9,"base":27.33,"vs":37.3,"mln":2,"mlx":"NYSE","mlt":"nombre"},{"t":"GAPB","nombre":"Grupo Aeroportuario del Pacífico","sector":"industrial","escuela":"general","precio":446.7,"mktcap":265795,"pe":24.53,"roe":17.9,"dy":4.66,"base":96.2,"vs":-78.5},{"t":"PE&OLES","nombre":"Industrias Peñoles","sector":"industrial","escuela":"general","precio":699.17,"mktcap":277906,"pe":7.04,"roe":24,"dy":0.92,"base":1943.28,"vs":177.9},{"t":"AC","nombre":"Arca Continental","sector":"consumer","escuela":"general","precio":249.39,"mktcap":421469,"pe":22.9,"roe":11,"dy":3.52,"base":186.53,"vs":-25.2},{"t":"ASURB","nombre":"Grupo Aeroportuario del Sureste","sector":"industrial","escuela":"general","precio":517.88,"mktcap":159119,"pe":15.57,"roe":19.3,"dy":5.79,"base":293.39,"vs":-43.3,"mln":2,"mlx":"NYSE","mlt":"nombre"},{"t":"KOFUBL","nombre":"Coca-Cola FEMSA","sector":"consumer","escuela":"general","precio":228.5,"mktcap":480079,"pe":19.77,"roe":15.1,"dy":3.39,"base":188.45,"vs":-17.5},{"t":"BIMBOA","nombre":"Grupo Bimbo","sector":"consumer","escuela":"general","precio":73.45,"mktcap":314366,"pe":25.15,"roe":10.1,"dy":1.47,"base":85.64,"vs":16.6},{"t":"SIGMAFA","nombre":"Sigma Foods (Sigma Alimentos)","sector":"consumer","escuela":"general","precio":21.21,"mktcap":117716,"pe":15.37,"roe":41.6,"dy":2.31,"base":10.58,"vs":-50.1},{"t":"OMAB","nombre":"Grupo Aeroportuario del Centro Norte (OMA)","sector":"industrial","escuela":"general","precio":255.59,"mktcap":98701,"pe":18.06,"roe":50.5,"dy":4.52,"base":258.71,"vs":1.2},{"t":"PINFRA","nombre":"Promotora y Operadora de Infraestructura","sector":"industrial","escuela":"general","precio":322.98,"mktcap":138733,"pe":15.76,"roe":9.8,"dy":1.58,"base":192.46,"vs":-40.4},{"t":"VESTA","nombre":"Corporación Inmobiliaria Vesta","sector":"general","escuela":"general","precio":69.79,"mktcap":64779,"pe":7.06,"roe":15,"dy":2.19,"base":44.2,"vs":-36.7},{"t":"KIMBERA","nombre":"Kimberly-Clark de México","sector":"consumer","escuela":"general","precio":37.96,"mktcap":113121,"pe":14.32,"roe":145.8,"dy":5.8,"base":50.85,"vs":34},{"t":"GRUMAB","nombre":"Gruma","sector":"consumer","escuela":"general","precio":307.5,"mktcap":102093,"pe":12.14,"roe":20.8,"dy":1.87,"base":315.31,"vs":2.5},{"t":"GCARSOA1","nombre":"Grupo Carso","sector":"industrial","escuela":"general","precio":195.45,"mktcap":439763,"pe":43.15,"roe":6.7,"dy":0.77,"base":10.74,"vs":-94.5},{"t":"CHDRAUIB","nombre":"Grupo Comercial Chedraui","sector":"consumer","escuela":"general","precio":118.23,"mktcap":113411,"pe":18.02,"roe":11.4,"dy":1.96,"base":247.09,"vs":109},{"t":"ALPEKA","nombre":"Alpek","sector":"industrial","escuela":"general","precio":13.75,"mktcap":28600,"pe":7.39,"roe":11.4,"dy":null,"base":21.79,"vs":58.5},{"t":"ALSEA","nombre":"Alsea","sector":"consumer","escuela":"general","precio":59.8,"mktcap":46969,"pe":30.67,"roe":18.1,"dy":0.89,"base":178.49,"vs":198.5},{"t":"MEGACPO","nombre":"Megacable Holdings","sector":"general","escuela":"general","precio":58.99,"mktcap":50540,"pe":16.21,"roe":9,"dy":5.66,"base":114.75,"vs":94.5},{"t":"GCC","nombre":"Grupo Cementos de Chihuahua","sector":"industrial","escuela":"general","precio":171.12,"mktcap":55747,"pe":11.65,"roe":11,"dy":1.19,"base":53.82,"vs":-68.5},{"t":"ORBIA","nombre":"Orbia Advance","sector":"industrial","escuela":"general","precio":19.79,"mktcap":38195,"pe":null,"roe":-5.2,"dy":null,"base":15.04,"vs":-24},{"t":"LACOMERUBC","nombre":"La Comer","sector":"consumer","escuela":"general","precio":29.49,"mktcap":32144,"pe":13.34,"roe":7.1,"dy":0.92,"base":-12.56,"vs":-142.6},{"t":"VOLARA","nombre":"Controladora Vuela (Volaris)","sector":"industrial","escuela":"general","precio":15.15,"mktcap":17423,"pe":null,"roe":-524.4,"dy":null,"base":100.51,"vs":563.4},{"t":"LABB","nombre":"Genomma Lab","sector":"healthcare","escuela":"general","precio":13.91,"mktcap":13540,"pe":10.87,"roe":14,"dy":5.75,"base":15.61,"vs":12.2},{"t":"LIVEPOLC-1","nombre":"El Puerto de Liverpool","sector":"consumer","escuela":"general","precio":104.5,"mktcap":140260,"pe":null,"roe":null,"dy":null,"base":65.68,"vs":-37.1},{"t":"GFNORTEO","nombre":"Grupo Financiero Banorte","sector":"financial","escuela":"financiera","precio":201.42,"mktcap":559948,"pe":9,"roe":23.8,"dy":8.66,"base":217.97,"vs":8.2},{"t":"GFINBURO","nombre":"Grupo Financiero Inbursa","sector":"financial","escuela":"financiera","precio":47.89,"mktcap":286382,"pe":8.85,"roe":8.8,"dy":2.09,"base":11.77,"vs":-75.4},{"t":"BBAJIOO","nombre":"Banco del Bajío","sector":"financial","escuela":"financiera","precio":55.45,"mktcap":65986,"pe":8.14,"roe":16.4,"dy":8.1,"base":52.84,"vs":-4.7},{"t":"GENTERA","nombre":"Gentera (Compartamos)","sector":"financial","escuela":"financiera","precio":37.18,"mktcap":58744,"pe":5.8,"roe":22.5,"dy":4.09,"base":16.9,"vs":-54.5},{"t":"Q","nombre":"Quálitas Controladora","sector":"financial","escuela":"financiera","precio":193.02,"mktcap":75722,"pe":16.74,"roe":17.1,"dy":4.66,"base":112.48,"vs":-41.7},{"t":"RA","nombre":"Regional (Banregio)","sector":"financial","escuela":"financiera","precio":152.59,"mktcap":50039,"pe":8.02,"roe":16.6,"dy":5.21,"base":93.55,"vs":-38.7},{"t":"BOLSAA","nombre":"Bolsa Mexicana de Valores","sector":"financiera","escuela":"financiera","precio":null,"mktcap":null,"pe":null,"roe":null,"dy":null,"base":41169.89,"vs":null},{"t":"FIBRAPL14","nombre":"FIBRA Prologis","sector":"fibra","escuela":"fibra","precio":87.23,"mktcap":145674,"pe":14.84,"roe":7.3,"dy":1.8,"base":19.94,"vs":-77.1},{"t":"FUNO11","nombre":"Fibra Uno","sector":"fibra","escuela":"fibra","precio":36.65,"mktcap":140736,"pe":5.53,"roe":10.2,"dy":7.31,"base":32.04,"vs":-12.6},{"t":"DANHOS13","nombre":"Fibra Danhos","sector":"fibra","escuela":"fibra","precio":29.25,"mktcap":47385,"pe":8.81,"roe":7.8,"dy":6.15,"base":21.52,"vs":-26.4},{"t":"FMTY14","nombre":"Fibra Mty","sector":"fibra","escuela":"fibra","precio":16.7,"mktcap":80160,"pe":11.93,"roe":6.5,"dy":2.57,"base":4.86,"vs":-70.9},{"t":"TERRA13","nombre":"Terrafina","sector":"fibra","escuela":"fibra","precio":37.35,"mktcap":29367,"pe":9.46,"roe":7.3,"dy":21.07,"base":84.23,"vs":125.5},{"t":"FIBRAMQ12","nombre":"FIBRA Macquarie México","sector":"fibra","escuela":"fibra","precio":44.09,"mktcap":35153,"pe":17.16,"roe":4.9,"dy":5.56,"base":29.29,"vs":-33.6},{"t":"FSHOP13","nombre":"Fibra Shop","sector":"fibra","escuela":"fibra","precio":12.39,"mktcap":8394,"pe":5.87,"roe":7.3,"dy":6.86,"base":9.6,"vs":-22.5},{"t":"FCFE18","nombre":"CFE Fibra E","sector":"fibra","escuela":"fibra","precio":24.37,"mktcap":27782,"pe":null,"roe":33.3,"dy":11.08,"base":30.5,"vs":25.2},{"t":"FVIA16","nombre":"Fibra Vía","sector":"fibra","escuela":"fibra","precio":19.43,"mktcap":25065,"pe":6.79,"roe":9.8,"dy":8.03,"base":17.62,"vs":-9.3},{"t":"TLEVICPO","nombre":"Grupo Televisa","sector":"general","escuela":"general","precio":7.71,"mktcap":20200,"pe":null,"roe":-5.9,"dy":null,"base":34.6,"vs":348.8,"mln":2,"mlx":"NYSE","mlt":"nombre"},{"t":"CUERVO","nombre":"Becle (José Cuervo)","sector":"consumer","escuela":"general","precio":13.85,"mktcap":49722,"pe":13.19,"roe":5.4,"dy":3.9,"base":18.55,"vs":33.9},{"t":"HERDEZ","nombre":"Grupo Herdez","sector":"consumer","escuela":"general","precio":52.86,"mktcap":16991,"pe":null,"roe":null,"dy":2.84,"base":-15.54,"vs":-129.4},{"t":"SORIANAB","nombre":"Organización Soriana","sector":"consumer","escuela":"general","precio":30.97,"mktcap":55746,"pe":15.11,"roe":4.2,"dy":1.81,"base":45.56,"vs":47.1},{"t":"LASITEB-1","nombre":"Sitios Latinoamérica","sector":"general","escuela":"general","precio":6.73,"mktcap":32035,"pe":null,"roe":-3.3,"dy":null,"base":15.56,"vs":131.2},{"t":"LAMOSA","nombre":"Grupo Lamosa","sector":"industrial","escuela":"general","precio":83.99,"mktcap":28474,"pe":17.64,"roe":8.4,"dy":2.38,"base":80.29,"vs":-4.4},{"t":"AGUA","nombre":"Grupo Rotoplas","sector":"industrial","escuela":"general","precio":14,"mktcap":6701,"pe":107.69,"roe":1.1,"dy":1.79,"base":28.79,"vs":105.6},{"t":"KUOB","nombre":"Grupo Kuo","sector":"industrial","escuela":"general","precio":51.17,"mktcap":22263,"pe":null,"roe":-1.2,"dy":4.03,"base":-37.39,"vs":-173.1},{"t":"ICHB","nombre":"Industrias CH","sector":"industrial","escuela":"general","precio":164.8,"mktcap":66780,"pe":17.53,"roe":5.4,"dy":null,"base":103.15,"vs":-37.4},{"t":"AUTLANB","nombre":"Compañía Minera Autlán","sector":"industrial","escuela":"general","precio":6.31,"mktcap":1989,"pe":null,"roe":-10.4,"dy":null,"base":6.14,"vs":-2.7},{"t":"CYDSASAA","nombre":"Cydsa","sector":"industrial","escuela":"general","precio":29.2,"mktcap":15411,"pe":15.05,"roe":7.8,"dy":2.26,"base":44.45,"vs":52.2},{"t":"SIMECB","nombre":"Grupo Simec","sector":"industrial","escuela":"general","precio":155.4,"mktcap":71514,"pe":15.01,"roe":7.6,"dy":null,"base":81.34,"vs":-47.7,"mln":2,"mlx":"NYSE American","mlt":"nombre"},{"t":"GISSA","nombre":"Grupo Industrial Saltillo","sector":"industrial","escuela":"general","precio":13.6,"mktcap":4118,"pe":null,"roe":-3.1,"dy":11.4,"base":14.53,"vs":6.8},{"t":"CULTIBAB","nombre":"Organización Cultiba","sector":"consumer","escuela":"general","precio":9.92,"mktcap":6748,"pe":8.34,"roe":5,"dy":6.05,"base":6.03,"vs":-39.2},{"t":"POSADASA","nombre":"Grupo Posadas","sector":"consumer","escuela":"general","precio":26,"mktcap":12893,"pe":650,"roe":0.4,"dy":1.35,"base":20.45,"vs":-21.3},{"t":"ARA","nombre":"Consorcio ARA","sector":"general","escuela":"general","precio":5.15,"mktcap":6232,"pe":6.78,"roe":5.5,"dy":3.11,"base":4.04,"vs":-21.6},{"t":"MEDICAB","nombre":"Médica Sur","sector":"healthcare","escuela":"general","precio":50.03,"mktcap":5400,"pe":10.64,"roe":18.5,"dy":3.2,"base":66.76,"vs":33.4},{"t":"HOTEL","nombre":"Grupo Hotelero Santa Fe","sector":"consumer","escuela":"general","precio":5,"mktcap":3580,"pe":null,"roe":0,"dy":8.4,"base":-0.2,"vs":-104},{"t":"AXTELCPO","nombre":"Axtel","sector":"general","escuela":"general","precio":3.85,"mktcap":10703,"pe":null,"roe":-0.4,"dy":1.56,"base":6.65,"vs":72.7},{"t":"PASAB","nombre":"Promotora Ambiental (PASA)","sector":"industrial","escuela":"general","precio":42.25,"mktcap":5529,"pe":12.39,"roe":13,"dy":null,"base":99.3,"vs":135},{"t":"VASCONI","nombre":"Grupo Vasconia","sector":"consumer","escuela":"general","precio":0.225,"mktcap":362,"pe":null,"roe":null,"dy":null,"base":-0.57,"vs":-353.3},{"t":"GNP","nombre":"Grupo Nacional Provincial","sector":"financial","escuela":"financiera","precio":101.99,"mktcap":22819,"pe":91.06,"roe":1.2,"dy":3.89,"base":49.62,"vs":-51.3},{"t":"FINDEP","nombre":"Financiera Independencia","sector":"financial","escuela":"financiera","precio":5.86,"mktcap":1819,"pe":3.13,"roe":10.4,"dy":15.53,"base":9.11,"vs":55.5},{"t":"NEMAKA","nombre":"Nemak","sector":"industrial","escuela":"general","precio":3.14,"mktcap":8886,"pe":null,"roe":-5.6,"dy":null,"base":18.77,"vs":497.8},{"t":"TRAXIONA","nombre":"Grupo Traxión","sector":"industrial","escuela":"general","precio":13.29,"mktcap":7208,"pe":34.97,"roe":1.5,"dy":null,"base":75.01,"vs":464.4},{"t":"GIGANTE","nombre":"Grupo Gigante","sector":"consumer","escuela":"general","precio":32,"mktcap":31815,"pe":13.97,"roe":7.7,"dy":1.28,"base":37.28,"vs":16.5},{"t":"CADUA","nombre":"Corpovael (Cadu Inmobiliaria)","sector":"general","escuela":"general","precio":7.15,"mktcap":2092,"pe":4.74,"roe":7.4,"dy":5.31,"base":null,"vs":null},{"t":"CIEB","nombre":"Corporación Interamericana de Entretenimiento (CIE)","sector":"general","escuela":"general","precio":32,"mktcap":17900,"pe":4.89,"roe":49.7,"dy":28.13,"base":null,"vs":null},{"t":"GPROFUT","nombre":"Grupo Profuturo","sector":"financial","escuela":"financiera","precio":122,"mktcap":34779,"pe":7.48,"roe":29.2,"dy":6.02,"base":81.72,"vs":-33},{"t":"INVEXA","nombre":"Invex Controladora","sector":"financial","escuela":"financiera","precio":105.38,"mktcap":17187,"pe":3.97,"roe":19.1,"dy":0.59,"base":6.89,"vs":-93.5},{"t":"ACTINVRB","nombre":"Corporación Actinver","sector":"financial","escuela":"financiera","precio":22.21,"mktcap":11635,"pe":6.81,"roe":14.5,"dy":0.9,"base":2.22,"vs":-90},{"t":"GBMO","nombre":"Corporativo GBM","sector":"financial","escuela":"financiera","precio":17,"mktcap":27880,"pe":283.33,"roe":1.5,"dy":null,"base":-0.67,"vs":-103.9},{"t":"FRAGUAB","nombre":"Corporativo Fragua (Farmacias Guadalajara)","sector":"consumer","escuela":"general","precio":420,"mktcap":40211,"pe":9.37,"roe":14.7,"dy":3.4,"base":12.68,"vs":-97},{"t":"ELEKTRA","nombre":"Grupo Elektra","sector":"general","escuela":"flagged","precio":null,"mktcap":null,"pe":null,"roe":null,"dy":null,"base":null,"vs":null},{"t":"TVAZTECACPO","nombre":"TV Azteca","sector":"general","escuela":"flagged","precio":null,"mktcap":null,"pe":null,"roe":null,"dy":null,"base":null,"vs":null},{"t":"UNIFINA","nombre":"Unifin Financiera","sector":"general","escuela":"flagged","precio":null,"mktcap":null,"pe":null,"roe":null,"dy":null,"base":null,"vs":null},{"t":"JAVER","nombre":"Servicios Corporativos Javer","sector":"general","escuela":"flagged","precio":null,"mktcap":null,"pe":null,"roe":null,"dy":null,"base":null,"vs":null},{"t":"CMOCTEZ","nombre":"Corporación Moctezuma","sector":"industrial","escuela":"general","precio":83,"mktcap":70230,"pe":9.85,"roe":37.7,"dy":7.23,"base":137.3,"vs":65.4},{"t":"HCITY","nombre":"Promotora de Hoteles Norte 19 (Hoteles City Express)","sector":"consumer","escuela":"general","precio":5.98,"mktcap":2466,"pe":null,"roe":null,"dy":null,"base":null,"vs":null},{"t":"ACCELSAB","nombre":"Accel (Logística y Almacenaje)","sector":"industrial","escuela":"general","precio":22.17,"mktcap":4190,"pe":11.31,"roe":3.8,"dy":null,"base":null,"vs":null},{"t":"BAFARB","nombre":"Grupo Bafar","sector":"consumer","escuela":"general","precio":110,"mktcap":34430,"pe":6.68,"roe":22.4,"dy":1.45,"base":null,"vs":null},{"t":"IDEALB-1","nombre":"Impulsora del Desarrollo y el Empleo en América Latina (IDEAL)","sector":"industrial","escuela":"general","precio":41.4,"mktcap":118404,"pe":15,"roe":null,"dy":3.02,"base":null,"vs":null},{"t":"GMXT","nombre":"GMéxico Transportes","sector":"general","escuela":"flagged","precio":null,"mktcap":null,"pe":null,"roe":null,"dy":null,"base":null,"vs":null},{"t":"ALEATIC","nombre":"Aleatica","sector":"general","escuela":"flagged","precio":null,"mktcap":null,"pe":null,"roe":null,"dy":null,"base":null,"vs":null},{"t":"GPH1","nombre":"Grupo Palacio de Hierro","sector":"consumer","escuela":"general","precio":42,"mktcap":15869,"pe":5.49,"roe":9.8,"dy":4.76,"base":null,"vs":null},{"t":"MFRISCOA-1","nombre":"Minera Frisco","sector":"industrial","escuela":"general","precio":15.96,"mktcap":96491,"pe":15.8,"roe":49.8,"dy":null,"base":17.94,"vs":12.4},{"t":"AGUILAS.CPO","nombre":"Ollamani (Club América / Estadio Banorte / PlayCity)","sector":"consumer","escuela":"general","precio":58.16,"mktcap":6943,"pe":null,"roe":-6.9,"dy":null,"base":-314.31,"vs":-640.4},{"t":"CMRB","nombre":"CMR (restaurantes)","sector":"consumer","escuela":"general","precio":1.13,"mktcap":615,"pe":null,"roe":-7.5,"dy":null,"base":null,"vs":null},{"t":"GICSAB","nombre":"Grupo Gicsa","sector":"industrial","escuela":"general","precio":2.48,"mktcap":3720,"pe":2.25,"roe":4.3,"dy":null,"base":15.04,"vs":506.5},{"t":"SPORT","nombre":"Grupo Sports World","sector":"consumer","escuela":"general","precio":8.3,"mktcap":2000,"pe":20.75,"roe":14.8,"dy":null,"base":38.37,"vs":362.3},{"t":"CABLECPO","nombre":"Empresas Cablevisión (Izzi)","sector":"consumer","escuela":"general","precio":55,"mktcap":37430,"pe":31.07,"roe":5.7,"dy":null,"base":63.18,"vs":14.9},{"t":"COLLADO","nombre":"G Collado","sector":"industrial","escuela":"general","precio":7.8,"mktcap":1501,"pe":null,"roe":-1.5,"dy":null,"base":-7.57,"vs":-197.1},{"t":"BEVIDESB","nombre":"Farmacias Benavides","sector":"consumer","escuela":"general","precio":25,"mktcap":8971,"pe":19.69,"roe":41.5,"dy":null,"base":50.8,"vs":103.2},{"t":"FINAMEXO","nombre":"Casa de Bolsa Finamex","sector":"financial","escuela":"financiera","precio":42.55,"mktcap":2697,"pe":6.83,"roe":17.4,"dy":2.82,"base":12.64,"vs":-70.3},{"t":"FRES","nombre":"Fresnillo plc","sector":"industrial","escuela":"general","precio":643.4,"mktcap":474115,"pe":10.45,"roe":41.1,"dy":3.99,"base":1023.89,"vs":59.1},{"t":"CERAMICB","nombre":"Internacional de Cerámica (Interceramic)","sector":"general","escuela":"flagged","precio":null,"mktcap":null,"pe":null,"roe":null,"dy":null,"base":null,"vs":null}];
-
+var SCR_DATA = [{"t":"WALMEX","nombre":"Wal-Mart de México","sector":"consumer","escuela":"general","precio":51.68,"mktcap":884245,"pe":18.13,"roe":19.8,"dy":2.24,"base":38.1,"vs":-26.3,"evEbitda":9.65,"ps":0.86,"pfcf":20.92,"de":0.34,"pm":4.78,"pb":3.57,"evVentas":0.91,"payout":40.7,"dnEbitda":0.58},{"t":"AMXB","nombre":"América Móvil","sector":"general","escuela":"general","precio":25,"mktcap":1493250,"pe":16.45,"roe":19.5,"dy":2.16,"base":36.19,"vs":44.8,"evEbitda":6.5,"ps":1.53,"pfcf":8.32,"de":1.5,"pm":9.36,"pb":3.71,"evVentas":2.17,"payout":35.53,"dnEbitda":1.9},{"t":"GMEXICOB","nombre":"Grupo México","sector":"industrial","escuela":"general","precio":202.42,"mktcap":1593045,"pe":12.1,"roe":23.9,"dy":2.69,"base":226.79,"vs":12,"evEbitda":6.99,"ps":3.88,"pfcf":12.77,"de":0.46,"pm":31.78,"pb":3.32,"evVentas":4.09,"payout":32.52,"dnEbitda":0.36},{"t":"FEMSAUBD","nombre":"FEMSA","sector":"consumer","escuela":"general","precio":250.91,"mktcap":850585,"pe":23.78,"roe":11.5,"dy":5.85,"base":317.49,"vs":26.5,"evEbitda":9.72,"ps":0.95,"pfcf":11.23,"de":0.82,"pm":3.99,"pb":3.83,"evVentas":1.1,"payout":139.24,"dnEbitda":1.34},{"t":"CEMEXCPO","nombre":"Cemex","sector":"industrial","escuela":"general","precio":19.9,"mktcap":288351,"pe":25.84,"roe":4.7,"dy":0.9,"base":27.33,"vs":37.3,"mln":2,"mlx":"NYSE","mlt":"nombre","evEbitda":6.3,"ps":0.92,"pfcf":8.17,"de":0.46,"pm":3.6,"pb":1.24,"evVentas":1.23,"payout":23.38,"dnEbitda":1.6},{"t":"GAPB","nombre":"Grupo Aeroportuario del Pacífico","sector":"industrial","escuela":"general","precio":446.7,"mktcap":265795,"pe":24.53,"roe":17.9,"dy":4.66,"base":96.2,"vs":-78.5,"evEbitda":13.42,"ps":7.52,"pfcf":41.14,"de":1.17,"pm":29.51,"pb":4.77,"evVentas":8.78,"payout":114.22,"dnEbitda":1.92},{"t":"PE&OLES","nombre":"Industrias Peñoles","sector":"industrial","escuela":"general","precio":699.17,"mktcap":277906,"pe":7.04,"roe":24,"dy":0.92,"base":1943.28,"vs":177.9,"evEbitda":2.65,"ps":1.34,"pfcf":5.53,"de":0.32,"pm":19.06,"pb":2.14,"evVentas":1.23,"payout":6.49,"dnEbitda":-0.24},{"t":"AC","nombre":"Arca Continental","sector":"consumer","escuela":"general","precio":249.39,"mktcap":421469,"pe":22.9,"roe":11,"dy":3.52,"base":186.53,"vs":-25.2,"evEbitda":9.25,"ps":1.66,"pfcf":18.63,"de":0.38,"pm":7.26,"pb":3.14,"evVentas":1.8,"payout":80.62,"dnEbitda":0.71},{"t":"ASURB","nombre":"Grupo Aeroportuario del Sureste","sector":"industrial","escuela":"general","precio":517.88,"mktcap":159119,"pe":15.57,"roe":19.3,"dy":5.79,"base":293.39,"vs":-43.3,"mln":2,"mlx":"NYSE","mlt":"nombre","evEbitda":10.9,"ps":4.0,"pfcf":16.42,"de":1.5,"pm":25.09,"pb":3.46,"evVentas":5.45,"payout":90.17,"dnEbitda":2.89},{"t":"KOFUBL","nombre":"Coca-Cola FEMSA","sector":"consumer","escuela":"general","precio":228.5,"mktcap":480079,"pe":19.77,"roe":15.1,"dy":3.39,"base":188.45,"vs":-17.5,"evEbitda":9.69,"ps":1.57,"pfcf":17.36,"de":0.58,"pm":7.97,"pb":3.18,"evVentas":1.73,"payout":66.96,"dnEbitda":0.85},{"t":"BIMBOA","nombre":"Grupo Bimbo","sector":"consumer","escuela":"general","precio":73.45,"mktcap":314366,"pe":25.15,"roe":10.1,"dy":1.47,"base":85.64,"vs":16.6,"evEbitda":8.1,"ps":0.75,"pfcf":9.43,"de":1.53,"pm":2.99,"pb":2.55,"evVentas":1.16,"payout":36.99,"dnEbitda":2.86},{"t":"SIGMAFA","nombre":"Sigma Foods (Sigma Alimentos)","sector":"consumer","escuela":"general","precio":21.21,"mktcap":117716,"pe":15.37,"roe":41.6,"dy":2.31,"base":10.58,"vs":-50.1,"evEbitda":9.98,"ps":0.68,"pfcf":15.67,"de":3.24,"pm":4.43,"pb":6.59,"evVentas":0.96,"payout":35.51,"dnEbitda":2.9},{"t":"OMAB","nombre":"Grupo Aeroportuario del Centro Norte (OMA)","sector":"industrial","escuela":"general","precio":255.59,"mktcap":98701,"pe":18.06,"roe":50.5,"dy":4.52,"base":258.71,"vs":1.2,"evEbitda":10.87,"ps":5.72,"pfcf":13.56,"de":1.38,"pm":31.69,"pb":9.26,"evVentas":6.35,"payout":81.55,"dnEbitda":1.09},{"t":"PINFRA","nombre":"Promotora y Operadora de Infraestructura","sector":"industrial","escuela":"general","precio":322.98,"mktcap":138733,"pe":15.76,"roe":9.8,"dy":1.58,"base":192.46,"vs":-40.4,"evEbitda":8.35,"ps":5.86,"pfcf":38.54,"de":0.12,"pm":34.88,"pb":1.85,"evVentas":4.65,"payout":24.93,"dnEbitda":-2.18},{"t":"VESTA","nombre":"Corporación Inmobiliaria Vesta","sector":"general","escuela":"general","precio":69.79,"mktcap":64779,"pe":7.06,"roe":15,"dy":2.19,"base":44.2,"vs":-36.7,"evEbitda":18.87,"ps":11.55,"pfcf":19.28,"de":0.33,"pm":156.68,"pb":1.1,"evVentas":14.22,"payout":15.49,"dnEbitda":3.55},{"t":"KIMBERA","nombre":"Kimberly-Clark de México","sector":"consumer","escuela":"general","precio":37.96,"mktcap":113121,"pe":14.32,"roe":145.8,"dy":5.8,"base":50.85,"vs":34,"evEbitda":8.77,"ps":2.01,"pfcf":10.77,"de":6.02,"pm":14.11,"pb":21.09,"evVentas":2.24,"payout":83.02,"dnEbitda":0.87},{"t":"GRUMAB","nombre":"Gruma","sector":"consumer","escuela":"general","precio":307.5,"mktcap":102093,"pe":12.14,"roe":20.8,"dy":1.87,"base":315.31,"vs":2.5,"evEbitda":7.26,"ps":0.87,"pfcf":11.86,"de":0.89,"pm":7.33,"pb":2.47,"evVentas":1.1,"payout":22.75,"dnEbitda":1.5},{"t":"GCARSOA1","nombre":"Grupo Carso","sector":"industrial","escuela":"general","precio":195.45,"mktcap":439763,"pe":43.15,"roe":6.7,"dy":0.77,"base":10.74,"vs":-94.5,"evEbitda":19.88,"ps":2.26,"pfcf":119.18,"de":0.32,"pm":5.57,"pb":3.18,"evVentas":2.4,"payout":33.11,"dnEbitda":1.17},{"t":"CHDRAUIB","nombre":"Grupo Comercial Chedraui","sector":"consumer","escuela":"general","precio":118.23,"mktcap":113411,"pe":18.02,"roe":11.4,"dy":1.96,"base":247.09,"vs":109,"evEbitda":9.13,"ps":0.4,"pfcf":5.98,"de":1.01,"pm":2.2,"pb":2.09,"evVentas":0.56,"payout":35.37,"dnEbitda":2.64},{"t":"ALPEKA","nombre":"Alpek","sector":"industrial","escuela":"general","precio":13.75,"mktcap":28600,"pe":7.39,"roe":11.4,"dy":null,"base":21.79,"vs":58.5,"evEbitda":4.0,"ps":0.22,"pfcf":4.58,"de":1.12,"pm":2.92,"pb":0.98,"evVentas":0.45,"payout":null,"dnEbitda":2.07},{"t":"ALSEA","nombre":"Alsea","sector":"consumer","escuela":"general","precio":59.8,"mktcap":46969,"pe":30.67,"roe":18.1,"dy":0.89,"base":178.49,"vs":198.5,"evEbitda":7.03,"ps":0.55,"pfcf":3.56,"de":5.4,"pm":1.99,"pb":5.05,"evVentas":1.07,"payout":27.18,"dnEbitda":3.41},{"t":"MEGACPO","nombre":"Megacable Holdings","sector":"general","escuela":"general","precio":58.99,"mktcap":50540,"pe":16.21,"roe":9,"dy":5.66,"base":114.75,"vs":94.5,"evEbitda":4.18,"ps":1.35,"pfcf":6.56,"de":0.73,"pm":8.48,"pb":1.49,"evVentas":1.91,"payout":91.76,"dnEbitda":1.22},{"t":"GCC","nombre":"Grupo Cementos de Chihuahua","sector":"industrial","escuela":"general","precio":171.12,"mktcap":55747,"pe":11.65,"roe":11,"dy":1.19,"base":53.82,"vs":-68.5,"evEbitda":5.8,"ps":2.05,"pfcf":59.69,"de":0.29,"pm":17.6,"pb":1.28,"evVentas":1.92,"payout":13.82,"dnEbitda":-0.39},{"t":"ORBIA","nombre":"Orbia Advance","sector":"industrial","escuela":"general","precio":19.79,"mktcap":38195,"pe":null,"roe":-5.2,"dy":null,"base":15.04,"vs":-24,"evEbitda":5.98,"ps":0.25,"pfcf":4.24,"de":2.13,"pm":-1.69,"pb":0.94,"evVentas":0.83,"payout":null,"dnEbitda":4.16},{"t":"LACOMERUBC","nombre":"La Comer","sector":"consumer","escuela":"general","precio":29.49,"mktcap":32144,"pe":13.34,"roe":7.1,"dy":0.92,"base":-12.56,"vs":-142.6,"evEbitda":7.07,"ps":0.65,"pfcf":null,"de":0.07,"pm":4.89,"pb":0.93,"evVentas":0.68,"payout":12.22,"dnEbitda":0.33},{"t":"VOLARA","nombre":"Controladora Vuela (Volaris)","sector":"industrial","escuela":"general","precio":15.15,"mktcap":17423,"pe":null,"roe":-524.4,"dy":null,"base":100.51,"vs":563.4,"evEbitda":22.82,"ps":0.27,"pfcf":1.36,"de":90.36,"pm":-6.21,"pb":22.95,"evVentas":1.11,"payout":null,"dnEbitda":17.22},{"t":"LABB","nombre":"Genomma Lab","sector":"healthcare","escuela":"general","precio":13.91,"mktcap":13540,"pe":10.87,"roe":14,"dy":5.75,"base":15.61,"vs":12.2,"evEbitda":4.98,"ps":0.79,"pfcf":9.54,"de":0.66,"pm":10.0,"pb":1.11,"evVentas":1.1,"payout":62.5,"dnEbitda":1.4},{"t":"LIVEPOLC-1","nombre":"El Puerto de Liverpool","sector":"consumer","escuela":"general","precio":104.5,"mktcap":140260,"pe":null,"roe":null,"dy":null,"base":65.68,"vs":-37.1,"evEbitda":null,"ps":null,"pfcf":20.17,"de":null,"pm":null,"pb":null,"evVentas":null,"payout":null,"dnEbitda":null},{"t":"GFNORTEO","nombre":"Grupo Financiero Banorte","sector":"financial","escuela":"financiera","precio":201.42,"mktcap":559948,"pe":9,"roe":23.8,"dy":8.66,"base":217.97,"vs":8.2,"evEbitda":null,"ps":3.79,"pfcf":null,"de":null,"pm":42.36,"pb":2.16,"evVentas":null,"payout":77.96,"dnEbitda":null},{"t":"GFINBURO","nombre":"Grupo Financiero Inbursa","sector":"financial","escuela":"financiera","precio":47.89,"mktcap":286382,"pe":8.85,"roe":8.8,"dy":2.09,"base":11.77,"vs":-75.4,"evEbitda":null,"ps":5.95,"pfcf":null,"de":null,"pm":53.01,"pb":0.87,"evVentas":null,"payout":18.48,"dnEbitda":null},{"t":"BBAJIOO","nombre":"Banco del Bajío","sector":"financial","escuela":"financiera","precio":55.45,"mktcap":65986,"pe":8.14,"roe":16.4,"dy":8.1,"base":52.84,"vs":-4.7,"evEbitda":null,"ps":3.07,"pfcf":null,"de":null,"pm":37.74,"pb":1.34,"evVentas":null,"payout":65.93,"dnEbitda":null},{"t":"GENTERA","nombre":"Gentera (Compartamos)","sector":"financial","escuela":"financiera","precio":37.18,"mktcap":58744,"pe":5.8,"roe":22.5,"dy":4.09,"base":16.9,"vs":-54.5,"evEbitda":null,"ps":1.51,"pfcf":null,"de":null,"pm":22.9,"pb":1.5,"evVentas":null,"payout":23.71,"dnEbitda":null},{"t":"Q","nombre":"Quálitas Controladora","sector":"financial","escuela":"financiera","precio":193.02,"mktcap":75722,"pe":16.74,"roe":17.1,"dy":4.66,"base":112.48,"vs":-41.7,"evEbitda":null,"ps":0.99,"pfcf":null,"de":null,"pm":5.9,"pb":2.87,"evVentas":null,"payout":78.06,"dnEbitda":null},{"t":"RA","nombre":"Regional (Banregio)","sector":"financial","escuela":"financiera","precio":152.59,"mktcap":50039,"pe":8.02,"roe":16.6,"dy":5.21,"base":93.55,"vs":-38.7,"evEbitda":null,"ps":2.89,"pfcf":null,"de":null,"pm":37.72,"pb":1.3,"evVentas":null,"payout":41.8,"dnEbitda":null},{"t":"BOLSAA","nombre":"Bolsa Mexicana de Valores","sector":"financiera","escuela":"financiera","precio":null,"mktcap":null,"pe":null,"roe":null,"dy":null,"base":41169.89,"vs":null,"evEbitda":null,"ps":null,"pfcf":null,"de":null,"pm":null,"pb":null,"evVentas":null,"payout":388292.68,"dnEbitda":null},{"t":"FIBRAPL14","nombre":"FIBRA Prologis","sector":"fibra","escuela":"fibra","precio":87.23,"mktcap":145674,"pe":14.84,"roe":7.3,"dy":1.8,"base":19.94,"vs":-77.1,"evEbitda":null,"ps":10.99,"pfcf":null,"de":0.34,"pm":73.76,"pb":1.09,"evVentas":14.2,"payout":26.7,"dnEbitda":null},{"t":"FUNO11","nombre":"Fibra Uno","sector":"fibra","escuela":"fibra","precio":36.65,"mktcap":140736,"pe":5.53,"roe":10.2,"dy":7.31,"base":32.04,"vs":-12.6,"evEbitda":12.13,"ps":4.37,"pfcf":null,"de":0.62,"pm":79.04,"pb":0.72,"evVentas":9.05,"payout":40.42,"dnEbitda":6.28},{"t":"DANHOS13","nombre":"Fibra Danhos","sector":"fibra","escuela":"fibra","precio":29.25,"mktcap":47385,"pe":8.81,"roe":7.8,"dy":6.15,"base":21.52,"vs":-26.4,"evEbitda":10.94,"ps":5.86,"pfcf":null,"de":0.17,"pm":66.46,"pb":0.72,"evVentas":7.26,"payout":54.22,"dnEbitda":2.1},{"t":"FMTY14","nombre":"Fibra Mty","sector":"fibra","escuela":"fibra","precio":16.7,"mktcap":80160,"pe":11.93,"roe":6.5,"dy":2.57,"base":4.86,"vs":-70.9,"evEbitda":172.18,"ps":14.21,"pfcf":null,"de":0.55,"pm":83.69,"pb":1.23,"evVentas":19.11,"payout":30.71,"dnEbitda":44.15},{"t":"TERRA13","nombre":"Terrafina","sector":"fibra","escuela":"fibra","precio":37.35,"mktcap":29367,"pe":9.46,"roe":7.3,"dy":21.07,"base":84.23,"vs":125.5,"evEbitda":null,"ps":5.89,"pfcf":null,"de":0.44,"pm":62.12,"pb":0.69,"evVentas":9.52,"payout":199.24,"dnEbitda":null},{"t":"FIBRAMQ12","nombre":"FIBRA Macquarie México","sector":"fibra","escuela":"fibra","precio":44.09,"mktcap":35153,"pe":17.16,"roe":4.9,"dy":5.56,"base":29.29,"vs":-33.6,"evEbitda":17.13,"ps":7.09,"pfcf":17.58,"de":0.54,"pm":41.33,"pb":0.85,"evVentas":11.33,"payout":95.33,"dnEbitda":6.41},{"t":"FSHOP13","nombre":"Fibra Shop","sector":"fibra","escuela":"fibra","precio":12.39,"mktcap":8394,"pe":5.87,"roe":7.3,"dy":6.86,"base":9.6,"vs":-22.5,"evEbitda":9.86,"ps":3.09,"pfcf":4.39,"de":0.51,"pm":52.57,"pb":0.45,"evVentas":6.56,"payout":40.28,"dnEbitda":5.22},{"t":"FCFE18","nombre":"CFE Fibra E","sector":"fibra","escuela":"fibra","precio":24.37,"mktcap":27782,"pe":null,"roe":33.3,"dy":11.08,"base":30.5,"vs":25.2,"evEbitda":null,"ps":33.86,"pfcf":null,"de":0.37,"pm":1403.01,"pb":null,"evVentas":-8.27,"payout":null,"dnEbitda":null},{"t":"FVIA16","nombre":"Fibra Vía","sector":"fibra","escuela":"fibra","precio":19.43,"mktcap":25065,"pe":6.79,"roe":9.8,"dy":8.03,"base":17.62,"vs":-9.3,"evEbitda":null,"ps":3.64,"pfcf":null,"de":0.09,"pm":53.27,"pb":0.66,"evVentas":3.66,"payout":54.55,"dnEbitda":null},{"t":"TLEVICPO","nombre":"Grupo Televisa","sector":"general","escuela":"general","precio":7.71,"mktcap":20200,"pe":null,"roe":-5.9,"dy":null,"base":34.6,"vs":348.8,"mln":2,"mlx":"NYSE","mlt":"nombre","evEbitda":3.19,"ps":0.35,"pfcf":1.85,"de":0.79,"pm":-11.51,"pb":0.2,"evVentas":1.15,"payout":null,"dnEbitda":2.22},{"t":"CUERVO","nombre":"Becle (José Cuervo)","sector":"consumer","escuela":"general","precio":13.85,"mktcap":49722,"pe":13.19,"roe":5.4,"dy":3.9,"base":18.55,"vs":33.9,"evEbitda":8.55,"ps":1.32,"pfcf":9.51,"de":0.29,"pm":10.05,"pb":0.71,"evVentas":1.57,"payout":51.43,"dnEbitda":1.35},{"t":"HERDEZ","nombre":"Grupo Herdez","sector":"consumer","escuela":"general","precio":52.86,"mktcap":16991,"pe":null,"roe":null,"dy":2.84,"base":-15.54,"vs":-129.4,"evEbitda":3.22,"ps":0.47,"pfcf":null,"de":0.29,"pm":null,"pb":0.91,"evVentas":0.49,"payout":null,"dnEbitda":0.19},{"t":"SORIANAB","nombre":"Organización Soriana","sector":"consumer","escuela":"general","precio":30.97,"mktcap":55746,"pe":15.11,"roe":4.2,"dy":1.81,"base":45.56,"vs":47.1,"evEbitda":7.21,"ps":0.33,"pfcf":7.45,"de":0.28,"pm":2.18,"pb":0.64,"evVentas":0.45,"payout":27.32,"dnEbitda":1.97},{"t":"LASITEB-1","nombre":"Sitios Latinoamérica","sector":"general","escuela":"general","precio":6.73,"mktcap":32035,"pe":null,"roe":-3.3,"dy":null,"base":15.56,"vs":131.2,"evEbitda":10.04,"ps":1.95,"pfcf":2.93,"de":6.38,"pm":-2.49,"pb":2.82,"evVentas":6.45,"payout":null,"dnEbitda":7.01},{"t":"LAMOSA","nombre":"Grupo Lamosa","sector":"industrial","escuela":"general","precio":83.99,"mktcap":28474,"pe":17.64,"roe":8.4,"dy":2.38,"base":80.29,"vs":-4.4,"evEbitda":9.23,"ps":0.81,"pfcf":8.9,"de":0.87,"pm":4.62,"pb":1.48,"evVentas":1.27,"payout":42.02,"dnEbitda":3.34},{"t":"AGUA","nombre":"Grupo Rotoplas","sector":"industrial","escuela":"general","precio":14,"mktcap":6701,"pe":107.69,"roe":1.1,"dy":1.79,"base":28.79,"vs":105.6,"evEbitda":8.55,"ps":0.61,"pfcf":5.28,"de":0.92,"pm":0.57,"pb":1.22,"evVentas":0.97,"payout":192.31,"dnEbitda":3.19},{"t":"KUOB","nombre":"Grupo Kuo","sector":"industrial","escuela":"general","precio":51.17,"mktcap":22263,"pe":null,"roe":-1.2,"dy":4.03,"base":-37.39,"vs":-173.1,"evEbitda":17.84,"ps":0.67,"pfcf":null,"de":0.51,"pm":-0.65,"pb":1.3,"evVentas":0.88,"payout":null,"dnEbitda":4.18},{"t":"ICHB","nombre":"Industrias CH","sector":"industrial","escuela":"general","precio":164.8,"mktcap":66780,"pe":17.53,"roe":5.4,"dy":null,"base":103.15,"vs":-37.4,"evEbitda":4.97,"ps":1.87,"pfcf":94.7,"de":0.0,"pm":11.34,"pb":1.11,"evVentas":0.99,"payout":null,"dnEbitda":-4.45},{"t":"AUTLANB","nombre":"Compañía Minera Autlán","sector":"industrial","escuela":"general","precio":6.31,"mktcap":1989,"pe":null,"roe":-10.4,"dy":null,"base":6.14,"vs":-2.7,"evEbitda":6.62,"ps":0.29,"pfcf":4.8,"de":0.86,"pm":-5.98,"pb":0.51,"evVentas":0.74,"payout":null,"dnEbitda":4.03},{"t":"CYDSASAA","nombre":"Cydsa","sector":"industrial","escuela":"general","precio":29.2,"mktcap":15411,"pe":15.05,"roe":7.8,"dy":2.26,"base":44.45,"vs":52.2,"evEbitda":6.79,"ps":0.94,"pfcf":6.59,"de":1.05,"pm":6.3,"pb":1.21,"evVentas":1.65,"payout":34.02,"dnEbitda":2.92},{"t":"SIMECB","nombre":"Grupo Simec","sector":"industrial","escuela":"general","precio":155.4,"mktcap":71514,"pe":15.01,"roe":7.6,"dy":null,"base":81.34,"vs":-47.7,"mln":2,"mlx":"NYSE American","mlt":"nombre","evEbitda":6.56,"ps":2.2,"pfcf":122.84,"de":0.0,"pm":14.63,"pb":1.14,"evVentas":1.29,"payout":null,"dnEbitda":-4.58},{"t":"GISSA","nombre":"Grupo Industrial Saltillo","sector":"industrial","escuela":"general","precio":13.6,"mktcap":4118,"pe":null,"roe":-3.1,"dy":11.4,"base":14.53,"vs":6.8,"evEbitda":4.97,"ps":0.22,"pfcf":5.8,"de":0.54,"pm":-1.68,"pb":0.43,"evVentas":0.47,"payout":null,"dnEbitda":2.67},{"t":"CULTIBAB","nombre":"Organización Cultiba","sector":"consumer","escuela":"general","precio":9.92,"mktcap":6748,"pe":8.34,"roe":5,"dy":6.05,"base":6.03,"vs":-39.2,"evEbitda":2.16,"ps":4.07,"pfcf":339.26,"de":0.0,"pm":48.95,"pb":0.42,"evVentas":1.75,"payout":50.42,"dnEbitda":-2.87},{"t":"POSADASA","nombre":"Grupo Posadas","sector":"consumer","escuela":"general","precio":26,"mktcap":12893,"pe":650,"roe":0.4,"dy":1.35,"base":20.45,"vs":-21.3,"evEbitda":19.3,"ps":1.32,"pfcf":10.57,"de":1.44,"pm":0.2,"pb":2.85,"evVentas":1.9,"payout":875.0,"dnEbitda":5.85},{"t":"ARA","nombre":"Consorcio ARA","sector":"general","escuela":"general","precio":5.15,"mktcap":6232,"pe":6.78,"roe":5.5,"dy":3.11,"base":4.04,"vs":-21.6,"evEbitda":7.24,"ps":0.66,"pfcf":15.82,"de":0.16,"pm":9.66,"pb":0.38,"evVentas":0.72,"payout":21.05,"dnEbitda":0.66},{"t":"MEDICAB","nombre":"Médica Sur","sector":"healthcare","escuela":"general","precio":50.03,"mktcap":5400,"pe":10.64,"roe":18.5,"dy":3.2,"base":66.76,"vs":33.4,"evEbitda":5.12,"ps":1.14,"pfcf":12.01,"de":0.37,"pm":10.74,"pb":1.96,"evVentas":1.0,"payout":34.04,"dnEbitda":-0.74},{"t":"HOTEL","nombre":"Grupo Hotelero Santa Fe","sector":"consumer","escuela":"general","precio":5,"mktcap":3580,"pe":null,"roe":0,"dy":8.4,"base":-0.2,"vs":-104,"evEbitda":8.01,"ps":1.11,"pfcf":17.97,"de":0.42,"pm":0.03,"pb":null,"evVentas":1.9,"payout":null,"dnEbitda":3.34},{"t":"AXTELCPO","nombre":"Axtel","sector":"general","escuela":"general","precio":3.85,"mktcap":10703,"pe":null,"roe":-0.4,"dy":1.56,"base":6.65,"vs":72.7,"evEbitda":7.5,"ps":0.87,"pfcf":5.22,"de":3.32,"pm":-0.09,"pb":4.05,"evVentas":1.51,"payout":null,"dnEbitda":3.2},{"t":"PASAB","nombre":"Promotora Ambiental (PASA)","sector":"industrial","escuela":"general","precio":42.25,"mktcap":5529,"pe":12.39,"roe":13,"dy":null,"base":99.3,"vs":135,"evEbitda":4.09,"ps":0.67,"pfcf":5.81,"de":0.81,"pm":6.22,"pb":1.43,"evVentas":0.88,"payout":null,"dnEbitda":0.98},{"t":"VASCONI","nombre":"Grupo Vasconia","sector":"consumer","escuela":"general","precio":0.225,"mktcap":362,"pe":null,"roe":null,"dy":null,"base":-0.57,"vs":-353.3,"evEbitda":0.3,"ps":0.15,"pfcf":null,"de":0.06,"pm":null,"pb":0.19,"evVentas":0.14,"payout":null,"dnEbitda":-0.02},{"t":"GNP","nombre":"Grupo Nacional Provincial","sector":"financial","escuela":"financiera","precio":101.99,"mktcap":22819,"pe":91.06,"roe":1.2,"dy":3.89,"base":49.62,"vs":-51.3,"evEbitda":null,"ps":0.2,"pfcf":null,"de":null,"pm":0.21,"pb":1.1,"evVentas":null,"payout":354.46,"dnEbitda":null},{"t":"FINDEP","nombre":"Financiera Independencia","sector":"financial","escuela":"financiera","precio":5.86,"mktcap":1819,"pe":3.13,"roe":10.4,"dy":15.53,"base":9.11,"vs":55.5,"evEbitda":null,"ps":0.53,"pfcf":null,"de":null,"pm":17.15,"pb":0.33,"evVentas":null,"payout":48.66,"dnEbitda":null},{"t":"NEMAKA","nombre":"Nemak","sector":"industrial","escuela":"general","precio":3.14,"mktcap":8886,"pe":null,"roe":-5.6,"dy":null,"base":18.77,"vs":497.8,"evEbitda":4.74,"ps":0.09,"pfcf":1.24,"de":1.24,"pm":-1.65,"pb":0.3,"evVentas":0.4,"payout":null,"dnEbitda":3.69},{"t":"TRAXIONA","nombre":"Grupo Traxión","sector":"industrial","escuela":"general","precio":13.29,"mktcap":7208,"pe":34.97,"roe":1.5,"dy":null,"base":75.01,"vs":464.4,"evEbitda":3.92,"ps":0.19,"pfcf":1.83,"de":0.97,"pm":0.55,"pb":0.5,"evVentas":0.51,"payout":null,"dnEbitda":2.49},{"t":"GIGANTE","nombre":"Grupo Gigante","sector":"consumer","escuela":"general","precio":32,"mktcap":31815,"pe":13.97,"roe":7.7,"dy":1.28,"base":37.28,"vs":16.5,"evEbitda":11.65,"ps":0.88,"pfcf":9.76,"de":0.52,"pm":6.32,"pb":1.08,"evVentas":1.17,"payout":17.9,"dnEbitda":2.84},{"t":"CADUA","nombre":"Corpovael (Cadu Inmobiliaria)","sector":"general","escuela":"general","precio":7.15,"mktcap":2092,"pe":4.74,"roe":7.4,"dy":5.31,"base":null,"vs":null,"evEbitda":6.35,"ps":0.35,"pfcf":null,"de":0.42,"pm":7.41,"pb":0.35,"evVentas":0.66,"payout":25.17,"dnEbitda":2.99},{"t":"CIEB","nombre":"Corporación Interamericana de Entretenimiento (CIE)","sector":"general","escuela":"general","precio":32,"mktcap":17900,"pe":4.89,"roe":49.7,"dy":28.13,"base":null,"vs":null,"evEbitda":17.8,"ps":2.73,"pfcf":null,"de":0.03,"pm":55.44,"pb":null,"evVentas":2.01,"payout":137.4,"dnEbitda":-6.39},{"t":"GPROFUT","nombre":"Grupo Profuturo","sector":"financial","escuela":"financiera","precio":122,"mktcap":34779,"pe":7.48,"roe":29.2,"dy":6.02,"base":81.72,"vs":-33,"evEbitda":null,"ps":0.98,"pfcf":null,"de":null,"pm":13.21,"pb":2.56,"evVentas":null,"payout":45.09,"dnEbitda":null},{"t":"INVEXA","nombre":"Invex Controladora","sector":"financial","escuela":"financiera","precio":105.38,"mktcap":17187,"pe":3.97,"roe":19.1,"dy":0.59,"base":6.89,"vs":-93.5,"evEbitda":null,"ps":1.41,"pfcf":null,"de":null,"pm":35.74,"pb":0.82,"evVentas":null,"payout":2.34,"dnEbitda":null},{"t":"ACTINVRB","nombre":"Corporación Actinver","sector":"financial","escuela":"financiera","precio":22.21,"mktcap":11635,"pe":6.81,"roe":14.5,"dy":0.9,"base":2.22,"vs":-90,"evEbitda":null,"ps":1.16,"pfcf":null,"de":null,"pm":16.77,"pb":1.0,"evVentas":null,"payout":6.13,"dnEbitda":null},{"t":"GBMO","nombre":"Corporativo GBM","sector":"financial","escuela":"financiera","precio":17,"mktcap":27880,"pe":283.33,"roe":1.5,"dy":null,"base":-0.67,"vs":-103.9,"evEbitda":null,"ps":6.24,"pfcf":null,"de":null,"pm":2.11,"pb":4.31,"evVentas":null,"payout":null,"dnEbitda":null},{"t":"FRAGUAB","nombre":"Corporativo Fragua (Farmacias Guadalajara)","sector":"consumer","escuela":"general","precio":420,"mktcap":40211,"pe":9.37,"roe":14.7,"dy":3.4,"base":12.68,"vs":-97,"evEbitda":4.77,"ps":0.29,"pfcf":454.92,"de":0.14,"pm":3.29,"pb":1.28,"evVentas":0.29,"payout":31.9,"dnEbitda":0.04},{"t":"ELEKTRA","nombre":"Grupo Elektra","sector":"general","escuela":"flagged","precio":null,"mktcap":null,"pe":null,"roe":null,"dy":null,"base":null,"vs":null,"evEbitda":null,"ps":null,"pfcf":null,"de":null,"pm":null,"pb":null,"evVentas":null,"payout":null,"dnEbitda":null},{"t":"TVAZTECACPO","nombre":"TV Azteca","sector":"general","escuela":"flagged","precio":null,"mktcap":null,"pe":null,"roe":null,"dy":null,"base":null,"vs":null,"evEbitda":null,"ps":null,"pfcf":null,"de":null,"pm":null,"pb":null,"evVentas":null,"payout":null,"dnEbitda":null},{"t":"UNIFINA","nombre":"Unifin Financiera","sector":"general","escuela":"flagged","precio":null,"mktcap":null,"pe":null,"roe":null,"dy":null,"base":null,"vs":null,"evEbitda":null,"ps":null,"pfcf":null,"de":null,"pm":null,"pb":null,"evVentas":null,"payout":null,"dnEbitda":null},{"t":"JAVER","nombre":"Servicios Corporativos Javer","sector":"general","escuela":"flagged","precio":null,"mktcap":null,"pe":null,"roe":null,"dy":null,"base":null,"vs":null,"evEbitda":null,"ps":null,"pfcf":null,"de":null,"pm":null,"pb":null,"evVentas":null,"payout":null,"dnEbitda":null},{"t":"CMOCTEZ","nombre":"Corporación Moctezuma","sector":"industrial","escuela":"general","precio":83,"mktcap":70230,"pe":9.85,"roe":37.7,"dy":7.23,"base":137.3,"vs":65.4,"evEbitda":5.9,"ps":3.06,"pfcf":10.66,"de":0.02,"pm":31.13,"pb":3.7,"evVentas":2.63,"payout":71.17,"dnEbitda":-0.95},{"t":"HCITY","nombre":"Promotora de Hoteles Norte 19 (Hoteles City Express)","sector":"consumer","escuela":"general","precio":5.98,"mktcap":2466,"pe":null,"roe":null,"dy":null,"base":null,"vs":null,"evEbitda":null,"ps":0.58,"pfcf":null,"de":null,"pm":null,"pb":null,"evVentas":null,"payout":null,"dnEbitda":null},{"t":"ACCELSAB","nombre":"Accel (Logística y Almacenaje)","sector":"industrial","escuela":"general","precio":22.17,"mktcap":4190,"pe":11.31,"roe":3.8,"dy":null,"base":null,"vs":null,"evEbitda":5.24,"ps":0.27,"pfcf":null,"de":0.94,"pm":1.27,"pb":0.81,"evVentas":0.57,"payout":null,"dnEbitda":2.71},{"t":"BAFARB","nombre":"Grupo Bafar","sector":"consumer","escuela":"general","precio":110,"mktcap":34430,"pe":6.68,"roe":22.4,"dy":1.45,"base":null,"vs":null,"evEbitda":10.31,"ps":1.05,"pfcf":null,"de":1.02,"pm":15.75,"pb":1.8,"evVentas":1.72,"payout":9.72,"dnEbitda":3.98},{"t":"IDEALB-1","nombre":"Impulsora del Desarrollo y el Empleo en América Latina (IDEAL)","sector":"industrial","escuela":"general","precio":41.4,"mktcap":118404,"pe":15,"roe":null,"dy":3.02,"base":null,"vs":null,"evEbitda":null,"ps":null,"pfcf":null,"de":null,"pm":null,"pb":null,"evVentas":null,"payout":45.29,"dnEbitda":null},{"t":"GMXT","nombre":"GMéxico Transportes","sector":"general","escuela":"flagged","precio":null,"mktcap":null,"pe":null,"roe":null,"dy":null,"base":null,"vs":null,"evEbitda":null,"ps":null,"pfcf":null,"de":null,"pm":null,"pb":null,"evVentas":null,"payout":null,"dnEbitda":null},{"t":"ALEATIC","nombre":"Aleatica","sector":"general","escuela":"flagged","precio":null,"mktcap":null,"pe":null,"roe":null,"dy":null,"base":null,"vs":null,"evEbitda":null,"ps":null,"pfcf":null,"de":null,"pm":null,"pb":null,"evVentas":null,"payout":null,"dnEbitda":null},{"t":"GPH1","nombre":"Grupo Palacio de Hierro","sector":"consumer","escuela":"general","precio":42,"mktcap":15869,"pe":5.49,"roe":9.8,"dy":4.76,"base":null,"vs":null,"evEbitda":3.24,"ps":0.25,"pfcf":null,"de":0.5,"pm":4.7,"pb":null,"evVentas":0.44,"payout":26.14,"dnEbitda":1.38},{"t":"MFRISCOA-1","nombre":"Minera Frisco","sector":"industrial","escuela":"general","precio":15.96,"mktcap":96491,"pe":15.8,"roe":49.8,"dy":null,"base":17.94,"vs":12.4,"evEbitda":6.63,"ps":4.19,"pfcf":12.2,"de":0.65,"pm":26.54,"pb":null,"evVentas":4.44,"payout":null,"dnEbitda":0.38},{"t":"AGUILAS.CPO","nombre":"Ollamani (Club América / Estadio Banorte / PlayCity)","sector":"consumer","escuela":"general","precio":58.16,"mktcap":6943,"pe":null,"roe":-6.9,"dy":null,"base":-314.31,"vs":-640.4,"evEbitda":null,"ps":0.8,"pfcf":null,"de":0.31,"pm":-8.96,"pb":null,"evVentas":1.0,"payout":null,"dnEbitda":null},{"t":"CMRB","nombre":"CMR (restaurantes)","sector":"consumer","escuela":"general","precio":1.13,"mktcap":615,"pe":null,"roe":-7.5,"dy":null,"base":null,"vs":null,"evEbitda":null,"ps":0.15,"pfcf":0.98,"de":6.22,"pm":-0.64,"pb":null,"evVentas":null,"payout":null,"dnEbitda":null},{"t":"GICSAB","nombre":"Grupo Gicsa","sector":"industrial","escuela":"general","precio":2.48,"mktcap":3720,"pe":2.25,"roe":4.3,"dy":null,"base":15.04,"vs":506.5,"evEbitda":7.7,"ps":0.52,"pfcf":1.16,"de":0.52,"pm":22.85,"pb":null,"evVentas":3.22,"payout":null,"dnEbitda":6.47},{"t":"SPORT","nombre":"Grupo Sports World","sector":"consumer","escuela":"general","precio":8.3,"mktcap":2000,"pe":20.75,"roe":14.8,"dy":null,"base":38.37,"vs":362.3,"evEbitda":5.33,"ps":0.86,"pfcf":2.57,"de":2.5,"pm":4.02,"pb":null,"evVentas":1.42,"payout":null,"dnEbitda":2.11},{"t":"CABLECPO","nombre":"Empresas Cablevisión (Izzi)","sector":"consumer","escuela":"general","precio":55,"mktcap":37430,"pe":31.07,"roe":5.7,"dy":null,"base":63.18,"vs":14.9,"evEbitda":5.3,"ps":2.49,"pfcf":12.86,"de":0.0,"pm":7.98,"pb":null,"evVentas":2.29,"payout":null,"dnEbitda":-0.45},{"t":"COLLADO","nombre":"G Collado","sector":"industrial","escuela":"general","precio":7.8,"mktcap":1501,"pe":null,"roe":-1.5,"dy":null,"base":-7.57,"vs":-197.1,"evEbitda":5.87,"ps":0.15,"pfcf":null,"de":0.69,"pm":-0.34,"pb":null,"evVentas":0.29,"payout":null,"dnEbitda":2.88},{"t":"BEVIDESB","nombre":"Farmacias Benavides","sector":"consumer","escuela":"general","precio":25,"mktcap":8971,"pe":19.69,"roe":41.5,"dy":null,"base":50.8,"vs":103.2,"evEbitda":3.54,"ps":0.4,"pfcf":7.18,"de":0.0,"pm":2.03,"pb":null,"evVentas":0.37,"payout":null,"dnEbitda":-0.32},{"t":"FINAMEXO","nombre":"Casa de Bolsa Finamex","sector":"financial","escuela":"financiera","precio":42.55,"mktcap":2697,"pe":6.83,"roe":17.4,"dy":2.82,"base":12.64,"vs":-70.3,"evEbitda":null,"ps":1.21,"pfcf":null,"de":null,"pm":19.43,"pb":1.08,"evVentas":null,"payout":19.26,"dnEbitda":null},{"t":"FRES","nombre":"Fresnillo plc","sector":"industrial","escuela":"general","precio":643.4,"mktcap":474115,"pe":10.45,"roe":41.1,"dy":3.99,"base":1023.89,"vs":59.1,"evEbitda":5.49,"ps":3.96,"pfcf":10.51,"de":0.15,"pm":37.95,"pb":null,"evVentas":3.69,"payout":41.72,"dnEbitda":-0.41},{"t":"CERAMICB","nombre":"Internacional de Cerámica (Interceramic)","sector":"general","escuela":"flagged","precio":null,"mktcap":null,"pe":null,"roe":null,"dy":null,"base":null,"vs":null,"evEbitda":null,"ps":null,"pfcf":null,"de":null,"pm":null,"pb":null,"evVentas":null,"payout":null,"dnEbitda":null}];
 var I18N = {
   es: {
     'nav.home':'Inicio','nav.calc':'Calculadora','nav.screener':'Screener','nav.market':'Mercado','nav.plantillas':'Plantillas','nav.fitness':'Fitness','nav.agenda':'Agenda','nav.contact':'Contacto',
@@ -602,6 +684,7 @@ function getCriteria() {
     c.country = $('fAsiaCountry').value; c.exchange = $('fAsiaExchange').value;
     c.sector = $('fAsiaSector').value;
   }
+  coreCriteria(c);
   return c;
 }
 function passMl(r, c) {
@@ -612,11 +695,13 @@ function passMl(r, c) {
 }
 function filtered() {
   var c = APPLIED || defaultCriteria();
+  CORE_MISS = 0; CORE_ACTIVE = !!((c.mk && Object.keys(c.mk).length) || c.n1 || c.fvf);
   return currentRows().filter(function(r) {
     var name = (UNIV === 'bmv' ? r.nombre : r.n) || '';
     var tick = r.t || '';
     if (c.q && tick.toLowerCase().indexOf(c.q) < 0 && name.toLowerCase().indexOf(c.q) < 0) return false;
     if (!passMl(r, c)) return false;
+    if (!passCore(r, c)) return false;
     if (UNIV === 'bmv') {
       if (c.sector && r.sector !== c.sector) return false;
       if (c.school && r.escuela !== c.school) return false;
@@ -723,6 +808,7 @@ function renderTable() {
   var total = currentRows().length;
   $('scrCount').innerHTML = '<strong>' + rows.length + '</strong> / ' + total + ' ' + t('scr.count') +
     (rows.length > MAXR ? ' · ' + t('scr.countCap').replace('{n}', MAXR) : '');
+  coreCountNote();
   $('noteData').innerHTML = '<strong>' + (curLang === 'en' ? 'Data:' : (curLang === 'fr' ? 'Données :' : 'Datos:')) + '</strong> ' +
     t(UNIV === 'bmv' ? 'scr.noteDataBmv' : (UNIV === 'usa' ? 'scr.noteDataUsa' : 'scr.noteDataAsia'));
   $('noteLink').style.display = (UNIV === 'asia') ? 'none' : '';
@@ -732,6 +818,17 @@ function rowsToObjects(ds) {
   return ds.rows.map(function(a) {
     var o = {};
     for (var i = 0; i < cols.length; i++) o[cols[i]] = a[i];
+    /* CORE15-INT · derivados exactos (insumo ausente = sin campo, MISSING != ZERO) */
+    if (o.precio != null) {
+      if (o.sma20 != null && o.sma20 > -100) o.sma20v = o.precio / (1 + o.sma20 / 100);
+      if (o.sma50 != null && o.sma50 > -100) o.sma50v = o.precio / (1 + o.sma50 / 100);
+      if (o.sma200 != null && o.sma200 > -100) o.sma200v = o.precio / (1 + o.sma200 / 100);
+      if (o.volumen_prom != null) o.liq38 = o.precio * o.volumen_prom;
+    }
+    if (o.sma20 != null && o.sma50 != null && o.sma50 > -100) o.f39x = ((1 + o.sma20 / 100) / (1 + o.sma50 / 100) - 1) * 100;
+    if (o.sma50 != null && o.sma200 != null && o.sma200 > -100) o.f40x = ((1 + o.sma50 / 100) / (1 + o.sma200 / 100) - 1) * 100;
+    if (o.sma20 != null && o.sma50 != null && o.sma200 != null) o.tbreadth = (o.sma20 > 0 ? 1 : 0) + (o.sma50 > 0 ? 1 : 0) + (o.sma200 > 0 ? 1 : 0);
+    if (o.pos52 != null) o.pos52p = o.pos52 * 100;
     return o;
   });
 }
@@ -785,6 +882,7 @@ function resetCriteria() {
   document.querySelectorAll('.crit').forEach(function(el) { el.value = ''; });
   APPLIED = defaultCriteria();
   $('btnSearch').classList.remove('pending');
+  if (typeof renderChips === 'function') renderChips();
 }
 function setUniv(u) {
   UNIV = u;
@@ -803,12 +901,14 @@ function setUniv(u) {
   });
   var isEu = (u === 'europa');
   $('controlsSection').style.display = isEu ? 'none' : '';
+  var csx = $('coreSection'); if (csx) csx.style.display = isEu ? 'none' : '';
   $('tableWrap').style.display = isEu ? 'none' : '';
   $('europaPanel').style.display = isEu ? '' : 'none';
   $('noteLink').style.display = isEu ? 'none' : '';
   $('noteData').style.display = isEu ? 'none' : '';
   if (isEu) { $('scrCount').innerHTML = ''; return; }
   resetCriteria();
+  buildCorePanel();
   sortCfg[u] = { k: 't', d: 1 };
   if ((u === 'usa' || u === 'asia') && !DS[u] && !DS_ERR[u]) loadDataset(u);
   renderTable();
@@ -819,6 +919,458 @@ function applySearch() {
   $('btnSearch').classList.remove('pending');
   renderTable();
 }
+
+/* ================= CORE15 · Panel de filtros MARK en 3 niveles =================
+   Mejoras 1–5 de las 15 (2026-12-19). Catálogo = inventario maestro auditado
+   (24 métricas fundamentales + F01–F40 técnicos). REGLA DE ACTIVACIÓN:
+   cobertura real >= MF_MIN_COV (50%) en el universo; debajo = brecha visible
+   en «Sin cobertura de datos aún», jamás un filtro mudo. MISSING != ZERO:
+   sin dato = «—»; con un filtro activo, la fila sin dato queda fuera y el
+   contador de resultados declara cuántas salieron por dato faltante. */
+var MF_MIN_COV = 50;
+var MARKF = [
+  /* ---------- FUNDAMENTALES · MARK VI.1 (Torneo / FDS / Riesgo) ---------- */
+  { k:'ev_ebitda', side:'fund', fam:'Valuation', label:'EV/EBITDA máx.', dir:'max', step:'0.5', fld:{bmv:'evEbitda'}, cov:{bmv:70,usa:0,asia:0}, unl:'EDGAR (EV y EBITDA TTM, EE. UU.) · proveedor FMP/EODHD' },
+  { k:'pe_fwd', side:'fund', fam:'Valuation', label:'Forward P/E máx.', dir:'max', cov:{bmv:0,usa:0,asia:0}, unl:'estimaciones de analistas: FMP/EODHD o snapshot Finviz (el P/E del panel principal es trailing, no forward)' },
+  { k:'peg', side:'fund', fam:'Valuation', label:'PEG máx.', dir:'max', cov:{bmv:0,usa:0,asia:0}, unl:'estimaciones de analistas: FMP/EODHD o snapshot Finviz' },
+  { k:'pfcf', side:'fund', fam:'Valuation', label:'P/FCF máx.', dir:'max', step:'1', fld:{bmv:'pfcf'}, cov:{bmv:59,usa:0,asia:0}, unl:'EDGAR (FCF TTM, EE. UU.) · proveedor FMP/EODHD' },
+  { k:'ps', side:'fund', fam:'Valuation · FDS', label:'P/S máx.', dir:'max', step:'0.5', fld:{bmv:'ps'}, cov:{bmv:90,usa:0,asia:0}, unl:'EDGAR (ventas TTM, EE. UU.) · proveedor FMP/EODHD' },
+  { k:'eps_qq', side:'fund', fam:'Growth', label:'EPS Q/Q mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'EDGAR (EPS trimestral real, EE. UU.) · FMP/EODHD' },
+  { k:'eps_thisy', side:'fund', fam:'Growth · FDS', label:'EPS este año mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'estimaciones de analistas: FMP/EODHD o snapshot Finviz' },
+  { k:'eps_nexty', side:'fund', fam:'Growth', label:'EPS año siguiente mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'estimaciones de analistas: FMP/EODHD o snapshot Finviz' },
+  { k:'eps_next5y', side:'fund', fam:'Growth', label:'EPS próximos 5 años mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'estimaciones de analistas: FMP/EODHD o snapshot Finviz' },
+  { k:'sales_qq', side:'fund', fam:'Growth', label:'Ventas Q/Q mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'EDGAR (ventas trimestrales reales, EE. UU.) · FMP/EODHD' },
+  { k:'margen_bruto', side:'fund', fam:'Quality', label:'Margen bruto mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'EDGAR (costo de ventas TTM, EE. UU.) · FMP/EODHD' },
+  { k:'margen_op', side:'fund', fam:'Quality', label:'Margen operativo mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'EDGAR (ingreso operativo TTM, EE. UU.) · FMP/EODHD' },
+  { k:'margen_neto', side:'fund', fam:'Quality', label:'Margen neto mín. %', dir:'min', step:'1', fld:{bmv:'pm'}, cov:{bmv:87,usa:0,asia:0}, unl:'EDGAR (utilidad neta TTM, EE. UU.) · FMP/EODHD' },
+  { k:'roe', side:'fund', fam:'Quality · FDS', label:'ROE mín. %', dir:'min', cov:{bmv:87,usa:0,asia:0}, ext:{bmv:'ROE mín. %'}, unl:'EDGAR (EE. UU.) · FMP/EODHD' },
+  { k:'roic', side:'fund', fam:'Quality', label:'ROIC mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'EDGAR (NOPAT aproximado, EE. UU.) · FMP/EODHD' },
+  { k:'deuda_equity', side:'fund', fam:'Balance', label:'Deuda/Capital máx.', dir:'max', step:'0.1', fld:{bmv:'de'}, cov:{bmv:76,usa:0,asia:0}, unl:'EDGAR (balance TTM, EE. UU.) · FMP/EODHD' },
+  { k:'ratio_corriente', side:'fund', fam:'Balance', label:'Razón corriente mín.', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'EDGAR (activos/pasivos circulantes, EE. UU.) · FMP/EODHD' },
+  { k:'beta_f', side:'fund', fam:'Balance / Riesgo Cycle', label:'Beta máx.', dir:'max', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz — mismo campo que F07' },
+  { k:'inst_own_f', side:'fund', fam:'Support / Institutional', label:'Prop. institucional mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'formularios 13F / FMP — mismo campo que F03' },
+  { k:'target_up', side:'fund', fam:'Analyst / Target', label:'Target upside mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'consenso de analistas: FMP/EODHD o snapshot Finviz — mismo campo que F02 (el «vs base» de BMV es DCF propio de INVERIQ, no consenso)' },
+  { k:'sma200_f', side:'fund', fam:'Momentum (Torneo/FDS)', label:'Precio vs SMA200 mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) — mismo campo que F04' },
+  { k:'perf_ytd_f', side:'fund', fam:'Momentum · FDS', label:'Performance YTD mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) — mismo campo que F22' },
+  { k:'perf_1y_f', side:'fund', fam:'Momentum (Torneo/FDS)', label:'Performance 1 año mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) — mismo campo que F06' },
+  { k:'lt_de', side:'fund', fam:'Riesgo · insumo Balance', label:'Deuda LP/Capital máx.', dir:'max', cov:{bmv:0,usa:0,asia:0}, unl:'EDGAR (deuda de largo plazo, EE. UU.) · FMP/EODHD (BMV no desglosa LP en el dataset)' },
+  /* ---------- TÉCNICOS · Matriz Técnica F01–F40 ---------- */
+  { k:'f01', side:'tech', fam:'Context', label:'F01 · Market Cap mín. (millones)', lbl:{bmv:'F01 · Cap. mín. (MXN millones)', usa:'F01 · Cap. mín. (USD millones)'}, dir:'min', step:'100', fld:{bmv:'mktcap'}, cov:{bmv:92,usa:92,asia:0}, ext:{usa:'Cap. mín. (USD millones)'}, unl:'Asia: las listas oficiales JPX/HKEX explotadas no traen capitalización' },
+  { k:'f02', side:'tech', fam:'Expectations', label:'F02 · Target Upside mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'consenso de analistas: FMP/EODHD o snapshot Finviz — mismo campo que el pilar Target' },
+  { k:'f03', side:'tech', fam:'Positioning', label:'F03 · Prop. institucional mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'formularios 13F / FMP — mismo campo que Support/Institutional' },
+  { k:'f04', side:'tech', fam:'Trend', label:'F04 · Precio vs SMA200 mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz' },
+  { k:'f05', side:'tech', fam:'Trend', label:'F05 · Perf. 3 años mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz' },
+  { k:'f06', side:'tech', fam:'Trend', label:'F06 · Perf. 1 año mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz' },
+  { k:'f07', side:'tech', fam:'Risk', label:'F07 · Beta máx.', dir:'max', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz — mismo campo que Balance/Risk Cycle' },
+  { k:'f08', side:'tech', fam:'Price Location', label:'F08 · Dist. máx. 50 días mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz' },
+  { k:'f09', side:'tech', fam:'Price Location', label:'F09 · Dist. mín. 50 días mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz' },
+  { k:'f10', side:'tech', fam:'Price Location', label:'F10 · Dist. máx. 52 sem. mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz' },
+  { k:'f11', side:'tech', fam:'Price Location', label:'F11 · Dist. mín. 52 sem. mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz' },
+  { k:'f12', side:'tech', fam:'Price Location', label:'F12 · Posición en rango 52 sem. mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz' },
+  { k:'f13', side:'tech', fam:'Price Location', label:'F13 · Dist. máx. histórico mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz' },
+  { k:'f14', side:'tech', fam:'Price Location', label:'F14 · Dist. mín. histórico mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz' },
+  { k:'f15', side:'tech', fam:'Momentum', label:'F15 · RSI(14) mín.', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'cálculo desde historial (Stooq) o export técnico Finviz (en la Matriz puntúa por banda objetivo 50–70; aquí se filtra el valor crudo)' },
+  { k:'f16', side:'tech', fam:'Risk', label:'F16 · ATR % máx.', dir:'max', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz' },
+  { k:'f17', side:'tech', fam:'Risk', label:'F17 · Volatilidad semana máx. %', dir:'max', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz' },
+  { k:'f18', side:'tech', fam:'Risk', label:'F18 · Volatilidad mes máx. %', dir:'max', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz' },
+  { k:'f19', side:'tech', fam:'Trend', label:'F19 · Precio vs SMA20 mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz' },
+  { k:'f20', side:'tech', fam:'Trend', label:'F20 · Precio vs SMA50 mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz' },
+  { k:'f21', side:'tech', fam:'Trend', label:'F21 · Trend Breadth mín.', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'derivado de F04/F19/F20: historial de precios (Stooq) o export técnico Finviz' },
+  { k:'f22', side:'tech', fam:'Momentum', label:'F22 · Perf. YTD mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz' },
+  { k:'f23', side:'tech', fam:'Momentum', label:'F23 · Perf. 1 mes mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz (el «cambio» del dataset es de 1 día, no de 1 mes)' },
+  { k:'f24', side:'tech', fam:'Momentum', label:'F24 · Perf. trimestre mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz' },
+  { k:'f25', side:'tech', fam:'Liquidity', label:'F25 · Volumen promedio mín.', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'export técnico Finviz o API Nasdaq con volumen promedio (el dataset trae volumen del día, no promedio)' },
+  { k:'f26', side:'tech', fam:'Liquidity', label:'F26 · Volumen relativo mín.', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'export técnico Finviz (depende de F25)' },
+  { k:'f27', side:'tech', fam:'Liquidity', label:'F27 · Volumen mín. (acciones)', dir:'min', step:'100000', fld:{usa:'vol'}, cov:{bmv:0,usa:99,asia:0}, unl:'BMV: el dataset no trae volumen · Asia: sin precios ni volumen en las listas oficiales explotadas' },
+  { k:'f28', side:'tech', fam:'Liquidity', label:'F28 · Volumen vs promedio mín.', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'export técnico Finviz (depende de F25/F27)' },
+  { k:'f29', side:'tech', fam:'Price Action', label:'F29 · Gap mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'export técnico Finviz (apertura vs cierre previo intradía)' },
+  { k:'f30', side:'tech', fam:'Price Action', label:'F30 · Cambio desde apertura mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'export técnico Finviz (apertura del día)' },
+  { k:'f31', side:'tech', fam:'Risk', label:'F31 · Rango intradía máx. %', dir:'max', cov:{bmv:0,usa:0,asia:0}, unl:'export técnico Finviz (máx/mín del día y cierre previo)' },
+  { k:'f32', side:'tech', fam:'Price Action', label:'F32 · Cierre vs previo mín. %', dir:'min', cov:{bmv:0,usa:99,asia:0}, ext:{usa:'Cambio mín. %'}, unl:'BMV: el dataset no trae cambio del día · Asia: sin precios' },
+  { k:'f33', side:'tech', fam:'Positioning', label:'F33 · Transacciones insider mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'Finviz / FMP (insider transactions)' },
+  { k:'f34', side:'tech', fam:'Positioning', label:'F34 · Prop. insider mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'Finviz / FMP (insider ownership)' },
+  { k:'f35', side:'tech', fam:'Liquidity', label:'F35 · Float % mín.', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'float: Finviz / FMP — además, su regla de scoring no está documentada en la Matriz (decisión D-3 de Fer)' },
+  { k:'f36', side:'tech', fam:'Liquidity', label:'F36 · Acciones en float mín. (M)', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'Finviz / FMP (shares float; «acciones en circulación» de BMV no es float)' },
+  { k:'f37', side:'tech', fam:'Positioning', label:'F37 · Short float máx. %', dir:'max', cov:{bmv:0,usa:0,asia:0}, unl:'FINRA / FMP / Finviz (short float)' },
+  { k:'f38', side:'tech', fam:'Liquidity', label:'F38 · Liquidez en USD mín.', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'requiere volumen promedio (F25): precio × volumen del día NO equivale a F38' },
+  { k:'f39', side:'tech', fam:'Trend', label:'F39 · SMA20 vs SMA50 mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz' },
+  { k:'f40', side:'tech', fam:'Trend', label:'F40 · SMA50 vs SMA200 mín. %', dir:'min', cov:{bmv:0,usa:0,asia:0}, unl:'historial de precios (Stooq) o export técnico Finviz' }
+];
+var CORE_EXTRA = [
+  { k:'pb', side:'fund', fam:'Valuación · contexto', label:'P/B máx. (contexto)', dir:'max', step:'0.5', fld:{bmv:'pb'}, cov:{bmv:76,usa:0,asia:0}, unl:'EE. UU./Asia: sin valor en libros por acción en los datasets', fx:'Precio / valor en libros por acción (bvps)', src:'bmv-dataset.json — precio y bvps por campo, con fuente y fecha (StockAnalysis, TTM 3T26)', peso:'No puntuado en MARK VI.1 — campo de contexto (Anexo del inventario)' },
+  { k:'ev_ventas', side:'fund', fam:'Valuación · contexto', label:'EV/Ventas máx. (contexto)', dir:'max', step:'0.5', fld:{bmv:'evVentas'}, cov:{bmv:75,usa:0,asia:0}, unl:'EDGAR (ventas TTM, EE. UU.) · proveedor FMP/EODHD', fx:'(Capitalización + deuda − efectivo) / ingresos', src:'bmv-dataset.json — capitalización = precio × acciones; deuda, efectivo e ingresos por campo con fuente y fecha', peso:'No puntuado en MARK VI.1 (el Torneo usa EV/EBITDA) — contexto' },
+  { k:'payout', side:'fund', fam:'Calidad · contexto', label:'Payout mín. % (contexto)', dir:'min', step:'1', fld:{bmv:'payout'}, cov:{bmv:63,usa:0,asia:0}, unl:'EE. UU./Asia: sin DPS/EPS en los datasets', fx:'DPS / EPS × 100 — solo con EPS > 0; EPS ≤ 0 o ausente = sin dato', src:'bmv-dataset.json — dps y eps por campo, con fuente y fecha', peso:'No puntuado en MARK VI.1 — contexto (el Div. yield ya es filtro del panel principal)' },
+  { k:'dn_ebitda', side:'fund', fam:'Balance · contexto', label:'Deuda neta/EBITDA máx. (contexto)', dir:'max', step:'0.5', fld:{bmv:'dnEbitda'}, cov:{bmv:70,usa:0,asia:0}, unl:'EDGAR (balance y EBITDA TTM, EE. UU.) · proveedor FMP/EODHD', fx:'(Deuda − efectivo) / EBITDA — EBITDA ≤ 0 o insumo ausente = sin dato', src:'bmv-dataset.json — deuda, efectivo y ebitda por campo, con fuente y fecha', peso:'Contexto de balance derivado de insumos MARK (deuda y EBITDA sí alimentan el motor)' }
+];
+MARKF = MARKF.concat(CORE_EXTRA);
+/* PASE DE INTEGRACIÓN 2026-12-19: el dataset USA vigente (EDGAR + Yahoo) ya cubre
+   estos factores sobre el umbral del 50% — el constructor los promueve a cableados
+   con su cobertura MEDIDA sobre el dataset, no escrita a mano. Lo que sigue bajo
+   el umbral solo refresca su % de brecha (GAPCOV) y permanece declarado. */
+var MF_PROMO_USA = [{"k": "ps", "fld": "ps", "cov": 63, "srcUsa": "usa-dataset.json — fundamentales anuales reales SEC EDGAR (frames, último ejercicio) combinados con precio/capitalización del dataset (enriquecimiento 2026-12-19)"}, {"k": "pfcf", "fld": "pfcf", "cov": 58, "srcUsa": "usa-dataset.json — fundamentales anuales reales SEC EDGAR (frames, último ejercicio) combinados con precio/capitalización del dataset (enriquecimiento 2026-12-19)"}, {"k": "margen_op", "fld": "margen_op", "cov": 55, "srcUsa": "usa-dataset.json — fundamentales anuales reales SEC EDGAR (frames, último ejercicio) combinados con precio/capitalización del dataset (enriquecimiento 2026-12-19)"}, {"k": "margen_neto", "fld": "margen_neto", "cov": 61, "srcUsa": "usa-dataset.json — fundamentales anuales reales SEC EDGAR (frames, último ejercicio) combinados con precio/capitalización del dataset (enriquecimiento 2026-12-19)"}, {"k": "roe", "fld": "roe", "cov": 71, "srcUsa": "usa-dataset.json — fundamentales anuales reales SEC EDGAR (frames, último ejercicio) combinados con precio/capitalización del dataset (enriquecimiento 2026-12-19)"}, {"k": "ratio_corriente", "fld": "ratio_corriente", "cov": 63, "srcUsa": "usa-dataset.json — fundamentales anuales reales SEC EDGAR (frames, último ejercicio) combinados con precio/capitalización del dataset (enriquecimiento 2026-12-19)"}, {"k": "pb", "fld": "pb", "cov": 75, "srcUsa": "usa-dataset.json — fundamentales anuales reales SEC EDGAR (frames, último ejercicio) combinados con precio/capitalización del dataset (enriquecimiento 2026-12-19)"}, {"k": "beta_f", "fld": "beta", "cov": 93, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "sma200_f", "fld": "sma200", "cov": 94, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "perf_ytd_f", "fld": "perf_ytd", "cov": 92, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "perf_1y_f", "fld": "perf_ano", "cov": 92, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f04", "fld": "sma200", "cov": 94, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f05", "fld": "perf_3a", "cov": 80, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f06", "fld": "perf_ano", "cov": 92, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f07", "fld": "beta", "cov": 93, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f08", "fld": "dist_max50", "cov": 99, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f09", "fld": "dist_min50", "cov": 99, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f10", "fld": "dist_max52", "cov": 92, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f11", "fld": "dist_min52", "cov": 92, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f13", "fld": "dist_ath", "cov": 99, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f14", "fld": "dist_atl", "cov": 99, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f15", "fld": "rsi14", "cov": 99, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f16", "fld": "atr_pct", "cov": 99, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f17", "fld": "vol_sem", "cov": 99, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f18", "fld": "vol_mes", "cov": 99, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f19", "fld": "sma20", "cov": 99, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f20", "fld": "sma50", "cov": 99, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f22", "fld": "perf_ytd", "cov": 92, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f23", "fld": "perf_mes", "cov": 99, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f24", "fld": "perf_trim", "cov": 99, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f25", "fld": "volumen_prom", "cov": 99, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f26", "fld": "volumen_rel", "cov": 98, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f28", "fld": "volumen_rel", "cov": 98, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f29", "fld": "gap", "cov": 99, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f30", "fld": "chg_open", "cov": 99, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f31", "fld": "rango_intradia", "cov": 99, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz"}, {"k": "f12", "fld": "pos52p", "cov": 92, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz · derivado exacto: pos52 × 100"}, {"k": "f21", "fld": "tbreadth", "cov": 94, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz · derivado exacto: nº de SMAs bajo el precio (0–3)"}, {"k": "f38", "fld": "liq38", "cov": 98, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz · derivado exacto: precio × volumen promedio"}, {"k": "f39", "fld": "f39x", "cov": 99, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz · derivado exacto: SMA20/SMA50 − 1 desde los % vs SMA del dataset"}, {"k": "f40", "fld": "f40x", "cov": 94, "srcUsa": "usa-dataset.json — historial diario 5 años de Yahoo Finance chart API (último bar 2026-12-18); factor calculado en enrich_usa.py, convención Finviz · derivado exacto: SMA50/SMA200 − 1 desde los % vs SMA del dataset"}];
+MF_PROMO_USA.forEach(function(p) {
+  var e = null;
+  MARKF.forEach(function(x) { if (x.k === p.k) e = x; });
+  if (!e) return;
+  e.fld = e.fld || {}; e.fld.usa = p.fld;
+  e.cov = e.cov || {}; e.cov.usa = p.cov;
+  e.srcUsa = p.srcUsa;
+});
+var MF_GAPCOV_USA = {"ev_ebitda": 17, "roic": 18, "margen_bruto": 43, "deuda_equity": 43, "lt_de": 38, "ev_ventas": 35};
+Object.keys(MF_GAPCOV_USA).forEach(function(k) {
+  MARKF.forEach(function(x) { if (x.k === k) { x.cov = x.cov || {}; x.cov.usa = MF_GAPCOV_USA[k]; } });
+});
+var LINEAGE = {
+  ev_ebitda:{ fx:'(Capitalización + deuda − efectivo) / EBITDA', src:'bmv-dataset.json — cada insumo por campo, con fuente y fecha; capitalización = precio × acciones', peso:'Torneo 0.08 · FDS 0.05 (pilar Valoración)' },
+  pfcf:{ fx:'Capitalización / flujo libre de efectivo (FCF)', src:'bmv-dataset.json — fcf por campo, con fuente y fecha', peso:'Torneo 0.03 · FDS 0.04 (Valoración)' },
+  ps:{ fx:'Capitalización / ingresos', src:'bmv-dataset.json — ingresos por campo, con fuente y fecha', peso:'FDS 0.03 (Valoración)' },
+  margen_neto:{ fx:'Utilidad neta / ingresos × 100', src:'bmv-dataset.json — utilidadNeta e ingresos por campo, con fuente y fecha', peso:'Torneo 0.04 · FDS 0.0375 (Calidad)' },
+  deuda_equity:{ fx:'Deuda total / capital contable', src:'bmv-dataset.json — deuda y capital por campo, con fuente y fecha', peso:'Torneo 0.07 (Balance)' },
+  roe:{ fx:'Return on Equity % (campo roe del dataset BMV)', src:'bmv-dataset.json / SCR_DATA — roe por emisora, con fuente y fecha', peso:'FDS 0.05 (Calidad) · ya filtrable en el panel principal' },
+  f01:{ fx:'Capitalización de mercado (precio × acciones en circulación)', src:'SCR_DATA (BMV) y usa-dataset.json (Nasdaq API 2026-12-16)', peso:'Familia Contexto 0.02 (Matriz Técnica)' },
+  f27:{ fx:'Volumen de acciones negociadas en el día (campo crudo)', src:'usa-dataset.json — API pública de Nasdaq, 2026-12-16', peso:'Familia Liquidez 0.10 (Matriz Técnica)' },
+  f32:{ fx:'Precio / cierre previo − 1 (= cambio del día %)', src:'usa-dataset.json — campo chg (Nasdaq API 2026-12-16)', peso:'Familia Acción del precio 0.08 · ya filtrable en el panel principal («Cambio mín. %»)' }
+};
+var MARKF_MAP = {};
+MARKF.forEach(function(e) { MARKF_MAP[e.k] = e; });
+function markfStatus(e, u) {
+  if (e.ext && e.ext[u]) return 'existing';
+  if (e.fld && e.fld[u] && (e.cov[u] || 0) >= MF_MIN_COV) return 'wired';
+  return 'gap';
+}
+function coreGroup(e) {
+  var f = e.fam || '';
+  if (e.side === 'fund') {
+    if (f.indexOf('contexto') >= 0) return 'Contexto derivado (no puntuado en VI.1)';
+    if (f.indexOf('Valuation') >= 0) return 'Valoración';
+    if (f.indexOf('Growth') >= 0) return 'Crecimiento';
+    if (f.indexOf('Quality') >= 0) return 'Calidad';
+    if (f.indexOf('Balance') >= 0) return 'Balance';
+    return 'Soporte · Analistas · Momentum fundamental';
+  }
+  if (f === 'Trend') return 'Tendencia';
+  if (f === 'Momentum') return 'Momentum técnico';
+  if (f === 'Risk') return 'Riesgo técnico';
+  if (f === 'Liquidity') return 'Liquidez';
+  if (f === 'Price Location') return 'Ubicación de precio';
+  if (f === 'Price Action') return 'Acción del precio';
+  if (f === 'Positioning') return 'Posicionamiento';
+  return 'Expectativas · Contexto';
+}
+var GROUP_ORDER = ['Valoración','Crecimiento','Calidad','Balance','Soporte · Analistas · Momentum fundamental','Contexto derivado (no puntuado en VI.1)','Tendencia','Momentum técnico','Riesgo técnico','Liquidez','Ubicación de precio','Acción del precio','Posicionamiento','Expectativas · Contexto'];
+var FVF_FIELDS = {
+  bmv:[['precio','Precio'],['base','Valor base DCF (INVERIQ)'],['pe','P/E'],['roe','ROE %'],['dy','Div. yield %'],['vs','Descuento vs base %'],['mktcap','Capitalización'],['evEbitda','EV/EBITDA'],['ps','P/S'],['pfcf','P/FCF'],['de','Deuda/Capital'],['pm','Margen neto %'],['pb','P/B'],['evVentas','EV/Ventas'],['payout','Payout %'],['dnEbitda','Deuda neta/EBITDA']],
+  usa:[['precio','Precio'],['chg','Cambio %'],['mktcap','Capitalización'],['vol','Volumen'],['pe','P/E'],['ps','P/S'],['pfcf','P/FCF'],['roe','ROE %'],['margen_neto','Margen neto %'],['margen_op','Margen operativo %'],['ratio_corriente','Razón corriente'],['sma20v','SMA20 (nivel)'],['sma50v','SMA50 (nivel)'],['sma200v','SMA200 (nivel)'],['rsi14','RSI(14)'],['beta','Beta'],['volumen_prom','Volumen promedio']],
+  asia:[]
+};
+var FVF_LABEL = {};
+Object.keys(FVF_FIELDS).forEach(function(u) { FVF_FIELDS[u].forEach(function(p) { FVF_LABEL[p[0]] = p[1]; }); });
+
+/* ---------- Nivel 1: mapa de campeonato desde mark-campeones.json ---------- */
+var CHAMP = null, CHAMP_N = 0;
+function buildChampMap(j) {
+  CHAMP = {};
+  (j.sectores || []).forEach(function(s) {
+    function add(c, flags) {
+      if (!c || !c.ticker) return;
+      var e = CHAMP[c.ticker] || (CHAMP[c.ticker] = { t: c.ticker });
+      e.fds = c.fds_integrated; e.fdsBase = c.fds_base; e.alloc = c.allocation;
+      e.risk = c.risk_score; e.poke = c.pokemon; e.rank = c.sector_rank;
+      flags.forEach(function(f) { e[f] = true; });
+    }
+    add(s.campeon, ['sector', 'industria', 'podio']);
+    (s.podio || []).forEach(function(p) { add(p, ['podio']); });
+    (s.industrias || []).forEach(function(i) { add(i.campeon, ['industria']); });
+  });
+  CHAMP_N = Object.keys(CHAMP).length;
+  var n = $('mfN1Count'); if (n) n.textContent = CHAMP_N;
+}
+function loadChampMap() {
+  fetch('mark-campeones.json', { cache: 'no-cache' }).then(function(res) {
+    if (!res.ok) throw new Error('http ' + res.status);
+    return res.json();
+  }).then(function(j) { buildChampMap(j); }).catch(function() {
+    CHAMP = {};
+    var note = $('mfN1Note');
+    if (note) note.innerHTML = 'No se pudo cargar <i>mark-campeones.json</i>: el Nivel 1 queda <b>declarado no disponible</b> en esta carga (no se simula ningún estatus).';
+    document.querySelectorAll('.n1-crit').forEach(function(el) { el.disabled = true; });
+  });
+}
+var N1_GAPS = [
+  { label:'FDS Grade (CRITICAL/WEAK/NEUTRAL/STRONG)', why:'mark-campeones.json no trae la banda por nombre y los umbrales de banda no están en los insumos de este panel: no se inventan.', unl:'publicar la banda en la salida del motor (Score Lineage)' },
+  { label:'Verdict técnico (ELITE/FAVORABLE/NEUTRAL/WEAK/DAMAGED) y Relative Tier', why:'la Matriz Técnica demo (XLV) corre sobre un universo distinto y con evidencia de factores de 9.7%: por debajo del umbral, se declara y no se usa.', unl:'export técnico Finviz o historial de precios (Stooq) + corrida de la Matriz sobre el universo del screener' },
+  { label:'Tournament Score y Evidence Weight por fila', why:'solo existen dentro del workbook del ejemplar, no como campos por fila de los datasets.', unl:'correr mark_engine.py sobre un snapshot fundamental del universo' },
+  { label:'Sub-scores de pilar por fila (Nivel 2 como filtro)', why:'los datasets no traen scores de pilar por nombre; solo los campos crudos agrupados por pilar (abajo).', unl:'salida por fila de mark_engine.py / matrix_engine.py' }
+];
+
+/* ---------- Linaje (mejora 5) ---------- */
+function showLineage(html) {
+  var box = $('mfLineage');
+  box.innerHTML = html + '<p style="margin-top:8px"><button type="button" class="mf-info" id="mfLinClose">cerrar ficha ✕</button></p>';
+  box.style.display = '';
+  $('mfLinClose').addEventListener('click', function() { box.style.display = 'none'; });
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function dirText(e) { return e.dir === 'max' ? 'menor es mejor (filtro: máximo)' : 'mayor es mejor (filtro: mínimo)'; }
+function lineageEntry(e) {
+  var L = LINEAGE[e.k] || {};
+  var fx = e.fx || L.fx || 'Valor crudo del campo tal como lo define el inventario maestro (inventario-filtros-mark.md)';
+  var src = (UNIV === 'usa' && e.srcUsa) ? e.srcUsa : (e.src || L.src || 'Datasets actuales del screener (BMV: dataset fundamental propio · EE. UU.: Nasdaq API · Asia: listas oficiales JPX/HKEX)');
+  var peso = e.peso || L.peso || 'Ver peso en la spec MARK VI.1 / hoja 05 de la Matriz Técnica';
+  var st = markfStatus(e, UNIV);
+  var h = '<h5>ⓘ Linaje — ' + esc(e.label) + '</h5>' +
+    '<p><b>Nivel:</b> 3 · campo crudo &nbsp;·&nbsp; <b>Nivel 2 (pilar/familia):</b> ' + esc(coreGroup(e)) + ' (' + esc(e.fam) + ')</p>' +
+    '<p><b>Fórmula:</b> ' + esc(fx) + '</p>' +
+    '<p><b>Fuente de datos:</b> ' + esc(src) + '</p>' +
+    '<p><b>Cobertura real:</b> BMV ' + (e.cov.bmv || 0) + '% · EE. UU. ' + (e.cov.usa || 0) + '% · Asia ' + (e.cov.asia || 0) + '% — regla de activación: ≥ ' + MF_MIN_COV + '% en el universo activo</p>' +
+    '<p><b>Dirección en el motor:</b> ' + dirText(e) + ' &nbsp;·&nbsp; <b>Peso:</b> ' + esc(peso) + '</p>' +
+    '<p><b>Regla de faltante (MISSING != ZERO):</b> sin dato = «—», nunca 0; con el filtro activo, la fila sin dato queda fuera y el contador de resultados declara cuántas salieron por dato faltante.</p>';
+  if (st === 'gap') h += '<p><b>Estado en este universo:</b> sin cobertura de datos aún — declarado, no cableado. <b>Se desbloquea con:</b> ' + esc(e.unl || 'nueva fuente de datos') + '</p>';
+  if (st === 'existing') h += '<p><b>Estado:</b> ya filtrable en el panel principal del screener (no se duplica aquí).</p>';
+  if (st === 'wired') h += '<p><b>Estado:</b> filtro activo en este panel (campo <i>' + esc(e.fld[UNIV]) + '</i>).</p>';
+  showLineage(h);
+}
+var N1_LIN = {
+  n1_status:{ t:'Estatus de campeonato', fx:'Cruce por ticker contra mark-campeones.json: campeón de sector (1 por sector), campeón de industria (1 por industria) o podio sectorial puestos 2–5 (near miss)', src:'mark-campeones.json — corrida MARK VI.1 del 2026-12-18 sobre el registry del ejemplar XLF (Financials), snapshot 2026-09-01', cov:'16 nombres con ficha sobre 5,666 filas EE. UU. (0.3%): es un filtro de ESTATUS de la corrida vigente, no un campo — un nombre fuera de la corrida no tiene estatus que declarar' },
+  n1_fds:{ t:'FDS Integrated', fx:'0.65 × FDS Base + 0.35 × FDS-Z (spec MARK VI.1 §5); FDS-FIRST: es el primer score del motor', src:'mark-campeones.json — salida del motor MARK VI.1 (corrida 2026-12-18)', cov:'solo los 16 nombres con ficha de campeonato' },
+  n1_alloc:{ t:'Allocation Score', fx:'FDS Integrated castigado por el Risk Score (Survival Haircut). Estatus PROVISIONAL en la corrida: falta el input humano Geo/Reg (spec §7.4), y la ficha lo declara', src:'mark-campeones.json — salida del motor MARK VI.1 (corrida 2026-12-18)', cov:'solo los 16 nombres con ficha de campeonato' },
+  n1_risk:{ t:'Risk Score', fx:'Score de riesgo del motor: 5 pilares (Balance, Ciclo, Valoración, Ejecución, Geo/Reg); menor = menos riesgo', src:'mark-campeones.json — salida del motor MARK VI.1 (corrida 2026-12-18)', cov:'solo los 16 nombres con ficha de campeonato' },
+  n1_class:{ t:'Clase de tamaño (Pokémon)', fx:'Clase por capitalización en USD: EGG <300M · CHARMANDER 300M–2B · CHARMELEON 2–10B · CHARIZARD 10–200B · BLACK CHARIZARD ≥200B (el campo pokemon de la corrida puede combinar clase y arena, ej. «CHARMANDER EGG»)', src:'mark-campeones.json — campo pokemon de la corrida MARK VI.1', cov:'solo los 16 nombres con ficha de campeonato' }
+};
+function lineageN1(key) {
+  var L = N1_LIN[key]; if (!L) return;
+  showLineage('<h5>ⓘ Linaje — Nivel 1 · ' + esc(L.t) + '</h5>' +
+    '<p><b>Fórmula / construcción:</b> ' + esc(L.fx) + '</p>' +
+    '<p><b>Fuente de datos:</b> ' + esc(L.src) + '</p>' +
+    '<p><b>Cobertura:</b> ' + esc(L.cov) + '</p>' +
+    '<p><b>Regla de faltante:</b> sin ficha de campeonato no hay estatus: con cualquier filtro de Nivel 1 activo, esas filas quedan fuera y el contador lo declara (nunca se les asigna un 0 ni un estatus simulado).</p>');
+}
+function lineageFvf() {
+  showLineage('<h5>ⓘ Linaje — Condición campo contra campo</h5>' +
+    '<p><b>Construcción:</b> compara dos campos crudos de la misma fila (A &gt; B o A &lt; B). Es la forma de los factores derivados F39 (SMA20 vs SMA50) y F40 (SMA50 vs SMA200) de la Matriz Técnica.</p>' +
+    '<p><b>Estado de F39/F40:</b> en EE. UU. ya están cableados como campos derivados exactos (f39x/f40x) desde los % vs SMA del dataset (Yahoo, 2026-12-19) y también operan aquí comparando los niveles SMA20/SMA50/SMA200 reconstruidos. En BMV siguen en brecha — su dataset no trae medias móviles; se desbloquean con historial de precios. La condición opera sobre los campos disponibles (ej. Precio vs Valor base DCF de INVERIQ en BMV).</p>' +
+    '<p><b>Regla de faltante:</b> si falta cualquiera de los dos campos, la fila queda fuera solo con esta condición activa, y el contador lo declara.</p>');
+}
+
+/* ---------- Construcción del panel (Niveles 2–3 + campo-contra-campo) ---------- */
+function buildCorePanel() {
+  if (UNIV === 'europa') return;
+  var univName = UNIV === 'bmv' ? 'BMV' : (UNIV === 'usa' ? 'EE. UU.' : 'Asia');
+  /* Nivel 1: solo EE. UU. tiene corrida; en otros universos se deshabilita declarado */
+  var n1ok = (UNIV === 'usa');
+  document.querySelectorAll('.n1-crit').forEach(function(el) { el.disabled = !n1ok || !CHAMP; });
+  var n1gaps = $('mfN1Gaps');
+  var gh = '<h6>Sin cobertura de datos aún — Nivel 1</h6>';
+  if (!n1ok) gh += '<p class="mf-gap"><b>Nivel 1 en ' + univName + ':</b> la corrida MARK vigente es del sector Financials de EE. UU.; en este universo no hay nombres capturados, así que el nivel se muestra deshabilitado y declarado — no filtra en silencio.</p>';
+  N1_GAPS.forEach(function(g) { gh += '<p class="mf-gap"><b>' + esc(g.label) + ':</b> ' + esc(g.why) + ' <i>Se desbloquea con: ' + esc(g.unl) + '</i></p>'; });
+  n1gaps.innerHTML = gh;
+  /* Niveles 2–3 agrupados por pilar/familia */
+  var byGroup = {};
+  MARKF.forEach(function(e) { var g = coreGroup(e); (byGroup[g] = byGroup[g] || []).push(e); });
+  var html = '';
+  GROUP_ORDER.forEach(function(g) {
+    var entries = byGroup[g]; if (!entries) return;
+    var wired = '', exts = [], gaps = [];
+    entries.forEach(function(e) {
+      var st = markfStatus(e, UNIV);
+      if (st === 'wired') {
+        var lbl = (e.lbl && e.lbl[UNIV]) || e.label;
+        wired += '<div class="ctl"><label for="fMk_' + e.k + '">' + esc(lbl) +
+          '<button type="button" class="mf-info" data-lin="' + e.k + '">ⓘ linaje</button>' +
+          '<span class="mf-cov">cob. ' + univName + ' ' + e.cov[UNIV] + '%</span></label>' +
+          '<input type="number" id="fMk_' + e.k + '" class="crit mk-crit" step="' + (e.step || 'any') + '" placeholder="—" /></div>';
+      } else if (st === 'existing') { exts.push(e.ext[UNIV]); }
+      else { gaps.push(e); }
+    });
+    html += '<div class="mf-group"><h5>Nivel 2 · ' + esc(g) + '</h5>' +
+      (wired ? '<div class="controls-grid">' + wired + '</div>' : '<p class="mf-none">Sin campos con cobertura suficiente en ' + univName + ' en este pilar/familia todavía.</p>');
+    if (exts.length) html += '<p class="mf-gap" style="margin-top:10px"><b>Ya filtrable en el panel principal:</b> ' + exts.join(' · ') + '</p>';
+    if (gaps.length) {
+      html += '<div class="mf-gaps"><h6>Sin cobertura de datos aún — ' + univName + '</h6>';
+      gaps.forEach(function(e) {
+        html += '<p class="mf-gap"><b>' + esc(e.label) + '</b> (' + (e.cov[UNIV] || 0) + '%)' +
+          '<button type="button" class="mf-info" data-lin="' + e.k + '">ⓘ linaje</button><br><i>Se desbloquea con: ' + esc(e.unl || 'nueva fuente de datos') + '</i></p>';
+      });
+      html += '</div>';
+    }
+    html += '</div>';
+  });
+  $('mfGroups').innerHTML = html;
+  /* Campo contra campo */
+  var fvf = $('mfFvf'), fields = FVF_FIELDS[UNIV] || [];
+  if (!fields.length) {
+    fvf.innerHTML = '<p class="mf-none">Sin campos numéricos comparables en ' + univName + ' (las listas oficiales explotadas no traen precios): la condición campo-contra-campo se declara no disponible en este universo.</p>';
+  } else {
+    var opts = fields.map(function(p) { return '<option value="' + p[0] + '">' + p[1] + '</option>'; }).join('');
+    fvf.innerHTML =
+      '<div class="ctl"><label for="fvfA">Campo A<button type="button" class="mf-info" data-lin="fvf">ⓘ linaje</button></label><select id="fvfA" class="crit fvf-crit"><option value="">— elegir —</option>' + opts + '</select></div>' +
+      '<div class="ctl"><label for="fvfOp">Condición</label><select id="fvfOp" class="crit fvf-crit"><option value=">">mayor que (&gt;)</option><option value="<">menor que (&lt;)</option></select></div>' +
+      '<div class="ctl"><label for="fvfB">Campo B</label><select id="fvfB" class="crit fvf-crit"><option value="">— elegir —</option>' + opts + '</select></div>' +
+      (UNIV === 'bmv' ? '<div class="ctl"><button type="button" class="btn btn-gold" id="fvfPreset">Ejemplo: Precio &gt; Valor base DCF</button></div>' : '');
+    var preset = $('fvfPreset');
+    if (preset) preset.addEventListener('click', function() { $('fvfA').value = 'precio'; $('fvfOp').value = '>'; $('fvfB').value = 'base'; $('btnSearch').classList.add('pending'); renderChips(); });
+  }
+  document.querySelectorAll('#coreSection .mk-crit, #coreSection .fvf-crit').forEach(function(el) {
+    el.addEventListener('input', function() { $('btnSearch').classList.add('pending'); renderChips(); });
+    el.addEventListener('change', function() { $('btnSearch').classList.add('pending'); renderChips(); });
+    el.addEventListener('keydown', function(ev) { if (ev.key === 'Enter') { ev.preventDefault(); applySearch(); } });
+  });
+  renderChips();
+}
+
+/* ---------- Criterios y predicado (conviven con el panel principal) ---------- */
+function coreCriteria(c) {
+  c.mk = {};
+  MARKF.forEach(function(e) {
+    if (markfStatus(e, UNIV) !== 'wired') return;
+    var el = $('fMk_' + e.k); if (!el) return;
+    var v = parseFloat(el.value);
+    if (isFinite(v)) c.mk[e.k] = v;
+  });
+  c.n1 = null;
+  if (UNIV === 'usa') {
+    var st = $('fN1Status').value, cl = $('fN1Class').value;
+    var fds = parseFloat($('fN1Fds').value), al = parseFloat($('fN1Alloc').value), rk = parseFloat($('fN1Risk').value);
+    if (st || cl || isFinite(fds) || isFinite(al) || isFinite(rk)) c.n1 = { status: st, clase: cl, fds: fds, alloc: al, risk: rk };
+  }
+  c.fvf = null;
+  var fa = $('fvfA');
+  if (fa && fa.value && $('fvfB') && $('fvfB').value) c.fvf = { a: fa.value, op: $('fvfOp').value, b: $('fvfB').value };
+  return c;
+}
+var CORE_MISS = 0, CORE_ACTIVE = false;
+function passCore(r, c) {
+  if (c.mk) {
+    for (var k in c.mk) {
+      var me = MARKF_MAP[k], mv = r[me.fld[UNIV]];
+      if (mv === null || mv === undefined) { CORE_MISS++; return false; }
+      if (me.dir === 'max' && mv > c.mk[k]) return false;
+      if (me.dir === 'min' && mv < c.mk[k]) return false;
+    }
+  }
+  if (c.fvf) {
+    var a = r[c.fvf.a], b = r[c.fvf.b];
+    if (a === null || a === undefined || b === null || b === undefined) { CORE_MISS++; return false; }
+    if (c.fvf.op === '>' && !(a > b)) return false;
+    if (c.fvf.op === '<' && !(a < b)) return false;
+  }
+  if (c.n1) {
+    var ch = CHAMP ? CHAMP[r.t] : null;
+    if (!ch) { CORE_MISS++; return false; }
+    if (c.n1.status === 'sector' && !ch.sector) return false;
+    if (c.n1.status === 'industria' && !ch.industria) return false;
+    if (c.n1.status === 'podio' && !(ch.podio && ch.rank >= 2)) return false;
+    if (isFinite(c.n1.fds) && (ch.fds === null || ch.fds === undefined || ch.fds < c.n1.fds)) return false;
+    if (isFinite(c.n1.alloc) && (ch.alloc === null || ch.alloc === undefined || ch.alloc < c.n1.alloc)) return false;
+    if (isFinite(c.n1.risk) && (ch.risk === null || ch.risk === undefined || ch.risk > c.n1.risk)) return false;
+    if (c.n1.clase) {
+      var p = ch.poke || '', ok;
+      if (c.n1.clase === 'EGG') ok = p.indexOf('EGG') >= 0;
+      else if (c.n1.clase === 'BLACK') ok = p.indexOf('BLACK') >= 0;
+      else if (c.n1.clase === 'CHARIZARD') ok = (p === 'CHARIZARD');
+      else ok = p.indexOf(c.n1.clase) >= 0;
+      if (!ok) return false;
+    }
+  }
+  return true;
+}
+function coreCountNote() {
+  if (CORE_ACTIVE && CORE_MISS > 0) {
+    $('scrCount').innerHTML += ' · ' + CORE_MISS + ' fila(s) fuera por <b>dato faltante</b> en los filtros MARK activos (declarado: MISSING != ZERO)';
+  }
+}
+
+/* ---------- Chips activos + buscador «+» (estilo TradingView) ---------- */
+function coreActiveList() {
+  var out = [];
+  MARKF.forEach(function(e) {
+    if (markfStatus(e, UNIV) !== 'wired') return;
+    var el = $('fMk_' + e.k); if (!el || el.value === '') return;
+    out.push({ id: 'fMk_' + e.k, txt: ((e.lbl && e.lbl[UNIV]) || e.label) + ' ' + (e.dir === 'max' ? '≤' : '≥') + ' ' + el.value });
+  });
+  if (UNIV === 'usa') {
+    [['fN1Status','Estatus'],['fN1Class','Clase']].forEach(function(p) {
+      var el = $(p[0]); if (el && el.value) out.push({ id: p[0], txt: p[1] + ': ' + el.options[el.selectedIndex].text });
+    });
+    [['fN1Fds','FDS Integrated ≥'],['fN1Alloc','Allocation ≥'],['fN1Risk','Risk Score ≤']].forEach(function(p) {
+      var el = $(p[0]); if (el && el.value !== '') out.push({ id: p[0], txt: p[1] + ' ' + el.value });
+    });
+  }
+  var fa = $('fvfA');
+  if (fa && fa.value && $('fvfB') && $('fvfB').value) {
+    out.push({ id: 'fvf', txt: (FVF_LABEL[fa.value] || fa.value) + ' ' + $('fvfOp').value + ' ' + (FVF_LABEL[$('fvfB').value] || $('fvfB').value) });
+  }
+  return out;
+}
+function renderChips() {
+  var box = $('mfChips'); if (!box) return;
+  var list = coreActiveList();
+  if (!list.length) { box.innerHTML = '<span class="mf-chips-empty">Sin filtros MARK activos — los que actives aparecerán aquí como chips.</span>'; return; }
+  box.innerHTML = list.map(function(ch) {
+    return '<span class="mf-chip">' + esc(ch.txt) + '<button type="button" data-clear="' + ch.id + '" aria-label="Quitar filtro">✕</button></span>';
+  }).join('');
+}
+function initCore() {
+  var sec = $('coreSection'); if (!sec) return;
+  sec.addEventListener('click', function(ev) {
+    var lin = ev.target.closest ? ev.target.closest('[data-lin]') : null;
+    if (lin) {
+      var k = lin.getAttribute('data-lin');
+      if (k === 'fvf') lineageFvf();
+      else if (N1_LIN[k]) lineageN1(k);
+      else if (MARKF_MAP[k]) lineageEntry(MARKF_MAP[k]);
+      return;
+    }
+    var clr = ev.target.closest ? ev.target.closest('[data-clear]') : null;
+    if (clr) {
+      var id = clr.getAttribute('data-clear');
+      if (id === 'fvf') { $('fvfA').value = ''; $('fvfB').value = ''; }
+      else { var el = $(id); if (el) el.value = ''; }
+      $('btnSearch').classList.add('pending');
+      renderChips();
+    }
+  });
+  document.querySelectorAll('.n1-crit').forEach(function(el) {
+    el.addEventListener('input', function() { $('btnSearch').classList.add('pending'); renderChips(); });
+    el.addEventListener('change', function() { $('btnSearch').classList.add('pending'); renderChips(); });
+  });
+  var search = $('mfSearch'), results = $('mfResults');
+  search.addEventListener('input', function() {
+    var q = search.value.trim().toLowerCase();
+    if (q.length < 2) { results.style.display = 'none'; return; }
+    var hits = [];
+    MARKF.forEach(function(e) {
+      if ((e.label + ' ' + e.fam + ' ' + e.k).toLowerCase().indexOf(q) >= 0) hits.push({ e: e });
+    });
+    Object.keys(N1_LIN).forEach(function(k) {
+      if ((N1_LIN[k].t + ' campeonato nivel 1').toLowerCase().indexOf(q) >= 0) hits.push({ n1: k });
+    });
+    if (!hits.length) { results.innerHTML = '<div class="mf-result">Sin filtros con ese nombre en el catálogo MARK.</div>'; results.style.display = ''; return; }
+    results.innerHTML = hits.slice(0, 10).map(function(h, i) {
+      if (h.n1) return '<button type="button" class="mf-result" data-hit="n1:' + h.n1 + '">🏆 Nivel 1 · ' + esc(N1_LIN[h.n1].t) + '<span class="mf-st">EE. UU.</span></button>';
+      var st = markfStatus(h.e, UNIV);
+      var badge = st === 'wired' ? 'cob. ' + h.e.cov[UNIV] + '%' : (st === 'existing' ? 'panel principal' : 'sin cobertura (' + (h.e.cov[UNIV] || 0) + '%)');
+      return '<button type="button" class="mf-result" data-hit="mk:' + h.e.k + '">' + esc(h.e.label) + ' <span style="color:var(--gray-600)">· ' + esc(coreGroup(h.e)) + '</span><span class="mf-st' + (st === 'gap' ? ' gap' : '') + '">' + badge + '</span></button>';
+    }).join('');
+    results.style.display = '';
+  });
+  results.addEventListener('click', function(ev) {
+    var b = ev.target.closest ? ev.target.closest('[data-hit]') : null;
+    if (!b) return;
+    var parts = b.getAttribute('data-hit').split(':');
+    results.style.display = 'none';
+    if (parts[0] === 'n1') { lineageN1(parts[1]); return; }
+    var e = MARKF_MAP[parts[1]]; if (!e) return;
+    if (markfStatus(e, UNIV) === 'wired') {
+      var el = $('fMk_' + e.k);
+      if (el) { el.focus(); el.style.borderColor = 'var(--gold)'; setTimeout(function() { el.style.borderColor = ''; }, 1600); }
+    } else { lineageEntry(e); }
+  });
+  document.addEventListener('click', function(ev) {
+    if (!sec.contains(ev.target)) results.style.display = 'none';
+  });
+}
+
 /* ================= Campeonatos MARK ================= */
 var MARK = null, MARK_ERR = false, MARK_ON = false;
 function n2(v, dec) { var s = fmtNum(v, dec); return s === null ? 'N/A' : s; }
@@ -903,6 +1455,7 @@ function setMark(on) {
   btn.classList.toggle('active', on);
   btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   $('markPanel').style.display = on ? '' : 'none';
+  var cs2 = $('coreSection'); if (cs2) cs2.style.display = on ? 'none' : (UNIV === 'europa' ? 'none' : '');
   var grid = document.querySelector('.controls-grid');
   if (grid) grid.style.display = on ? 'none' : '';
   if (on) {
@@ -920,6 +1473,9 @@ function setMark(on) {
 }
 function initScreener() {
   fillBmvSectors();
+  buildCorePanel();
+  initCore();
+  loadChampMap();
   document.querySelectorAll('.utab').forEach(function(b) {
     b.addEventListener('click', function() { setUniv(b.getAttribute('data-univ')); });
   });
@@ -954,6 +1510,5 @@ document.addEventListener('DOMContentLoaded', initScreener);
 </script>
 <script src="/pwa.js" defer></script>
 
-<script src="chat-widget.js" defer></script>
 </body>
 </html>

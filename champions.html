@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#0A1628">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="description" content="Equity Research Champions — campeonatos por industria y sector del motor MARK VI.1 de INVERIQ: cada corona se defiende con margen medido. FDS-FIRST. MISSING != ZERO." />
+  <title>Equity Research Champions | INVERIQ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:       #0A1628;
+      --navy-mid:   #10203a;
+      --navy-light: #1b3257;
+      --gold:       #C9A227;
+      --gold-light: #e3c766;
+      --gold-pale:  #f7ecc8;
+      --ink:        #1e2640;
+      --muted:      #5a6480;
+      --line:       #e6e9f2;
+      --bg-soft:    #f8f9fc;
+      --red:        #b3402e;
+      --radius:     12px;
+      --shadow-md:  0 6px 24px rgba(10,22,40,.13);
+      --shadow-lg:  0 16px 48px rgba(10,22,40,.20);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--ink); background: #fff; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    h1, h2, .serif { font-family: 'Playfair Display', serif; }
+
+    /* ---------- NAV (misma estructura que el resto del sitio) ---------- */
+    #navbar { position: sticky; top: 0; z-index: 50; background: rgba(10,22,40,.97); border-bottom: 1px solid rgba(201,162,39,.35); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; }
+    .logo-img { max-width: 130px; display: block; }
+    .nav-links { list-style: none; display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: #dfe6f2; text-decoration: none; font-size: .92rem; font-weight: 500; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold-light); }
+    .hamburger { display: none; background: none; border: 0; cursor: pointer; padding: 6px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--gold); margin: 5px 0; }
+    @media (max-width: 860px) {
+      .hamburger { display: block; }
+      .nav-links { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--navy); flex-direction: column; align-items: flex-start; padding: 14px 20px; gap: 12px; }
+      .nav-links.open { display: flex; }
+    }
+
+    /* ---------- HERO ---------- */
+    .hero { background: radial-gradient(1100px 480px at 85% -10%, rgba(201,162,39,.20), transparent 60%), linear-gradient(160deg, var(--navy) 55%, var(--navy-mid)); color: #eef2f9; padding: 64px 0 54px; }
+    .eyebrow { color: var(--gold-light); letter-spacing: .22em; font-size: .78rem; font-weight: 600; text-transform: uppercase; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.08; margin: 14px 0 14px; color: #fff; }
+    .hero h1 em { color: var(--gold-light); font-style: normal; }
+    .hero p.lede { font-size: 1.12rem; font-weight: 300; max-width: 720px; color: #c9d4e8; }
+    .hero p.lede strong { color: #fff; font-weight: 600; }
+    .hero-stats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .stat-chip { border: 1px solid rgba(201,162,39,.45); background: rgba(255,255,255,.04); border-radius: 999px; padding: 8px 16px; font-size: .88rem; color: #e8edf6; }
+    .stat-chip b { color: var(--gold-light); font-size: 1.02rem; }
+
+    section { padding: 54px 0; }
+    section.alt { background: var(--bg-soft); }
+    .sec-head { margin-bottom: 26px; }
+    .sec-head .eyebrow { color: var(--gold); }
+    .sec-head h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); color: var(--navy); margin-top: 8px; }
+    .sec-head p { color: var(--muted); max-width: 760px; margin-top: 8px; font-weight: 300; }
+
+    /* ---------- TARJETAS DE SECTOR ---------- */
+    .grid-sectores { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+    .card-sector { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-md); display: flex; flex-direction: column; gap: 10px; }
+    .card-sector .sec-name { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .card-sector .sec-name h3 { font-size: 1.06rem; color: var(--navy); font-weight: 700; }
+    .etf { font-weight: 700; color: var(--gold); letter-spacing: .06em; font-size: .85rem; border: 1px solid var(--gold); border-radius: 6px; padding: 2px 8px; white-space: nowrap; }
+    .champ-ticker { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--navy); line-height: 1; }
+    .champ-empresa { color: var(--muted); font-size: .92rem; min-height: 1.2em; }
+    .champ-industria { font-size: .9rem; color: var(--ink); }
+    .fds-row { display: flex; align-items: baseline; gap: 10px; border-top: 1px dashed var(--line); border-bottom: 1px dashed var(--line); padding: 10px 0; }
+    .fds-num { font-size: 1.9rem; font-weight: 700; color: var(--navy); }
+    .fds-label { font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+    .defensa { font-size: .92rem; color: var(--ink); }
+    .defensa b { color: var(--navy); }
+    .badge-cerrada { display: inline-block; background: #fbeae6; color: var(--red); border: 1px solid #eec5bb; font-size: .76rem; font-weight: 700; letter-spacing: .05em; border-radius: 999px; padding: 3px 10px; text-transform: uppercase; }
+    .badge-solida { display: inline-block; background: #eef6ee; color: #2e6b34; border: 1px solid #cfe3cf; font-size: .76rem; font-weight: 700; letter-spacing: .05em; border-radius: 999px; padding: 3px 10px; text-transform: uppercase; }
+    .snapshot { font-size: .8rem; color: var(--muted); margin-top: auto; }
+
+    /* ---------- FACT CARD RILY ---------- */
+    .factcard { background: linear-gradient(150deg, var(--navy) 60%, var(--navy-light)); color: #eef2f9; border-radius: 16px; padding: 30px; box-shadow: var(--shadow-lg); border: 1px solid rgba(201,162,39,.5); }
+    .factcard .fc-head { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; justify-content: space-between; border-bottom: 1px solid rgba(201,162,39,.35); padding-bottom: 18px; margin-bottom: 20px; }
+    .factcard .fc-ticker { font-family: 'Playfair Display', serif; font-size: 3rem; color: #fff; line-height: 1; }
+    .factcard .fc-sub { color: #c9d4e8; font-weight: 300; margin-top: 6px; }
+    .factcard .fc-fds { text-align: right; }
+    .factcard .fc-fds .n { font-size: 2.6rem; font-weight: 700; color: var(--gold-light); line-height: 1; }
+    .factcard .fc-fds .l { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: #9fb0cc; }
+    .fc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+    .fc-metric { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.09); border-radius: 10px; padding: 12px 14px; }
+    .fc-metric .v { font-size: 1.25rem; font-weight: 700; color: #fff; }
+    .fc-metric .k { font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: #9fb0cc; margin-top: 3px; }
+
+    /* ---------- EXPLORADOR DE INDUSTRIAS ---------- */
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab { border: 1px solid var(--navy); background: #fff; color: var(--navy); border-radius: 999px; padding: 8px 16px; font: 600 .9rem 'Inter', sans-serif; cursor: pointer; }
+    .tab:hover { background: var(--gold-pale); }
+    .tab.active { background: var(--navy); color: var(--gold-light); border-color: var(--navy); }
+    .tabla-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: var(--shadow-md); }
+    table { border-collapse: collapse; width: 100%; min-width: 640px; }
+    th { background: var(--navy); color: #e8edf6; text-align: left; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; padding: 12px 14px; }
+    td { padding: 11px 14px; border-top: 1px solid var(--line); font-size: .93rem; }
+    tr:nth-child(even) td { background: #fbfcfe; }
+    td.ticker { font-weight: 700; color: var(--navy); }
+    td.fds { font-weight: 700; }
+    .margen-cerrada { color: var(--red); font-weight: 700; }
+    .sin-dato { color: var(--muted); font-style: italic; }
+
+    /* ---------- DOBLE LECTURA ---------- */
+    .doble { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 820px) { .doble { grid-template-columns: 1fr; } }
+    .doble .nota { font-weight: 300; color: var(--ink); }
+    .doble .nota strong { font-weight: 600; }
+    .mini-tabla { width: 100%; min-width: 0; }
+    .mini-tabla th { background: var(--navy-light); }
+
+    /* ---------- RÉPLICAS ---------- */
+    .replicas-box { border: 2px dashed var(--gold); background: #fffdf4; border-radius: 16px; padding: 26px; }
+    .replicas-box .rep-label { display: inline-block; background: var(--gold); color: var(--navy); font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; border-radius: 6px; padding: 4px 12px; margin-bottom: 10px; }
+    .grid-replicas { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-top: 18px; }
+    .card-rep { background: #fff; border: 1px solid #e8dfba; border-radius: 10px; padding: 16px; }
+    .card-rep .t { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--navy); }
+    .card-rep .s { font-size: .85rem; color: var(--muted); }
+    .card-rep .f { font-weight: 700; color: var(--navy); margin-top: 6px; }
+    .card-rep .c { font-size: .82rem; color: var(--muted); margin-top: 4px; }
+
+    /* ---------- METODOLOGÍA / FOOTER ---------- */
+    .metodo { background: var(--navy); color: #c9d4e8; padding: 44px 0; }
+    .metodo h2 { color: #fff; font-size: 1.5rem; margin-bottom: 16px; }
+    .metodo ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 26px; }
+    .metodo li { font-size: .92rem; font-weight: 300; padding-left: 18px; position: relative; }
+    .metodo li::before { content: "◆"; color: var(--gold); position: absolute; left: 0; font-size: .7rem; top: 4px; }
+    .metodo li strong { color: var(--gold-light); font-weight: 600; }
+    footer { background: #060f1e; color: #8fa1bd; padding: 26px 0; font-size: .88rem; }
+    footer .container { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .cargando, .error { padding: 30px; text-align: center; color: var(--muted); }
+    .error { color: var(--red); }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png.png" alt="InveriQOptions" class="logo-img" />
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="calculadora.html">Calculadora</a></li>
+        <li><a href="screener.html">Screener</a></li>
+        <li><a href="mercado.html">Mercado</a></li>
+        <li><a href="champions.html" class="active">Champions</a></li>
+        <li><a href="plantillas.html">Plantillas</a></li>
+        <li><a href="fitness.html">Fitness</a></li>
+        <li><a href="index.html#agenda">Agenda</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="eyebrow">INVERIQ · Equity Research</div>
+    <h1>Equity Research <em>Champions</em></h1>
+    <p class="lede">Campeonatos por industria y por sector, <strong>defendidos con margen medido</strong>: cada corona del motor <strong>MARK VI.1</strong> se gana por FDS y se defiende contra un retador directo, con la distancia exacta entre ambos.</p>
+    <div class="hero-stats" id="heroStats"></div>
+  </div>
+</header>
+
+<main id="app">
+  <div class="cargando" id="cargando">Cargando campeonatos…</div>
+</main>
+
+<footer>
+  <div class="container">
+    <div>INVERIQ — Equity Research Champions · Motor MARK VI.1</div>
+    <div>Investigación cuantitativa propia. No es recomendación de inversión.</div>
+    <div><a href="privacidad.html">Aviso de Privacidad</a></div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  var fmt = function (v, nd) {
+    if (v === null || v === undefined) return 'N/A';
+    return Number(v).toFixed(nd === undefined ? 2 : nd);
+  };
+  var esc = function (s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  };
+
+  fetch('champions.json')
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(render)
+    .catch(function (e) {
+      document.getElementById('app').innerHTML =
+        '<div class="error">No se pudo cargar champions.json (' + esc(e.message) + '). ' +
+        'La página debe servirse por HTTP junto a su archivo de datos.</div>';
+    });
+
+  function render(d) {
+    var app = document.getElementById('app');
+    var totalInd = d.sectores.reduce(function (a, s) { return a + s.industrias.length; }, 0);
+    document.getElementById('heroStats').innerHTML =
+      '<span class="stat-chip"><b>' + d.sectores.length + '</b> sectores con corrida genuina</span>' +
+      '<span class="stat-chip"><b>' + totalInd + '</b> campeonatos de industria</span>' +
+      '<span class="stat-chip"><b>' + d.replicas.length + '</b> sectores en réplica declarada</span>' +
+      '<span class="stat-chip">Snapshots <b>' + esc(d.fuente.snapshots) + '</b></span>';
+
+    var html = '';
+
+    /* ---- 1. Campeones de sector ---- */
+    html += '<section><div class="container">' +
+      '<div class="sec-head"><div class="eyebrow">El trono de cada sector</div>' +
+      '<h2>Campeones de sector</h2>' +
+      '<p>El campeón sectorial es el campeón de industria que gana el campeonato entre campeones, con la misma jerarquía FDS-first. El margen de defensa es la distancia de FDS Integrated contra su retador directo: entre más chico, más cerrada la defensa.</p></div>' +
+      '<div class="grid-sectores">';
+    d.sectores.forEach(function (s) {
+      var c = s.campeon || {};
+      html += '<article class="card-sector">' +
+        '<div class="sec-name"><h3>' + esc(s.sector_es) + '</h3><span class="etf">' + esc(s.etf) + '</span></div>' +
+        '<div class="champ-ticker">' + esc(c.ticker) + '</div>' +
+        '<div class="champ-empresa">' + esc(c.empresa || 'N/A') + '</div>' +
+        '<div class="champ-industria">' + esc(c.industria || '') + (c.pokemon ? ' · ' + esc(c.pokemon) : '') + '</div>' +
+        '<div class="fds-row"><span class="fds-num">' + fmt(c.fds_integrated) + '</span><span class="fds-label">FDS Integrated</span></div>' +
+        '<div class="defensa">Retador directo: <b>' + esc((s.retador || {}).ticker || 'N/A') + '</b>' +
+        ' (' + fmt((s.retador || {}).fds_integrated) + ') · Margen de defensa: <b>' + fmt(s.margen_defensa, 3) + '</b></div>' +
+        '<div>' + (s.defensa_cerrada
+          ? '<span class="badge-cerrada">⚠ Defensa cerrada</span>'
+          : '<span class="badge-solida">Defensa sólida</span>') + '</div>' +
+        '<div class="snapshot">Snapshot del workbook: ' + esc(s.fecha_snapshot || 'N/A') + '</div>' +
+        '</article>';
+    });
+    html += '</div></div></section>';
+
+    /* ---- 2. Fact card del campeón mayor (FDS más alto) ---- */
+    var top = d.sectores.slice().sort(function (a, b) {
+      return (b.campeon.fds_integrated || 0) - (a.campeon.fds_integrated || 0);
+    })[0];
+    var fc = top.fact_card || {};
+    var claves = [
+      ['FDS Base', 'FDS Base'], ['Z Composite', 'Z Composite'],
+      ['Tournament Score', 'Torneo'], ['Tournament Confidence', 'Confianza Torneo'],
+      ['Risk Score', 'Riesgo'], ['Risk Confidence', 'Confianza Riesgo'],
+      ['Survival Haircut', 'Haircut Supervivencia'], ['Allocation Score', 'Allocation (provisional)']
+    ];
+    html += '<section class="alt"><div class="container">' +
+      '<div class="sec-head"><div class="eyebrow">Champion Fact Card</div>' +
+      '<h2>El campeón mayor del sistema</h2>' +
+      '<p>' + esc(top.campeon.ticker) + ' trae el FDS Integrated más alto de los ' + d.sectores.length +
+      ' sectores genuinos — y es un ' + esc(top.campeon.pokemon || '') + ' de la arena ' +
+      esc((fc['Arena Bucket'] || '')) + ': el tamaño no corona, el FDS sí.</p></div>' +
+      '<div class="factcard"><div class="fc-head"><div>' +
+      '<div class="fc-ticker">' + esc(top.campeon.ticker) + '</div>' +
+      '<div class="fc-sub">' + esc(top.campeon.empresa || 'N/A') + ' · ' + esc(top.campeon.industria) +
+      ' · ' + esc(top.sector_es) + ' (' + esc(top.etf) + ')</div></div>' +
+      '<div class="fc-fds"><div class="n">' + fmt(top.campeon.fds_integrated) + '</div>' +
+      '<div class="l">FDS Integrated</div></div></div>' +
+      '<div class="fc-grid">';
+    claves.forEach(function (par) {
+      if (fc[par[0]] !== undefined && fc[par[0]] !== null) {
+        html += '<div class="fc-metric"><div class="v">' + fmt(fc[par[0]]) + '</div><div class="k">' + par[1] + '</div></div>';
+      }
+    });
+    html += '<div class="fc-metric"><div class="v">' + esc(top.campeon.pokemon || 'N/A') + '</div><div class="k">Clase de tamaño</div></div>' +
+      '<div class="fc-metric"><div class="v">' + fmt(top.margen_defensa, 3) + '</div><div class="k">Margen vs ' + esc((top.retador || {}).ticker || '') + '</div></div>' +
+      '</div></div></div></section>';
+
+    /* ---- 3. Explorador de industrias ---- */
+    html += '<section><div class="container">' +
+      '<div class="sec-head"><div class="eyebrow">Una corona por industria</div>' +
+      '<h2>Explorador de campeonatos de industria</h2>' +
+      '<p>' + totalInd + ' campeonatos de industria en los sectores genuinos. Cada fila: el campeón, su FDS, el retador directo de su industria y el margen exacto de la defensa.</p></div>' +
+      '<div class="tabs" id="tabsSector"></div>' +
+      '<div class="tabla-wrap"><table><thead><tr>' +
+      '<th>Industria</th><th>Campeón</th><th>Empresa</th><th>FDS</th><th>Retador</th><th>Margen</th>' +
+      '</tr></thead><tbody id="tbodyInd"></tbody></table></div>' +
+      '</div></section>';
+
+    /* ---- 4. Doble lectura ---- */
+    var mt = d.matriz_tecnica;
+    var filasMt = mt.ranking.filter(function (r) {
+      return mt.campeones_mark.indexOf(r.ticker) >= 0;
+    });
+    html += '<section class="alt"><div class="container">' +
+      '<div class="sec-head"><div class="eyebrow">Doble lectura</div>' +
+      '<h2>Campeón fundamental ≠ líder técnico</h2></div>' +
+      '<div class="doble"><div class="nota">' +
+      '<p>La <strong>Matriz Técnica</strong> de INVERIQ (40 factores técnicos, percentil transversal puro) corrió una arena con tres de los campeones sectoriales MARK. En técnico puro quedaron <strong>a media tabla o abajo</strong>: el liderazgo fundamental que corona el MARK y el liderazgo técnico del momento son historias distintas, y esta sección las presenta como lo que son — <strong>investigación complementaria</strong>.</p>' +
+      '<p style="margin-top:12px;">La jerarquía no se negocia: <strong>FDS-FIRST</strong>. El score técnico jamás reordena un campeonato; contextualiza al campeón.</p>' +
+      '<p style="margin-top:12px;">La arena técnica la encabeza <strong>CVE</strong> (7.00, FAVORABLE) — ningún nombre alcanzó el veredicto ELITE (≥ 7.50).</p>' +
+      '</div><div class="tabla-wrap"><table class="mini-tabla"><thead><tr>' +
+      '<th>Campeón MARK</th><th>Sector</th><th>Lugar técnico</th><th>Score técnico</th><th>Veredicto</th>' +
+      '</tr></thead><tbody>';
+    filasMt.forEach(function (r) {
+      var sec = d.sectores.filter(function (s) { return s.campeon.ticker === r.ticker; })[0];
+      html += '<tr><td class="ticker">' + esc(r.ticker) + '</td><td>' + esc(sec ? sec.sector_es : '') +
+        '</td><td>#' + r.rank + ' de ' + mt.ranking.length + '</td><td class="fds">' + fmt(r.integrated) +
+        '</td><td>' + esc(r.verdict) + '</td></tr>';
+    });
+    html += '</tbody></table></div></div></div></section>';
+
+    /* ---- 5. Réplicas ---- */
+    html += '<section><div class="container"><div class="replicas-box">' +
+      '<span class="rep-label">Réplica — cobertura parcial declarada</span>' +
+      '<h2 style="color:var(--navy);font-size:1.5rem;">Sectores sin corrida original: réplicas INVERIQ</h2>' +
+      '<p style="color:var(--muted);font-weight:300;max-width:780px;margin-top:8px;">Estos cinco sectores aún no tienen workbook original de Fer. INVERIQ generó réplicas con la arquitectura idéntica del Paso 4 y solo datos públicos reales (Nasdaq + SEC EDGAR), con la cobertura de evidencia declarada en cada tarjeta. <strong>Nunca se mezclan con los campeonatos genuinos</strong>: si Fer entrega el original del sector, el original reemplaza a la réplica y se corre el diff.</p>' +
+      '<div class="grid-replicas">';
+    d.replicas.forEach(function (r) {
+      var c = r.campeon || {};
+      html += '<div class="card-rep">' +
+        '<div class="s">' + esc(r.etf) + ' · ' + esc(r.sector_es) + '</div>' +
+        '<div class="t">' + esc(c.ticker || 'Sin campeón') + '</div>' +
+        '<div class="s">' + esc(c.industria || '') + '</div>' +
+        '<div class="f">FDS ' + fmt(c.fds_integrated) + '</div>' +
+        '<div class="c">' + (r.industrias_con_campeon || 0) + ' industrias con campeón · cobertura media ' +
+        fmt(r.cobertura_media_pct, 1) + '%</div>' +
+        '</div>';
+    });
+    html += '</div></div></div></section>';
+
+    /* ---- 6. Metodología ---- */
+    html += '<div class="metodo"><div class="container">' +
+      '<h2>Metodología y reglas sagradas</h2><ul>';
+    d.notas.forEach(function (n) {
+      var t = esc(n)
+        .replace('MISSING != ZERO', '<strong>MISSING != ZERO</strong>')
+        .replace('FDS-FIRST', '<strong>FDS-FIRST</strong>');
+      html += '<li>' + t + '</li>';
+    });
+    html += '</ul></div></div>';
+
+    app.innerHTML = html;
+
+    /* Tabs del explorador */
+    var tabs = document.getElementById('tabsSector');
+    d.sectores.forEach(function (s, i) {
+      var b = document.createElement('button');
+      b.className = 'tab' + (i === 0 ? ' active' : '');
+      b.textContent = s.etf + ' · ' + s.sector_es;
+      b.onclick = function () {
+        tabs.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        pintarIndustrias(s);
+      };
+      tabs.appendChild(b);
+    });
+    pintarIndustrias(d.sectores[0]);
+  }
+
+  function pintarIndustrias(s) {
+    var tb = document.getElementById('tbodyInd');
+    var html = '';
+    s.industrias.forEach(function (ind) {
+      var c = ind.campeon;
+      var margen = ind.margen;
+      html += '<tr><td>' + esc(ind.industria) + '</td>' +
+        '<td class="ticker">' + esc(c.ticker) + '</td>' +
+        '<td>' + esc(c.empresa || 'N/A') + '</td>' +
+        '<td class="fds">' + fmt(c.fds_integrated) + '</td>' +
+        '<td>' + esc(ind.retador_ticker || 'Sin retador') + '</td>' +
+        '<td class="' + (margen !== null && margen < 0.05 ? 'margen-cerrada' : '') + '">' +
+        (margen === null ? '<span class="sin-dato">N/A</span>' : fmt(margen, 3)) + '</td></tr>';
+    });
+    tb.innerHTML = html;
+  }
+</script>
+</body>
+</html>

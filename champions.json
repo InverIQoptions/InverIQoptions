@@ -1,0 +1,1502 @@
+{
+ "version": 1,
+ "generado": "2026-12-19T13:04:11-06:00",
+ "seccion": "Equity Research Champions",
+ "motor": "MARK VI.1 — Paso 4 Formula First",
+ "fuente": {
+  "tipo": "workbooks-sectoriales",
+  "descripcion": "Campeonatos oficiales extraídos de los workbooks Paso 4 Formula First de INVERIQ (controles Python del Registry + fórmulas recalculadas). Snapshots del 24 ago al 1 sep 2026.",
+  "snapshots": "2026-08-24 a 2026-09-01"
+ },
+ "sectores": [
+  {
+   "etf": "XLF",
+   "sector": "Financials",
+   "sector_es": "Financieros",
+   "tipo": "genuino",
+   "fecha_snapshot": "2026-09-01",
+   "campeon": {
+    "ticker": "RILY",
+    "empresa": "BRC Group Holdings, Inc.",
+    "industria": "Financial Conglomerates",
+    "pokemon": "CHARMANDER EGG",
+    "fds_integrated": 8.1505,
+    "fds_base": 8.5465,
+    "allocation": 7.419
+   },
+   "retador": {
+    "ticker": "TBBK",
+    "fds_integrated": 7.6069
+   },
+   "margen_defensa": 0.544,
+   "defensa_cerrada": false,
+   "industrias": [
+    {
+     "industria": "Financial Conglomerates",
+     "campeon": {
+      "ticker": "RILY",
+      "empresa": "BRC Group Holdings, Inc.",
+      "pokemon": "CHARMANDER EGG",
+      "arena": "SMALL",
+      "fds_integrated": 8.1505,
+      "allocation": 7.419,
+      "risk_score": 1.7949
+     },
+     "retador_ticker": "TREE",
+     "margen": 0.947
+    },
+    {
+     "industria": "Banks - Regional",
+     "campeon": {
+      "ticker": "TBBK",
+      "empresa": "The Bancorp, Inc.",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 7.6069,
+      "allocation": 5.8315,
+      "risk_score": 4.6678
+     },
+     "retador_ticker": "CASH",
+     "margen": 0.67
+    },
+    {
+     "industria": "Closed-End Fund - Debt",
+     "campeon": {
+      "ticker": "MIN",
+      "empresa": null,
+      "pokemon": "CHARMANDER EGG",
+      "arena": "SMALL",
+      "fds_integrated": 7.3409,
+      "allocation": 6.5644,
+      "risk_score": 2.1154
+     },
+     "retador_ticker": "RMI",
+     "margen": 3.552
+    },
+    {
+     "industria": "Asset Management",
+     "campeon": {
+      "ticker": "NSLR",
+      "empresa": null,
+      "pokemon": "CHARMANDER EGG",
+      "arena": "SMALL",
+      "fds_integrated": 7.1975,
+      "allocation": 5.7479,
+      "risk_score": 4.028
+     },
+     "retador_ticker": "APAM",
+     "margen": 1.466
+    },
+    {
+     "industria": "Insurance Brokers",
+     "campeon": {
+      "ticker": "AON",
+      "empresa": "Aon plc Class A Ordinary Shares (Ireland)",
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 6.6929,
+      "allocation": 5.1913,
+      "risk_score": 4.4871
+     },
+     "retador_ticker": "WTW",
+     "margen": 0.116
+    },
+    {
+     "industria": "Banks - Diversified",
+     "campeon": {
+      "ticker": "NTB",
+      "empresa": "Bank of N.T. Butterfield & Son Limited (The) Voting Ordinary Shares",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.6832,
+      "allocation": 5.9705,
+      "risk_score": 2.1329
+     },
+     "retador_ticker": "WFC",
+     "margen": 1.213
+    },
+    {
+     "industria": "Insurance - Property & Casualty",
+     "campeon": {
+      "ticker": "SLDE",
+      "empresa": "Slide Insurance Holdings, Inc.",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.6559,
+      "allocation": 6.0106,
+      "risk_score": 1.939
+     },
+     "retador_ticker": "HRTG",
+     "margen": 0.057
+    },
+    {
+     "industria": "Insurance - Specialty",
+     "campeon": {
+      "ticker": "AMSF",
+      "empresa": "AMERISAFE, Inc.",
+      "pokemon": "CHARMANDER",
+      "arena": "SMALL",
+      "fds_integrated": 6.6006,
+      "allocation": 5.1056,
+      "risk_score": 4.5299
+     },
+     "retador_ticker": "AXS",
+     "margen": 0.111
+    },
+    {
+     "industria": "Capital Markets",
+     "campeon": {
+      "ticker": "EVR",
+      "empresa": "Evercore Inc. Class A Common Stock",
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 6.4684,
+      "allocation": 4.8657,
+      "risk_score": 4.9554
+     },
+     "retador_ticker": "FUTU",
+     "margen": 0.456
+    },
+    {
+     "industria": "Mortgage Finance",
+     "campeon": {
+      "ticker": "ONIT",
+      "empresa": "Onity Group Inc. Common Stock",
+      "pokemon": "CHARMANDER EGG",
+      "arena": "SMALL",
+      "fds_integrated": 6.3083,
+      "allocation": 5.2945,
+      "risk_score": 3.214
+     },
+     "retador_ticker": "VEL",
+     "margen": 0.498
+    },
+    {
+     "industria": "Insurance - Life",
+     "campeon": {
+      "ticker": "PRI",
+      "empresa": "Primerica, Inc. Common Stock",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.1741,
+      "allocation": 4.6798,
+      "risk_score": 4.8407
+     },
+     "retador_ticker": "BHF",
+     "margen": 0.013
+    },
+    {
+     "industria": "Insurance - Diversified",
+     "campeon": {
+      "ticker": "ACGL",
+      "empresa": "Arch Capital Group Ltd.",
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 6.131,
+      "allocation": 4.8606,
+      "risk_score": 4.1442
+     },
+     "retador_ticker": "HIG",
+     "margen": 0.251
+    },
+    {
+     "industria": "Financial Data & Stock Exchanges",
+     "campeon": {
+      "ticker": "MKTW",
+      "empresa": "MarketWise, Inc.",
+      "pokemon": "CHARMANDER EGG",
+      "arena": "SMALL",
+      "fds_integrated": 6.0567,
+      "allocation": 5.192,
+      "risk_score": 2.8555
+     },
+     "retador_ticker": "MSCI",
+     "margen": 0.368
+    },
+    {
+     "industria": "Credit Services",
+     "campeon": {
+      "ticker": "OPFI",
+      "empresa": "OppFi Inc. Class A Common Stock",
+      "pokemon": "CHARMANDER",
+      "arena": "SMALL",
+      "fds_integrated": 5.9886,
+      "allocation": 4.5347,
+      "risk_score": 4.8555
+     },
+     "retador_ticker": "MA",
+     "margen": 0.127
+    },
+    {
+     "industria": "Insurance - Reinsurance",
+     "campeon": {
+      "ticker": "HG",
+      "empresa": "Hamilton Insurance Group, Ltd. Class B Common Shares",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 5.6296,
+      "allocation": 4.7468,
+      "risk_score": 3.1364
+     },
+     "retador_ticker": "RNR",
+     "margen": 0.064
+    },
+    {
+     "industria": "Shell Companies",
+     "campeon": {
+      "ticker": "LION",
+      "empresa": "Lionsgate Studios Corp Common Shares",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 4.5774,
+      "allocation": 3.433,
+      "risk_score": 5.0
+     },
+     "retador_ticker": null,
+     "margen": null
+    }
+   ],
+   "fact_card": {
+    "Ticker": "RILY",
+    "Master Ticker ID": "XLF-00931",
+    "Company": 0.0,
+    "Industry": "Financial Conglomerates",
+    "Pokemon Class": "CHARMANDER EGG",
+    "Arena Bucket": "SMALL",
+    "Tournament Score": 8.4783,
+    "Tournament Confidence": 0.46,
+    "FDS Base": 8.5465,
+    "Z Composite": 1.0537,
+    "FDS Integrated": 8.1505,
+    "Risk Score": 1.7949,
+    "Risk Confidence": 0.65,
+    "Survival Haircut": 0.9103,
+    "Allocation Score": 7.419,
+    "Final Role": "XLF SECTOR CHAMPION"
+   }
+  },
+  {
+   "etf": "XLV",
+   "sector": "Health Care",
+   "sector_es": "Salud",
+   "tipo": "genuino",
+   "fecha_snapshot": "2026-09-01",
+   "campeon": {
+    "ticker": "IRWD",
+    "empresa": "Ironwood Pharmaceuticals, Inc.",
+    "industria": "Drug Manufacturers - Specialty & Generic",
+    "pokemon": "CHARMANDER",
+    "fds_integrated": 7.8584,
+    "fds_base": 8.0775,
+    "allocation": 7.4669
+   },
+   "retador": {
+    "ticker": "NUTX",
+    "fds_integrated": 6.8042
+   },
+   "margen_defensa": 1.054,
+   "defensa_cerrada": false,
+   "industrias": [
+    {
+     "industria": "Drug Manufacturers - Specialty & Generic",
+     "campeon": {
+      "ticker": "IRWD",
+      "empresa": "Ironwood Pharmaceuticals, Inc.",
+      "pokemon": "CHARMANDER",
+      "arena": "SMALL",
+      "fds_integrated": 7.8584,
+      "allocation": 7.4669,
+      "risk_score": 0.9965
+     },
+     "retador_ticker": "INDV",
+     "margen": 1.615
+    },
+    {
+     "industria": "Medical Care Facilities",
+     "campeon": {
+      "ticker": "NUTX",
+      "empresa": "Nutex Health Inc.",
+      "pokemon": "CHARMANDER",
+      "arena": "SMALL",
+      "fds_integrated": 6.8042,
+      "allocation": 6.1232,
+      "risk_score": 2.0019
+     },
+     "retador_ticker": "DVA",
+     "margen": 0.856
+    },
+    {
+     "industria": "Healthcare Plans",
+     "campeon": {
+      "ticker": "PGNY",
+      "empresa": "Progyny, Inc.",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.5426,
+      "allocation": 4.9573,
+      "risk_score": 4.8462
+     },
+     "retador_ticker": "OSCR",
+     "margen": 0.821
+    },
+    {
+     "industria": "Biotechnology",
+     "campeon": {
+      "ticker": "ABUS",
+      "empresa": "Arbutus Biopharma Corporation",
+      "pokemon": "CHARMANDER",
+      "arena": "SMALL",
+      "fds_integrated": 6.4719,
+      "allocation": 5.4885,
+      "risk_score": 3.0389
+     },
+     "retador_ticker": "INVA",
+     "margen": 0.519
+    },
+    {
+     "industria": "Drug Manufacturers - General",
+     "campeon": {
+      "ticker": "LLY",
+      "empresa": "Eli Lilly and Company Common Stock",
+      "pokemon": "CHARMANDER EGG",
+      "arena": "SMALL",
+      "fds_integrated": 6.3642,
+      "allocation": 5.0297,
+      "risk_score": 4.1937
+     },
+     "retador_ticker": "BMY",
+     "margen": 0.583
+    },
+    {
+     "industria": "Medical Instruments & Supplies",
+     "campeon": {
+      "ticker": "ALGN",
+      "empresa": "Align Technology, Inc.",
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 6.3119,
+      "allocation": 4.6468,
+      "risk_score": 5.2761
+     },
+     "retador_ticker": "DXR",
+     "margen": 0.224
+    },
+    {
+     "industria": "Diagnostics & Research",
+     "campeon": {
+      "ticker": "SHC",
+      "empresa": "Sotera Health Company",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.2948,
+      "allocation": 4.9518,
+      "risk_score": 4.2669
+     },
+     "retador_ticker": "VCYT",
+     "margen": 0.531
+    },
+    {
+     "industria": "Medical Distribution",
+     "campeon": {
+      "ticker": "HSIC",
+      "empresa": "Henry Schein, Inc.",
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 6.0879,
+      "allocation": 4.8304,
+      "risk_score": 4.1313
+     },
+     "retador_ticker": "COR",
+     "margen": 0.196
+    },
+    {
+     "industria": "Medical Devices",
+     "campeon": {
+      "ticker": "TCMD",
+      "empresa": "Tactile Systems Technology, Inc.",
+      "pokemon": "CHARMANDER",
+      "arena": "SMALL",
+      "fds_integrated": 6.0818,
+      "allocation": 4.5296,
+      "risk_score": 5.1045
+     },
+     "retador_ticker": "INMD",
+     "margen": 0.022
+    },
+    {
+     "industria": "Health Information Services",
+     "campeon": {
+      "ticker": "DOCS",
+      "empresa": "Doximity, Inc. Class A Common Stock",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 5.7366,
+      "allocation": 4.257,
+      "risk_score": 5.1585
+     },
+     "retador_ticker": "CCLD",
+     "margen": 0.096
+    },
+    {
+     "industria": "Pharmaceutical Retailers",
+     "campeon": {
+      "ticker": "HITI",
+      "empresa": "High Tide Inc.",
+      "pokemon": "CHARMANDER EGG",
+      "arena": "SMALL",
+      "fds_integrated": 5.196,
+      "allocation": 4.5565,
+      "risk_score": 2.4615
+     },
+     "retador_ticker": "SCNX",
+     "margen": 1.144
+    }
+   ],
+   "fact_card": {
+    "Ticker": "IRWD",
+    "Master Ticker ID": "XLV-00437",
+    "Company": 0.0,
+    "Industry": "Drug Manufacturers - Specialty & Generic",
+    "Pokemon Class": "CHARMANDER",
+    "Arena Bucket": "SMALL",
+    "Tournament Score": 9.1792,
+    "Tournament Confidence": 0.6,
+    "FDS Base": 8.0775,
+    "Z Composite": 1.0729,
+    "FDS Integrated": 7.8584,
+    "Risk Score": 0.9965,
+    "Risk Confidence": 0.65,
+    "Survival Haircut": 0.9502,
+    "Allocation Score": 7.4669,
+    "Final Role": "XLV SECTOR CHAMPION"
+   }
+  },
+  {
+   "etf": "XLC",
+   "sector": "Communication Services",
+   "sector_es": "Comunicación",
+   "tipo": "genuino",
+   "fecha_snapshot": "2026-08-24",
+   "campeon": {
+    "ticker": "WLY",
+    "empresa": "John Wiley & Sons, Inc. Common Stock",
+    "industria": "Publishing",
+    "pokemon": "CHARMELEON",
+    "fds_integrated": 7.4714,
+    "fds_base": 7.9034,
+    "allocation": 6.8426
+   },
+   "retador": {
+    "ticker": "ATEX",
+    "fds_integrated": 7.0707
+   },
+   "margen_defensa": 0.401,
+   "defensa_cerrada": false,
+   "industrias": [
+    {
+     "industria": "Publishing",
+     "campeon": {
+      "ticker": "WLY",
+      "empresa": "John Wiley & Sons, Inc. Common Stock",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 7.4714,
+      "allocation": 6.8426,
+      "risk_score": 1.6833
+     },
+     "retador_ticker": "LEE",
+     "margen": 1.983
+    },
+    {
+     "industria": "Telecom Services",
+     "campeon": {
+      "ticker": "ATEX",
+      "empresa": "Anterix Inc.",
+      "pokemon": "CHARMANDER",
+      "arena": "SMALL",
+      "fds_integrated": 7.0707,
+      "allocation": 5.2931,
+      "risk_score": 5.028
+     },
+     "retador_ticker": "CHTR",
+     "margen": 1.255
+    },
+    {
+     "industria": "Broadcasting",
+     "campeon": {
+      "ticker": "NXST",
+      "empresa": "Nexstar Media Group, Inc.",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.7218,
+      "allocation": 5.79,
+      "risk_score": 2.7724
+     },
+     "retador_ticker": "FUBO",
+     "margen": 1.258
+    },
+    {
+     "industria": "Electronic Gaming & Multimedia",
+     "campeon": {
+      "ticker": "DDI",
+      "empresa": "DoubleDown Interactive Co., Ltd. - American Depository Shares",
+      "pokemon": "CHARMANDER",
+      "arena": "SMALL",
+      "fds_integrated": 6.6319,
+      "allocation": 5.7411,
+      "risk_score": 2.6865
+     },
+     "retador_ticker": "MSGM",
+     "margen": 0.034
+    },
+    {
+     "industria": "Advertising Agencies",
+     "campeon": {
+      "ticker": "APP",
+      "empresa": "Applovin Corporation",
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 6.4515,
+      "allocation": 4.645,
+      "risk_score": 5.6002
+     },
+     "retador_ticker": "KRKR",
+     "margen": 0.838
+    },
+    {
+     "industria": "Internet Content & Information",
+     "campeon": {
+      "ticker": "BZ",
+      "empresa": "KANZHUN LIMITED - American Depository Shares",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.2549,
+      "allocation": 4.9833,
+      "risk_score": 4.0658
+     },
+     "retador_ticker": "EVER",
+     "margen": 0.181
+    },
+    {
+     "industria": "Entertainment",
+     "campeon": {
+      "ticker": "VSNT",
+      "empresa": "Versant Media Group, Inc.",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.2032,
+      "allocation": 4.827,
+      "risk_score": 4.4371
+     },
+     "retador_ticker": "NFLX",
+     "margen": 0.004
+    }
+   ],
+   "fact_card": {
+    "Ticker": "WLY",
+    "Master Ticker ID": "XLC-00086",
+    "Company": 0.0,
+    "Industry": "Publishing",
+    "Pokemon Class": "CHARMELEON",
+    "Arena Bucket": "MID",
+    "Tournament Score": 8.5714,
+    "Tournament Confidence": 0.56,
+    "FDS Base": 7.9034,
+    "Z Composite": 0.6943,
+    "FDS Integrated": 7.4714,
+    "Risk Score": 1.6833,
+    "Risk Confidence": 0.65,
+    "Survival Haircut": 0.9158,
+    "Allocation Score": 6.8426,
+    "Final Role": "XLC SECTOR CHAMPION"
+   }
+  },
+  {
+   "etf": "XLP",
+   "sector": "Consumer Staples",
+   "sector_es": "Consumo básico",
+   "tipo": "genuino",
+   "fecha_snapshot": "2026-08-31",
+   "campeon": {
+    "ticker": "STZ",
+    "empresa": "Constellation Brands, Inc. Common Stock",
+    "industria": "Beverages - Brewers",
+    "pokemon": "CHARIZARD",
+    "fds_integrated": 7.3559,
+    "fds_base": 7.8951,
+    "allocation": 5.3979
+   },
+   "retador": {
+    "ticker": "OLLI",
+    "fds_integrated": 7.1396
+   },
+   "margen_defensa": 0.216,
+   "defensa_cerrada": false,
+   "industrias": [
+    {
+     "industria": "Beverages - Brewers",
+     "campeon": {
+      "ticker": "STZ",
+      "empresa": "Constellation Brands, Inc. Common Stock",
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 7.3559,
+      "allocation": 5.3979,
+      "risk_score": 5.3235
+     },
+     "retador_ticker": "FMX",
+     "margen": 1.572
+    },
+    {
+     "industria": "Discount Stores",
+     "campeon": {
+      "ticker": "OLLI",
+      "empresa": "Ollie's Bargain Outlet Holdings, Inc.",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 7.1396,
+      "allocation": 5.7064,
+      "risk_score": 4.0147
+     },
+     "retador_ticker": "DLTR",
+     "margen": 1.105
+    },
+    {
+     "industria": "Packaged Foods",
+     "campeon": {
+      "ticker": "HLF",
+      "empresa": "Herbalife Ltd. Common Shares",
+      "pokemon": "CHARMANDER",
+      "arena": "SMALL",
+      "fds_integrated": 7.0895,
+      "allocation": 5.6474,
+      "risk_score": 4.0684
+     },
+     "retador_ticker": "BRBR",
+     "margen": 0.425
+    },
+    {
+     "industria": "Farm Products",
+     "campeon": {
+      "ticker": "VFF",
+      "empresa": "Village Farms International, Inc.",
+      "pokemon": "CHARMANDER",
+      "arena": "SMALL",
+      "fds_integrated": 6.6067,
+      "allocation": 5.1508,
+      "risk_score": 4.4076
+     },
+     "retador_ticker": "CALM",
+     "margen": 0.05
+    },
+    {
+     "industria": "Education & Training Services",
+     "campeon": {
+      "ticker": "STG",
+      "empresa": "Sunlands Technology Group American Depositary Shares, representing Class A ordinary shares",
+      "pokemon": "CHARMANDER EGG",
+      "arena": "SMALL",
+      "fds_integrated": 6.4348,
+      "allocation": 4.937,
+      "risk_score": 4.6555
+     },
+     "retador_ticker": "PXED",
+     "margen": 0.904
+    },
+    {
+     "industria": "Beverages - Wineries & Distilleries",
+     "campeon": {
+      "ticker": "BF-B",
+      "empresa": null,
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 6.4283,
+      "allocation": 5.0592,
+      "risk_score": 4.2598
+     },
+     "retador_ticker": "DEO",
+     "margen": 0.278
+    },
+    {
+     "industria": "Tobacco",
+     "campeon": {
+      "ticker": "MO",
+      "empresa": "Altria Group, Inc.",
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 6.3549,
+      "allocation": 5.6369,
+      "risk_score": 2.2596
+     },
+     "retador_ticker": "PM",
+     "margen": 0.751
+    },
+    {
+     "industria": "Confectioners",
+     "campeon": {
+      "ticker": "HSY",
+      "empresa": "The Hershey Company Common Stock",
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 6.0763,
+      "allocation": 4.8416,
+      "risk_score": 4.0637
+     },
+     "retador_ticker": "MDLZ",
+     "margen": 0.391
+    },
+    {
+     "industria": "Beverages - Non-Alcoholic",
+     "campeon": {
+      "ticker": "COCO",
+      "empresa": "The Vita Coco Company, Inc.",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.0135,
+      "allocation": 4.6977,
+      "risk_score": 4.3763
+     },
+     "retador_ticker": "KO",
+     "margen": 0.169
+    },
+    {
+     "industria": "Grocery Stores",
+     "campeon": {
+      "ticker": "KR",
+      "empresa": "Kroger Company (The) Common Stock",
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 5.7684,
+      "allocation": 4.327,
+      "risk_score": 4.9975
+     },
+     "retador_ticker": "VLGEA",
+     "margen": 0.046
+    },
+    {
+     "industria": "Household & Personal Products",
+     "campeon": {
+      "ticker": "SPB",
+      "empresa": "Spectrum Brands Holdings, Inc. Common Stock",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 5.6868,
+      "allocation": 4.4458,
+      "risk_score": 4.3643
+     },
+     "retador_ticker": "UG",
+     "margen": 0.007
+    },
+    {
+     "industria": "Food Distribution",
+     "campeon": {
+      "ticker": "USFD",
+      "empresa": "US Foods Holding Corp. Common Stock",
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 5.6809,
+      "allocation": 4.2685,
+      "risk_score": 4.9723
+     },
+     "retador_ticker": "ANDE",
+     "margen": 0.01
+    }
+   ],
+   "fact_card": {
+    "Ticker": "STZ",
+    "Master Ticker ID": "XLP-00035",
+    "Company": 0.0,
+    "Industry": "Beverages - Brewers",
+    "Pokemon Class": "CHARIZARD",
+    "Arena Bucket": "LARGE",
+    "Tournament Score": 6.3218,
+    "Tournament Confidence": 0.58,
+    "FDS Base": 7.8951,
+    "Z Composite": 0.5557,
+    "FDS Integrated": 7.3559,
+    "Risk Score": 5.3235,
+    "Risk Confidence": 0.85,
+    "Survival Haircut": 0.7338,
+    "Allocation Score": 5.3979,
+    "Final Role": "XLP SECTOR CHAMPION"
+   }
+  },
+  {
+   "etf": "XLY",
+   "sector": "Consumer Discretionary",
+   "sector_es": "Consumo discrecional",
+   "tipo": "genuino",
+   "fecha_snapshot": "2026-08-31",
+   "campeon": {
+    "ticker": "DECK",
+    "empresa": "Deckers Outdoor Corporation Common Stock",
+    "industria": "Footwear & Accessories",
+    "pokemon": "CHARIZARD",
+    "fds_integrated": 7.175,
+    "fds_base": 7.4014,
+    "allocation": 6.0117
+   },
+   "retador": {
+    "ticker": "HRB",
+    "fds_integrated": 7.1436
+   },
+   "margen_defensa": 0.031,
+   "defensa_cerrada": true,
+   "industrias": [
+    {
+     "industria": "Footwear & Accessories",
+     "campeon": {
+      "ticker": "DECK",
+      "empresa": "Deckers Outdoor Corporation Common Stock",
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 7.175,
+      "allocation": 6.0117,
+      "risk_score": 3.2428
+     },
+     "retador_ticker": "CROX",
+     "margen": 0.251
+    },
+    {
+     "industria": "Personal Services",
+     "campeon": {
+      "ticker": "HRB",
+      "empresa": "H&R Block, Inc. Common Stock",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 7.1436,
+      "allocation": 6.0289,
+      "risk_score": 3.1209
+     },
+     "retador_ticker": "FTDR",
+     "margen": 0.946
+    },
+    {
+     "industria": "Auto Manufacturers",
+     "campeon": {
+      "ticker": "CYD",
+      "empresa": "China Yuchai International Limited Common Stock",
+      "pokemon": "CHARMANDER",
+      "arena": "SMALL",
+      "fds_integrated": 7.1324,
+      "allocation": 5.9319,
+      "risk_score": 3.3663
+     },
+     "retador_ticker": "RACE",
+     "margen": 0.881
+    },
+    {
+     "industria": "Apparel Manufacturing",
+     "campeon": {
+      "ticker": "KTB",
+      "empresa": "Kontoor Brands, Inc. Common Stock",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 7.0346,
+      "allocation": 5.4374,
+      "risk_score": 4.541
+     },
+     "retador_ticker": "RL",
+     "margen": 0.491
+    },
+    {
+     "industria": "Specialty Retail",
+     "campeon": {
+      "ticker": "BWMX",
+      "empresa": "Betterware de Mexico, S.A.P.I. de C.V. Ordinary Shares",
+      "pokemon": "CHARMANDER",
+      "arena": "SMALL",
+      "fds_integrated": 6.9602,
+      "allocation": 5.4178,
+      "risk_score": 4.432
+     },
+     "retador_ticker": "BBWI",
+     "margen": 0.325
+    },
+    {
+     "industria": "Restaurants",
+     "campeon": {
+      "ticker": "WING",
+      "empresa": "Wingstop Inc.",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.8238,
+      "allocation": 4.8103,
+      "risk_score": 5.9013
+     },
+     "retador_ticker": "YUM",
+     "margen": 0.986
+    },
+    {
+     "industria": "Recreational Vehicles",
+     "campeon": {
+      "ticker": "LCII",
+      "empresa": "LCI Industries",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.8017,
+      "allocation": 5.1499,
+      "risk_score": 4.8571
+     },
+     "retador_ticker": "MAMO",
+     "margen": 0.864
+    },
+    {
+     "industria": "Lodging",
+     "campeon": {
+      "ticker": "ATAT",
+      "empresa": "Atour Lifestyle Holdings Limited - American Depositary Shares",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.7814,
+      "allocation": 5.8065,
+      "risk_score": 2.8752
+     },
+     "retador_ticker": "WH",
+     "margen": 0.284
+    },
+    {
+     "industria": "Resorts & Casinos",
+     "campeon": {
+      "ticker": "BYD",
+      "empresa": "Boyd Gaming Corporation Common Stock",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.7657,
+      "allocation": 5.6197,
+      "risk_score": 3.3878
+     },
+     "retador_ticker": "HGV",
+     "margen": 0.531
+    },
+    {
+     "industria": "Travel Services",
+     "campeon": {
+      "ticker": "EXPE",
+      "empresa": "Expedia Group, Inc.",
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 6.7361,
+      "allocation": 5.2173,
+      "risk_score": 4.5094
+     },
+     "retador_ticker": "TCOM",
+     "margen": 0.599
+    },
+    {
+     "industria": "Auto & Truck Dealerships",
+     "campeon": {
+      "ticker": "CARG",
+      "empresa": "CarGurus, Inc.",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.731,
+      "allocation": 5.6857,
+      "risk_score": 3.1058
+     },
+     "retador_ticker": "ABG",
+     "margen": 0.694
+    },
+    {
+     "industria": "Leisure",
+     "campeon": {
+      "ticker": "YETI",
+      "empresa": "YETI Holdings, Inc. Common Stock",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.6914,
+      "allocation": 5.0092,
+      "risk_score": 5.028
+     },
+     "retador_ticker": "HAS",
+     "margen": 0.39
+    },
+    {
+     "industria": "Auto Parts",
+     "campeon": {
+      "ticker": "GTEC",
+      "empresa": "Greenland Technologies Holding Corporation - Class A Ordinary Shares",
+      "pokemon": "CHARMANDER EGG",
+      "arena": "SMALL",
+      "fds_integrated": 6.5078,
+      "allocation": 6.0832,
+      "risk_score": 1.3048
+     },
+     "retador_ticker": "GTX",
+     "margen": 0.301
+    },
+    {
+     "industria": "Residential Construction",
+     "campeon": {
+      "ticker": "TOL",
+      "empresa": "Toll Brothers, Inc. Common Stock",
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 6.4969,
+      "allocation": 5.0446,
+      "risk_score": 4.4706
+     },
+     "retador_ticker": "PHM",
+     "margen": 0.231
+    },
+    {
+     "industria": "Gambling",
+     "campeon": {
+      "ticker": "CHDN",
+      "empresa": "Churchill Downs, Incorporated",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.4332,
+      "allocation": 5.0922,
+      "risk_score": 4.1692
+     },
+     "retador_ticker": "INSE",
+     "margen": 0.191
+    },
+    {
+     "industria": "Internet Retail",
+     "campeon": {
+      "ticker": "EBAY",
+      "empresa": "eBay Inc.",
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 6.3416,
+      "allocation": 4.6223,
+      "risk_score": 5.4223
+     },
+     "retador_ticker": "ETSY",
+     "margen": 0.367
+    },
+    {
+     "industria": "Packaging & Containers",
+     "campeon": {
+      "ticker": "SON",
+      "empresa": "Sonoco Products Company Common Stock",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.2462,
+      "allocation": 5.2956,
+      "risk_score": 3.0437
+     },
+     "retador_ticker": "CCK",
+     "margen": 0.273
+    },
+    {
+     "industria": "Luxury Goods",
+     "campeon": {
+      "ticker": "TPR",
+      "empresa": "Tapestry, Inc. Common Stock",
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 6.2137,
+      "allocation": 4.4295,
+      "risk_score": 5.7426
+     },
+     "retador_ticker": "SIG",
+     "margen": 0.82
+    },
+    {
+     "industria": "Department Stores",
+     "campeon": {
+      "ticker": "M",
+      "empresa": "Macy's Inc Common Stock",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.1935,
+      "allocation": 4.7863,
+      "risk_score": 4.5441
+     },
+     "retador_ticker": "DDS",
+     "margen": 1.811
+    },
+    {
+     "industria": "Furnishings, Fixtures & Appliances",
+     "campeon": {
+      "ticker": "TILE",
+      "empresa": "Interface, Inc.",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.1309,
+      "allocation": 4.4814,
+      "risk_score": 5.381
+     },
+     "retador_ticker": "HBB",
+     "margen": 0.182
+    },
+    {
+     "industria": "Apparel Retail",
+     "campeon": {
+      "ticker": "LE",
+      "empresa": "Lands' End, Inc.",
+      "pokemon": "CHARMANDER",
+      "arena": "SMALL",
+      "fds_integrated": 6.0841,
+      "allocation": 4.8217,
+      "risk_score": 4.1497
+     },
+     "retador_ticker": "ANF",
+     "margen": 0.096
+    },
+    {
+     "industria": "Home Improvement Retail",
+     "campeon": {
+      "ticker": "LOW",
+      "empresa": "Lowe's Companies, Inc. Common Stock",
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 5.6784,
+      "allocation": 4.5149,
+      "risk_score": 4.098
+     },
+     "retador_ticker": "HVT",
+     "margen": 0.161
+    },
+    {
+     "industria": "Textile Manufacturing",
+     "campeon": {
+      "ticker": "UFI",
+      "empresa": "Unifi, Inc. New Common Stock",
+      "pokemon": "CHARMANDER EGG",
+      "arena": "SMALL",
+      "fds_integrated": 4.8669,
+      "allocation": 3.9878,
+      "risk_score": 3.6124
+     },
+     "retador_ticker": "AIN",
+     "margen": 0.449
+    }
+   ],
+   "fact_card": {
+    "Ticker": "DECK",
+    "Master Ticker ID": "XLY-00081",
+    "Company": 0.0,
+    "Industry": "Footwear & Accessories",
+    "Pokemon Class": "CHARIZARD",
+    "Arena Bucket": "LARGE",
+    "Tournament Score": 9.403,
+    "Tournament Confidence": 0.67,
+    "FDS Base": 7.4014,
+    "Z Composite": 0.733,
+    "FDS Integrated": 7.175,
+    "Risk Score": 3.2428,
+    "Risk Confidence": 0.85,
+    "Survival Haircut": 0.8379,
+    "Allocation Score": 6.0117,
+    "Final Role": "XLY SECTOR CHAMPION"
+   }
+  },
+  {
+   "etf": "XLU",
+   "sector": "Utilities",
+   "sector_es": "Servicios públicos",
+   "tipo": "genuino",
+   "fecha_snapshot": "2026-08-24",
+   "campeon": {
+    "ticker": "CEPU",
+    "empresa": "Central Puerto S.A. American Depositary Shares (each represents ten Common Shares)",
+    "industria": "Utilities - Regulated Electric",
+    "pokemon": "CHARMANDER",
+    "fds_integrated": 7.0716,
+    "fds_base": 7.1705,
+    "allocation": 5.5787
+   },
+   "retador": {
+    "ticker": "RNW",
+    "fds_integrated": 7.0366
+   },
+   "margen_defensa": 0.035,
+   "defensa_cerrada": true,
+   "industrias": [
+    {
+     "industria": "Utilities - Regulated Electric",
+     "campeon": {
+      "ticker": "CEPU",
+      "empresa": "Central Puerto S.A. American Depositary Shares (each represents ten Common Shares)",
+      "pokemon": "CHARMANDER",
+      "arena": "SMALL",
+      "fds_integrated": 7.0716,
+      "allocation": 5.5787,
+      "risk_score": 4.2221
+     },
+     "retador_ticker": "EIX",
+     "margen": 0.4
+    },
+    {
+     "industria": "Utilities - Renewable",
+     "campeon": {
+      "ticker": "RNW",
+      "empresa": "ReNew Energy Global plc - Class A Shares",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 7.0366,
+      "allocation": 6.2495,
+      "risk_score": 2.2372
+     },
+     "retador_ticker": "ORA",
+     "margen": 1.109
+    },
+    {
+     "industria": "Utilities - Independent Power Producers",
+     "campeon": {
+      "ticker": "VST",
+      "empresa": "Vistra Corp. Common Stock",
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 6.9239,
+      "allocation": 5.6606,
+      "risk_score": 3.649
+     },
+     "retador_ticker": "NRG",
+     "margen": 0.456
+    },
+    {
+     "industria": "Utilities - Diversified",
+     "campeon": {
+      "ticker": "ELPC",
+      "empresa": "Companhia Paranaense de Energia (COPEL) American Depositary Shares (each representing four (4) Common Shares)",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.397,
+      "allocation": 5.8783,
+      "risk_score": 1.6218
+     },
+     "retador_ticker": "SRE",
+     "margen": 0.675
+    },
+    {
+     "industria": "Utilities - Regulated Water",
+     "campeon": {
+      "ticker": "SBS",
+      "empresa": "Companhia de saneamento Basico Do Estado De Sao Paulo - Sabesp American Depositary Shares (Each repstg 250 Common Shares)",
+      "pokemon": "CHARIZARD",
+      "arena": "LARGE",
+      "fds_integrated": 6.3383,
+      "allocation": 4.8269,
+      "risk_score": 4.7692
+     },
+     "retador_ticker": "ARTNA",
+     "margen": 0.803
+    },
+    {
+     "industria": "Utilities - Regulated Gas",
+     "campeon": {
+      "ticker": "SWX",
+      "empresa": "Southwest Gas Holdings, Inc. Common Stock (DE)",
+      "pokemon": "CHARMELEON",
+      "arena": "MID",
+      "fds_integrated": 6.1353,
+      "allocation": 4.8189,
+      "risk_score": 4.2912
+     },
+     "retador_ticker": "ATO",
+     "margen": 0.627
+    }
+   ],
+   "fact_card": {
+    "Ticker": "CEPU",
+    "Master Ticker ID": "XLB-00080",
+    "Company": 0.0,
+    "Industry": "Utilities - Regulated Electric",
+    "Pokemon Class": "CHARMANDER",
+    "Arena Bucket": "SMALL",
+    "Tournament Score": 7.5,
+    "Tournament Confidence": 0.6,
+    "FDS Base": 7.1705,
+    "Z Composite": 0.7945,
+    "FDS Integrated": 7.0716,
+    "Risk Score": 4.2221,
+    "Risk Confidence": 0.65,
+    "Survival Haircut": 0.7889,
+    "Allocation Score": 5.5787,
+    "Final Role": "XLB SECTOR CHAMPION"
+   }
+  }
+ ],
+ "matriz_tecnica": {
+  "descripcion": "Arena transversal de la Matriz Técnica (40 factores técnicos, percentil puro): los tres campeones sectoriales MARK que corrieron en ella quedan a media tabla o abajo — liderazgo fundamental y liderazgo técnico son historias distintas.",
+  "ranking": [
+   {
+    "rank": 1,
+    "ticker": "CVE",
+    "industria": "Oil & Gas Integrated",
+    "integrated": 7.0,
+    "verdict": "FAVORABLE"
+   },
+   {
+    "rank": 2,
+    "ticker": "CHCI",
+    "industria": "Real Estate Services",
+    "integrated": 6.42,
+    "verdict": "FAVORABLE"
+   },
+   {
+    "rank": 3,
+    "ticker": "CF",
+    "industria": "Agricultural Inputs",
+    "integrated": 6.24,
+    "verdict": "NEUTRAL"
+   },
+   {
+    "rank": 4,
+    "ticker": "AMG",
+    "industria": "Asset Management",
+    "integrated": 6.13,
+    "verdict": "NEUTRAL"
+   },
+   {
+    "rank": 5,
+    "ticker": "WLY",
+    "industria": "Publishing",
+    "integrated": 5.72,
+    "verdict": "NEUTRAL"
+   },
+   {
+    "rank": 6,
+    "ticker": "SNDK",
+    "industria": "Computer Hardware",
+    "integrated": 5.21,
+    "verdict": "NEUTRAL"
+   },
+   {
+    "rank": 7,
+    "ticker": "SGHC",
+    "industria": "Gambling",
+    "integrated": 4.64,
+    "verdict": "WEAK"
+   },
+   {
+    "rank": 8,
+    "ticker": "IRWD",
+    "industria": "Drug Manufacturers - Specialty & Generic",
+    "integrated": 4.44,
+    "verdict": "WEAK"
+   },
+   {
+    "rank": 9,
+    "ticker": "YDDL",
+    "industria": "Waste Management",
+    "integrated": 4.32,
+    "verdict": "WEAK"
+   },
+   {
+    "rank": 10,
+    "ticker": "CEPU",
+    "industria": "Utilities - Regulated Electric",
+    "integrated": 3.96,
+    "verdict": "WEAK"
+   },
+   {
+    "rank": 11,
+    "ticker": "APEI",
+    "industria": "Education & Training Services",
+    "integrated": 3.25,
+    "verdict": "DAMAGED"
+   }
+  ],
+  "campeones_mark": [
+   "CEPU",
+   "IRWD",
+   "WLY"
+  ]
+ },
+ "replicas": [
+  {
+   "etf": "XLB",
+   "sector_es": "Materiales",
+   "tipo": "replica",
+   "etiqueta": "Réplica — cobertura parcial declarada",
+   "fecha_snapshot": "2026-12-19",
+   "campeon": {
+    "ticker": "LPX",
+    "empresa": "Louisiana-Pacific Corporation Common Stock",
+    "industria": "Forest Products",
+    "fds_integrated": 5.0,
+    "allocation": 3.75
+   },
+   "industrias_con_campeon": 2,
+   "cobertura_media_pct": 19.4,
+   "universo": 145,
+   "capturados": 2
+  },
+  {
+   "etf": "XLE",
+   "sector_es": "Energía",
+   "tipo": "replica",
+   "etiqueta": "Réplica — cobertura parcial declarada",
+   "fecha_snapshot": "2026-12-19",
+   "campeon": {
+    "ticker": "PROP",
+    "empresa": "Prairie Operating Co.",
+    "industria": "Oil & Gas Production",
+    "fds_integrated": 7.6709,
+    "allocation": 6.863
+   },
+   "industrias_con_campeon": 5,
+   "cobertura_media_pct": 32.2,
+   "universo": 169,
+   "capturados": 19
+  },
+  {
+   "etf": "XLI",
+   "sector_es": "Industriales",
+   "tipo": "replica",
+   "etiqueta": "Réplica — cobertura parcial declarada",
+   "fecha_snapshot": "2026-12-19",
+   "campeon": {
+    "ticker": "USLM",
+    "empresa": "United States Lime & Minerals, Inc.",
+    "industria": "Mining & Quarrying of Nonmetallic Minerals (No Fuels)",
+    "fds_integrated": 8.3976,
+    "allocation": 7.5812
+   },
+   "industrias_con_campeon": 36,
+   "cobertura_media_pct": 37.1,
+   "universo": 595,
+   "capturados": 99
+  },
+  {
+   "etf": "XLK",
+   "sector_es": "Tecnología",
+   "tipo": "replica",
+   "etiqueta": "Réplica — cobertura parcial declarada",
+   "fecha_snapshot": "2026-12-19",
+   "campeon": {
+    "ticker": "ADBE",
+    "empresa": "Adobe Inc.",
+    "industria": "Computer Software: Prepackaged Software",
+    "fds_integrated": 8.3325,
+    "allocation": 6.8499
+   },
+   "industrias_con_campeon": 11,
+   "cobertura_media_pct": 36.3,
+   "universo": 715,
+   "capturados": 62
+  },
+  {
+   "etf": "XLRE",
+   "sector_es": "Bienes raíces",
+   "tipo": "replica",
+   "etiqueta": "Réplica — cobertura parcial declarada",
+   "fecha_snapshot": "2026-12-19",
+   "campeon": {
+    "ticker": "LRN",
+    "empresa": "Stride, Inc. Common Stock",
+    "industria": "Other Consumer Services",
+    "fds_integrated": 6.0739,
+    "allocation": 4.3122
+   },
+   "industrias_con_campeon": 3,
+   "cobertura_media_pct": 32.3,
+   "universo": 220,
+   "capturados": 11
+  }
+ ],
+ "notas": [
+  "MISSING != ZERO: la evidencia faltante jamás se imputa como cero; sale del promedio y baja la confianza.",
+  "FDS-FIRST: el campeonato se decide por FDS Integrated; el tamaño (Market Cap / clase Pokemon) nunca corona.",
+  "Datos al snapshot de cada workbook (24 ago – 1 sep 2026); la sección se actualiza con la corrida diaria del motor MARK.",
+  "Allocation Score PROVISIONAL: el pilar Geo/Reg del riesgo es input del analista por diseño y aún no se captura.",
+  "Las réplicas son campeonatos generados por INVERIQ con la misma arquitectura y datos públicos reales, con cobertura parcial declarada; si Fer entrega el workbook original del sector, el original reemplaza a la réplica.",
+  "El archivo entregado como «XLB» contiene la corrida de Utilities (duplicado mal etiquetado): Materials no tiene corrida genuina y se presenta como réplica."
+ ]
+}
