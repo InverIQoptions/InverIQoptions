@@ -1,4 +1,4 @@
-/* INVERIQ PWA — service worker v3
+/* INVERIQ PWA — service worker v4
    Estrategia:
    - Precaché del núcleo (páginas + datasets locales) al instalar: la
      Calculadora DCF y el Screener funcionan offline con su dataset local.
@@ -9,7 +9,7 @@
    - Web Push (v2): avisos del mercado generados por INVERIQ (p. ej.
      «🔔 Nuevo rey» del motor MARK). Tocar el aviso abre la app en el
      screener, vista Campeonatos. */
-var CACHE_CORE = 'inveriq-core-v3';
+var CACHE_CORE = 'inveriq-core-v4';
 var CACHE_CDN = 'inveriq-cdn-v1';
 
 var CORE_ASSETS = [
