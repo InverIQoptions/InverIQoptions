@@ -1507,6 +1507,7 @@
         <div class="udcf-grid">
           <div class="dcf-field"><label for="udcfOcf" data-i18n="udcf.ocf">Flujo operativo OCF (millones)</label><input class="dcf-input" type="number" id="udcfOcf" step="1" oninput="udcfSyncFcf()" /></div>
           <div class="dcf-field"><label for="udcfCapex" data-i18n="udcf.capex">Capex (millones)</label><input class="dcf-input" type="number" id="udcfCapex" step="1" oninput="udcfSyncFcf()" /></div>
+          <div class="dcf-field"><label for="udcfSbc" data-i18n="udcf.sbc">Compensación en acciones SBC (millones)</label><input class="dcf-input" type="number" id="udcfSbc" step="1" oninput="udcfSyncFcf()" /></div>
           <div class="dcf-field"><label for="udcfFcf" data-i18n="udcf.fcf">FCF base (millones)</label><input class="dcf-input" type="number" id="udcfFcf" step="1" oninput="udcfRecalc()" /></div>
           <div class="dcf-field"><label for="udcfGrowth" data-i18n="udcf.growth">Crecimiento base año 1 (%)</label><input class="dcf-input qcf-blue" type="number" id="udcfGrowth" step="0.1" oninput="udcfRecalc()" /></div>
           <div class="dcf-field"><label for="udcfWacc" data-i18n="udcf.wacc">WACC base (%)</label><input class="dcf-input qcf-blue" type="number" id="udcfWacc" step="0.1" oninput="udcfRecalc()" /></div>
@@ -1515,13 +1516,14 @@
           <div class="dcf-field"><label for="udcfDebt" data-i18n="udcf.debt">Deuda total (millones)</label><input class="dcf-input" type="number" id="udcfDebt" step="1" oninput="udcfRecalc()" /></div>
           <div class="dcf-field"><label for="udcfShares" data-i18n="udcf.shares">Acciones diluidas (millones)</label><input class="dcf-input" type="number" id="udcfShares" step="0.001" oninput="udcfRecalc()" /></div>
           <div class="dcf-field"><label for="udcfPrice" data-i18n="udcf.price">Precio actual por acción</label><input class="dcf-input" type="number" id="udcfPrice" step="0.01" oninput="udcfRecalc()" /></div>
-          <div class="dcf-field"><label for="udcfKe" data-i18n="qcf.ke">Costo de capital Ke (%) — DDM e ingreso residual</label><input class="dcf-input qcf-blue" type="number" id="udcfKe" step="0.1" oninput="udcfRecalc()" /></div>
+          <div class="dcf-field"><label for="udcfKe" data-i18n="qcf.ke">Costo de capital Ke (%) — supuesto INVERIQ editable · DDM e ingreso residual</label><input class="dcf-input qcf-blue" type="number" id="udcfKe" step="0.1" oninput="udcfRecalc()" /></div>
         </div>
 
         <div id="qcfFinFields" style="display:none;margin-top:12px" class="udcf-grid">
           <div class="dcf-field"><label for="udcfNI" data-i18n="qcf.ni">Utilidad neta (millones)</label><input class="dcf-input" type="number" id="udcfNI" step="1" oninput="udcfRecalc()" /></div>
           <div class="dcf-field"><label for="udcfEquity" data-i18n="qcf.equity">Capital contable (millones)</label><input class="dcf-input" type="number" id="udcfEquity" step="1" oninput="udcfRecalc()" /></div>
           <div class="dcf-field"><label for="udcfDivTotal" data-i18n="qcf.divTotal">Dividendos pagados (millones)</label><input class="dcf-input" type="number" id="udcfDivTotal" step="1" oninput="udcfRecalc()" /></div>
+          <div class="dcf-field"><label for="udcfBuyback" data-i18n="qcf.buyback">Recompras brutas de acciones (millones)</label><input class="dcf-input" type="number" id="udcfBuyback" step="1" oninput="udcfRecalc()" /></div>
         </div>
         <p class="dcf-hint" data-i18n="qcf.blueHint">Los campos en AZUL son supuestos: muévelos y todo — escenarios y modelos — se recalcula en vivo. Los demás campos son datos reportados.</p>
         <p class="dcf-hint" data-i18n="udcf.hint">Los escenarios se derivan de la fila base: Bear = crecimiento −8 pts, WACC +1.5, g terminal −0.5 · Bull = crecimiento +8 pts, WACC −1, g terminal +0.5. El crecimiento se desvanece en 5 años (×1, ×0.85, ×0.72, ×0.62, ×0.55).</p>
@@ -1556,6 +1558,7 @@
         <div class="dcf-rev-block" style="margin-top:18px">
           <div class="sim-chart-title" data-i18n="qcf.revTitle">La firma INVERIQ — debería vs. reporta</div>
           <div class="dcf-rev-out" id="qcfRevOut" role="status"></div>
+          <button class="dcf-btn dcf-btn-green" type="button" id="qcfRevDownloadBtn" onclick="qcfRevDescargar()" disabled data-i18n="qcf.revDownload">Descargar el DCF inverso en Excel (.xlsx)</button>
           <p class="dcf-source" style="margin-top:10px" data-i18n="qcf.revNote">La valuación inversa no predice nada: revela qué tendría que ser verdad para que el precio de hoy tenga sentido. Contrastar ese «debería» con lo que la empresa «reporta» es buscar ineficiencias, no certezas. Contenido educativo.</p>
         </div>
       </div>
@@ -2809,6 +2812,9 @@ es: {
   'qcf.revNoRev':'Sin crecimiento reportado comparable (la SEC no devolvió la serie de ingresos), la brecha no se puede medir: solo queda el «debería».',
   'qcf.revNote':'La valuación inversa no predice nada: revela qué tendría que ser verdad para que el precio de hoy tenga sentido. Contrastar ese «debería» con lo que la empresa «reporta» es buscar ineficiencias, no certezas. Contenido educativo.',
   'qcf.revTitle':'La firma INVERIQ — debería vs. reporta',
+  'qcf.revDownload':'Descargar el DCF inverso en Excel (.xlsx)',
+  'qcf.revDlOk':'Excel del DCF inverso de {t} descargado: lo que tendría que ser verdad para que el precio de hoy cierre, con fórmulas vivas.',
+  'qcf.revDlCsv':'El Excel no se pudo generar en este navegador; se descargó un CSV con los valores del DCF inverso.',
   'nav.memo':'Memo semanal','nav.best':'Lo mejor',
   'dcf.exTitle':'Ejemplos precargados — EE. UU., México e IPC (35)',
   'dcf.exHint':'FEMSA, Bimbo, Peñoles y Grupo México son ejemplos verificados FY2025. Abajo, las 35 emisoras del S&P/BMV IPC, también con datos FY2025 verificados; solo FEMSA presenta ante la SEC.','dcf.ipcTitle':'Todas las emisoras del IPC (35)','dcf.ipcPlaceholder':'Elige una emisora del IPC…','dcf.ipcHint':'Cualquier ticker de la BMV: elige una emisora y la calculadora se llena con su DCF Base FY2025 verificado. Los bancos y aseguradoras usan un proxy (ver la nota); los valores marcados como trough son pisos, no valores razonables; Volaris no tiene veredicto.',
@@ -3258,6 +3264,9 @@ en: {
   'qcf.revNoRev':'With no comparable reported growth (the SEC did not return the revenue series), the gap cannot be measured: only the \u201cshould\u201d remains.',
   'qcf.revNote':'Reverse valuation predicts nothing: it reveals what would have to be true for today\u2019s price to make sense. Contrasting that \u201cshould\u201d with what the company \u201creports\u201d is how you hunt for inefficiencies, not certainties. Educational content.',
   'qcf.revTitle':'The INVERIQ signature — should vs. reports',
+  'qcf.revDownload':'Download the Reverse DCF in Excel (.xlsx)',
+  'qcf.revDlOk':'Reverse DCF Excel for {t} downloaded: what would have to be true for today\u2019s price to close, with live formulas.',
+  'qcf.revDlCsv':'The Excel file could not be generated in this browser; a CSV with the Reverse DCF values was downloaded instead.',
   'nav.memo':'Weekly memo','nav.best':'Best of the week',
   'dcf.exTitle':'Preloaded examples — US, Mexico and IPC (35)',
   'dcf.exHint':'FEMSA, Bimbo, Peñoles and Grupo México are verified FY2025 examples. Below, all 35 S&P/BMV IPC issuers, also with verified FY2025 data; only FEMSA files with the SEC.','dcf.ipcTitle':'All IPC issuers (35)','dcf.ipcPlaceholder':'Choose an IPC issuer…','dcf.ipcHint':'Any BMV ticker: choose an issuer and the calculator fills in with its verified FY2025 Base DCF. Banks and insurers use a proxy (see the note); values marked as trough are floors, not fair values; Volaris has no verdict.',
@@ -3707,6 +3716,9 @@ fr: {
   'qcf.revNoRev':'Sans croissance publiée comparable (la SEC n\u2019a pas renvoyé la série de revenus), l\u2019écart ne peut pas se mesurer : il ne reste que le « devrait ».',
   'qcf.revNote':'La valorisation inverse ne prédit rien : elle révèle ce qui devrait être vrai pour que le prix d\u2019aujourd\u2019hui ait du sens. Comparer ce « devrait » à ce que l\u2019entreprise « publie », c\u2019est chercher des inefficiences, pas des certitudes. Contenu éducatif.',
   'qcf.revTitle':'La signature INVERIQ — devrait vs. publie',
+  'qcf.revDownload':'Télécharger le DCF inversé en Excel (.xlsx)',
+  'qcf.revDlOk':'Excel du DCF inversé de {t} téléchargé : ce qui devrait être vrai pour que le prix d\u2019aujourd\u2019hui se justifie, avec formules actives.',
+  'qcf.revDlCsv':'Le fichier Excel n\u2019a pas pu être généré dans ce navigateur ; un CSV avec les valeurs du DCF inversé a été téléchargé.',
   'nav.memo':'Mémo hebdo','nav.best':'Le meilleur',
   'dcf.exTitle':'Exemples préchargés — É.-U., Mexique et IPC (35)',
   'dcf.exHint':'FEMSA, Bimbo, Peñoles et Grupo México sont des exemples vérifiés FY2025. Ci-dessous, les 35 émetteurs du S&P/BMV IPC, également avec des données FY2025 vérifiées ; seule FEMSA déclare auprès de la SEC.','dcf.ipcTitle':'Tous les émetteurs de l’IPC (35)','dcf.ipcPlaceholder':'Choisissez un émetteur de l’IPC…','dcf.ipcHint':'N’importe quel ticker de la BMV : choisissez un émetteur et la calculatrice se remplit avec son DCF de base FY2025 vérifié. Les banques et assureurs utilisent un proxy (voir la note) ; les valeurs marquées trough sont des planchers, pas des valeurs raisonnables ; Volaris n’a pas de verdict.',
@@ -5014,9 +5026,11 @@ function udcfExtractFacts(facts) {
   var debt = debtLT.val;
   if (cp && cp.end === debtLT.end) debt += cp.val; else if (stb && stb.end === debtLT.end) debt += stb.val;
   var revLast = udcfLastS(rev), revPrev = rev.length > 1 ? rev[rev.length - 2] : null;
+  var sbcS = udcfLastS(udcfSeriesFromFacts(facts, ['ShareBasedCompensation']));
   return {
     revenue: revLast ? revLast.val / 1e6 : null,
     revGrowth: revLast && revPrev && revPrev.val > 0 ? (revLast.val / revPrev.val - 1) * 100 : null,
+    sbc: sbcS ? sbcS.val / 1e6 : null,
     ocf: ocf.val / 1e6, capex: capex.val / 1e6, baseFcf: (ocf.val - capex.val) / 1e6,
     cash: cash.val / 1e6, debt: debt / 1e6, netDebt: (debt - cash.val) / 1e6,
     shares: shares.val / 1e6, fyEnd: ocf.end, filed: ocf.filed
@@ -5165,8 +5179,13 @@ function udcfStatus(kind, msg) {
 function udcfSet(id, v) { var el = document.getElementById(id); if (el) el.value = (v === null || v === undefined || !isFinite(v)) ? '' : (Math.round(v * 1000) / 1000); }
 function udcfNum(id) { var el = document.getElementById(id); return el ? parseFloat(el.value) : NaN; }
 function udcfSyncFcf() {
-  var ocf = udcfNum('udcfOcf'), cx = udcfNum('udcfCapex');
-  if (isFinite(ocf) && isFinite(cx)) { udcfSet('udcfFcf', ocf - cx); if (udcfState) { udcfState.ocf = ocf; udcfState.capex = cx; } }
+  var ocf = udcfNum('udcfOcf'), cx = udcfNum('udcfCapex'), sbc = udcfNum('udcfSbc');
+  /* La compensación en acciones (SBC) es un costo real del accionista: el
+     FCF base de la valuación es el ajustado (OCF − capex − SBC) cuando la
+     SEC reporta el dato. Sin tag SBC, el FCF queda el reportado. */
+  var adj = (isFinite(sbc) && sbc > 0) ? sbc : 0;
+  if (isFinite(ocf) && isFinite(cx)) { udcfSet('udcfFcf', ocf - cx - adj); if (udcfState) { udcfState.ocf = ocf; udcfState.capex = cx; } }
+  if (udcfState) udcfState.sbc = isFinite(sbc) ? sbc : null;
   udcfRecalc();
 }
 function udcfShowFields() { var f = document.getElementById('udcfFields'); if (f) f.style.display = ''; }
@@ -5319,8 +5338,14 @@ async function udcfAnalyzeRun(ticker, sel, raw, mySeq) {
   if (mySeq !== __qcfSeq) return;
   udcfSet('udcfOcf', d.ocf); udcfSet('udcfCapex', d.capex);
   udcfSet('udcfFcf', d.baseFcf); udcfSet('udcfCash', d.cash); udcfSet('udcfDebt', d.debt);
+  udcfSet('udcfSbc', (d.sbc !== null && d.sbc !== undefined && isFinite(d.sbc)) ? d.sbc : NaN);
+  /* Con SBC reportado por la SEC, el FCF base de escenarios e inverso es
+     el ajustado (reportado − SBC); el reportado queda en el estado y se
+     etiqueta en pantalla y en las descargas. */
+  if (d.sbc > 0 && cls.route !== 'financial' && cls.route !== 'fibra') udcfSet('udcfFcf', Math.round((d.baseFcf - d.sbc) * 1000) / 1000);
   udcfSet('udcfShares', d.shares); udcfSet('udcfPrice', px ? px.price : NaN);
   udcfSet('udcfNI', metrics.ni); udcfSet('udcfEquity', metrics.equity); udcfSet('udcfDivTotal', metrics.divTotal);
+  udcfSet('udcfBuyback', metrics.buyback);
   if (cls.route === 'financial') {
     /* Escuela financiera: el crecimiento base es el de los DIVIDENDOS y la
        tasa es el costo de capital Ke. El FCF de un banco no se descuenta. */
@@ -5333,7 +5358,8 @@ async function udcfAnalyzeRun(ticker, sel, raw, mySeq) {
     srcLabel: factsVia === 'snapshot'
       ? 'Snapshot INVERIQ · datos SEC EDGAR (10-K al ' + d.fyEnd + ') y precio Nasdaq, capturados el ' + UDCF_SNAPSHOT_ASOF + ' · CIK ' + pad
       : 'SEC EDGAR (data.sec.gov), ' + factsVia + ' CIK ' + pad,
-    fyEnd: d.fyEnd, revenue: d.revenue, ocf: d.ocf, capex: d.capex, scen: null, res: null,
+    fyEnd: d.fyEnd, revenue: d.revenue, ocf: d.ocf, capex: d.capex, sbc: (d.sbc !== null && d.sbc !== undefined && isFinite(d.sbc)) ? d.sbc : null,
+    fcfReported: d.baseFcf, scen: null, res: null,
     route: cls.route, bucket: cls.bucket, sic: sub ? sub.sic : null, sicDesc: sub ? sub.sicDescription : null,
     metrics: metrics, revGrowthHist: d.revGrowth };
   udcfStatus(px ? 'ok' : 'info', dcfT(px ? 'udcf.okSec' : 'udcf.okSecNoPrice', { t: ticker, fy: d.fyEnd }));
@@ -5383,43 +5409,81 @@ function udcfRecalc() {
   var fcf = udcfNum('udcfFcf'), cash = udcfNum('udcfCash'), debt = udcfNum('udcfDebt'),
       shares = udcfNum('udcfShares'), price = udcfNum('udcfPrice') || 0,
       g0 = udcfNum('udcfGrowth'), wacc = udcfNum('udcfWacc'), tg = udcfNum('udcfTermG');
-  /* ── Escuela financiera: se descuentan DIVIDENDOS (DDM con la misma forma
-     de salida que dcfCompute), nunca el flujo libre de un banco. ── */
+  /* ── Escuelas de capital (financiera y FIBRA): nunca se descuenta el
+     flujo libre de un banco. FIBRA descuenta distribuciones (DDM).
+     FINANCIERA: el modelo de referencia es el INGRESO RESIDUAL multietapa
+     (Damodaran, «Valuing Financial Service Firms»; Frankel & Lee 1998):
+     escenarios Bear/Base/Bull con palancas ROE −2/+2 pts y Ke +1/−1 pt.
+     El DDM queda como contraste en el football field, sobre el PAYOUT
+     TOTAL (dividendos + recompras brutas) cuando la SEC lo reporta.
+     Sin valor en libros útil, la financiera cae al DDM de dividendos. ── */
   if (udcfState.route === 'financial' || udcfState.route === 'fibra') {
     var ni = udcfNum('udcfNI'), eq = udcfNum('udcfEquity'), dv = udcfNum('udcfDivTotal');
+    var bbk = udcfNum('udcfBuyback');
     udcfState.metrics = udcfState.metrics || {};
     if (isFinite(ni)) udcfState.metrics.ni = ni;
     if (isFinite(eq)) udcfState.metrics.equity = eq;
     if (isFinite(dv)) udcfState.metrics.divTotal = dv;
+    if (isFinite(bbk)) udcfState.metrics.buyback = bbk;
     var ke = udcfNum('udcfKe'); if (!isFinite(ke)) ke = wacc;
     udcfState.res = null; udcfState.scen = null;
-    if (isFinite(dv) && dv > 0 && isFinite(shares) && shares > 0 && isFinite(g0) && isFinite(ke) && isFinite(tg) && (ke - 1) > tg + 0.5) {
-      var mkF = function(g, k, t) {
-        return { baseFcf: dv, growth: udcfFadePath(Math.round(g * 100) / 100), wacc: Math.round(k * 100) / 100,
-                 termGrowth: Math.round(t * 100) / 100, netDebt: 0, shares: shares, price: price };
-      };
-      var scenF = { bear: mkF(g0 - 8, ke + 1.5, tg - 0.5), base: mkF(g0, ke, tg), bull: mkF(g0 + 8, ke - 1, tg + 0.5) };
-      udcfState.scen = scenF;
-      udcfState.res = { bear: dcfCompute(scenF.bear), base: dcfCompute(scenF.base), bull: dcfCompute(scenF.bull) };
-    } else {
-      if (udcfState.route === 'fibra') { qcfComputeModels(); udcfRender(); return; }
-      /* Sin dividendos: los escenarios salen del ingreso residual (Ke ±). */
-      var mF = udcfState.metrics;
-      var bvpsF = (mF.equity > 0 && shares > 0) ? mF.equity / shares : null;
-      var roeF = (mF.ni > 0 && mF.equity > 0) ? mF.ni / mF.equity * 100 : null;
-      if (bvpsF && roeF && isFinite(ke) && isFinite(tg) && ke > tg) {
-        var mkR = function(k) {
-          var v = qcfResidualIncome(bvpsF, roeF, k, tg); if (v === null) return null;
-          return { fcf: [0, 0, 0, 0, 0],
-            factors: [1, 2, 3, 4, 5].map(function(i){ return 1 / Math.pow(1 + k / 100, i); }),
-            pvExplicit: 0, tv: 0, pvTv: 0, ev: v * shares, equity: v * shares, intrinsic: v,
-            fcfPerShare: 0, upside: price > 0 ? v / price - 1 : null };
+    var finDone = false;
+    if (udcfState.route === 'financial') {
+      var bvpsF = (isFinite(eq) && eq > 0 && isFinite(shares) && shares > 0) ? eq / shares : null;
+      var roeF = (isFinite(ni) && isFinite(eq) && eq > 0) ? ni / eq * 100 : null;
+      if (bvpsF && roeF !== null && isFinite(ke) && isFinite(tg) && ke > tg) {
+        var mkRi = function(roeS, keS) {
+          var det = qcfResidualIncomeMulti(bvpsF, roeS, keS, tg);
+          if (!det) return null;
+          var agg = function(x) { return x * shares; };
+          return {
+            scen: { baseFcf: 0, growth: det.roePath.slice(), wacc: Math.round(keS * 100) / 100,
+                    termGrowth: tg, netDebt: 0, shares: shares, price: price, model: 'ri',
+                    riRoe: Math.round(roeS * 100) / 100, riKe: Math.round(keS * 100) / 100,
+                    riRoeLR: Math.round(det.roeLR * 100) / 100, riDet: det },
+            res: { fcf: det.ri.map(agg), factors: det.factors.slice(),
+                   pvExplicit: agg(det.pvExplicit), tv: agg(det.tv), pvTv: agg(det.pvTv),
+                   ev: agg(det.value), equity: agg(det.value), intrinsic: det.value,
+                   fcfPerShare: 0, upside: price > 0 ? det.value / price - 1 : null }
+          };
         };
-        var rB = mkR(ke + 1.5), rBa = mkR(ke), rBu = mkR(ke - 1);
-        if (rB && rBa && rBu) {
-          var mkS = function(k) { return { baseFcf: 0, growth: [0, 0, 0, 0, 0], wacc: k, termGrowth: tg, netDebt: 0, shares: shares, price: price }; };
-          udcfState.scen = { bear: mkS(ke + 1.5), base: mkS(ke), bull: mkS(ke - 1) };
-          udcfState.res = { bear: rB, base: rBa, bull: rBu };
+        var sBear = mkRi(roeF - 2, ke + 1), sBase = mkRi(roeF, ke), sBull = mkRi(roeF + 2, ke - 1);
+        if (sBear && sBase && sBull) {
+          udcfState.scen = { bear: sBear.scen, base: sBase.scen, bull: sBull.scen };
+          udcfState.res = { bear: sBear.res, base: sBase.res, bull: sBull.res };
+          finDone = true;
+        }
+      }
+    }
+    if (!finDone) {
+      if (isFinite(dv) && dv > 0 && isFinite(shares) && shares > 0 && isFinite(g0) && isFinite(ke) && isFinite(tg) && (ke - 1) > tg + 0.5) {
+        var mkF = function(g, k, t) {
+          return { baseFcf: dv, growth: udcfFadePath(Math.round(g * 100) / 100), wacc: Math.round(k * 100) / 100,
+                   termGrowth: Math.round(t * 100) / 100, netDebt: 0, shares: shares, price: price };
+        };
+        var scenF = { bear: mkF(g0 - 8, ke + 1.5, tg - 0.5), base: mkF(g0, ke, tg), bull: mkF(g0 + 8, ke - 1, tg + 0.5) };
+        udcfState.scen = scenF;
+        udcfState.res = { bear: dcfCompute(scenF.bear), base: dcfCompute(scenF.base), bull: dcfCompute(scenF.bull) };
+      } else if (udcfState.route === 'financial') {
+        /* Último recurso histórico: ingreso residual de una etapa con Ke ±
+           (solo si hay libros y ROE positivo pero el multietapa no cerró). */
+        var mF = udcfState.metrics;
+        var bvpsO = (mF.equity > 0 && shares > 0) ? mF.equity / shares : null;
+        var roeO = (mF.ni > 0 && mF.equity > 0) ? mF.ni / mF.equity * 100 : null;
+        if (bvpsO && roeO && isFinite(ke) && isFinite(tg) && ke > tg) {
+          var mkR = function(k) {
+            var v = qcfResidualIncome(bvpsO, roeO, k, tg); if (v === null) return null;
+            return { fcf: [0, 0, 0, 0, 0],
+              factors: [1, 2, 3, 4, 5].map(function(i){ return 1 / Math.pow(1 + k / 100, i); }),
+              pvExplicit: 0, tv: 0, pvTv: 0, ev: v * shares, equity: v * shares, intrinsic: v,
+              fcfPerShare: 0, upside: price > 0 ? v / price - 1 : null };
+          };
+          var rB = mkR(ke + 1.5), rBa = mkR(ke), rBu = mkR(ke - 1);
+          if (rB && rBa && rBu) {
+            var mkS = function(k) { return { baseFcf: 0, growth: [0, 0, 0, 0, 0], wacc: k, termGrowth: tg, netDebt: 0, shares: shares, price: price }; };
+            udcfState.scen = { bear: mkS(ke + 1.5), base: mkS(ke), bull: mkS(ke - 1) };
+            udcfState.res = { bear: rB, base: rBa, bull: rBu };
+          }
         }
       }
     }
@@ -5430,6 +5494,9 @@ function udcfRecalc() {
   /* ── DCF clásico / tecnología (desvanecimiento por etapas) ── */
   if (!isFinite(fcf) || !isFinite(shares) || shares <= 0 || !isFinite(g0) || !isFinite(wacc) || !isFinite(tg) ||
       !isFinite(cash) || !isFinite(debt)) { udcfState.res = null; qcfComputeModels(); udcfRender(); return; }
+  /* FCF base negativo o cero: el DCF mecánico escupe valores negativos sin
+     sentido económico (y ordena Bear > Bull). La lectura honesta es N/A. */
+  if (fcf <= 0) { udcfStatus('warn', dcfT('udcf.errFcf')); udcfState.res = null; udcfState.scen = null; qcfComputeModels(); udcfRender(); return; }
   if (wacc - 1 <= tg + 0.5) { udcfStatus('warn', dcfT('udcf.errWacc')); udcfState.res = null; qcfComputeModels(); udcfRender(); return; }
   var scen = udcfScenarios({ baseFcf: fcf, netDebt: debt - cash, shares: shares, price: price, growth: g0, wacc: wacc, termGrowth: tg },
     udcfState.route === 'tech' ? QCF_FADE_TECH : null);
@@ -5450,6 +5517,7 @@ function udcfRender() {
     });
     if (src) src.textContent = '';
     var db = document.getElementById('udcfDownloadBtn'); if (db) db.disabled = true;
+    var rb = document.getElementById('qcfRevDownloadBtn'); if (rb) rb.disabled = true;
     qcfRender();
     return;
   }
@@ -5469,15 +5537,33 @@ function udcfRender() {
     var a = document.getElementById('udcf' + pair[1] + 'Assump');
     if (a) {
       var avg = s.growth.reduce(function(x, y){ return x + y; }, 0) / 5;
-      a.innerHTML =
-        '<li><span>' + dcfT('udcf.g1') + '</span><b>' + s.growth[0].toFixed(1) + '%</b></li>' +
-        '<li><span>' + dcfT('udcf.gAvg') + '</span><b>' + avg.toFixed(1) + '%</b></li>' +
-        '<li><span>WACC</span><b>' + s.wacc.toFixed(1) + '%</b></li>' +
-        '<li><span>' + dcfT('udcf.tgL') + '</span><b>' + s.termGrowth.toFixed(1) + '%</b></li>';
+      if (udcfState.route === 'financial' && s.model === 'ri') {
+        /* Escenarios de banco = ingreso residual: la «ruta» es de ROE, no
+           de crecimiento de flujo, y la tasa es Ke (supuesto editable). */
+        a.innerHTML =
+          '<li><span>' + dcfT('qcf.roeY1') + '</span><b>' + s.growth[0].toFixed(1) + '%</b></li>' +
+          '<li><span>' + dcfT('qcf.roeAvg') + '</span><b>' + avg.toFixed(1) + '%</b></li>' +
+          '<li><span>Ke</span><b>' + s.wacc.toFixed(1) + '%</b></li>' +
+          '<li><span>' + dcfT('udcf.tgL') + '</span><b>' + s.termGrowth.toFixed(1) + '%</b></li>';
+      } else {
+        a.innerHTML =
+          '<li><span>' + dcfT('udcf.g1') + '</span><b>' + s.growth[0].toFixed(1) + '%</b></li>' +
+          '<li><span>' + dcfT('udcf.gAvg') + '</span><b>' + avg.toFixed(1) + '%</b></li>' +
+          '<li><span>WACC</span><b>' + s.wacc.toFixed(1) + '%</b></li>' +
+          '<li><span>' + dcfT('udcf.tgL') + '</span><b>' + s.termGrowth.toFixed(1) + '%</b></li>';
+      }
     }
   });
-  if (src) src.textContent = dcfT('udcf.srcLine', { s: udcfState.srcLabel, fy: udcfState.fyEnd || '—', c: cur });
+  if (src) {
+    src.textContent = dcfT('udcf.srcLine', { s: udcfState.srcLabel, fy: udcfState.fyEnd || '—', c: cur });
+    if (udcfState.sbc > 0 && isFinite(udcfState.fcfReported) && udcfState.route !== 'financial' && udcfState.route !== 'fibra') {
+      src.textContent += ' · ' + dcfT('udcf.sbcNote', { r: Math.round(udcfState.fcfReported).toLocaleString('en-US'),
+        s: Math.round(udcfState.sbc).toLocaleString('en-US'),
+        a: Math.round(udcfState.fcfReported - udcfState.sbc).toLocaleString('en-US') });
+    }
+  }
   var db2 = document.getElementById('udcfDownloadBtn'); if (db2) db2.disabled = false;
+  var rb2 = document.getElementById('qcfRevDownloadBtn'); if (rb2) rb2.disabled = false;
   qcfRender();
 }
 
@@ -5532,7 +5618,8 @@ function udcfExtractMetrics(facts) {
   var eq = udcfLastVal(facts, ['StockholdersEquity']);
   var eps = udcfLastVal(facts, ['EarningsPerShareDiluted']);
   var dps = udcfLastVal(facts, ['CommonStockDividendsPerShareDeclared']);
-  var divT = udcfLastVal(facts, ['PaymentsOfDividendsCommonStock', 'PaymentsOfDividends', 'PaymentsOfDividendsPreferredStockAndCommonStock']);
+  var divT = udcfLastVal(facts, ['PaymentsOfDividendsCommonStock', 'PaymentsOfDividends', 'PaymentsOfDividendsPreferredStockAndCommonStock', 'DividendsCommonStockCash']);
+  var bbk = udcfLastVal(facts, ['PaymentsForRepurchaseOfCommonStock']);
   var opInc = udcfLastVal(facts, ['OperatingIncomeLoss']);
   var dna = udcfLastVal(facts, ['DepreciationDepletionAndAmortization', 'DepreciationAmortizationAndAccretion', 'DepreciationAndAmortization']);
   return {
@@ -5541,6 +5628,7 @@ function udcfExtractMetrics(facts) {
     eps: eps,                                          /* por acción */
     dps: dps,                                          /* por acción */
     divTotal: divT !== null ? divT / 1e6 : null,       /* millones */
+    buyback: bbk !== null ? bbk / 1e6 : null,          /* millones: recompras brutas */
     ebitda: (opInc !== null && dna !== null) ? (opInc + dna) / 1e6 : null
   };
 }
@@ -5551,7 +5639,37 @@ function qcfDdm(dps, ke, g) {
 }
 function qcfResidualIncome(bvps, roe, ke, g) {
   if (!(bvps > 0) || !(roe > 0) || !(ke > g)) return null;
-  return bvps * (roe - g) / (ke - g);
+  var r = qcfResidualIncomeMulti(bvps, roe, ke, g);
+  return r ? r.value : null;
+}
+/* Ingreso residual MULTITAPA (Frankel & Lee 1998; Damodaran, «Valuing
+   Financial Service Firms»): V = BV0 + Σ VP[(ROE_t − Ke)·BV_{t−1}] a 5 años
+   + residual terminal. El ROE se desvanece linealmente hacia un ROE de
+   largo plazo que conserva la mitad del exceso sobre Ke (la competencia
+   erosiona la mitad de la ventaja en 5 años); el valor en libros crece a
+   la tasa terminal g, consistente con retención limpia (payout_t = ROE_t − g
+   por unidad de libros). Con ROE constante reproduce la forma de Gordon
+   BV·(ROE−g)/(Ke−g). Acepta ROE ≤ 0 (banco débil): el valor cae bajo BV0
+   en vez de fingir un N/A. Devuelve la ruta completa para la descarga. */
+function qcfResidualIncomeMulti(bvps, roe, ke, g) {
+  if (!(bvps > 0) || !isFinite(roe) || !isFinite(ke) || !isFinite(g) || !(ke > g) || !(ke > 0)) return null;
+  var roeLR = ke + (roe - ke) / 2;
+  var bv = [bvps], roePath = [], ri = [], pvRi = [], factors = [], pvExplicit = 0;
+  for (var t = 1; t <= 5; t++) {
+    var rt = roe + (roeLR - roe) * (t - 1) / 4;
+    roePath.push(Math.round(rt * 10000) / 10000);
+    var r = (rt - ke) / 100 * bv[t - 1];
+    ri.push(r);
+    var f = 1 / Math.pow(1 + ke / 100, t);
+    factors.push(f);
+    pvRi.push(r * f); pvExplicit += r * f;
+    bv.push(bv[t - 1] * (1 + g / 100));
+  }
+  var termRi = (roeLR - ke) / 100 * bv[5];   /* primer RI del tramo terminal (año 6, sobre BV5) */
+  var tv = termRi / ((ke - g) / 100);        /* perpetuidad del RI creciendo a g */
+  var pvTv = tv * factors[4];
+  return { value: bvps + pvExplicit + pvTv, bv: bv, roePath: roePath, roeLR: roeLR,
+           ri: ri, pvRi: pvRi, factors: factors, pvExplicit: pvExplicit, tv: tv, pvTv: pvTv };
 }
 function qcfComparables(m, bucket, netDebt, shares) {
   var refs = QCF_MULT[bucket] || QCF_MULT.general;
@@ -5635,6 +5753,17 @@ function qcfComputeModels() {
   var dpsEff = (m.dps > 0) ? m.dps : ((m.divTotal > 0 && shares > 0) ? m.divTotal / shares : null);
   var ddm = qcfDdm(dpsEff, ke, tg);
   models.ddm = (ddm !== null) ? { mid: ddm } : { na: dpsEff ? 'qcf.naNoData' : 'qcf.naNoDiv' };
+  /* Bancos: la base del DDM es el PAYOUT TOTAL (dividendos + recompras
+     brutas), no solo dividendos — Damodaran, «Valuing Financial Service
+     Firms»: JPM devuelve ~2/3 de su payout recomprando. Solo cuando EDGAR
+     reporta recompras; sin ese dato se queda el DDM de dividendos. El
+     ingreso residual sigue siendo el modelo de referencia del banco. */
+  st._payoutPs = null; st._buyback = (m.buyback > 0) ? m.buyback : null;
+  if (st.route === 'financial' && m.buyback > 0 && m.divTotal > 0 && shares > 0) {
+    var payPs = (m.divTotal + m.buyback) / shares;
+    var ddmP = qcfDdm(payPs, ke, tg);
+    if (ddmP !== null) { st._payoutPs = payPs; models.ddm = { mid: ddmP, payout: true }; }
+  }
   var ri = qcfResidualIncome(bvps, roe, ke, tg);
   models.ri = st.route === 'fibra' ? { na: 'qcf.naFibraRi' } : ((ri !== null) ? { mid: ri } : { na: bvps ? 'qcf.naNoRoe' : 'qcf.naNoBook' });
   var comps = qcfComparables({ eps: m.eps, ebitda: m.ebitda, revenue: st.revenue, bvps: bvps }, st.bucket || 'general', netDebt, shares);
@@ -5694,7 +5823,11 @@ function qcfRender() {
   if (table) {
     var price = udcfNum('udcfPrice') || 0;
     var cur = st.currency || 'USD';
-    var rows = [['dcf', 'qcf.mDcf'], ['ddm', 'qcf.mDdm'], ['ri', 'qcf.mRi'], ['comps', 'qcf.mComps'], ['graham', 'qcf.mGraham'], ['peg', 'qcf.mPeg']];
+    /* En bancos manda el ingreso residual: va primero en el football
+       field y el DDM (payout total) queda como contraste. */
+    var rows = st.route === 'financial'
+      ? [['ri', 'qcf.mRi'], ['ddm', 'qcf.mDdm'], ['dcf', 'qcf.mDcf'], ['comps', 'qcf.mComps'], ['graham', 'qcf.mGraham'], ['peg', 'qcf.mPeg']]
+      : [['dcf', 'qcf.mDcf'], ['ddm', 'qcf.mDdm'], ['ri', 'qcf.mRi'], ['comps', 'qcf.mComps'], ['graham', 'qcf.mGraham'], ['peg', 'qcf.mPeg']];
     var vals = [];
     rows.forEach(function(r) {
       var mo = models && models[r[0]];
@@ -5781,7 +5914,15 @@ function udcfBuildXlsx() {
   var cur = st.currency;
   var fcf = udcfNum('udcfFcf'), cash = udcfNum('udcfCash'), debt = udcfNum('udcfDebt'),
       shares = udcfNum('udcfShares'), price = udcfNum('udcfPrice') || 0;
+  var isFin = st.route === 'financial';
+  var isRi = isFin && st.scen.base && st.scen.base.model === 'ri' && st.scen.base.riDet;
+  var niV = udcfNum('udcfNI'), eqV = udcfNum('udcfEquity'), dvV = udcfNum('udcfDivTotal'), bbV = udcfNum('udcfBuyback');
+  var sbcV = (!isFin && st.sbc > 0 && isFinite(st.sbc)) ? st.sbc : null;
+  var bvpsV = (isFinite(eqV) && eqV > 0 && shares > 0) ? eqV / shares : null;
+  var roeV = (isFinite(eqV) && eqV > 0 && isFinite(niV)) ? niV / eqV * 100 : null;
+  var payPsV = (isFinite(dvV) && dvV > 0 && shares > 0) ? (dvV + (bbV > 0 ? bbV : 0)) / shares : null;
   function rowsOf(build) { var rs = []; build(function(n, cells){ rs.push('<row r="' + n + '">' + cells.join('') + '</row>'); }); return rs.join(''); }
+  function numOrDash(ref, val, style, formula) { return (val !== null && val !== undefined && isFinite(val)) ? dcfCell(ref, 'num', val, style, formula) : dcfCell(ref, 'str', '—', 0); }
   var sup = rowsOf(function(row) {
     row(1, [dcfCell('A1', 'str', 'INVERIQ — DCF Universal · ' + st.ticker, 1)]);
     row(2, [dcfCell('A2', 'str', 'Fuente: ' + st.srcLabel + ' · Calculado: ' + today + ' · Contenido educativo, no es asesoría de inversión.', 0)]);
@@ -5789,46 +5930,141 @@ function udcfBuildXlsx() {
     row(5, [dcfCell('A5', 'str', 'Mercado', 2), dcfCell('B5', 'str', st.market === 'MX' ? 'BMV' : 'NYSE / Nasdaq', 0)]);
     row(6, [dcfCell('A6', 'str', 'Moneda', 2), dcfCell('B6', 'str', cur, 0)]);
     row(7, [dcfCell('A7', 'str', 'Cierre del ejercicio (FY)', 2), dcfCell('B7', 'str', st.fyEnd || '—', 0)]);
+    if (isFin) {
+      /* Escuela financiera: los supuestos son de CAPITAL (libros, ROE,
+         payout), no de flujo libre — el OCF de un banco no es FCF. */
+      row(9, [dcfCell('A9', 'str', 'Capital contable — equity (' + cur + ' millones)', 2), numOrDash('B9', isFinite(eqV) ? Math.round(eqV * 100) / 100 : NaN, 3)]);
+      row(10, [dcfCell('A10', 'str', 'Utilidad neta (' + cur + ' millones)', 2), numOrDash('B10', isFinite(niV) ? Math.round(niV * 100) / 100 : NaN, 3)]);
+      row(11, [dcfCell('A11', 'str', 'Valor en libros por acción BVPS (' + cur + ')', 2),
+        bvpsV !== null ? dcfCell('B11', 'num', Math.round(bvpsV * 10000) / 10000, 5, 'B9/B16') : dcfCell('B11', 'str', '—', 0)]);
+      row(12, [dcfCell('A12', 'str', 'ROE reportado', 2),
+        roeV !== null ? dcfCell('B12', 'num', Math.round(roeV * 100) / 10000, 4, 'B10/B9') : dcfCell('B12', 'str', '—', 0)]);
+      row(13, [dcfCell('A13', 'str', 'Dividendos totales (' + cur + ' millones)', 2), numOrDash('B13', isFinite(dvV) ? Math.round(dvV * 100) / 100 : NaN, 3)]);
+      row(14, [dcfCell('A14', 'str', 'Recompras brutas de acciones (' + cur + ' millones)', 2), numOrDash('B14', isFinite(bbV) ? Math.round(bbV * 100) / 100 : NaN, 3),
+        dcfCell('C14', 'str', isFinite(bbV) ? 'Tag EDGAR PaymentsForRepurchaseOfCommonStock (brutas: la emisión no se reporta por separado).' : 'Sin dato EDGAR: el payout queda en dividendos.', 0)]);
+      row(15, [dcfCell('A15', 'str', 'Payout total por acción (dividendos + recompras) (' + cur + ')', 2),
+        payPsV !== null ? dcfCell('B15', 'num', Math.round(payPsV * 10000) / 10000, 5, (bbV > 0 ? '(B13+B14)/B16' : 'B13/B16')) : dcfCell('B15', 'str', '—', 0)]);
+      row(16, [dcfCell('A16', 'str', 'Acciones diluidas (millones)', 2), dcfCell('B16', 'num', shares, 3)]);
+      row(17, [dcfCell('A17', 'str', 'Precio actual (' + cur + ')', 2), dcfCell('B17', 'num', price, 5)]);
+      row(19, [dcfCell('A19', 'str', 'Supuestos por escenario', 6), dcfCell('B19', 'str', 'Bear', 6), dcfCell('C19', 'str', 'Base', 6), dcfCell('D19', 'str', 'Bull', 6)]);
+      if (isRi) {
+        for (var i = 0; i < 5; i++) {
+          var rr = 20 + i;
+          row(rr, [dcfCell('A' + rr, 'str', 'ROE año ' + (i + 1) + ' (ruta con desvanecimiento)', 2),
+            dcfCell('B' + rr, 'num', st.scen.bear.growth[i] / 100, 4), dcfCell('C' + rr, 'num', st.scen.base.growth[i] / 100, 4), dcfCell('D' + rr, 'num', st.scen.bull.growth[i] / 100, 4)]);
+        }
+        row(25, [dcfCell('A25', 'str', 'ROE de largo plazo (exceso sobre Ke reducido a la mitad)', 2), dcfCell('B25', 'num', st.scen.bear.riRoeLR / 100, 4), dcfCell('C25', 'num', st.scen.base.riRoeLR / 100, 4), dcfCell('D25', 'num', st.scen.bull.riRoeLR / 100, 4)]);
+        row(26, [dcfCell('A26', 'str', 'Ke — costo de capital (supuesto INVERIQ, editable; no es un dato de mercado)', 2), dcfCell('B26', 'num', st.scen.bear.wacc / 100, 4), dcfCell('C26', 'num', st.scen.base.wacc / 100, 4), dcfCell('D26', 'num', st.scen.bull.wacc / 100, 4)]);
+        row(27, [dcfCell('A27', 'str', 'Crecimiento terminal g (del valor en libros)', 2), dcfCell('B27', 'num', st.scen.bear.termGrowth / 100, 4), dcfCell('C27', 'num', st.scen.base.termGrowth / 100, 4), dcfCell('D27', 'num', st.scen.bull.termGrowth / 100, 4)]);
+        row(29, [dcfCell('A29', 'str', 'Modelo de referencia para bancos: ingreso residual multietapa (Damodaran, «Valuing Financial Service Firms»; Frankel & Lee 1998). El DDM sobre payout total va como contraste en la hoja Valoración: con payout bajo, el DDM solo subestima el valor.', 0)]);
+      } else {
+        for (var j = 0; j < 5; j++) {
+          var rj = 20 + j;
+          row(rj, [dcfCell('A' + rj, 'str', 'Crecimiento de dividendos año ' + (j + 1), 2),
+            dcfCell('B' + rj, 'num', st.scen.bear.growth[j] / 100, 4), dcfCell('C' + rj, 'num', st.scen.base.growth[j] / 100, 4), dcfCell('D' + rj, 'num', st.scen.bull.growth[j] / 100, 4)]);
+        }
+        row(25, [dcfCell('A25', 'str', 'Ke — costo de capital (supuesto INVERIQ, editable; no es un dato de mercado)', 2), dcfCell('B25', 'num', st.scen.bear.wacc / 100, 4), dcfCell('C25', 'num', st.scen.base.wacc / 100, 4), dcfCell('D25', 'num', st.scen.bull.wacc / 100, 4)]);
+        row(26, [dcfCell('A26', 'str', 'Crecimiento terminal', 2), dcfCell('B26', 'num', st.scen.bear.termGrowth / 100, 4), dcfCell('C26', 'num', st.scen.base.termGrowth / 100, 4), dcfCell('D26', 'num', st.scen.bull.termGrowth / 100, 4)]);
+        row(29, [dcfCell('A29', 'str', 'Sin valor en libros útil: los escenarios descuentan dividendos (DDM). El flujo libre de un banco no se descuenta: su OCF no es FCF.', 0)]);
+      }
+      row(28, [dcfCell('A28', 'str', 'Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta.', 0)]);
+      return;
+    }
     row(9, [dcfCell('A9', 'str', 'Ingresos (' + cur + ' millones)', 2), st.revenue !== null && isFinite(st.revenue) ? dcfCell('B9', 'num', Math.round(st.revenue * 100) / 100, 3) : dcfCell('B9', 'str', '—', 0)]);
-    var hasOc = st.ocf !== null && isFinite(st.ocf) && st.capex !== null && isFinite(st.capex) && Math.abs(st.ocf - st.capex - fcf) < 0.51;
+    var hasOc = st.ocf !== null && isFinite(st.ocf) && st.capex !== null && isFinite(st.capex) && Math.abs(st.ocf - st.capex - (sbcV || 0) - fcf) < 0.51;
     row(10, [dcfCell('A10', 'str', 'Flujo operativo OCF (' + cur + ' M)', 2), hasOc ? dcfCell('B10', 'num', Math.round(st.ocf * 100) / 100, 3) : dcfCell('B10', 'str', '—', 0)]);
     row(11, [dcfCell('A11', 'str', 'Capex (' + cur + ' M)', 2), hasOc ? dcfCell('B11', 'num', Math.round(st.capex * 100) / 100, 3) : dcfCell('B11', 'str', '—', 0)]);
-    row(12, [dcfCell('A12', 'str', 'FCF base (OCF − capex) (' + cur + ' M)', 2), hasOc ? dcfCell('B12', 'num', Math.round(fcf * 100) / 100, 3, 'B10-B11') : dcfCell('B12', 'num', Math.round(fcf * 100) / 100, 3)]);
+    row(12, [dcfCell('A12', 'str', sbcV ? 'FCF base ajustado por SBC (OCF − capex − SBC) (' + cur + ' M)' : 'FCF base (OCF − capex) (' + cur + ' M)', 2),
+      hasOc ? dcfCell('B12', 'num', Math.round(fcf * 100) / 100, 3, sbcV ? 'B10-B11-B18' : 'B10-B11') : dcfCell('B12', 'num', Math.round(fcf * 100) / 100, 3),
+      sbcV ? dcfCell('C12', 'str', 'FCF reportado sin SBC: ' + (hasOc ? Math.round((st.ocf - st.capex) * 100) / 100 : Math.round((fcf + sbcV) * 100) / 100) + ' ' + cur + ' M. La SBC es costo real del accionista (dilución): la valuación usa el ajustado.', 0) : dcfCell('C12', 'str', '', 0)]);
     row(13, [dcfCell('A13', 'str', 'Efectivo (' + cur + ' M)', 2), dcfCell('B13', 'num', Math.round(cash * 100) / 100, 3)]);
     row(14, [dcfCell('A14', 'str', 'Deuda total (' + cur + ' M)', 2), dcfCell('B14', 'num', Math.round(debt * 100) / 100, 3)]);
     row(15, [dcfCell('A15', 'str', 'Deuda neta (' + cur + ' M)', 2), dcfCell('B15', 'num', Math.round((debt - cash) * 100) / 100, 3, 'B14-B13')]);
     row(16, [dcfCell('A16', 'str', 'Acciones diluidas (millones)', 2), dcfCell('B16', 'num', shares, 3)]);
     row(17, [dcfCell('A17', 'str', 'Precio actual (' + cur + ')', 2), dcfCell('B17', 'num', price, 5)]);
+    row(18, [dcfCell('A18', 'str', 'Compensación en acciones SBC (' + cur + ' M)', 2), sbcV !== null ? dcfCell('B18', 'num', Math.round(sbcV * 100) / 100, 3) : dcfCell('B18', 'str', '—', 0),
+      dcfCell('C18', 'str', sbcV !== null ? 'Tag EDGAR ShareBasedCompensation del ejercicio.' : 'Sin tag SBC en EDGAR: el FCF base es el reportado.', 0)]);
     row(19, [dcfCell('A19', 'str', 'Supuestos por escenario', 6), dcfCell('B19', 'str', 'Bear', 6), dcfCell('C19', 'str', 'Base', 6), dcfCell('D19', 'str', 'Bull', 6)]);
-    for (var i = 0; i < 5; i++) {
-      var rr = 20 + i;
-      row(rr, [dcfCell('A' + rr, 'str', 'Crecimiento FCF año ' + (i + 1), 2),
-        dcfCell('B' + rr, 'num', st.scen.bear.growth[i] / 100, 4), dcfCell('C' + rr, 'num', st.scen.base.growth[i] / 100, 4), dcfCell('D' + rr, 'num', st.scen.bull.growth[i] / 100, 4)]);
+    for (var i2 = 0; i2 < 5; i2++) {
+      var rr2 = 20 + i2;
+      row(rr2, [dcfCell('A' + rr2, 'str', 'Crecimiento FCF año ' + (i2 + 1), 2),
+        dcfCell('B' + rr2, 'num', st.scen.bear.growth[i2] / 100, 4), dcfCell('C' + rr2, 'num', st.scen.base.growth[i2] / 100, 4), dcfCell('D' + rr2, 'num', st.scen.bull.growth[i2] / 100, 4)]);
     }
     row(25, [dcfCell('A25', 'str', 'WACC', 2), dcfCell('B25', 'num', st.scen.bear.wacc / 100, 4), dcfCell('C25', 'num', st.scen.base.wacc / 100, 4), dcfCell('D25', 'num', st.scen.bull.wacc / 100, 4)]);
     row(26, [dcfCell('A26', 'str', 'Crecimiento terminal', 2), dcfCell('B26', 'num', st.scen.bear.termGrowth / 100, 4), dcfCell('C26', 'num', st.scen.base.termGrowth / 100, 4), dcfCell('D26', 'num', st.scen.bull.termGrowth / 100, 4)]);
     row(28, [dcfCell('A28', 'str', 'Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta.', 0)]);
   });
+  var proWidths = [8, 18, 18, 18, 18, 18, 18];
   var pro = rowsOf(function(row) {
-    row(1, [dcfCell('A1', 'str', 'INVERIQ — Proyección FCF · ' + st.ticker, 1)]);
-    row(3, [dcfCell('A3', 'str', 'Año', 6), dcfCell('B3', 'str', 'FCF Bear', 6), dcfCell('C3', 'str', 'FCF Base', 6), dcfCell('D3', 'str', 'FCF Bull', 6), dcfCell('E3', 'str', 'VP Bear', 6), dcfCell('F3', 'str', 'VP Base', 6), dcfCell('G3', 'str', 'VP Bull', 6)]);
+    if (isRi) {
+      var detB = st.scen.bear.riDet, detBa = st.scen.base.riDet, detBu = st.scen.bull.riDet;
+      var dets = [detB, detBa, detBu], scCols = ['B', 'C', 'D'];
+      row(1, [dcfCell('A1', 'str', 'INVERIQ — Proyección de capital e ingreso residual · ' + st.ticker + ' (por acción, ' + cur + ')', 1)]);
+      row(3, [dcfCell('A3', 'str', 'Año', 6), dcfCell('B3', 'str', 'BV inicial', 6), dcfCell('C3', 'str', 'RI Bear', 6), dcfCell('D3', 'str', 'RI Base', 6), dcfCell('E3', 'str', 'RI Bull', 6), dcfCell('F3', 'str', 'VP Bear', 6), dcfCell('G3', 'str', 'VP Base', 6), dcfCell('H3', 'str', 'VP Bull', 6)]);
+      for (var i = 0; i < 5; i++) {
+        var rr = 4 + i, cells = [dcfCell('A' + rr, 'num', i + 1, 0)];
+        var fBv = i === 0 ? 'Supuestos!$B$11' : 'B' + (rr - 1) + '*(1+Supuestos!$C$27)';
+        cells.push(dcfCell('B' + rr, 'num', Math.round(detBa.bv[i] * 10000) / 10000, 3, fBv));
+        ['C', 'D', 'E'].forEach(function(c, ci) {
+          var f = '(Supuestos!' + scCols[ci] + (20 + i) + '-Supuestos!' + scCols[ci] + '$26)*$B' + rr;
+          cells.push(dcfCell(c + rr, 'num', Math.round(dets[ci].ri[i] * 10000) / 10000, 3, f));
+        });
+        ['F', 'G', 'H'].forEach(function(c, ci) {
+          var riCol = ['C', 'D', 'E'][ci];
+          cells.push(dcfCell(c + rr, 'num', Math.round(dets[ci].pvRi[i] * 10000) / 10000, 3, riCol + rr + '/POWER(1+Supuestos!' + scCols[ci] + '$26,A' + rr + ')'));
+        });
+        row(rr, cells);
+      }
+      row(9, [dcfCell('A9', 'str', 'BV al cierre del año 5 (por acción)', 2), dcfCell('B9', 'num', Math.round(detBa.bv[5] * 10000) / 10000, 3, 'B8*(1+Supuestos!$C$27)')]);
+      return;
+    }
+    row(1, [dcfCell('A1', 'str', isFin ? 'INVERIQ — Proyección de dividendos · ' + st.ticker : 'INVERIQ — Proyección FCF · ' + st.ticker, 1)]);
+    row(3, [dcfCell('A3', 'str', 'Año', 6), dcfCell('B3', 'str', (isFin ? 'Dividendo' : 'FCF') + ' Bear', 6), dcfCell('C3', 'str', (isFin ? 'Dividendo' : 'FCF') + ' Base', 6), dcfCell('D3', 'str', (isFin ? 'Dividendo' : 'FCF') + ' Bull', 6), dcfCell('E3', 'str', 'VP Bear', 6), dcfCell('F3', 'str', 'VP Base', 6), dcfCell('G3', 'str', 'VP Bull', 6)]);
     var cols = ['B', 'C', 'D'];
-    for (var i = 0; i < 5; i++) {
-      var rr = 4 + i, cells = [dcfCell('A' + rr, 'num', i + 1, 0)];
+    for (var i2 = 0; i2 < 5; i2++) {
+      var rr2 = 4 + i2, cells2 = [dcfCell('A' + rr2, 'num', i2 + 1, 0)];
       cols.forEach(function(c, ci) {
-        var f = i === 0 ? 'Supuestos!$B$12*(1+Supuestos!' + c + '20)' : c + (rr - 1) + '*(1+Supuestos!' + c + (20 + i) + ')';
-        var val = [st.res.bear, st.res.base, st.res.bull][ci].fcf[i];
-        cells.push(dcfCell(c + rr, 'num', Math.round(val * 100) / 100, 3, f));
+        var f = i2 === 0 ? 'Supuestos!$B$12*(1+Supuestos!' + c + '20)' : c + (rr2 - 1) + '*(1+Supuestos!' + c + (20 + i2) + ')';
+        if (isFin) f = i2 === 0 ? 'Supuestos!$B$13*(1+Supuestos!' + c + '20)' : c + (rr2 - 1) + '*(1+Supuestos!' + c + (20 + i2) + ')';
+        var val = [st.res.bear, st.res.base, st.res.bull][ci].fcf[i2];
+        cells2.push(dcfCell(c + rr2, 'num', Math.round(val * 100) / 100, 3, f));
       });
       ['E', 'F', 'G'].forEach(function(c, ci) {
         var fcfCol = cols[ci];
-        var val2 = [st.res.bear, st.res.base, st.res.bull][ci].fcf[i] * [st.res.bear, st.res.base, st.res.bull][ci].factors[i];
-        cells.push(dcfCell(c + rr, 'num', Math.round(val2 * 100) / 100, 3, fcfCol + rr + '/POWER(1+Supuestos!' + fcfCol + '$25,A' + rr + ')'));
+        var val2 = [st.res.bear, st.res.base, st.res.bull][ci].fcf[i2] * [st.res.bear, st.res.base, st.res.bull][ci].factors[i2];
+        cells2.push(dcfCell(c + rr2, 'num', Math.round(val2 * 100) / 100, 3, fcfCol + rr2 + '/POWER(1+Supuestos!' + fcfCol + '$25,A' + rr2 + ')'));
       });
-      row(rr, cells);
+      row(rr2, cells2);
     }
   });
+  if (isRi) proWidths = [10, 20, 18, 18, 18, 18, 18, 18];
   var val = rowsOf(function(row) {
+    if (isRi) {
+      var dets = [st.scen.bear.riDet, st.scen.base.riDet, st.scen.bull.riDet];
+      var scCols = ['B', 'C', 'D'], vpCols = ['F', 'G', 'H'];
+      row(1, [dcfCell('A1', 'str', 'INVERIQ — Valoración por ingreso residual · ' + st.ticker, 1)]);
+      row(3, [dcfCell('A3', 'str', 'Valoración (' + cur + ' por acción)', 6), dcfCell('B3', 'str', 'Bear', 6), dcfCell('C3', 'str', 'Base', 6), dcfCell('D3', 'str', 'Bull', 6)]);
+      function vrowR(n, label, style, fn) {
+        var cells = [dcfCell('A' + n, 'str', label, 2)];
+        scCols.forEach(function(c, ci) { var o = fn(c, vpCols[ci], dets[ci], ci); cells.push(dcfCell(c + n, 'num', Math.round(o.v * 10000) / 10000, style, o.f)); });
+        row(n, cells);
+      }
+      vrowR(4, 'Valor en libros por acción (BVPS)', 5, function(c, pv, det) { return { v: det.bv[0], f: 'Supuestos!$B$11' }; });
+      vrowR(5, 'VP del ingreso residual explícito (años 1–5)', 3, function(c, pv, det) { return { v: det.pvExplicit, f: 'SUM(Proyeccion!' + pv + '4:' + pv + '8)' }; });
+      vrowR(6, 'Residual terminal (Gordon sobre el RI)', 3, function(c, pv, det) { return { v: det.tv, f: '(Supuestos!' + c + '25-Supuestos!' + c + '26)*Proyeccion!$B$9/(Supuestos!' + c + '26-Supuestos!' + c + '27)' }; });
+      vrowR(7, 'VP del residual terminal', 3, function(c, pv, det) { return { v: det.pvTv, f: c + '6/POWER(1+Supuestos!' + c + '26,5)' }; });
+      vrowR(8, 'Valor intrínseco por acción (' + cur + ')', 5, function(c, pv, det) { return { v: det.value, f: c + '4+' + c + '5+' + c + '7' }; });
+      vrowR(9, 'Precio actual (' + cur + ')', 5, function(c, pv, det) { return { v: price, f: 'Supuestos!$B$17' }; });
+      if (price > 0) vrowR(10, 'Subida / (bajada) vs precio actual', 4, function(c, pv, det) { return { v: det.value / price - 1, f: c + '8/' + c + '9-1' }; });
+      var ddmPay = payPsV !== null ? qcfDdm(payPsV, st.scen.base.wacc, st.scen.base.termGrowth) : null;
+      row(12, [dcfCell('A12', 'str', 'Contraste — DDM (Gordon) sobre payout total, escenario base', 2),
+        ddmPay !== null ? dcfCell('C12', 'num', Math.round(ddmPay * 100) / 100, 5, 'Supuestos!$B$15*(1+Supuestos!$C$27)/(Supuestos!$C$26-Supuestos!$C$27)') : dcfCell('C12', 'str', '—', 0),
+        dcfCell('D12', 'str', ddmPay !== null ? 'El payout total (dividendos + recompras brutas) crece a g y se descuenta a Ke.' : 'Sin payout por acción: no hay DDM que contrastar.', 0)]);
+      row(13, [dcfCell('A13', 'str', 'Justificado P/B del escenario base (valor / BVPS)', 2),
+        dcfCell('C13', 'num', Math.round((dets[1].value / dets[1].bv[0]) * 10000) / 10000, 3, 'C8/C4')]);
+      row(15, [dcfCell('A15', 'str', 'Contenido educativo. Esto no es asesoría de inversión ni una recomendación de compra o venta.', 0)]);
+      return;
+    }
     row(1, [dcfCell('A1', 'str', 'INVERIQ — Valoración · ' + st.ticker, 1)]);
     row(3, [dcfCell('A3', 'str', 'Valoración (' + cur + ' M, salvo por acción)', 6), dcfCell('B3', 'str', 'Bear', 6), dcfCell('C3', 'str', 'Base', 6), dcfCell('D3', 'str', 'Bull', 6)]);
     var cols = ['B', 'C', 'D'], pvCols = ['E', 'F', 'G'], res = [st.res.bear, st.res.base, st.res.bull];
@@ -5837,11 +6073,15 @@ function udcfBuildXlsx() {
       cols.forEach(function(c, ci) { var o = fn(c, pvCols[ci], res[ci]); cells.push(dcfCell(c + n, 'num', Math.round(o.v * 10000) / 10000, style, o.f)); });
       row(n, cells);
     }
-    vrow(4, 'VP del FCF explícito (años 1–5)', 3, function(c, pv, r) { return { v: r.pvExplicit, f: 'SUM(Proyeccion!' + pv + '4:' + pv + '8)' }; });
+    vrow(4, isFin ? 'VP de dividendos explícitos (años 1–5)' : 'VP del FCF explícito (años 1–5)', 3, function(c, pv, r) { return { v: r.pvExplicit, f: 'SUM(Proyeccion!' + pv + '4:' + pv + '8)' }; });
     vrow(5, 'Valor terminal (Gordon)', 3, function(c, pv, r) { return { v: r.tv, f: 'Proyeccion!' + c + '8*(1+Supuestos!' + c + '26)/(Supuestos!' + c + '25-Supuestos!' + c + '26)' }; });
     vrow(6, 'VP del valor terminal', 3, function(c, pv, r) { return { v: r.pvTv, f: c + '5/POWER(1+Supuestos!' + c + '25,5)' }; });
     vrow(7, 'Valor de empresa (EV)', 3, function(c, pv, r) { return { v: r.ev, f: c + '4+' + c + '6' }; });
-    vrow(8, 'Menos: deuda neta', 3, function(c, pv, r) { return { v: st.scen.base.netDebt, f: 'Supuestos!$B$15' }; });
+    if (isFin) {
+      vrow(8, 'Menos: deuda neta (no aplica — escuela financiera)', 3, function(c, pv, r) { return { v: 0, f: null }; });
+    } else {
+      vrow(8, 'Menos: deuda neta', 3, function(c, pv, r) { return { v: st.scen.base.netDebt, f: 'Supuestos!$B$15' }; });
+    }
     vrow(9, 'Valor del capital', 3, function(c, pv, r) { return { v: r.equity, f: c + '7-' + c + '8' }; });
     vrow(10, 'Acciones diluidas (millones)', 3, function(c, pv, r) { return { v: st.scen.base.shares, f: 'Supuestos!$B$16' }; });
     vrow(11, 'Valor intrínseco por acción (' + cur + ')', 5, function(c, pv, r) { return { v: r.intrinsic, f: c + '9/' + c + '10' }; });
@@ -5939,12 +6179,359 @@ function qcfLegacyDownload() {
   }
 }
 
+/* ----- Excel del DCF inverso: «lo que tendría que ser verdad» ----- */
+/* Hoja única con el mismo escritor XLSX nativo (dcfZip/dcfCell) y fórmulas
+   vivas referenciando el bloque de supuestos, como udcfBuildXlsx. Sin cuota
+   ni formulario: esta descarga es directa. Ningún despeje que no cierra se
+   disfraza de número: queda como N/A con su motivo. */
+function qcfRevData() {
+  var st = udcfState; if (!st || !st.ticker || st.route === 'fund') return null;
+  var fcf = udcfNum('udcfFcf'), shares = udcfNum('udcfShares'),
+      cash = udcfNum('udcfCash'), debt = udcfNum('udcfDebt'),
+      price = udcfNum('udcfPrice') || 0;
+  var netDebt = (isFinite(debt) && isFinite(cash)) ? debt - cash : NaN;
+  var waccIn = udcfNum('udcfWacc');
+  var ke = udcfNum('udcfKe'); if (!isFinite(ke)) ke = waccIn;
+  var tgIn = udcfNum('udcfTermG');
+  var base = (st.scen && st.scen.base) ? st.scen.base : null;
+  var waccB = base && isFinite(base.wacc) ? base.wacc : waccIn;
+  var tgB = base && isFinite(base.termGrowth) ? base.termGrowth : tgIn;
+  var pathB = base && base.growth ? base.growth.slice() : null;
+  if (!pathB && isFinite(udcfNum('udcfGrowth'))) pathB = udcfFadePath(udcfNum('udcfGrowth'));
+  var m = st.metrics || {};
+  var bvps = (m.equity > 0 && shares > 0) ? m.equity / shares : null;
+  var roe = (m.ni > 0 && m.equity > 0) ? m.ni / m.equity * 100 : null;
+  var d = { st: st, cur: st.currency || 'USD', fcf: fcf, shares: shares, cash: cash, debt: debt,
+    netDebt: netDebt, price: price, ke: ke, tgIn: tgIn, waccB: waccB, tgB: tgB, pathB: pathB,
+    bvps: bvps, roe: roe,
+    dps: (m.dps > 0) ? m.dps : ((m.divTotal > 0 && shares > 0) ? m.divTotal / shares : null),
+    rev: qcfReverseReading(st, { price: price, ke: ke, tg: tgIn, bvps: bvps, roe: roe }),
+    ig: null, igPath: null, gConst: null, wImp: null, tgImp: null, impFcf: null, resBase: null, resImpl: null,
+    pb: null, keImp: null, gImpPb: null, gImpDdm: null, payPs: null,
+    divTotal: (m.divTotal > 0) ? m.divTotal : null, buyback: (m.buyback > 0) ? m.buyback : null };
+  if (d.rev.kind === 'roe' && bvps > 0 && price > 0) {
+    /* Los tres despejes invierten la MISMA identidad del P/B justificado
+       P/B = (ROE − g)/(Ke − g): (a) ROE implícito (ya viene en rev),
+       (b) Ke implícito = g + (ROE − g)/(P/B), (c) g implícita =
+       (ROE − (P/B)·Ke)/(1 − P/B). Y (d): la g que invierte el DDM sobre
+       el PAYOUT TOTAL (dividendos + recompras brutas por acción). */
+    d.pb = price / bvps;
+    if (roe !== null && isFinite(roe) && isFinite(tgIn)) {
+      var kI = tgIn + (roe - tgIn) / d.pb;
+      d.keImp = (isFinite(kI) && kI > tgIn) ? Math.round(kI * 100) / 100 : null;
+      if (isFinite(ke) && Math.abs(1 - d.pb) > 0.02) {
+        var gI = (roe - d.pb * ke) / (1 - d.pb);
+        /* Banda de cordura: una g perpetua bajo −5% no es un estado
+           estacionario serio; con P/B ≈ 1 el despeje explota (C: −79%)
+           y la lectura honesta es N/A, no un número absurdo. */
+        if (isFinite(gI) && gI < ke && gI >= -5) d.gImpPb = Math.round(gI * 100) / 100;
+      }
+    }
+    if (d.divTotal !== null && shares > 0) d.payPs = (d.divTotal + (d.buyback || 0)) / shares;
+    if (d.payPs > 0 && isFinite(ke)) {
+      var gD = (price * (ke / 100) - d.payPs) / (price + d.payPs);
+      if (isFinite(gD)) d.gImpDdm = Math.round(gD * 1000) / 10;
+    }
+  }
+  if (d.rev.kind === 'growth' && pathB && isFinite(fcf) && fcf > 0 && shares > 0 && isFinite(netDebt) && isFinite(waccB) && isFinite(tgB) && waccB > tgB) {
+    var inpB = { baseFcf: fcf, growth: pathB, wacc: waccB, termGrowth: tgB, netDebt: netDebt, shares: shares, price: price };
+    d.ig = d.rev.implied;
+    d.igPath = udcfFadePath(d.ig);
+    d.gConst = qcfBisect(function(g) {
+      return dcfCompute({ baseFcf: fcf, growth: [g, g, g, g, g], wacc: waccB, termGrowth: tgB, netDebt: netDebt, shares: shares, price: price }).intrinsic;
+    }, price, -20, 120);
+    if (tgB + 0.05 < 50) d.wImp = qcfBisect(function(w) {
+      return dcfCompute({ baseFcf: fcf, growth: pathB, wacc: w, termGrowth: tgB, netDebt: netDebt, shares: shares, price: price }).intrinsic;
+    }, price, tgB + 0.05, 50);
+    if (waccB - 0.05 > 0) d.tgImp = qcfBisect(function(t) {
+      return dcfCompute({ baseFcf: fcf, growth: pathB, wacc: waccB, termGrowth: t, netDebt: netDebt, shares: shares, price: price }).intrinsic;
+    }, price, 0, waccB - 0.05);
+    d.resBase = (st.res && st.res.base) ? st.res.base : dcfCompute(inpB);
+    d.impFcf = (isFinite(d.resBase.ev) && d.resBase.ev > 0) ? fcf * ((price * shares + netDebt) / d.resBase.ev) : null;
+    d.resImpl = dcfCompute({ baseFcf: fcf, growth: d.igPath, wacc: waccB, termGrowth: tgB, netDebt: netDebt, shares: shares, price: price });
+  }
+  return d;
+}
+function qcfRevBuildXlsx() {
+  var d = qcfRevData(); if (!d) return null;
+  var st = d.st, cur = d.cur;
+  var today = new Date().toISOString().slice(0, 10);
+  function r2(x) { return Math.round(x * 100) / 100; }
+  function rowsOf(build) { var rs = []; build(function(n, cells){ rs.push('<row r="' + n + '">' + cells.join('') + '</row>'); }); return rs.join(''); }
+  function numOrDash(ref, val, style, formula) { return isFinite(val) ? dcfCell(ref, 'num', val, style, formula) : dcfCell(ref, 'str', '—', 0); }
+  function fracLit(p) { return String(Math.round(p * 10000) / 1000000); }
+  var body = rowsOf(function(row) {
+    function naRow(n, label, reason) {
+      row(n, [dcfCell('A' + n, 'str', label, 2), dcfCell('B' + n, 'str', 'N/A', 0), dcfCell('C' + n, 'str', reason, 0)]);
+    }
+    function pctRow(n, label, val, reason) {
+      if (val === null || val === undefined || !isFinite(val)) { naRow(n, label, reason); return; }
+      row(n, [dcfCell('A' + n, 'str', label, 2), dcfCell('B' + n, 'num', Math.round(val * 100) / 10000, 4)]);
+    }
+    function repRow(n, label, val, noData) {
+      if (val === null || val === undefined || !isFinite(val)) {
+        row(n, [dcfCell('A' + n, 'str', label, 2), dcfCell('B' + n, 'str', 'Sin dato', 0), dcfCell('C' + n, 'str', noData, 0)]);
+        return;
+      }
+      row(n, [dcfCell('A' + n, 'str', label, 2), dcfCell('B' + n, 'num', Math.round(val * 100) / 10000, 4)]);
+    }
+    function gapRow(n, aRef, bRef, imp, rep) {
+      if (imp === null || imp === undefined || !isFinite(imp) || rep === null || rep === undefined || !isFinite(rep)) {
+        naRow(n, 'Brecha (puntos)', 'Sin brecha medible: falta el implícito o el reportado.');
+        return;
+      }
+      row(n, [dcfCell('A' + n, 'str', 'Brecha (puntos)', 2),
+        dcfCell('B' + n, 'num', Math.round((imp - rep) * 10) / 10, 3, '(' + aRef + '-' + bRef + ')*100')]);
+    }
+    row(1, [dcfCell('A1', 'str', 'INVERIQ — DCF inverso · ' + st.ticker, 1)]);
+    row(2, [dcfCell('A2', 'str', 'Fuente: ' + (st.srcLabel || '—') + ' · Calculado: ' + today + ' · Contenido educativo, no es asesoría de inversión.', 0)]);
+    row(4, [dcfCell('A4', 'str', 'Supuestos del escenario base', 6), dcfCell('B4', 'str', 'Valor', 6), dcfCell('C4', 'str', 'Nota', 6)]);
+    row(5, [dcfCell('A5', 'str', 'Precio actual (' + cur + ')', 2), dcfCell('B5', 'num', d.price, 5)]);
+    row(6, [dcfCell('A6', 'str', 'FCF base (' + cur + ' millones)', 2), numOrDash('B6', r2(d.fcf), 3)]);
+    row(7, [dcfCell('A7', 'str', 'Efectivo (' + cur + ' M)', 2), numOrDash('B7', r2(d.cash), 3)]);
+    row(8, [dcfCell('A8', 'str', 'Deuda total (' + cur + ' M)', 2), numOrDash('B8', r2(d.debt), 3)]);
+    row(9, [dcfCell('A9', 'str', 'Deuda neta (' + cur + ' M)', 2), numOrDash('B9', r2(d.netDebt), 3, 'B8-B7')]);
+    row(10, [dcfCell('A10', 'str', 'Acciones diluidas (millones)', 2), numOrDash('B10', d.shares, 3)]);
+    row(11, [dcfCell('A11', 'str', 'WACC base', 2), numOrDash('B11', isFinite(d.waccB) ? d.waccB / 100 : NaN, 4)]);
+    row(12, [dcfCell('A12', 'str', 'Crecimiento terminal base', 2), numOrDash('B12', isFinite(d.tgB) ? d.tgB / 100 : NaN, 4)]);
+    if (d.pathB) {
+      for (var i = 0; i < 5; i++) {
+        var rr = 13 + i;
+        row(rr, [dcfCell('A' + rr, 'str', 'Crecimiento FCF base año ' + (i + 1), 2), dcfCell('B' + rr, 'num', d.pathB[i] / 100, 4)]);
+      }
+    } else {
+      row(13, [dcfCell('A13', 'str', 'Ruta de crecimiento base', 2), dcfCell('B13', 'str', 'N/A', 0),
+        dcfCell('C13', 'str', 'Esta escuela no proyecta una ruta de crecimiento del FCF.', 0)]);
+    }
+    row(19, [dcfCell('A19', 'str', 'Lo que tendría que ser verdad para que el precio de hoy cierre', 6), dcfCell('B19', 'str', 'Valor', 6), dcfCell('C19', 'str', 'Nota', 6)]);
+    var closeRow = 22;
+    if (d.rev.kind === 'growth') {
+      pctRow(20, '(a) Crecimiento del FCF implícito — año 1, con desvanecimiento por etapas', d.ig,
+        'El DCF no alcanza el precio ni con el crecimiento máximo del rango válido (−20% a 120%).');
+      pctRow(21, '(b) Crecimiento del FCF implícito — constante los 5 años', d.gConst,
+        'Ningún crecimiento constante entre −20% y 120% reproduce el precio con el WACC y la g terminal base.');
+      pctRow(22, '(c) WACC implícito — con la ruta de crecimiento base', d.wImp,
+        'Ningún WACC por encima de la g terminal (hasta 50%) reproduce el precio con la ruta base.');
+      pctRow(23, '(d) Crecimiento terminal implícito — para siempre', d.tgImp,
+        'Ninguna g terminal por debajo del WACC reproduce el precio con la ruta base.');
+      if (d.impFcf === null || d.impFcf === undefined || !isFinite(d.impFcf)) {
+        naRow(24, '(e) FCF base implícito (' + cur + ' M)', 'Sin un valor de empresa base válido no se puede escalar el FCF.');
+      } else {
+        row(24, [dcfCell('A24', 'str', '(e) FCF base implícito (' + cur + ' M)', 2), dcfCell('B24', 'num', r2(d.impFcf), 3)]);
+      }
+      repRow(25, 'Reporta: crecimiento de ingresos del último ejercicio', d.rev.reported,
+        'La fuente no devolvió una serie de ingresos comparable.');
+      gapRow(26, 'B20', 'B25', d.ig, d.rev.reported);
+      if (d.resImpl && d.resBase) {
+        row(28, [dcfCell('A28', 'str', 'Proyección — ruta implícita (a) vs. ruta base', 6)]);
+        row(29, [dcfCell('A29', 'str', 'Año', 6), dcfCell('B29', 'str', 'FCF implícito (' + cur + ' M)', 6),
+          dcfCell('C29', 'str', 'FCF base (' + cur + ' M)', 6), dcfCell('D29', 'str', 'Factor de descuento', 6),
+          dcfCell('E29', 'str', 'VP implícito (' + cur + ' M)', 6), dcfCell('F29', 'str', 'VP base (' + cur + ' M)', 6)]);
+        for (var j = 0; j < 5; j++) {
+          var pr = 30 + j;
+          var fB = j === 0 ? '$B$6*(1+' + fracLit(d.igPath[j]) + ')' : 'B' + (pr - 1) + '*(1+' + fracLit(d.igPath[j]) + ')';
+          var fC = j === 0 ? '$B$6*(1+B13)' : 'C' + (pr - 1) + '*(1+B' + (13 + j) + ')';
+          row(pr, [
+            dcfCell('A' + pr, 'num', j + 1, 0),
+            dcfCell('B' + pr, 'num', r2(d.resImpl.fcf[j]), 3, fB),
+            dcfCell('C' + pr, 'num', r2(d.resBase.fcf[j]), 3, fC),
+            dcfCell('D' + pr, 'num', Math.round(d.resBase.factors[j] * 10000) / 10000, 3, '1/POWER(1+$B$11,A' + pr + ')'),
+            dcfCell('E' + pr, 'num', r2(d.resImpl.fcf[j] * d.resImpl.factors[j]), 3, 'B' + pr + '*D' + pr),
+            dcfCell('F' + pr, 'num', r2(d.resBase.fcf[j] * d.resBase.factors[j]), 3, 'C' + pr + '*D' + pr)
+          ]);
+        }
+        row(35, [dcfCell('A35', 'str', '', 0), dcfCell('B35', 'str', 'Ruta implícita', 6), dcfCell('C35', 'str', 'Ruta base', 6)]);
+        function vrow(n, label, style, vI, fI, vB, fB) {
+          row(n, [dcfCell('A' + n, 'str', label, 2), dcfCell('B' + n, 'num', r2(vI), style, fI), dcfCell('C' + n, 'num', r2(vB), style, fB)]);
+        }
+        vrow(36, 'VP del FCF explícito (años 1–5)', 3, d.resImpl.pvExplicit, 'SUM(E30:E34)', d.resBase.pvExplicit, 'SUM(F30:F34)');
+        vrow(37, 'Valor terminal (Gordon)', 3, d.resImpl.tv, 'B34*(1+$B$12)/($B$11-$B$12)', d.resBase.tv, 'C34*(1+$B$12)/($B$11-$B$12)');
+        vrow(38, 'VP del valor terminal', 3, d.resImpl.pvTv, 'B37/POWER(1+$B$11,5)', d.resBase.pvTv, 'C37/POWER(1+$B$11,5)');
+        vrow(39, 'Valor de empresa (EV)', 3, d.resImpl.ev, 'B36+B38', d.resBase.ev, 'C36+C38');
+        vrow(40, 'Menos: deuda neta', 3, d.netDebt, 'B9', d.netDebt, 'B9');
+        vrow(41, 'Valor del capital', 3, d.resImpl.equity, 'B39-B40', d.resBase.equity, 'C39-C40');
+        vrow(42, 'Acciones diluidas (millones)', 3, d.shares, 'B10', d.shares, 'B10');
+        vrow(43, 'Valor intrínseco por acción (' + cur + ')', 5, d.resImpl.intrinsic, 'B41/B42', d.resBase.intrinsic, 'C41/C42');
+        row(44, [dcfCell('A44', 'str', 'Precio actual (' + cur + ')', 2), dcfCell('B44', 'num', d.price, 5, 'B5')]);
+        closeRow = 46;
+      } else { closeRow = 28; }
+    } else if (d.rev.kind === 'roe') {
+      pctRow(20, '(a) ROE implícito (P/B justificado) al precio de hoy', d.rev.implied,
+        'Sin valor en libros por acción o sin Ke mayor que g: no se puede despejar el ROE implícito.');
+      pctRow(21, '(b) Ke implícito — el costo de capital que haría justo el precio', d.keImp,
+        'Con ROE reportado ≤ g, o sin P/B válido, ningún Ke > g reproduce el precio: no se puede despejar.');
+      pctRow(22, '(c) Crecimiento perpetuo implícito (g) — vía P/B justificado', d.gImpPb,
+        'Con P/B ≈ 1× la g implícita no es identificable (la identidad se indetermina), o la g despejada ≥ Ke.');
+      pctRow(23, '(d) Crecimiento implícito del payout total (DDM: dividendos + recompras)', d.gImpDdm,
+        'Sin payout total por acción (dividendos + recompras) no hay DDM que invertir.');
+      repRow(24, 'Reporta: ROE del último ejercicio', d.rev.reported,
+        'Sin ROE reportado comparable.');
+      gapRow(25, 'B20', 'B24', d.rev.implied, d.rev.reported);
+      row(27, [dcfCell('A27', 'str', 'Contexto: costo de capital (Ke)', 2), numOrDash('B27', isFinite(d.ke) ? d.ke / 100 : NaN, 4),
+        dcfCell('C27', 'str', 'Supuesto INVERIQ editable (9% plano): EDGAR no publica beta; no es un dato de mercado.', 0)]);
+      row(28, [dcfCell('A28', 'str', 'Contexto: crecimiento terminal (g)', 2), numOrDash('B28', isFinite(d.tgIn) ? d.tgIn / 100 : NaN, 4)]);
+      row(29, [dcfCell('A29', 'str', 'Contexto: valor en libros por acción (BVPS, ' + cur + ')', 2), numOrDash('B29', isFinite(d.bvps) ? r2(d.bvps) : NaN, 5)]);
+      row(30, [dcfCell('A30', 'str', 'Contexto: precio / valor en libros (P/B)', 2),
+        (isFinite(d.bvps) && d.bvps > 0 && d.price > 0) ? dcfCell('B30', 'num', r2(d.price / d.bvps), 3, 'B5/B29') : dcfCell('B30', 'str', '—', 0)]);
+      row(31, [dcfCell('A31', 'str', 'Contexto: payout total por acción (' + cur + ')', 2), numOrDash('B31', isFinite(d.payPs) ? r2(d.payPs) : NaN, 5),
+        dcfCell('C31', 'str', 'Dividendos + recompras brutas, por acción. Base del DDM en bancos (Damodaran).', 0)]);
+      row(32, [dcfCell('A32', 'str', 'Contexto: dividendos totales (' + cur + ' M)', 2), numOrDash('B32', isFinite(d.divTotal) ? r2(d.divTotal) : NaN, 3)]);
+      row(33, [dcfCell('A33', 'str', 'Contexto: recompras brutas (' + cur + ' M)', 2), numOrDash('B33', isFinite(d.buyback) ? r2(d.buyback) : NaN, 3),
+        dcfCell('C33', 'str', isFinite(d.buyback) ? 'Tag EDGAR PaymentsForRepurchaseOfCommonStock (brutas).' : 'Sin tag de recompras en EDGAR: el payout es solo dividendos.', 0)]);
+      row(34, [dcfCell('A34', 'str', 'Nota: para bancos el modelo de referencia es el ingreso residual; el DDM es contraste (con payout bajo subestima el valor).', 0)]);
+      closeRow = 36;
+    } else if (d.rev.kind === 'distg') {
+      pctRow(20, 'Crecimiento de distribuciones implícito', d.rev.implied,
+        'Sin distribución por acción o sin Ke: no se puede despejar el crecimiento implícito.');
+      repRow(21, 'Crecimiento de distribuciones reportado', d.rev.reported,
+        'Sin crecimiento de distribuciones reportado comparable.');
+      gapRow(22, 'B20', 'B21', d.rev.implied, d.rev.reported);
+      row(24, [dcfCell('A24', 'str', 'Contexto: distribución por acción (DPS, ' + cur + ')', 2), numOrDash('B24', isFinite(d.dps) ? r2(d.dps) : NaN, 5)]);
+      row(25, [dcfCell('A25', 'str', 'Contexto: costo de capital (Ke)', 2), numOrDash('B25', isFinite(d.ke) ? d.ke / 100 : NaN, 4)]);
+      closeRow = 27;
+    } else {
+      var reason = d.rev.reason === 'noPrice' ? 'Escribe el precio actual para ver la lectura «debería vs. reporta».'
+        : d.rev.reason === 'noSolve' ? 'Ni con crecimiento extremo el DCF alcanza el precio de hoy con estos supuestos: la brecha es total.'
+        : 'Faltan datos (modo manual o fuente incompleta) para despejar el supuesto implícito.';
+      naRow(20, 'Lectura inversa', reason);
+      closeRow = 22;
+    }
+    row(closeRow, [dcfCell('A' + closeRow, 'str', 'La valuación inversa no predice nada: revela qué tendría que ser verdad para que el precio de hoy tenga sentido. Contenido educativo.', 0)]);
+  });
+  var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<numFmts count="3"><numFmt numFmtId="165" formatCode="#,##0.00"/><numFmt numFmtId="166" formatCode="0.0%"/><numFmt numFmtId="167" formatCode="$#,##0.00"/></numFmts>' +
+    '<fonts count="3"><font><name val="Calibri"/><sz val="11"/></font><font><name val="Calibri"/><sz val="13"/><b/><color rgb="FFFFFFFF"/></font><font><name val="Calibri"/><sz val="11"/><b/></font></fonts>' +
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F2A44"/><bgColor rgb="FF0F2A44"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFEAF0F6"/><bgColor rgb="FFEAF0F6"/></patternFill></fill></fills>' +
+    '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="8">' +
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="1" borderId="0" applyFont="1" applyFill="1"/>' +
+    '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" applyFont="1"/>' +
+    '<xf numFmtId="165" fontId="0" fillId="0" borderId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="166" fontId="0" fillId="0" borderId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="167" fontId="0" fillId="0" borderId="0" applyNumberFormat="1"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="1" borderId="0" applyFont="1" applyFill="1"/>' +
+    '<xf numFmtId="168" fontId="0" fillId="0" borderId="0" applyNumberFormat="1"/>' +
+    '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+    '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+    '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>' +
+    '<Override PartName="/docProps/app.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/></Types>';
+  var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>' +
+    '<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>';
+  var wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>' +
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  var workbook = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+    '<sheets><sheet name="DCF inverso" sheetId="1" r:id="rId1"/></sheets></workbook>';
+  var core = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
+    '<dc:title>INVERIQ — DCF inverso ' + dcfXmlEsc(st.ticker) + '</dc:title><dc:creator>INVERIQ</dc:creator><dc:description>Valuación inversa (DCF inverso): lo que tendría que ser verdad para que el precio de hoy cierre. Contenido educativo, no es asesoría de inversión.</dc:description></cp:coreProperties>';
+  var app = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' +
+    '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>INVERIQ DCF</Application></Properties>';
+  return dcfZip([
+    { name: '[Content_Types].xml', data: contentTypes },
+    { name: '_rels/.rels', data: rels },
+    { name: 'xl/workbook.xml', data: workbook },
+    { name: 'xl/_rels/workbook.xml.rels', data: wbRels },
+    { name: 'xl/worksheets/sheet1.xml', data: udcfSheetXml(body, [52, 20, 20, 18, 20, 20]) },
+    { name: 'xl/styles.xml', data: styles },
+    { name: 'docProps/core.xml', data: core },
+    { name: 'docProps/app.xml', data: app }
+  ]);
+}
+function qcfRevDescargar() {
+  var d = qcfRevData(); if (!d) return;
+  var st = d.st;
+  var fname = 'INVERIQ-DCF-INVERSO-' + st.ticker + '-' + new Date().toISOString().slice(0, 10) + '.xlsx';
+  try {
+    var bytes = qcfRevBuildXlsx();
+    if (!bytes) throw new Error('build failed');
+    var blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = fname;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    udcfStatus('ok', dcfT('qcf.revDlOk', { t: st.ticker }));
+    udcfRender();
+  } catch (e) {
+    var lines = [['INVERIQ - DCF inverso', st.ticker], ['Fuente', st.srcLabel || '—'], ['Moneda', d.cur], ['Precio actual', d.price], []];
+    function pushPct(label, v) { lines.push([label, (v === null || v === undefined || !isFinite(v)) ? 'N/A' : (Math.round(v * 10) / 10) + '%']); }
+    if (d.rev.kind === 'growth') {
+      pushPct('Crecimiento FCF implicito (con desvanecimiento por etapas)', d.ig);
+      pushPct('Crecimiento FCF implicito (constante 5 anos)', d.gConst);
+      pushPct('WACC implicito', d.wImp);
+      pushPct('Crecimiento terminal implicito', d.tgImp);
+      lines.push(['FCF base implicito', (d.impFcf === null || d.impFcf === undefined || !isFinite(d.impFcf)) ? 'N/A' : Math.round(d.impFcf * 100) / 100]);
+      pushPct('Reporta: crecimiento de ingresos', d.rev.reported);
+    } else if (d.rev.kind === 'roe') {
+      pushPct('ROE implicito', d.rev.implied); pushPct('ROE reportado', d.rev.reported);
+      pushPct('Ke implicito', d.keImp); pushPct('Crecimiento perpetuo implicito (P/B justificado)', d.gImpPb);
+      pushPct('Crecimiento implicito del payout total (DDM)', d.gImpDdm);
+      lines.push(['Payout total por accion', (d.payPs === null || d.payPs === undefined || !isFinite(d.payPs)) ? 'N/A' : Math.round(d.payPs * 100) / 100]);
+    } else if (d.rev.kind === 'distg') {
+      pushPct('Crecimiento de distribuciones implicito', d.rev.implied); pushPct('Crecimiento de distribuciones reportado', d.rev.reported);
+    } else {
+      lines.push(['Lectura inversa', 'N/A']);
+    }
+    var csv = lines.map(function(r){ return r.join(','); }).join('\n');
+    var blob2 = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var a2 = document.createElement('a');
+    a2.href = URL.createObjectURL(blob2); a2.download = fname.replace('.xlsx', '.csv');
+    document.body.appendChild(a2); a2.click();
+    setTimeout(function(){ URL.revokeObjectURL(a2.href); a2.remove(); }, 1000);
+    udcfStatus('warn', dcfT('qcf.revDlCsv'));
+    udcfRender();
+  }
+}
+
 /* ════════════ FASE 4 · DESCARGAS EXCEL + BIBLIOTECA DE CASOS ════════════
    Spec (Fer, 2026-12-09): cada valuación baja en Excel con fórmulas vivas e
    inputs azules, GRATIS llenando solo el formulario de datos (sin cuota: la
    cuota quedó en pausa por decisión de Fer). Los casos se guardan en la
    biblioteca de casos del navegador del visitante (localStorage). Ningún
    número se inventa: modelo que no aplica baja como N/A con su motivo. */
+/* ════════════ FASE 5 · BANCOS (ingreso residual + payout total) Y SBC ════════════
+   Textos nuevos y la corrección de etiqueta del Ke: es un SUPUESTO INVERIQ
+   editable (9% plano en EE. UU.), no un dato — EDGAR no publica betas y no
+   se inventan. */
+(function qcf5I18n() {
+  if (typeof I18N === 'undefined') return;
+  var add = {
+    es: { 'qcf.ke': 'Costo de capital Ke (%) — supuesto INVERIQ editable · DDM e ingreso residual',
+      'qcf.buyback': 'Recompras brutas de acciones (millones)',
+      'qcf.roeY1': 'ROE año 1', 'qcf.roeAvg': 'ROE prom. 5 años',
+      'udcf.sbc': 'Compensación en acciones SBC (millones)',
+      'udcf.sbcNote': 'FCF ajustado por SBC: reportado {r} − SBC {s} = {a} (millones).',
+      'udcf.errFcf': 'El FCF base es negativo o cero: el DCF no produce un valor útil con flujo negativo; los escenarios quedan en N/A (revisa OCF, capex y SBC).' },
+    en: { 'qcf.ke': 'Cost of equity Ke (%) — editable INVERIQ assumption · DDM and residual income',
+      'qcf.buyback': 'Gross share repurchases (millions)',
+      'qcf.roeY1': 'ROE, year 1', 'qcf.roeAvg': 'Avg. ROE, 5 years',
+      'udcf.sbc': 'Share-based compensation SBC (millions)',
+      'udcf.sbcNote': 'SBC-adjusted FCF: reported {r} − SBC {s} = {a} (millions).',
+      'udcf.errFcf': 'Base FCF is negative or zero: a DCF on negative flow yields no useful value; scenarios are set to N/A (check OCF, capex and SBC).' },
+    fr: { 'qcf.ke': 'Coût des fonds propres Ke (%) — hypothèse INVERIQ modifiable · DDM et revenu résiduel',
+      'qcf.buyback': 'Rachats bruts d’actions (millions)',
+      'qcf.roeY1': 'ROE année 1', 'qcf.roeAvg': 'ROE moy. 5 ans',
+      'udcf.sbc': 'Rémunération en actions SBC (millions)',
+      'udcf.sbcNote': 'FCF ajusté de la SBC : publié {r} − SBC {s} = {a} (millions).',
+      'udcf.errFcf': 'Le FCF de base est négatif ou nul : un DCF sur flux négatif ne produit aucune valeur utile ; les scénarios passent en N/A (vérifiez OCF, capex et SBC).' }
+  };
+  Object.keys(add).forEach(function(l) { if (I18N[l]) Object.keys(add[l]).forEach(function(k) { I18N[l][k] = add[l][k]; }); });
+})();
+
 (function qcf4I18n() {
   if (typeof I18N === 'undefined') return;
   var add = {
@@ -6009,9 +6596,9 @@ function qcfSnapshot() {
   var shares = udcfNum('udcfShares'), cash = udcfNum('udcfCash'), debt = udcfNum('udcfDebt');
   var dpsEff = (m.dps > 0) ? m.dps : ((m.divTotal > 0 && shares > 0) ? m.divTotal / shares : null);
   var scen = null;
-  if (st.res && st.scen) scen = { bear: { g: st.scen.bear.growth, wacc: st.scen.bear.wacc, tg: st.scen.bear.termGrowth, v: st.res.bear.intrinsic },
-    base: { g: st.scen.base.growth, wacc: st.scen.base.wacc, tg: st.scen.base.termGrowth, v: st.res.base.intrinsic },
-    bull: { g: st.scen.bull.growth, wacc: st.scen.bull.wacc, tg: st.scen.bull.termGrowth, v: st.res.bull.intrinsic } };
+  if (st.res && st.scen) scen = { bear: { g: st.scen.bear.growth, wacc: st.scen.bear.wacc, tg: st.scen.bear.termGrowth, v: st.res.bear.intrinsic, roe: st.scen.bear.riRoe },
+    base: { g: st.scen.base.growth, wacc: st.scen.base.wacc, tg: st.scen.base.termGrowth, v: st.res.base.intrinsic, roe: st.scen.base.riRoe },
+    bull: { g: st.scen.bull.growth, wacc: st.scen.bull.wacc, tg: st.scen.bull.termGrowth, v: st.res.bull.intrinsic, roe: st.scen.bull.riRoe } };
   var models = {};
   ['dcf', 'ddm', 'ri', 'comps', 'graham', 'peg'].forEach(function(k) {
     var mm = (st.models || {})[k];
@@ -6028,6 +6615,7 @@ function qcfSnapshot() {
     cash: isFinite(cash) ? cash : null, debt: isFinite(debt) ? debt : null, shares: isFinite(shares) ? shares : null,
     revenue: (st.revenue !== null && isFinite(st.revenue)) ? st.revenue : null,
     dps: dpsEff, eps: (m.eps > 0 ? m.eps : null), bvps: (st._bvps > 0 ? st._bvps : null), roe: (st._roe > 0 ? st._roe : null),
+    payoutPs: (st._payoutPs > 0 ? st._payoutPs : null), buyback: (m.buyback > 0 ? m.buyback : null),
     ke: isFinite(st._ke) ? st._ke : null, scen: scen, models: models,
     reverseText: revEl ? String(revEl.textContent || '').replace(/\s+/g, ' ').trim() : '',
     news: (typeof qcfNewsFor === 'function') ? qcfNewsFor(st.ticker) : [] };
@@ -6078,6 +6666,7 @@ function qcfBuildXlsxFromSnapshot(s) {
   var cur = s.currency, today = new Date().toISOString().slice(0, 10);
   function rowsOf(build) { var rs = []; build(function(n, cells) { rs.push('<row r="' + n + '">' + cells.join('') + '</row>'); }); return rs.join(''); }
   var isDiv = s.baseKind === 'dividendos';
+  var isRiSnap = s.route === 'financial' && s.scen && s.scen.base && s.scen.base.roe !== undefined && s.scen.base.roe !== null && s.bvps;
   var netDebt = isDiv ? 0 : ((s.debt !== null && s.cash !== null) ? s.debt - s.cash : 0);
   var sup = rowsOf(function(row) {
     row(1, [dcfCell('A1', 'str', 'INVERIQ — Calculadora Quant · ' + s.ticker, 1)]);
@@ -6097,33 +6686,47 @@ function qcfBuildXlsxFromSnapshot(s) {
     row(16, [dcfCell('A16', 'str', 'EPS (' + cur + ')', 2), s.eps !== null ? dcfCell('B16', 'num', s.eps, 3) : dcfCell('B16', 'str', '—', 0)]);
     row(17, [dcfCell('A17', 'str', 'BVPS (' + cur + ')', 2), s.bvps !== null ? dcfCell('B17', 'num', s.bvps, 3) : dcfCell('B17', 'str', '—', 0)]);
     row(18, [dcfCell('A18', 'str', 'ROE reportado', 2), s.roe !== null ? dcfCell('B18', 'num', s.roe / 100, 9) : dcfCell('B18', 'str', '—', 0)]);
-    row(19, [dcfCell('A19', 'str', 'Ke (costo de capital)', 2), s.ke !== null ? dcfCell('B19', 'num', s.ke / 100, 9) : dcfCell('B19', 'str', '—', 0)]);
+    row(19, [dcfCell('A19', 'str', 'Ke (costo de capital — supuesto INVERIQ, editable)', 2), s.ke !== null ? dcfCell('B19', 'num', s.ke / 100, 9) : dcfCell('B19', 'str', '—', 0)]);
     row(20, [dcfCell('A20', 'str', 'Las celdas en AZUL son supuestos editables: cámbialas y todo el modelo se recalcula.', 0)]);
     row(21, [dcfCell('A21', 'str', 'Supuestos por escenario', 6), dcfCell('B21', 'str', 'Bear', 6), dcfCell('C21', 'str', 'Base', 6), dcfCell('D21', 'str', 'Bull', 6)]);
     for (var i = 0; i < 5; i++) { var rr = 22 + i;
-      row(rr, [dcfCell('A' + rr, 'str', 'Crecimiento año ' + (i + 1), 2),
+      row(rr, [dcfCell('A' + rr, 'str', (isRiSnap ? 'ROE año ' : 'Crecimiento año ') + (i + 1), 2),
         dcfCell('B' + rr, 'num', s.scen.bear.g[i] / 100, 9), dcfCell('C' + rr, 'num', s.scen.base.g[i] / 100, 9), dcfCell('D' + rr, 'num', s.scen.bull.g[i] / 100, 9)]); }
     row(27, [dcfCell('A27', 'str', isDiv ? 'Ke por escenario' : 'WACC', 2), dcfCell('B27', 'num', s.scen.bear.wacc / 100, 9), dcfCell('C27', 'num', s.scen.base.wacc / 100, 9), dcfCell('D27', 'num', s.scen.bull.wacc / 100, 9)]);
     row(28, [dcfCell('A28', 'str', 'Crecimiento terminal', 2), dcfCell('B28', 'num', s.scen.bear.tg / 100, 9), dcfCell('C28', 'num', s.scen.base.tg / 100, 9), dcfCell('D28', 'num', s.scen.bull.tg / 100, 9)]);
   });
   var esc = rowsOf(function(row) {
-    row(1, [dcfCell('A1', 'str', 'INVERIQ — Escenarios · ' + s.ticker + (isDiv ? ' (dividendos descontados)' : ' (DCF)'), 1)]);
-    row(3, [dcfCell('A3', 'str', 'Año', 6), dcfCell('B3', 'str', 'Flujo Bear', 6), dcfCell('C3', 'str', 'Flujo Base', 6), dcfCell('D3', 'str', 'Flujo Bull', 6), dcfCell('E3', 'str', 'VP Bear', 6), dcfCell('F3', 'str', 'VP Base', 6), dcfCell('G3', 'str', 'VP Bull', 6)]);
+    row(1, [dcfCell('A1', 'str', 'INVERIQ — Escenarios · ' + s.ticker + (isRiSnap ? ' (ingreso residual por acción)' : (isDiv ? ' (dividendos descontados)' : ' (DCF)')), 1)]);
+    row(3, [dcfCell('A3', 'str', 'Año', 6), dcfCell('B3', 'str', isRiSnap ? 'Ingreso residual Bear' : 'Flujo Bear', 6), dcfCell('C3', 'str', isRiSnap ? 'Ingreso residual Base' : 'Flujo Base', 6), dcfCell('D3', 'str', isRiSnap ? 'Ingreso residual Bull' : 'Flujo Bull', 6), dcfCell('E3', 'str', 'VP Bear', 6), dcfCell('F3', 'str', 'VP Base', 6), dcfCell('G3', 'str', 'VP Bull', 6)]);
     var cols = ['B', 'C', 'D'];
     /* El motor en vivo proyecta con dcfCompute; aquí se reconstruye el flujo
-       año a año desde el snapshot para que las fórmulas queden vivas. */
+       año a año desde el snapshot para que las fórmulas queden vivas. En la
+       escuela financiera el «flujo» es el ingreso residual por acción del
+       modelo multietapa: (ROE_t − Ke)·BV_{t−1}, con BV creciendo a g. */
     var flows = { bear: [], base: [], bull: [] };
-    ['bear', 'base', 'bull'].forEach(function(k) { var prev = s.baseValue; for (var i = 0; i < 5; i++) { prev = prev * (1 + s.scen[k].g[i] / 100); flows[k].push(prev); } });
+    var pvs = { bear: [], base: [], bull: [] };
+    if (isRiSnap) {
+      ['bear', 'base', 'bull'].forEach(function(k) {
+        var det = qcfResidualIncomeMulti(s.bvps, s.scen[k].roe, s.scen[k].wacc, s.scen[k].tg);
+        flows[k] = det ? det.ri : [0, 0, 0, 0, 0];
+        pvs[k] = det ? det.pvRi : [0, 0, 0, 0, 0];
+      });
+    } else {
+      ['bear', 'base', 'bull'].forEach(function(k) { var prev = s.baseValue; for (var i = 0; i < 5; i++) { prev = prev * (1 + s.scen[k].g[i] / 100); flows[k].push(prev); pvs[k].push(prev / Math.pow(1 + s.scen[k].wacc / 100, i + 1)); } });
+    }
     for (var i = 0; i < 5; i++) { var rr2 = 4 + i, cells = [dcfCell('A' + rr2, 'num', i + 1, 0)];
       cols.forEach(function(c, ci) { var k = ['bear', 'base', 'bull'][ci];
-        var f = i === 0 ? 'Supuestos!$B$10*(1+Supuestos!' + c + '22)' : c + (rr2 - 1) + '*(1+Supuestos!' + c + (22 + i) + ')';
+        var f;
+        if (isRiSnap) f = '(Supuestos!' + c + (22 + i) + '-Supuestos!' + c + '$27)*Supuestos!$B$17' + (i === 0 ? '' : '*POWER(1+Supuestos!' + c + '$28,' + i + ')');
+        else f = i === 0 ? 'Supuestos!$B$10*(1+Supuestos!' + c + '22)' : c + (rr2 - 1) + '*(1+Supuestos!' + c + (22 + i) + ')';
         cells.push(dcfCell(c + rr2, 'num', Math.round(flows[k][i] * 100) / 100, 3, f)); });
       ['E', 'F', 'G'].forEach(function(c, ci) { var fc = cols[ci], k2 = ['bear', 'base', 'bull'][ci];
-        var pv = flows[k2][i] / Math.pow(1 + s.scen[k2].wacc / 100, i + 1);
-        cells.push(dcfCell(c + rr2, 'num', Math.round(pv * 100) / 100, 3, fc + rr2 + '/POWER(1+Supuestos!' + fc + '$27,A' + rr2 + ')')); });
+        cells.push(dcfCell(c + rr2, 'num', Math.round(pvs[k2][i] * 100) / 100, 3, fc + rr2 + '/POWER(1+Supuestos!' + fc + '$27,A' + rr2 + ')')); });
       row(rr2, cells); }
     row(10, [dcfCell('A10', 'str', 'Valor por acción (' + cur + ')', 2), dcfCell('B10', 'num', s.scen.bear.v, 3), dcfCell('C10', 'num', s.scen.base.v, 3), dcfCell('D10', 'num', s.scen.bull.v, 3)]);
-    row(11, [dcfCell('A11', 'str', 'Nota: el valor por acción es el calculado por el motor en vivo de la calculadora (incluye su valor terminal de Gordon y, en DCF, la deuda neta). Las columnas de flujo y VP son la proyección viva ligada a Supuestos.', 0)]);
+    row(11, [dcfCell('A11', 'str', isRiSnap
+      ? 'Nota: el valor por acción es el calculado por el motor en vivo (BVPS + VP del ingreso residual explícito + VP del residual terminal, con el ROE desvaneciéndose a su nivel de largo plazo). Las columnas de ingreso residual y VP son la proyección viva ligada a Supuestos.'
+      : 'Nota: el valor por acción es el calculado por el motor en vivo de la calculadora (incluye su valor terminal de Gordon y, en DCF, la deuda neta). Las columnas de flujo y VP son la proyección viva ligada a Supuestos.', 0)]);
   });
   var mod = rowsOf(function(row) {
     row(1, [dcfCell('A1', 'str', 'INVERIQ — Football field · ' + s.ticker, 1)]);
@@ -6135,8 +6738,19 @@ function qcfBuildXlsxFromSnapshot(s) {
       else { row(r, [dcfCell('A' + r, 'str', label, 2), dcfCell('B' + r, 'num', model.mid, 3), dcfCell('C' + r, 'str', 'Rango: ' + (Math.round(model.lo * 100) / 100) + ' – ' + (Math.round(model.hi * 100) / 100), 0)]); }
       r++; }
     mrow('Escenarios (Bear/Base/Bull)', { mid: s.scen.base.v, lo: s.scen.bear.v, hi: s.scen.bull.v }, 'Escenarios!C10');
-    mrow('Dividendos (DDM · Gordon)', s.models.ddm, (s.dps !== null && s.ke !== null) ? 'Supuestos!B15*(1+Supuestos!C28)/(Supuestos!B19-Supuestos!C28)' : null);
-    mrow('Ingreso residual', s.models.ri, (s.bvps !== null && s.roe !== null && s.ke !== null) ? 'Supuestos!B17*(Supuestos!B18-Supuestos!C28)/(Supuestos!B19-Supuestos!C28)' : null);
+    if (s.route === 'financial') {
+      /* En bancos el ingreso residual es el modelo de REFERENCIA y va
+         primero; el DDM es contraste (sobre payout total si lo hay). La
+         fórmula de una etapa ya no reproduce el multietapa: sin fórmula,
+         el valor es el del motor en vivo. */
+      mrow('Ingreso residual — modelo de referencia (bancos)', s.models.ri, null);
+      mrow(s.payoutPs ? 'Dividendos (DDM · Gordon) — contraste sobre payout total (dividendos + recompras)' : 'Dividendos (DDM · Gordon)', s.models.ddm, s.payoutPs ? null : ((s.dps !== null && s.ke !== null) ? 'Supuestos!B15*(1+Supuestos!C28)/(Supuestos!B19-Supuestos!C28)' : null));
+    } else {
+      mrow('Dividendos (DDM · Gordon)', s.models.ddm, (s.dps !== null && s.ke !== null) ? 'Supuestos!B15*(1+Supuestos!C28)/(Supuestos!B19-Supuestos!C28)' : null);
+      /* El ingreso residual del motor ya es multietapa (5 años + fade):
+         la fórmula de una etapa no lo reproduce; va el valor del motor. */
+      mrow('Ingreso residual', s.models.ri, null);
+    }
     mrow('Comparables (múltiplos)', s.models.comps, null);
     mrow('Graham', s.models.graham, (s.eps !== null && s.bvps !== null) ? 'SQRT(22.5*Supuestos!B16*Supuestos!B17)' : null);
     mrow('PEG (Lynch)', s.models.peg, null);
@@ -6271,7 +6885,7 @@ document.addEventListener('DOMContentLoaded', function() {
 function udcfDescargar() { qcfGateOpen(); }
 /* ---------- Init ---------- */
 if (typeof module !== 'undefined' && module.exports) {
-  module.exports = { dcfCompute: dcfCompute, dcfBuildXlsx: dcfBuildXlsx, dcfZip: dcfZip, dcfCrc32: dcfCrc32, dcfRevSolveGrowth: dcfRevSolveGrowth, dcfRevSolveWacc: dcfRevSolveWacc, dcfRevBisect: dcfRevBisect, udcfExtractFacts: udcfExtractFacts, udcfScenarios: udcfScenarios, udcfBuildXlsx: udcfBuildXlsx, udcfFadePath: udcfFadePath, qcfIsEtf: qcfIsEtf, qcfClassifySic: qcfClassifySic, qcfDdm: qcfDdm, qcfResidualIncome: qcfResidualIncome, qcfComparables: qcfComparables, qcfGraham: qcfGraham, qcfPeg: qcfPeg, qcfImpliedGrowth: qcfImpliedGrowth, qcfImpliedRoe: qcfImpliedRoe, udcfExtractMetrics: udcfExtractMetrics, qcfSnapshot: qcfSnapshot, qcfBuildXlsxFromSnapshot: qcfBuildXlsxFromSnapshot, qcfSaveCase: qcfSaveCase, qcfCasesLoad: qcfCasesLoad, qcfGateValidate: qcfGateValidate, QCF_SEED_CASES: QCF_SEED_CASES };
+  module.exports = { dcfCompute: dcfCompute, dcfBuildXlsx: dcfBuildXlsx, dcfZip: dcfZip, dcfCrc32: dcfCrc32, dcfRevSolveGrowth: dcfRevSolveGrowth, dcfRevSolveWacc: dcfRevSolveWacc, dcfRevBisect: dcfRevBisect, udcfExtractFacts: udcfExtractFacts, udcfScenarios: udcfScenarios, udcfBuildXlsx: udcfBuildXlsx, udcfFadePath: udcfFadePath, qcfIsEtf: qcfIsEtf, qcfClassifySic: qcfClassifySic, qcfDdm: qcfDdm, qcfResidualIncome: qcfResidualIncome, qcfComparables: qcfComparables, qcfGraham: qcfGraham, qcfPeg: qcfPeg, qcfImpliedGrowth: qcfImpliedGrowth, qcfImpliedRoe: qcfImpliedRoe, udcfExtractMetrics: udcfExtractMetrics, qcfSnapshot: qcfSnapshot, qcfBuildXlsxFromSnapshot: qcfBuildXlsxFromSnapshot, qcfSaveCase: qcfSaveCase, qcfCasesLoad: qcfCasesLoad, qcfGateValidate: qcfGateValidate, qcfRevBuildXlsx: qcfRevBuildXlsx, qcfRevData: qcfRevData, qcfReverseReading: qcfReverseReading, qcfResidualIncomeMulti: qcfResidualIncomeMulti, QCF_SEED_CASES: QCF_SEED_CASES };
 }
 (function dcfInit() {
   if (typeof document === 'undefined') return; /* node: solo exporta dcfCompute/dcfBuildXlsx */
