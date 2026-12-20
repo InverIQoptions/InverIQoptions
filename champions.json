@@ -1,8 +1,9 @@
 {
  "version": 1,
- "generado": "2026-12-19T13:04:11-06:00",
+ "generado": "2026-12-19T13:19:24-06:00",
  "seccion": "Equity Research Champions",
  "motor": "MARK VI.1 — Paso 4 Formula First",
+ "engine_version": "VI.1 + mejoras autorizadas 2026-12-19",
  "fuente": {
   "tipo": "workbooks-sectoriales",
   "descripcion": "Campeonatos oficiales extraídos de los workbooks Paso 4 Formula First de INVERIQ (controles Python del Registry + fórmulas recalculadas). Snapshots del 24 ago al 1 sep 2026.",
@@ -15,6 +16,7 @@
    "sector_es": "Financieros",
    "tipo": "genuino",
    "fecha_snapshot": "2026-09-01",
+   "raw_fingerprint": "252ed46ec96c2da7",
    "campeon": {
     "ticker": "RILY",
     "empresa": "BRC Group Holdings, Inc.",
@@ -22,7 +24,8 @@
     "pokemon": "CHARMANDER EGG",
     "fds_integrated": 8.1505,
     "fds_base": 8.5465,
-    "allocation": 7.419
+    "allocation": 7.419,
+    "lectura_tecnica": null
    },
    "retador": {
     "ticker": "TBBK",
@@ -40,10 +43,12 @@
       "arena": "SMALL",
       "fds_integrated": 8.1505,
       "allocation": 7.419,
-      "risk_score": 1.7949
+      "risk_score": 1.7949,
+      "lectura_tecnica": null
      },
      "retador_ticker": "TREE",
-     "margen": 0.947
+     "margen": 0.947,
+     "defensa_cerrada": false
     },
     {
      "industria": "Banks - Regional",
@@ -54,10 +59,12 @@
       "arena": "MID",
       "fds_integrated": 7.6069,
       "allocation": 5.8315,
-      "risk_score": 4.6678
+      "risk_score": 4.6678,
+      "lectura_tecnica": null
      },
      "retador_ticker": "CASH",
-     "margen": 0.67
+     "margen": 0.67,
+     "defensa_cerrada": false
     },
     {
      "industria": "Closed-End Fund - Debt",
@@ -68,10 +75,12 @@
       "arena": "SMALL",
       "fds_integrated": 7.3409,
       "allocation": 6.5644,
-      "risk_score": 2.1154
+      "risk_score": 2.1154,
+      "lectura_tecnica": null
      },
      "retador_ticker": "RMI",
-     "margen": 3.552
+     "margen": 3.552,
+     "defensa_cerrada": false
     },
     {
      "industria": "Asset Management",
@@ -82,10 +91,12 @@
       "arena": "SMALL",
       "fds_integrated": 7.1975,
       "allocation": 5.7479,
-      "risk_score": 4.028
+      "risk_score": 4.028,
+      "lectura_tecnica": null
      },
      "retador_ticker": "APAM",
-     "margen": 1.466
+     "margen": 1.466,
+     "defensa_cerrada": false
     },
     {
      "industria": "Insurance Brokers",
@@ -96,10 +107,12 @@
       "arena": "LARGE",
       "fds_integrated": 6.6929,
       "allocation": 5.1913,
-      "risk_score": 4.4871
+      "risk_score": 4.4871,
+      "lectura_tecnica": null
      },
      "retador_ticker": "WTW",
-     "margen": 0.116
+     "margen": 0.116,
+     "defensa_cerrada": false
     },
     {
      "industria": "Banks - Diversified",
@@ -110,10 +123,12 @@
       "arena": "MID",
       "fds_integrated": 6.6832,
       "allocation": 5.9705,
-      "risk_score": 2.1329
+      "risk_score": 2.1329,
+      "lectura_tecnica": null
      },
      "retador_ticker": "WFC",
-     "margen": 1.213
+     "margen": 1.213,
+     "defensa_cerrada": false
     },
     {
      "industria": "Insurance - Property & Casualty",
@@ -124,10 +139,12 @@
       "arena": "MID",
       "fds_integrated": 6.6559,
       "allocation": 6.0106,
-      "risk_score": 1.939
+      "risk_score": 1.939,
+      "lectura_tecnica": null
      },
      "retador_ticker": "HRTG",
-     "margen": 0.057
+     "margen": 0.057,
+     "defensa_cerrada": true
     },
     {
      "industria": "Insurance - Specialty",
@@ -138,10 +155,12 @@
       "arena": "SMALL",
       "fds_integrated": 6.6006,
       "allocation": 5.1056,
-      "risk_score": 4.5299
+      "risk_score": 4.5299,
+      "lectura_tecnica": null
      },
      "retador_ticker": "AXS",
-     "margen": 0.111
+     "margen": 0.111,
+     "defensa_cerrada": false
     },
     {
      "industria": "Capital Markets",
@@ -152,10 +171,12 @@
       "arena": "LARGE",
       "fds_integrated": 6.4684,
       "allocation": 4.8657,
-      "risk_score": 4.9554
+      "risk_score": 4.9554,
+      "lectura_tecnica": null
      },
      "retador_ticker": "FUTU",
-     "margen": 0.456
+     "margen": 0.456,
+     "defensa_cerrada": false
     },
     {
      "industria": "Mortgage Finance",
@@ -166,10 +187,12 @@
       "arena": "SMALL",
       "fds_integrated": 6.3083,
       "allocation": 5.2945,
-      "risk_score": 3.214
+      "risk_score": 3.214,
+      "lectura_tecnica": null
      },
      "retador_ticker": "VEL",
-     "margen": 0.498
+     "margen": 0.498,
+     "defensa_cerrada": false
     },
     {
      "industria": "Insurance - Life",
@@ -180,10 +203,12 @@
       "arena": "MID",
       "fds_integrated": 6.1741,
       "allocation": 4.6798,
-      "risk_score": 4.8407
+      "risk_score": 4.8407,
+      "lectura_tecnica": null
      },
      "retador_ticker": "BHF",
-     "margen": 0.013
+     "margen": 0.013,
+     "defensa_cerrada": true
     },
     {
      "industria": "Insurance - Diversified",
@@ -194,10 +219,12 @@
       "arena": "LARGE",
       "fds_integrated": 6.131,
       "allocation": 4.8606,
-      "risk_score": 4.1442
+      "risk_score": 4.1442,
+      "lectura_tecnica": null
      },
      "retador_ticker": "HIG",
-     "margen": 0.251
+     "margen": 0.251,
+     "defensa_cerrada": false
     },
     {
      "industria": "Financial Data & Stock Exchanges",
@@ -208,10 +235,12 @@
       "arena": "SMALL",
       "fds_integrated": 6.0567,
       "allocation": 5.192,
-      "risk_score": 2.8555
+      "risk_score": 2.8555,
+      "lectura_tecnica": null
      },
      "retador_ticker": "MSCI",
-     "margen": 0.368
+     "margen": 0.368,
+     "defensa_cerrada": false
     },
     {
      "industria": "Credit Services",
@@ -222,10 +251,12 @@
       "arena": "SMALL",
       "fds_integrated": 5.9886,
       "allocation": 4.5347,
-      "risk_score": 4.8555
+      "risk_score": 4.8555,
+      "lectura_tecnica": null
      },
      "retador_ticker": "MA",
-     "margen": 0.127
+     "margen": 0.127,
+     "defensa_cerrada": false
     },
     {
      "industria": "Insurance - Reinsurance",
@@ -236,10 +267,12 @@
       "arena": "MID",
       "fds_integrated": 5.6296,
       "allocation": 4.7468,
-      "risk_score": 3.1364
+      "risk_score": 3.1364,
+      "lectura_tecnica": null
      },
      "retador_ticker": "RNR",
-     "margen": 0.064
+     "margen": 0.064,
+     "defensa_cerrada": true
     },
     {
      "industria": "Shell Companies",
@@ -250,10 +283,12 @@
       "arena": "MID",
       "fds_integrated": 4.5774,
       "allocation": 3.433,
-      "risk_score": 5.0
+      "risk_score": 5.0,
+      "lectura_tecnica": null
      },
      "retador_ticker": null,
-     "margen": null
+     "margen": null,
+     "defensa_cerrada": false
     }
    ],
    "fact_card": {
@@ -273,7 +308,8 @@
     "Survival Haircut": 0.9103,
     "Allocation Score": 7.419,
     "Final Role": "XLF SECTOR CHAMPION"
-   }
+   },
+   "huella_datos": "81970503d609c368"
   },
   {
    "etf": "XLV",
@@ -281,6 +317,7 @@
    "sector_es": "Salud",
    "tipo": "genuino",
    "fecha_snapshot": "2026-09-01",
+   "raw_fingerprint": "7c5244833f652a05",
    "campeon": {
     "ticker": "IRWD",
     "empresa": "Ironwood Pharmaceuticals, Inc.",
@@ -288,7 +325,13 @@
     "pokemon": "CHARMANDER",
     "fds_integrated": 7.8584,
     "fds_base": 8.0775,
-    "allocation": 7.4669
+    "allocation": 7.4669,
+    "lectura_tecnica": {
+     "score": 4.44,
+     "verdict": "WEAK",
+     "rank": 8,
+     "fuente": "Matriz Técnica (arena 11)"
+    }
    },
    "retador": {
     "ticker": "NUTX",
@@ -306,10 +349,17 @@
       "arena": "SMALL",
       "fds_integrated": 7.8584,
       "allocation": 7.4669,
-      "risk_score": 0.9965
+      "risk_score": 0.9965,
+      "lectura_tecnica": {
+       "score": 4.44,
+       "verdict": "WEAK",
+       "rank": 8,
+       "fuente": "Matriz Técnica (arena 11)"
+      }
      },
      "retador_ticker": "INDV",
-     "margen": 1.615
+     "margen": 1.615,
+     "defensa_cerrada": false
     },
     {
      "industria": "Medical Care Facilities",
@@ -320,10 +370,12 @@
       "arena": "SMALL",
       "fds_integrated": 6.8042,
       "allocation": 6.1232,
-      "risk_score": 2.0019
+      "risk_score": 2.0019,
+      "lectura_tecnica": null
      },
      "retador_ticker": "DVA",
-     "margen": 0.856
+     "margen": 0.856,
+     "defensa_cerrada": false
     },
     {
      "industria": "Healthcare Plans",
@@ -334,10 +386,12 @@
       "arena": "MID",
       "fds_integrated": 6.5426,
       "allocation": 4.9573,
-      "risk_score": 4.8462
+      "risk_score": 4.8462,
+      "lectura_tecnica": null
      },
      "retador_ticker": "OSCR",
-     "margen": 0.821
+     "margen": 0.821,
+     "defensa_cerrada": false
     },
     {
      "industria": "Biotechnology",
@@ -348,10 +402,12 @@
       "arena": "SMALL",
       "fds_integrated": 6.4719,
       "allocation": 5.4885,
-      "risk_score": 3.0389
+      "risk_score": 3.0389,
+      "lectura_tecnica": null
      },
      "retador_ticker": "INVA",
-     "margen": 0.519
+     "margen": 0.519,
+     "defensa_cerrada": false
     },
     {
      "industria": "Drug Manufacturers - General",
@@ -362,10 +418,12 @@
       "arena": "SMALL",
       "fds_integrated": 6.3642,
       "allocation": 5.0297,
-      "risk_score": 4.1937
+      "risk_score": 4.1937,
+      "lectura_tecnica": null
      },
      "retador_ticker": "BMY",
-     "margen": 0.583
+     "margen": 0.583,
+     "defensa_cerrada": false
     },
     {
      "industria": "Medical Instruments & Supplies",
@@ -376,10 +434,12 @@
       "arena": "LARGE",
       "fds_integrated": 6.3119,
       "allocation": 4.6468,
-      "risk_score": 5.2761
+      "risk_score": 5.2761,
+      "lectura_tecnica": null
      },
      "retador_ticker": "DXR",
-     "margen": 0.224
+     "margen": 0.224,
+     "defensa_cerrada": false
     },
     {
      "industria": "Diagnostics & Research",
@@ -390,10 +450,12 @@
       "arena": "MID",
       "fds_integrated": 6.2948,
       "allocation": 4.9518,
-      "risk_score": 4.2669
+      "risk_score": 4.2669,
+      "lectura_tecnica": null
      },
      "retador_ticker": "VCYT",
-     "margen": 0.531
+     "margen": 0.531,
+     "defensa_cerrada": false
     },
     {
      "industria": "Medical Distribution",
@@ -404,10 +466,12 @@
       "arena": "LARGE",
       "fds_integrated": 6.0879,
       "allocation": 4.8304,
-      "risk_score": 4.1313
+      "risk_score": 4.1313,
+      "lectura_tecnica": null
      },
      "retador_ticker": "COR",
-     "margen": 0.196
+     "margen": 0.196,
+     "defensa_cerrada": false
     },
     {
      "industria": "Medical Devices",
@@ -418,10 +482,12 @@
       "arena": "SMALL",
       "fds_integrated": 6.0818,
       "allocation": 4.5296,
-      "risk_score": 5.1045
+      "risk_score": 5.1045,
+      "lectura_tecnica": null
      },
      "retador_ticker": "INMD",
-     "margen": 0.022
+     "margen": 0.022,
+     "defensa_cerrada": true
     },
     {
      "industria": "Health Information Services",
@@ -432,10 +498,12 @@
       "arena": "MID",
       "fds_integrated": 5.7366,
       "allocation": 4.257,
-      "risk_score": 5.1585
+      "risk_score": 5.1585,
+      "lectura_tecnica": null
      },
      "retador_ticker": "CCLD",
-     "margen": 0.096
+     "margen": 0.096,
+     "defensa_cerrada": true
     },
     {
      "industria": "Pharmaceutical Retailers",
@@ -446,10 +514,12 @@
       "arena": "SMALL",
       "fds_integrated": 5.196,
       "allocation": 4.5565,
-      "risk_score": 2.4615
+      "risk_score": 2.4615,
+      "lectura_tecnica": null
      },
      "retador_ticker": "SCNX",
-     "margen": 1.144
+     "margen": 1.144,
+     "defensa_cerrada": false
     }
    ],
    "fact_card": {
@@ -469,7 +539,8 @@
     "Survival Haircut": 0.9502,
     "Allocation Score": 7.4669,
     "Final Role": "XLV SECTOR CHAMPION"
-   }
+   },
+   "huella_datos": "423bf42321742685"
   },
   {
    "etf": "XLC",
@@ -477,6 +548,7 @@
    "sector_es": "Comunicación",
    "tipo": "genuino",
    "fecha_snapshot": "2026-08-24",
+   "raw_fingerprint": "00f83bd6c91ece1c",
    "campeon": {
     "ticker": "WLY",
     "empresa": "John Wiley & Sons, Inc. Common Stock",
@@ -484,7 +556,13 @@
     "pokemon": "CHARMELEON",
     "fds_integrated": 7.4714,
     "fds_base": 7.9034,
-    "allocation": 6.8426
+    "allocation": 6.8426,
+    "lectura_tecnica": {
+     "score": 5.72,
+     "verdict": "NEUTRAL",
+     "rank": 5,
+     "fuente": "Matriz Técnica (arena 11)"
+    }
    },
    "retador": {
     "ticker": "ATEX",
@@ -502,10 +580,17 @@
       "arena": "MID",
       "fds_integrated": 7.4714,
       "allocation": 6.8426,
-      "risk_score": 1.6833
+      "risk_score": 1.6833,
+      "lectura_tecnica": {
+       "score": 5.72,
+       "verdict": "NEUTRAL",
+       "rank": 5,
+       "fuente": "Matriz Técnica (arena 11)"
+      }
      },
      "retador_ticker": "LEE",
-     "margen": 1.983
+     "margen": 1.983,
+     "defensa_cerrada": false
     },
     {
      "industria": "Telecom Services",
@@ -516,10 +601,12 @@
       "arena": "SMALL",
       "fds_integrated": 7.0707,
       "allocation": 5.2931,
-      "risk_score": 5.028
+      "risk_score": 5.028,
+      "lectura_tecnica": null
      },
      "retador_ticker": "CHTR",
-     "margen": 1.255
+     "margen": 1.255,
+     "defensa_cerrada": false
     },
     {
      "industria": "Broadcasting",
@@ -530,10 +617,12 @@
       "arena": "MID",
       "fds_integrated": 6.7218,
       "allocation": 5.79,
-      "risk_score": 2.7724
+      "risk_score": 2.7724,
+      "lectura_tecnica": null
      },
      "retador_ticker": "FUBO",
-     "margen": 1.258
+     "margen": 1.258,
+     "defensa_cerrada": false
     },
     {
      "industria": "Electronic Gaming & Multimedia",
@@ -544,10 +633,12 @@
       "arena": "SMALL",
       "fds_integrated": 6.6319,
       "allocation": 5.7411,
-      "risk_score": 2.6865
+      "risk_score": 2.6865,
+      "lectura_tecnica": null
      },
      "retador_ticker": "MSGM",
-     "margen": 0.034
+     "margen": 0.034,
+     "defensa_cerrada": true
     },
     {
      "industria": "Advertising Agencies",
@@ -558,10 +649,12 @@
       "arena": "LARGE",
       "fds_integrated": 6.4515,
       "allocation": 4.645,
-      "risk_score": 5.6002
+      "risk_score": 5.6002,
+      "lectura_tecnica": null
      },
      "retador_ticker": "KRKR",
-     "margen": 0.838
+     "margen": 0.838,
+     "defensa_cerrada": false
     },
     {
      "industria": "Internet Content & Information",
@@ -572,10 +665,12 @@
       "arena": "MID",
       "fds_integrated": 6.2549,
       "allocation": 4.9833,
-      "risk_score": 4.0658
+      "risk_score": 4.0658,
+      "lectura_tecnica": null
      },
      "retador_ticker": "EVER",
-     "margen": 0.181
+     "margen": 0.181,
+     "defensa_cerrada": false
     },
     {
      "industria": "Entertainment",
@@ -586,10 +681,12 @@
       "arena": "MID",
       "fds_integrated": 6.2032,
       "allocation": 4.827,
-      "risk_score": 4.4371
+      "risk_score": 4.4371,
+      "lectura_tecnica": null
      },
      "retador_ticker": "NFLX",
-     "margen": 0.004
+     "margen": 0.004,
+     "defensa_cerrada": true
     }
    ],
    "fact_card": {
@@ -609,7 +706,8 @@
     "Survival Haircut": 0.9158,
     "Allocation Score": 6.8426,
     "Final Role": "XLC SECTOR CHAMPION"
-   }
+   },
+   "huella_datos": "2db2a44ca3fca061"
   },
   {
    "etf": "XLP",
@@ -617,6 +715,7 @@
    "sector_es": "Consumo básico",
    "tipo": "genuino",
    "fecha_snapshot": "2026-08-31",
+   "raw_fingerprint": "0b87394e0f39543e",
    "campeon": {
     "ticker": "STZ",
     "empresa": "Constellation Brands, Inc. Common Stock",
@@ -624,7 +723,8 @@
     "pokemon": "CHARIZARD",
     "fds_integrated": 7.3559,
     "fds_base": 7.8951,
-    "allocation": 5.3979
+    "allocation": 5.3979,
+    "lectura_tecnica": null
    },
    "retador": {
     "ticker": "OLLI",
@@ -642,10 +742,12 @@
       "arena": "LARGE",
       "fds_integrated": 7.3559,
       "allocation": 5.3979,
-      "risk_score": 5.3235
+      "risk_score": 5.3235,
+      "lectura_tecnica": null
      },
      "retador_ticker": "FMX",
-     "margen": 1.572
+     "margen": 1.572,
+     "defensa_cerrada": false
     },
     {
      "industria": "Discount Stores",
@@ -656,10 +758,12 @@
       "arena": "MID",
       "fds_integrated": 7.1396,
       "allocation": 5.7064,
-      "risk_score": 4.0147
+      "risk_score": 4.0147,
+      "lectura_tecnica": null
      },
      "retador_ticker": "DLTR",
-     "margen": 1.105
+     "margen": 1.105,
+     "defensa_cerrada": false
     },
     {
      "industria": "Packaged Foods",
@@ -670,10 +774,12 @@
       "arena": "SMALL",
       "fds_integrated": 7.0895,
       "allocation": 5.6474,
-      "risk_score": 4.0684
+      "risk_score": 4.0684,
+      "lectura_tecnica": null
      },
      "retador_ticker": "BRBR",
-     "margen": 0.425
+     "margen": 0.425,
+     "defensa_cerrada": false
     },
     {
      "industria": "Farm Products",
@@ -684,10 +790,12 @@
       "arena": "SMALL",
       "fds_integrated": 6.6067,
       "allocation": 5.1508,
-      "risk_score": 4.4076
+      "risk_score": 4.4076,
+      "lectura_tecnica": null
      },
      "retador_ticker": "CALM",
-     "margen": 0.05
+     "margen": 0.05,
+     "defensa_cerrada": true
     },
     {
      "industria": "Education & Training Services",
@@ -698,10 +806,12 @@
       "arena": "SMALL",
       "fds_integrated": 6.4348,
       "allocation": 4.937,
-      "risk_score": 4.6555
+      "risk_score": 4.6555,
+      "lectura_tecnica": null
      },
      "retador_ticker": "PXED",
-     "margen": 0.904
+     "margen": 0.904,
+     "defensa_cerrada": false
     },
     {
      "industria": "Beverages - Wineries & Distilleries",
@@ -712,10 +822,12 @@
       "arena": "LARGE",
       "fds_integrated": 6.4283,
       "allocation": 5.0592,
-      "risk_score": 4.2598
+      "risk_score": 4.2598,
+      "lectura_tecnica": null
      },
      "retador_ticker": "DEO",
-     "margen": 0.278
+     "margen": 0.278,
+     "defensa_cerrada": false
     },
     {
      "industria": "Tobacco",
@@ -726,10 +838,12 @@
       "arena": "LARGE",
       "fds_integrated": 6.3549,
       "allocation": 5.6369,
-      "risk_score": 2.2596
+      "risk_score": 2.2596,
+      "lectura_tecnica": null
      },
      "retador_ticker": "PM",
-     "margen": 0.751
+     "margen": 0.751,
+     "defensa_cerrada": false
     },
     {
      "industria": "Confectioners",
@@ -740,10 +854,12 @@
       "arena": "LARGE",
       "fds_integrated": 6.0763,
       "allocation": 4.8416,
-      "risk_score": 4.0637
+      "risk_score": 4.0637,
+      "lectura_tecnica": null
      },
      "retador_ticker": "MDLZ",
-     "margen": 0.391
+     "margen": 0.391,
+     "defensa_cerrada": false
     },
     {
      "industria": "Beverages - Non-Alcoholic",
@@ -754,10 +870,12 @@
       "arena": "MID",
       "fds_integrated": 6.0135,
       "allocation": 4.6977,
-      "risk_score": 4.3763
+      "risk_score": 4.3763,
+      "lectura_tecnica": null
      },
      "retador_ticker": "KO",
-     "margen": 0.169
+     "margen": 0.169,
+     "defensa_cerrada": false
     },
     {
      "industria": "Grocery Stores",
@@ -768,10 +886,12 @@
       "arena": "LARGE",
       "fds_integrated": 5.7684,
       "allocation": 4.327,
-      "risk_score": 4.9975
+      "risk_score": 4.9975,
+      "lectura_tecnica": null
      },
      "retador_ticker": "VLGEA",
-     "margen": 0.046
+     "margen": 0.046,
+     "defensa_cerrada": true
     },
     {
      "industria": "Household & Personal Products",
@@ -782,10 +902,12 @@
       "arena": "MID",
       "fds_integrated": 5.6868,
       "allocation": 4.4458,
-      "risk_score": 4.3643
+      "risk_score": 4.3643,
+      "lectura_tecnica": null
      },
      "retador_ticker": "UG",
-     "margen": 0.007
+     "margen": 0.007,
+     "defensa_cerrada": true
     },
     {
      "industria": "Food Distribution",
@@ -796,10 +918,12 @@
       "arena": "LARGE",
       "fds_integrated": 5.6809,
       "allocation": 4.2685,
-      "risk_score": 4.9723
+      "risk_score": 4.9723,
+      "lectura_tecnica": null
      },
      "retador_ticker": "ANDE",
-     "margen": 0.01
+     "margen": 0.01,
+     "defensa_cerrada": true
     }
    ],
    "fact_card": {
@@ -819,7 +943,8 @@
     "Survival Haircut": 0.7338,
     "Allocation Score": 5.3979,
     "Final Role": "XLP SECTOR CHAMPION"
-   }
+   },
+   "huella_datos": "fcbc285ab4ec5548"
   },
   {
    "etf": "XLY",
@@ -827,6 +952,7 @@
    "sector_es": "Consumo discrecional",
    "tipo": "genuino",
    "fecha_snapshot": "2026-08-31",
+   "raw_fingerprint": "cea67e6a56600d1e",
    "campeon": {
     "ticker": "DECK",
     "empresa": "Deckers Outdoor Corporation Common Stock",
@@ -834,7 +960,8 @@
     "pokemon": "CHARIZARD",
     "fds_integrated": 7.175,
     "fds_base": 7.4014,
-    "allocation": 6.0117
+    "allocation": 6.0117,
+    "lectura_tecnica": null
    },
    "retador": {
     "ticker": "HRB",
@@ -852,10 +979,12 @@
       "arena": "LARGE",
       "fds_integrated": 7.175,
       "allocation": 6.0117,
-      "risk_score": 3.2428
+      "risk_score": 3.2428,
+      "lectura_tecnica": null
      },
      "retador_ticker": "CROX",
-     "margen": 0.251
+     "margen": 0.251,
+     "defensa_cerrada": false
     },
     {
      "industria": "Personal Services",
@@ -866,10 +995,12 @@
       "arena": "MID",
       "fds_integrated": 7.1436,
       "allocation": 6.0289,
-      "risk_score": 3.1209
+      "risk_score": 3.1209,
+      "lectura_tecnica": null
      },
      "retador_ticker": "FTDR",
-     "margen": 0.946
+     "margen": 0.946,
+     "defensa_cerrada": false
     },
     {
      "industria": "Auto Manufacturers",
@@ -880,10 +1011,12 @@
       "arena": "SMALL",
       "fds_integrated": 7.1324,
       "allocation": 5.9319,
-      "risk_score": 3.3663
+      "risk_score": 3.3663,
+      "lectura_tecnica": null
      },
      "retador_ticker": "RACE",
-     "margen": 0.881
+     "margen": 0.881,
+     "defensa_cerrada": false
     },
     {
      "industria": "Apparel Manufacturing",
@@ -894,10 +1027,12 @@
       "arena": "MID",
       "fds_integrated": 7.0346,
       "allocation": 5.4374,
-      "risk_score": 4.541
+      "risk_score": 4.541,
+      "lectura_tecnica": null
      },
      "retador_ticker": "RL",
-     "margen": 0.491
+     "margen": 0.491,
+     "defensa_cerrada": false
     },
     {
      "industria": "Specialty Retail",
@@ -908,10 +1043,12 @@
       "arena": "SMALL",
       "fds_integrated": 6.9602,
       "allocation": 5.4178,
-      "risk_score": 4.432
+      "risk_score": 4.432,
+      "lectura_tecnica": null
      },
      "retador_ticker": "BBWI",
-     "margen": 0.325
+     "margen": 0.325,
+     "defensa_cerrada": false
     },
     {
      "industria": "Restaurants",
@@ -922,10 +1059,12 @@
       "arena": "MID",
       "fds_integrated": 6.8238,
       "allocation": 4.8103,
-      "risk_score": 5.9013
+      "risk_score": 5.9013,
+      "lectura_tecnica": null
      },
      "retador_ticker": "YUM",
-     "margen": 0.986
+     "margen": 0.986,
+     "defensa_cerrada": false
     },
     {
      "industria": "Recreational Vehicles",
@@ -936,10 +1075,12 @@
       "arena": "MID",
       "fds_integrated": 6.8017,
       "allocation": 5.1499,
-      "risk_score": 4.8571
+      "risk_score": 4.8571,
+      "lectura_tecnica": null
      },
      "retador_ticker": "MAMO",
-     "margen": 0.864
+     "margen": 0.864,
+     "defensa_cerrada": false
     },
     {
      "industria": "Lodging",
@@ -950,10 +1091,12 @@
       "arena": "MID",
       "fds_integrated": 6.7814,
       "allocation": 5.8065,
-      "risk_score": 2.8752
+      "risk_score": 2.8752,
+      "lectura_tecnica": null
      },
      "retador_ticker": "WH",
-     "margen": 0.284
+     "margen": 0.284,
+     "defensa_cerrada": false
     },
     {
      "industria": "Resorts & Casinos",
@@ -964,10 +1107,12 @@
       "arena": "MID",
       "fds_integrated": 6.7657,
       "allocation": 5.6197,
-      "risk_score": 3.3878
+      "risk_score": 3.3878,
+      "lectura_tecnica": null
      },
      "retador_ticker": "HGV",
-     "margen": 0.531
+     "margen": 0.531,
+     "defensa_cerrada": false
     },
     {
      "industria": "Travel Services",
@@ -978,10 +1123,12 @@
       "arena": "LARGE",
       "fds_integrated": 6.7361,
       "allocation": 5.2173,
-      "risk_score": 4.5094
+      "risk_score": 4.5094,
+      "lectura_tecnica": null
      },
      "retador_ticker": "TCOM",
-     "margen": 0.599
+     "margen": 0.599,
+     "defensa_cerrada": false
     },
     {
      "industria": "Auto & Truck Dealerships",
@@ -992,10 +1139,12 @@
       "arena": "MID",
       "fds_integrated": 6.731,
       "allocation": 5.6857,
-      "risk_score": 3.1058
+      "risk_score": 3.1058,
+      "lectura_tecnica": null
      },
      "retador_ticker": "ABG",
-     "margen": 0.694
+     "margen": 0.694,
+     "defensa_cerrada": false
     },
     {
      "industria": "Leisure",
@@ -1006,10 +1155,12 @@
       "arena": "MID",
       "fds_integrated": 6.6914,
       "allocation": 5.0092,
-      "risk_score": 5.028
+      "risk_score": 5.028,
+      "lectura_tecnica": null
      },
      "retador_ticker": "HAS",
-     "margen": 0.39
+     "margen": 0.39,
+     "defensa_cerrada": false
     },
     {
      "industria": "Auto Parts",
@@ -1020,10 +1171,12 @@
       "arena": "SMALL",
       "fds_integrated": 6.5078,
       "allocation": 6.0832,
-      "risk_score": 1.3048
+      "risk_score": 1.3048,
+      "lectura_tecnica": null
      },
      "retador_ticker": "GTX",
-     "margen": 0.301
+     "margen": 0.301,
+     "defensa_cerrada": false
     },
     {
      "industria": "Residential Construction",
@@ -1034,10 +1187,12 @@
       "arena": "LARGE",
       "fds_integrated": 6.4969,
       "allocation": 5.0446,
-      "risk_score": 4.4706
+      "risk_score": 4.4706,
+      "lectura_tecnica": null
      },
      "retador_ticker": "PHM",
-     "margen": 0.231
+     "margen": 0.231,
+     "defensa_cerrada": false
     },
     {
      "industria": "Gambling",
@@ -1048,10 +1203,12 @@
       "arena": "MID",
       "fds_integrated": 6.4332,
       "allocation": 5.0922,
-      "risk_score": 4.1692
+      "risk_score": 4.1692,
+      "lectura_tecnica": null
      },
      "retador_ticker": "INSE",
-     "margen": 0.191
+     "margen": 0.191,
+     "defensa_cerrada": false
     },
     {
      "industria": "Internet Retail",
@@ -1062,10 +1219,12 @@
       "arena": "LARGE",
       "fds_integrated": 6.3416,
       "allocation": 4.6223,
-      "risk_score": 5.4223
+      "risk_score": 5.4223,
+      "lectura_tecnica": null
      },
      "retador_ticker": "ETSY",
-     "margen": 0.367
+     "margen": 0.367,
+     "defensa_cerrada": false
     },
     {
      "industria": "Packaging & Containers",
@@ -1076,10 +1235,12 @@
       "arena": "MID",
       "fds_integrated": 6.2462,
       "allocation": 5.2956,
-      "risk_score": 3.0437
+      "risk_score": 3.0437,
+      "lectura_tecnica": null
      },
      "retador_ticker": "CCK",
-     "margen": 0.273
+     "margen": 0.273,
+     "defensa_cerrada": false
     },
     {
      "industria": "Luxury Goods",
@@ -1090,10 +1251,12 @@
       "arena": "LARGE",
       "fds_integrated": 6.2137,
       "allocation": 4.4295,
-      "risk_score": 5.7426
+      "risk_score": 5.7426,
+      "lectura_tecnica": null
      },
      "retador_ticker": "SIG",
-     "margen": 0.82
+     "margen": 0.82,
+     "defensa_cerrada": false
     },
     {
      "industria": "Department Stores",
@@ -1104,10 +1267,12 @@
       "arena": "MID",
       "fds_integrated": 6.1935,
       "allocation": 4.7863,
-      "risk_score": 4.5441
+      "risk_score": 4.5441,
+      "lectura_tecnica": null
      },
      "retador_ticker": "DDS",
-     "margen": 1.811
+     "margen": 1.811,
+     "defensa_cerrada": false
     },
     {
      "industria": "Furnishings, Fixtures & Appliances",
@@ -1118,10 +1283,12 @@
       "arena": "MID",
       "fds_integrated": 6.1309,
       "allocation": 4.4814,
-      "risk_score": 5.381
+      "risk_score": 5.381,
+      "lectura_tecnica": null
      },
      "retador_ticker": "HBB",
-     "margen": 0.182
+     "margen": 0.182,
+     "defensa_cerrada": false
     },
     {
      "industria": "Apparel Retail",
@@ -1132,10 +1299,12 @@
       "arena": "SMALL",
       "fds_integrated": 6.0841,
       "allocation": 4.8217,
-      "risk_score": 4.1497
+      "risk_score": 4.1497,
+      "lectura_tecnica": null
      },
      "retador_ticker": "ANF",
-     "margen": 0.096
+     "margen": 0.096,
+     "defensa_cerrada": true
     },
     {
      "industria": "Home Improvement Retail",
@@ -1146,10 +1315,12 @@
       "arena": "LARGE",
       "fds_integrated": 5.6784,
       "allocation": 4.5149,
-      "risk_score": 4.098
+      "risk_score": 4.098,
+      "lectura_tecnica": null
      },
      "retador_ticker": "HVT",
-     "margen": 0.161
+     "margen": 0.161,
+     "defensa_cerrada": false
     },
     {
      "industria": "Textile Manufacturing",
@@ -1160,10 +1331,12 @@
       "arena": "SMALL",
       "fds_integrated": 4.8669,
       "allocation": 3.9878,
-      "risk_score": 3.6124
+      "risk_score": 3.6124,
+      "lectura_tecnica": null
      },
      "retador_ticker": "AIN",
-     "margen": 0.449
+     "margen": 0.449,
+     "defensa_cerrada": false
     }
    ],
    "fact_card": {
@@ -1183,7 +1356,8 @@
     "Survival Haircut": 0.8379,
     "Allocation Score": 6.0117,
     "Final Role": "XLY SECTOR CHAMPION"
-   }
+   },
+   "huella_datos": "aa10c77c8ca9b499"
   },
   {
    "etf": "XLU",
@@ -1191,6 +1365,7 @@
    "sector_es": "Servicios públicos",
    "tipo": "genuino",
    "fecha_snapshot": "2026-08-24",
+   "raw_fingerprint": "415a751ee79deb18",
    "campeon": {
     "ticker": "CEPU",
     "empresa": "Central Puerto S.A. American Depositary Shares (each represents ten Common Shares)",
@@ -1198,7 +1373,13 @@
     "pokemon": "CHARMANDER",
     "fds_integrated": 7.0716,
     "fds_base": 7.1705,
-    "allocation": 5.5787
+    "allocation": 5.5787,
+    "lectura_tecnica": {
+     "score": 3.96,
+     "verdict": "WEAK",
+     "rank": 10,
+     "fuente": "Matriz Técnica (arena 11)"
+    }
    },
    "retador": {
     "ticker": "RNW",
@@ -1216,10 +1397,17 @@
       "arena": "SMALL",
       "fds_integrated": 7.0716,
       "allocation": 5.5787,
-      "risk_score": 4.2221
+      "risk_score": 4.2221,
+      "lectura_tecnica": {
+       "score": 3.96,
+       "verdict": "WEAK",
+       "rank": 10,
+       "fuente": "Matriz Técnica (arena 11)"
+      }
      },
      "retador_ticker": "EIX",
-     "margen": 0.4
+     "margen": 0.4,
+     "defensa_cerrada": false
     },
     {
      "industria": "Utilities - Renewable",
@@ -1230,10 +1418,12 @@
       "arena": "MID",
       "fds_integrated": 7.0366,
       "allocation": 6.2495,
-      "risk_score": 2.2372
+      "risk_score": 2.2372,
+      "lectura_tecnica": null
      },
      "retador_ticker": "ORA",
-     "margen": 1.109
+     "margen": 1.109,
+     "defensa_cerrada": false
     },
     {
      "industria": "Utilities - Independent Power Producers",
@@ -1244,10 +1434,12 @@
       "arena": "LARGE",
       "fds_integrated": 6.9239,
       "allocation": 5.6606,
-      "risk_score": 3.649
+      "risk_score": 3.649,
+      "lectura_tecnica": null
      },
      "retador_ticker": "NRG",
-     "margen": 0.456
+     "margen": 0.456,
+     "defensa_cerrada": false
     },
     {
      "industria": "Utilities - Diversified",
@@ -1258,10 +1450,12 @@
       "arena": "MID",
       "fds_integrated": 6.397,
       "allocation": 5.8783,
-      "risk_score": 1.6218
+      "risk_score": 1.6218,
+      "lectura_tecnica": null
      },
      "retador_ticker": "SRE",
-     "margen": 0.675
+     "margen": 0.675,
+     "defensa_cerrada": false
     },
     {
      "industria": "Utilities - Regulated Water",
@@ -1272,10 +1466,12 @@
       "arena": "LARGE",
       "fds_integrated": 6.3383,
       "allocation": 4.8269,
-      "risk_score": 4.7692
+      "risk_score": 4.7692,
+      "lectura_tecnica": null
      },
      "retador_ticker": "ARTNA",
-     "margen": 0.803
+     "margen": 0.803,
+     "defensa_cerrada": false
     },
     {
      "industria": "Utilities - Regulated Gas",
@@ -1286,10 +1482,12 @@
       "arena": "MID",
       "fds_integrated": 6.1353,
       "allocation": 4.8189,
-      "risk_score": 4.2912
+      "risk_score": 4.2912,
+      "lectura_tecnica": null
      },
      "retador_ticker": "ATO",
-     "margen": 0.627
+     "margen": 0.627,
+     "defensa_cerrada": false
     }
    ],
    "fact_card": {
@@ -1309,7 +1507,11 @@
     "Survival Haircut": 0.7889,
     "Allocation Score": 5.5787,
     "Final Role": "XLB SECTOR CHAMPION"
-   }
+   },
+   "huella_datos": "152f7bc3faa0a0cf",
+   "raw_fingerprint_xlb_archivo": "4b99affda09e7e57",
+   "huella_datos_xlb": "152f7bc3faa0a0cf",
+   "duplicado_detectado": true
   }
  ],
  "matriz_tecnica": {
@@ -1406,12 +1608,15 @@
    "tipo": "replica",
    "etiqueta": "Réplica — cobertura parcial declarada",
    "fecha_snapshot": "2026-12-19",
+   "engine_version": "VI.1 + mejoras autorizadas 2026-12-19",
+   "huella_raw": "c51d99f080d5312d",
    "campeon": {
     "ticker": "LPX",
     "empresa": "Louisiana-Pacific Corporation Common Stock",
     "industria": "Forest Products",
     "fds_integrated": 5.0,
-    "allocation": 3.75
+    "allocation": 3.75,
+    "lectura_tecnica": null
    },
    "industrias_con_campeon": 2,
    "cobertura_media_pct": 19.4,
@@ -1424,12 +1629,15 @@
    "tipo": "replica",
    "etiqueta": "Réplica — cobertura parcial declarada",
    "fecha_snapshot": "2026-12-19",
+   "engine_version": "VI.1 + mejoras autorizadas 2026-12-19",
+   "huella_raw": "bb461514b10a9aed",
    "campeon": {
     "ticker": "PROP",
     "empresa": "Prairie Operating Co.",
     "industria": "Oil & Gas Production",
     "fds_integrated": 7.6709,
-    "allocation": 6.863
+    "allocation": 6.863,
+    "lectura_tecnica": null
    },
    "industrias_con_campeon": 5,
    "cobertura_media_pct": 32.2,
@@ -1442,12 +1650,15 @@
    "tipo": "replica",
    "etiqueta": "Réplica — cobertura parcial declarada",
    "fecha_snapshot": "2026-12-19",
+   "engine_version": "VI.1 + mejoras autorizadas 2026-12-19",
+   "huella_raw": "ec9ef57324b17580",
    "campeon": {
     "ticker": "USLM",
     "empresa": "United States Lime & Minerals, Inc.",
     "industria": "Mining & Quarrying of Nonmetallic Minerals (No Fuels)",
-    "fds_integrated": 8.3976,
-    "allocation": 7.5812
+    "fds_integrated": 8.3328,
+    "allocation": 7.5226,
+    "lectura_tecnica": null
    },
    "industrias_con_campeon": 36,
    "cobertura_media_pct": 37.1,
@@ -1460,12 +1671,15 @@
    "tipo": "replica",
    "etiqueta": "Réplica — cobertura parcial declarada",
    "fecha_snapshot": "2026-12-19",
+   "engine_version": "VI.1 + mejoras autorizadas 2026-12-19",
+   "huella_raw": "1dfe38f96cbbfde2",
    "campeon": {
     "ticker": "ADBE",
     "empresa": "Adobe Inc.",
     "industria": "Computer Software: Prepackaged Software",
     "fds_integrated": 8.3325,
-    "allocation": 6.8499
+    "allocation": 6.8499,
+    "lectura_tecnica": null
    },
    "industrias_con_campeon": 11,
    "cobertura_media_pct": 36.3,
@@ -1478,12 +1692,15 @@
    "tipo": "replica",
    "etiqueta": "Réplica — cobertura parcial declarada",
    "fecha_snapshot": "2026-12-19",
+   "engine_version": "VI.1 + mejoras autorizadas 2026-12-19",
+   "huella_raw": "52ed336b3b5202dd",
    "campeon": {
     "ticker": "LRN",
     "empresa": "Stride, Inc. Common Stock",
     "industria": "Other Consumer Services",
     "fds_integrated": 6.0739,
-    "allocation": 4.3122
+    "allocation": 4.3122,
+    "lectura_tecnica": null
    },
    "industrias_con_campeon": 3,
    "cobertura_media_pct": 32.3,
@@ -1497,6 +1714,7 @@
   "Datos al snapshot de cada workbook (24 ago – 1 sep 2026); la sección se actualiza con la corrida diaria del motor MARK.",
   "Allocation Score PROVISIONAL: el pilar Geo/Reg del riesgo es input del analista por diseño y aún no se captura.",
   "Las réplicas son campeonatos generados por INVERIQ con la misma arquitectura y datos públicos reales, con cobertura parcial declarada; si Fer entrega el workbook original del sector, el original reemplaza a la réplica.",
-  "El archivo entregado como «XLB» contiene la corrida de Utilities (duplicado mal etiquetado): Materials no tiene corrida genuina y se presenta como réplica."
+  "El archivo entregado como «XLB» contiene la corrida de Utilities (duplicado mal etiquetado): Materials no tiene corrida genuina y se presenta como réplica.",
+  "Evolución autorizada 2026-12-19 («VI.1 + mejoras autorizadas 2026-12-19», NO es el MARK 6.3 de Fer): winsorización del Z fijada en ±3; regla de fallback del Z Industria → Familia → Sector con castigo de confianza por nivel (1.00/0.85/0.70); pilar Growth materializado por regla desde los espejos RAW bajo MISSING != ZERO (sin evidencia = declarado, nunca cero); sello RAW Fingerprint por corrida y por archivo; alerta oficial de defensa cerrada con margen ≤ 0.10 FDS; lectura técnica como badge complementario que jamás decide campeonatos (FDS-FIRST)."
  ]
 }
