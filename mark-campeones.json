@@ -1,8 +1,20 @@
 {
  "version": 1,
- "generado": "2026-12-18T17:41:39-06:00",
- "fecha_corrida": "2026-12-18",
+ "generado": "2026-12-21T17:50:37-06:00",
+ "fecha_corrida": "2026-12-21",
  "motor": "MARK VI.1",
+ "engine_version": "VI.1 + mejoras autorizadas 2026-12-19",
+ "huella_raw": "c43e6a7e915ffb5c",
+ "growth_cobertura_pct": 99.3,
+ "defensa_cerrada": [
+  {
+   "nivel": "industria",
+   "industria": "Insurance - Specialty",
+   "campeon": "ITIC",
+   "retador": "NMIH",
+   "margen_fds": 0.0655
+  }
+ ],
  "modo": "completo",
  "fuente": {
   "tipo": "workbook-registry",
@@ -35,13 +47,18 @@
     "pokemon": "CHARMANDER",
     "arena": "SMALL",
     "market_cap_usd_m": 697.9,
-    "fds_integrated": 7.3142,
+    "fds_integrated": 7.3089,
     "fds_base": 7.3858,
-    "allocation": 6.402,
+    "allocation": 6.3974,
     "risk_score": 2.4941,
     "risk_confidence": 0.85,
     "allocation_status": "PROVISIONAL",
-    "sector_rank": 1
+    "sector_rank": 1,
+    "defensa": {
+     "retador": "OPHC",
+     "margen_fds": 1.2943,
+     "cerrada": false
+    }
    },
    "podio": [
     {
@@ -51,13 +68,18 @@
      "pokemon": "CHARMANDER",
      "arena": "SMALL",
      "market_cap_usd_m": 697.9,
-     "fds_integrated": 7.3142,
+     "fds_integrated": 7.3089,
      "fds_base": 7.3858,
-     "allocation": 6.402,
+     "allocation": 6.3974,
      "risk_score": 2.4941,
      "risk_confidence": 0.85,
      "allocation_status": "PROVISIONAL",
-     "sector_rank": 1
+     "sector_rank": 1,
+     "defensa": {
+      "retador": "OPHC",
+      "margen_fds": 1.2943,
+      "cerrada": false
+     }
     },
     {
      "ticker": "RILY",
@@ -72,7 +94,12 @@
      "risk_score": 4.884,
      "risk_confidence": 0.85,
      "allocation_status": "PROVISIONAL",
-     "sector_rank": 2
+     "sector_rank": 2,
+     "defensa": {
+      "retador": "TREE",
+      "margen_fds": 0.8428,
+      "cerrada": false
+     }
     },
     {
      "ticker": "SLDE",
@@ -87,7 +114,12 @@
      "risk_score": 1.8806,
      "risk_confidence": 0.85,
      "allocation_status": "PROVISIONAL",
-     "sector_rank": 3
+     "sector_rank": 3,
+     "defensa": {
+      "retador": "HRTG",
+      "margen_fds": 0.9213,
+      "cerrada": false
+     }
     },
     {
      "ticker": "MIN",
@@ -102,7 +134,12 @@
      "risk_score": 2.5641,
      "risk_confidence": 0.65,
      "allocation_status": "PROVISIONAL",
-     "sector_rank": 4
+     "sector_rank": 4,
+     "defensa": {
+      "retador": "OCCI",
+      "margen_fds": 2.7216,
+      "cerrada": false
+     }
     },
     {
      "ticker": "AMG",
@@ -117,7 +154,16 @@
      "risk_score": 4.7989,
      "risk_confidence": 0.85,
      "allocation_status": "PROVISIONAL",
-     "sector_rank": 5
+     "sector_rank": 5,
+     "defensa": {
+      "retador": "DBRG",
+      "margen_fds": 1.4022,
+      "cerrada": false
+     },
+     "tecnica": {
+      "score": 6.13,
+      "verdict": "NEUTRAL"
+     }
     }
    ],
    "industrias": [
@@ -135,13 +181,18 @@
       "pokemon": "CHARMANDER",
       "arena": "SMALL",
       "market_cap_usd_m": 697.9,
-      "fds_integrated": 7.3142,
+      "fds_integrated": 7.3089,
       "fds_base": 7.3858,
-      "allocation": 6.402,
+      "allocation": 6.3974,
       "risk_score": 2.4941,
       "risk_confidence": 0.85,
       "allocation_status": "PROVISIONAL",
-      "sector_rank": 1
+      "sector_rank": 1,
+      "defensa": {
+       "retador": "OPHC",
+       "margen_fds": 1.2943,
+       "cerrada": false
+      }
      }
     },
     {
@@ -164,7 +215,12 @@
       "risk_score": 4.884,
       "risk_confidence": 0.85,
       "allocation_status": "PROVISIONAL",
-      "sector_rank": 2
+      "sector_rank": 2,
+      "defensa": {
+       "retador": "TREE",
+       "margen_fds": 0.8428,
+       "cerrada": false
+      }
      }
     },
     {
@@ -187,7 +243,12 @@
       "risk_score": 1.8806,
       "risk_confidence": 0.85,
       "allocation_status": "PROVISIONAL",
-      "sector_rank": 3
+      "sector_rank": 3,
+      "defensa": {
+       "retador": "HRTG",
+       "margen_fds": 0.9213,
+       "cerrada": false
+      }
      }
     },
     {
@@ -210,7 +271,12 @@
       "risk_score": 2.5641,
       "risk_confidence": 0.65,
       "allocation_status": "PROVISIONAL",
-      "sector_rank": 4
+      "sector_rank": 4,
+      "defensa": {
+       "retador": "OCCI",
+       "margen_fds": 2.7216,
+       "cerrada": false
+      }
      }
     },
     {
@@ -233,7 +299,16 @@
       "risk_score": 4.7989,
       "risk_confidence": 0.85,
       "allocation_status": "PROVISIONAL",
-      "sector_rank": 5
+      "sector_rank": 5,
+      "defensa": {
+       "retador": "DBRG",
+       "margen_fds": 1.4022,
+       "cerrada": false
+      },
+      "tecnica": {
+       "score": 6.13,
+       "verdict": "NEUTRAL"
+      }
      }
     },
     {
@@ -256,7 +331,12 @@
       "risk_score": 3.4587,
       "risk_confidence": 0.85,
       "allocation_status": "PROVISIONAL",
-      "sector_rank": 6
+      "sector_rank": 6,
+      "defensa": {
+       "retador": "XZO",
+       "margen_fds": 1.3766,
+       "cerrada": false
+      }
      }
     },
     {
@@ -279,7 +359,12 @@
       "risk_score": 4.0524,
       "risk_confidence": 0.85,
       "allocation_status": "PROVISIONAL",
-      "sector_rank": 7
+      "sector_rank": 7,
+      "defensa": {
+       "retador": "ENVA",
+       "margen_fds": 0.5625,
+       "cerrada": false
+      }
      }
     },
     {
@@ -302,7 +387,12 @@
       "risk_score": 4.9275,
       "risk_confidence": 0.85,
       "allocation_status": "PROVISIONAL",
-      "sector_rank": 8
+      "sector_rank": 8,
+      "defensa": {
+       "retador": "HG",
+       "margen_fds": 0.5349,
+       "cerrada": false
+      }
      }
     },
     {
@@ -325,7 +415,12 @@
       "risk_score": 3.8774,
       "risk_confidence": 0.85,
       "allocation_status": "PROVISIONAL",
-      "sector_rank": 9
+      "sector_rank": 9,
+      "defensa": {
+       "retador": "JEF",
+       "margen_fds": 0.3665,
+       "cerrada": false
+      }
      }
     },
     {
@@ -348,7 +443,12 @@
       "risk_score": 3.917,
       "risk_confidence": 0.85,
       "allocation_status": "PROVISIONAL",
-      "sector_rank": 10
+      "sector_rank": 10,
+      "defensa": {
+       "retador": "AON",
+       "margen_fds": 0.427,
+       "cerrada": false
+      }
      }
     },
     {
@@ -371,7 +471,12 @@
       "risk_score": 3.2956,
       "risk_confidence": 0.85,
       "allocation_status": "PROVISIONAL",
-      "sector_rank": 11
+      "sector_rank": 11,
+      "defensa": {
+       "retador": "NMIH",
+       "margen_fds": 0.0655,
+       "cerrada": true
+      }
      }
     },
     {
@@ -394,7 +499,12 @@
       "risk_score": 1.1111,
       "risk_confidence": 0.65,
       "allocation_status": "PROVISIONAL",
-      "sector_rank": 12
+      "sector_rank": 12,
+      "defensa": {
+       "retador": "ONIT",
+       "margen_fds": 0.6926,
+       "cerrada": false
+      }
      }
     },
     {
@@ -417,7 +527,12 @@
       "risk_score": 5.4691,
       "risk_confidence": 0.85,
       "allocation_status": "PROVISIONAL",
-      "sector_rank": 13
+      "sector_rank": 13,
+      "defensa": {
+       "retador": "NTB",
+       "margen_fds": 0.9943,
+       "cerrada": false
+      }
      }
     },
     {
@@ -440,7 +555,12 @@
       "risk_score": 4.0278,
       "risk_confidence": 0.45,
       "allocation_status": "PROVISIONAL",
-      "sector_rank": 14
+      "sector_rank": 14,
+      "defensa": {
+       "retador": "LION",
+       "margen_fds": 0.5184,
+       "cerrada": false
+      }
      }
     },
     {
@@ -463,7 +583,12 @@
       "risk_score": 3.5508,
       "risk_confidence": 0.85,
       "allocation_status": "PROVISIONAL",
-      "sector_rank": 15
+      "sector_rank": 15,
+      "defensa": {
+       "retador": "PRI",
+       "margen_fds": 0.1525,
+       "cerrada": false
+      }
      }
     },
     {
@@ -486,7 +611,12 @@
       "risk_score": 5.1865,
       "risk_confidence": 0.85,
       "allocation_status": "PROVISIONAL",
-      "sector_rank": 16
+      "sector_rank": 16,
+      "defensa": {
+       "retador": "TRU",
+       "margen_fds": 0.1476,
+       "cerrada": false
+      }
      }
     },
     {
@@ -522,6 +652,7 @@
  "notas": [
   "Allocation Score PROVISIONAL: el pilar Geo/Reg del riesgo es input del analista por diseño del motor y aún no se captura.",
   "Industria sin campeón = ningún competidor alcanzó la evidencia mínima (Ready >= 0.40). El motor no fabrica campeones.",
-  "Nombres de empresa: dataset USA del screener cuando el ticker existe ahí; si no, la vista muestra N/A (el registry no trae nombres)."
+  "Nombres de empresa: dataset USA del screener cuando el ticker existe ahí; si no, la vista muestra N/A (el registry no trae nombres).",
+  "Evolución autorizada 2026-12-19 («VI.1 + mejoras autorizadas 2026-12-19», NO es el MARK 6.3 de Fer): Z winsorizado a ±3, fallback del Z Industria → Familia → Sector con castigo de confianza por nivel, pilar Growth materializado por regla, sello RAW Fingerprint por corrida, alerta oficial de defensa cerrada (margen ≤ 0.10 FDS) registrada para el mecanismo push-pendiente, y lectura técnica como badge complementario (FDS-FIRST intacto)."
  ]
 }
