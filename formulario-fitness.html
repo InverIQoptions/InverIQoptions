@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#050B18">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co mailto:; object-src 'none'; base-uri 'self'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Formulario de admisión | InverIQfitness — INVERIQ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0d1f3c;
+      --navy-mid:   #162848;
+      --navy-light: #1e3560;
+      --gold:       #c9a84c;
+      --gold-light: #e2c06b;
+      --gold-pale:  #f5e8c0;
+      --white:      #ffffff;
+      --gray-50:    #f8f9fc;
+      --gray-100:   #eef0f5;
+      --gray-400:   #9aa3b2;
+      --gray-600:   #5a6480;
+      --gray-800:   #1e2640;
+      --red:        #b3402e;
+      --radius:     10px;
+      --shadow-sm:  0 2px 8px rgba(13,31,60,.08);
+      --shadow-md:  0 6px 24px rgba(13,31,60,.14);
+      --transition: .25s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--gray-800); background: var(--white); line-height: 1.65; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 28px; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 14px 30px;
+      border-radius: 6px; font-size: .95rem; font-weight: 600; cursor: pointer;
+      border: none; text-decoration: none; transition: var(--transition);
+    }
+    .btn-primary { background: var(--gold); color: var(--navy); }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(201,168,76,.35); }
+    .btn-primary:disabled { opacity: .55; cursor: wait; transform: none; box-shadow: none; }
+
+    /* ════ ENCABEZADO ════ */
+    .topbar { background: var(--navy); padding: 18px 0; }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; text-decoration: none; }
+    .logo-img { max-width: 140px; height: auto; display: block; object-fit: contain; mix-blend-mode: lighten; }
+    .topbar a.back { color: rgba(255,255,255,.8); text-decoration: none; font-size: .88rem; font-weight: 500; transition: var(--transition); }
+    .topbar a.back:hover { color: var(--gold); }
+
+    /* ════ HERO ════ */
+    .form-hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #1a3a6e 100%);
+      padding: 72px 0 56px; position: relative; overflow: hidden;
+    }
+    .form-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 70% 50%, rgba(201,168,76,.12) 0%, transparent 55%);
+    }
+    .form-hero .container { position: relative; }
+    .section-tag {
+      display: inline-block; font-size: .72rem; font-weight: 600;
+      letter-spacing: .15em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px;
+    }
+    .form-hero h1 {
+      font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 4vw, 2.8rem);
+      color: var(--white); line-height: 1.15; margin-bottom: 14px;
+    }
+    .form-hero p { font-size: 1rem; color: rgba(255,255,255,.7); max-width: 640px; }
+
+    /* ════ FORMULARIO ════ */
+    .form-body { padding: 64px 0 80px; background: var(--gray-50); }
+    .form-wrap { max-width: 860px; margin: 0 auto; }
+    .form-intro { font-size: .95rem; color: var(--gray-600); margin-bottom: 28px; line-height: 1.75; }
+    .form-intro strong { color: var(--gray-800); }
+
+    .fcard {
+      background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-sm);
+      padding: 34px 36px; margin-bottom: 26px; border-top: 3px solid var(--gold);
+    }
+    .fcard h2 {
+      font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--navy);
+      line-height: 1.25; margin-bottom: 6px; display: flex; align-items: baseline; gap: 12px;
+    }
+    .fcard h2 .num {
+      font-family: 'Inter', sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .12em;
+      color: var(--gold); text-transform: uppercase; white-space: nowrap;
+    }
+    .fcard .fsub { font-size: .9rem; color: var(--gray-600); margin-bottom: 22px; line-height: 1.7; }
+
+    .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; }
+    .ffield { display: flex; flex-direction: column; gap: 6px; }
+    .ffield.full { grid-column: 1 / -1; }
+    .ffield label { font-size: .85rem; font-weight: 600; color: var(--gray-800); }
+    .ffield label .req { color: var(--red); }
+    .ffield .hint { font-size: .78rem; color: var(--gray-400); font-weight: 400; }
+    .ffield input[type="text"], .ffield input[type="email"], .ffield input[type="tel"],
+    .ffield input[type="date"], .ffield input[type="number"], .ffield select, .ffield textarea {
+      font-family: 'Inter', sans-serif; font-size: .93rem; color: var(--gray-800);
+      border: 1.5px solid var(--gray-100); border-radius: 8px; padding: 11px 13px;
+      background: var(--white); transition: border-color var(--transition); width: 100%;
+    }
+    .ffield input:focus, .ffield select:focus, .ffield textarea:focus {
+      outline: none; border-color: var(--gold);
+    }
+    .ffield textarea { resize: vertical; min-height: 84px; }
+
+    /* PAR-Q */
+    .parq-q { padding: 16px 0; border-bottom: 1px solid var(--gray-100); }
+    .parq-q:last-of-type { border-bottom: none; }
+    .parq-q p { font-size: .93rem; color: var(--gray-800); margin-bottom: 10px; line-height: 1.6; }
+    .parq-q p .qn { font-weight: 700; color: var(--gold); margin-right: 6px; }
+    .yn { display: flex; gap: 12px; }
+    .yn label {
+      display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+      border: 1.5px solid var(--gray-100); border-radius: 8px; padding: 8px 22px;
+      font-size: .9rem; font-weight: 600; color: var(--gray-600); transition: var(--transition);
+    }
+    .yn label:hover { border-color: var(--gold); }
+    .yn input { accent-color: var(--gold); width: 16px; height: 16px; cursor: pointer; }
+    .yn label:has(input:checked) { border-color: var(--gold); background: #fdf6e0; color: var(--navy); }
+
+    .parq-alert {
+      display: none; margin-top: 20px; padding: 18px 22px; border-radius: 8px;
+      background: #fdf0ec; border-left: 4px solid var(--red);
+      font-size: .9rem; color: #6e2a1e; line-height: 1.7;
+    }
+    .parq-alert.show { display: block; }
+    .parq-alert strong { color: var(--red); }
+    .parq-ok {
+      display: none; margin-top: 20px; padding: 16px 22px; border-radius: 8px;
+      background: #eef7ee; border-left: 4px solid #4a7c43;
+      font-size: .9rem; color: #33512d; line-height: 1.7;
+    }
+    .parq-ok.show { display: block; }
+
+    /* Checklist */
+    .check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 10px; font-size: .92rem; color: var(--gray-800);
+      cursor: pointer; padding: 9px 12px; border: 1.5px solid var(--gray-100); border-radius: 8px;
+      transition: var(--transition); line-height: 1.45;
+    }
+    .check-item:hover { border-color: var(--gold); }
+    .check-item input { accent-color: var(--gold); width: 16px; height: 16px; margin-top: 3px; flex-shrink: 0; cursor: pointer; }
+    .check-item:has(input:checked) { border-color: var(--gold); background: #fdf6e0; }
+
+    /* Carga de fotos */
+    .photo-upload {
+      border: 2px dashed var(--gold); border-radius: var(--radius); background: #fffdf4;
+      padding: 26px 24px; text-align: center; margin-bottom: 18px;
+    }
+    .photo-upload .pu-title { font-size: 1rem; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+    .photo-upload .pu-sub { font-size: .88rem; color: var(--gray-600); line-height: 1.65; max-width: 520px; margin: 0 auto 16px; }
+    .photo-upload input[type="file"] {
+      font-family: 'Inter', sans-serif; font-size: .9rem; color: var(--gray-800);
+      max-width: 100%;
+    }
+    .photo-upload .pu-list { font-size: .82rem; color: var(--gray-600); margin-top: 12px; line-height: 1.6; }
+    .pu-status { list-style: none; margin-top: 14px; text-align: left; display: flex; flex-direction: column; gap: 8px; }
+    .pu-status li { font-size: .85rem; line-height: 1.55; border-radius: 8px; padding: 10px 14px; }
+    .pu-status li.ok { background: #eef7ee; border-left: 4px solid #4a7c43; color: #33512d; }
+    .pu-status li.bad { background: #fdf6e0; border-left: 4px solid var(--gold); color: #6b5510; }
+    .pu-status li.checking { background: var(--gray-50); border-left: 4px solid var(--gray-400); color: var(--gray-600); }
+    .pu-status .fname { font-weight: 600; }
+
+    /* Descargo */
+    .waiver-text {
+      font-size: .88rem; color: var(--gray-600); line-height: 1.8;
+      background: var(--gray-50); border: 1px solid var(--gray-100); border-radius: 8px;
+      padding: 20px 22px; margin-bottom: 20px; max-height: 260px; overflow-y: auto;
+    }
+    .waiver-text p { margin-bottom: 10px; }
+    .waiver-text p:last-child { margin-bottom: 0; }
+    .accept-item { display: flex; align-items: flex-start; gap: 12px; font-size: .93rem; font-weight: 500; color: var(--gray-800); cursor: pointer; line-height: 1.55; margin-bottom: 22px; }
+    .accept-item input { accent-color: var(--gold); width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; cursor: pointer; }
+
+    .form-status { display: none; margin-top: 18px; padding: 16px 22px; border-radius: 8px; font-size: .92rem; line-height: 1.65; }
+    .form-status.err { display: block; background: #fdf0ec; border-left: 4px solid var(--red); color: #6e2a1e; }
+    .form-privacy { font-size: .8rem; color: var(--gray-400); margin-top: 16px; line-height: 1.6; }
+    .form-privacy a { color: var(--navy); font-weight: 600; }
+
+    .success-panel {
+      display: none; background: var(--white); border-radius: var(--radius); box-shadow: var(--shadow-md);
+      border-top: 3px solid var(--gold); padding: 48px 40px; text-align: center;
+    }
+    .success-panel.show { display: block; }
+    .success-panel .ok-ring {
+      width: 72px; height: 72px; margin: 0 auto 22px; border-radius: 50%;
+      border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; color: var(--gold);
+    }
+    .success-panel h2 { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: var(--navy); margin-bottom: 12px; }
+    .success-panel p { font-size: .95rem; color: var(--gray-600); max-width: 520px; margin: 0 auto 10px; line-height: 1.75; }
+    .success-panel p strong { color: var(--gray-800); }
+
+    /* ════ FOOTER ════ */
+    footer { background: var(--navy); color: rgba(255,255,255,.65); padding: 70px 0 0; }
+    .footer-grid { display: grid; grid-template-columns: 1.8fr 1fr 1fr 1.2fr; gap: 50px; padding-bottom: 60px; }
+    .footer-brand .logo { margin-bottom: 18px; }
+    .footer-brand p { font-size: .88rem; line-height: 1.7; color: rgba(255,255,255,.55); max-width: 280px; }
+    .footer-socials { display: flex; gap: 10px; margin-top: 24px; }
+    .social-btn { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; transition: var(--transition); text-decoration: none; }
+    .social-btn svg { width: 16px; height: 16px; fill: rgba(255,255,255,.6); transition: fill var(--transition); }
+    .social-btn:hover { background: var(--gold); }
+    .social-btn:hover svg { fill: var(--navy); }
+    .footer-col h5 { font-size: .85rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--white); margin-bottom: 20px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: .88rem; color: rgba(255,255,255,.55); text-decoration: none; transition: color var(--transition); }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-contact-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .footer-contact-list li { display: flex; gap: 10px; align-items: flex-start; font-size: .85rem; }
+    .footer-contact-list li svg { width: 15px; height: 15px; stroke: var(--gold); fill: none; stroke-width: 2; flex-shrink: 0; margin-top: 2px; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,.08); padding: 22px 0; display: flex; align-items: center; justify-content: space-between; font-size: .8rem; color: rgba(255,255,255,.35); }
+    .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+    @media (max-width: 1024px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+    @media (max-width: 768px) {
+      .fgrid, .check-grid { grid-template-columns: 1fr; }
+      .fcard { padding: 26px 22px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════ ENCABEZADO -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="logo">
+        <img src="images/logo.png.png" alt="InveriQOptions" class="logo-img" />
+      </a>
+      <a class="back" href="fitness.html">← Volver a InverIQfitness</a>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════ TÍTULO -->
+  <section class="form-hero">
+    <div class="container">
+      <span class="section-tag">InverIQfitness · Entrevista inicial</span>
+      <h1>Formulario de admisión del cliente</h1>
+      <p>Este es el primer paso de todo programa serio: evaluar antes de entrenar. El paquete de la entrevista inicial se llena <strong style="color:var(--gold-light);">antes de tu primera sesión</strong> y nos permite diseñar tu programa con seguridad, a tu medida.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ FORMULARIO -->
+  <section class="form-body">
+    <div class="container">
+      <div class="form-wrap">
+
+        <p class="form-intro">El formulario sigue el paquete de entrevista inicial del estándar ISSA (Capítulo 7): admisión, cuestionario PAR-Q de aptitud para la actividad física, antecedentes de salud, registro nutricional de tres días y descargo de responsabilidad. <strong>Responde con honestidad</strong>: tus respuestas son confidenciales y solo se usan para cuidar tu salud y diseñar tu programa. Tiempo estimado: 8–10 minutos.</p>
+
+        <form id="adm-form" method="POST" action="https://formsubmit.co/inveriqoptionsspv@gmail.com" enctype="multipart/form-data" novalidate>
+          <input type="hidden" name="_subject" value="Nuevo formulario de admisión — InverIQfitness" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" value="https://inveriqoptionsconsulting.com/formulario-fitness.html?enviado=1" />
+          <input type="hidden" name="_autoresponse" value="¡Recibimos tu formulario de admisión de InverIQfitness! Gracias por dar el primer paso: evaluar antes de entrenar. Te contactaremos por WhatsApp o correo para agendar tu primera sesión. Si marcaste «Sí» en alguna pregunta del PAR-Q, recuerda que necesitarás la carta de autorización de tu médico antes de iniciar. — InverIQfitness" />
+          <input type="hidden" name="resumen_edad" id="h-edad" value="" />
+          <input type="hidden" name="resumen_parq" id="h-parq" value="" />
+          <input type="hidden" name="resumen_antecedentes" id="h-antecedentes" value="" />
+
+          <!-- ── 1 · ADMISIÓN ─────────────────────────── -->
+          <div class="fcard">
+            <h2><span class="num">Parte 1</span> Formulario de admisión</h2>
+            <p class="fsub">Tus datos demográficos y de contacto. El contacto de emergencia es la persona a la que avisaremos si algo ocurre durante una sesión.</p>
+            <div class="fgrid">
+              <div class="ffield full">
+                <label for="f-nombre">Nombre completo <span class="req">*</span></label>
+                <input type="text" id="f-nombre" name="nombre" autocomplete="name" required />
+              </div>
+              <div class="ffield">
+                <label for="f-nacimiento">Fecha de nacimiento <span class="req">*</span></label>
+                <input type="date" id="f-nacimiento" name="fecha_nacimiento" required />
+              </div>
+              <div class="ffield">
+                <label for="f-sexo">Sexo</label>
+                <select id="f-sexo" name="sexo">
+                  <option value="">Prefiero no decirlo</option>
+                  <option value="Femenino">Femenino</option>
+                  <option value="Masculino">Masculino</option>
+                </select>
+              </div>
+              <div class="ffield">
+                <label for="f-telefono">Teléfono / WhatsApp <span class="req">*</span></label>
+                <input type="tel" id="f-telefono" name="telefono" autocomplete="tel" required />
+              </div>
+              <div class="ffield">
+                <label for="f-email">Correo electrónico <span class="req">*</span></label>
+                <input type="email" id="f-email" name="email" autocomplete="email" required />
+              </div>
+              <div class="ffield">
+                <label for="f-ocupacion">Ocupación</label>
+                <input type="text" id="f-ocupacion" name="ocupacion" />
+              </div>
+              <div class="ffield">
+                <label for="f-peso">Peso actual (kg)</label>
+                <input type="number" id="f-peso" name="peso_kg" min="30" max="350" step="0.1" />
+              </div>
+              <div class="ffield">
+                <label for="f-estatura">Estatura (cm)</label>
+                <input type="number" id="f-estatura" name="estatura_cm" min="100" max="250" step="0.5" />
+              </div>
+              <div class="ffield">
+                <label for="f-emergencia-nombre">Contacto de emergencia · nombre <span class="req">*</span></label>
+                <input type="text" id="f-emergencia-nombre" name="emergencia_nombre" required />
+              </div>
+              <div class="ffield">
+                <label for="f-emergencia-parentesco">Contacto de emergencia · parentesco</label>
+                <input type="text" id="f-emergencia-parentesco" name="emergencia_parentesco" />
+              </div>
+              <div class="ffield">
+                <label for="f-emergencia-tel">Contacto de emergencia · teléfono <span class="req">*</span></label>
+                <input type="tel" id="f-emergencia-tel" name="emergencia_telefono" required />
+              </div>
+            </div>
+          </div>
+
+          <!-- ── 2 · SALUD BÁSICA Y OBJETIVOS ─────────── -->
+          <div class="fcard">
+            <h2><span class="num">Parte 2</span> Salud básica y objetivos</h2>
+            <p class="fsub">Preguntas básicas de salud y lo que buscas lograr. Tu programa nace de tu propósito, tus preferencias y tu situación — no de una plantilla.</p>
+            <div class="fgrid">
+              <div class="ffield">
+                <label for="f-objetivo">Objetivo principal <span class="req">*</span></label>
+                <select id="f-objetivo" name="objetivo" required>
+                  <option value="">Selecciona…</option>
+                  <option value="Ganar músculo">Ganar músculo</option>
+                  <option value="Fuerza">Fuerza</option>
+                  <option value="Bajar grasa">Bajar grasa</option>
+                  <option value="Cardio / condición">Cardio / condición</option>
+                  <option value="Movilidad y salud">Movilidad y salud</option>
+                  <option value="Rendimiento deportivo">Rendimiento deportivo</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+              <div class="ffield">
+                <label for="f-experiencia">Experiencia previa entrenando</label>
+                <select id="f-experiencia" name="experiencia">
+                  <option value="Ninguna">Ninguna</option>
+                  <option value="Principiante (menos de 6 meses)">Principiante (menos de 6 meses)</option>
+                  <option value="Intermedio (6 meses – 2 años)">Intermedio (6 meses – 2 años)</option>
+                  <option value="Avanzado (más de 2 años)">Avanzado (más de 2 años)</option>
+                </select>
+              </div>
+              <div class="ffield full">
+                <label for="f-objetivos-detalle">Cuéntanos tu objetivo con tus palabras</label>
+                <textarea id="f-objetivos-detalle" name="objetivos_detalle" placeholder="Ej.: quiero bajar 8 kg antes de junio, sentirme con más energía y que no me duela la espalda."></textarea>
+              </div>
+              <div class="ffield full">
+                <label for="f-salud-basica">¿Algo más de tu salud que debamos saber antes de empezar? <span class="hint">(lesiones viejas, dolores frecuentes, cirugías, embarazo…)</span></label>
+                <textarea id="f-salud-basica" name="salud_basica"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── 3 · PAR-Q ────────────────────────────── -->
+          <div class="fcard">
+            <h2><span class="num">Parte 3</span> PAR-Q · Aptitud para la actividad física</h2>
+            <p class="fsub">El sentido común es tu mejor guía al responder. Lee cada pregunta con cuidado y responde honestamente <strong>Sí</strong> o <strong>No</strong>. Si respondes «Sí» a una o más preguntas, antes de iniciar necesitarás la <strong>autorización escrita de tu médico</strong>: es el protocolo de seguridad del estándar ISSA, no un obstáculo.</p>
+
+            <div class="parq-q">
+              <p><span class="qn">1.</span>¿Alguna vez un médico le ha dicho que padece una afección cardíaca y que solo debe realizar la actividad física que le recomiende un médico?</p>
+              <div class="yn">
+                <label><input type="radio" name="parq1" value="Sí" required /> Sí</label>
+                <label><input type="radio" name="parq1" value="No" /> No</label>
+              </div>
+            </div>
+            <div class="parq-q">
+              <p><span class="qn">2.</span>¿Siente dolor en el pecho cuando realiza actividad física?</p>
+              <div class="yn">
+                <label><input type="radio" name="parq2" value="Sí" required /> Sí</label>
+                <label><input type="radio" name="parq2" value="No" /> No</label>
+              </div>
+            </div>
+            <div class="parq-q">
+              <p><span class="qn">3.</span>En los últimos 30 días, ¿ha tenido dolor en el pecho cuando NO estaba realizando actividad física?</p>
+              <div class="yn">
+                <label><input type="radio" name="parq3" value="Sí" required /> Sí</label>
+                <label><input type="radio" name="parq3" value="No" /> No</label>
+              </div>
+            </div>
+            <div class="parq-q">
+              <p><span class="qn">4.</span>¿Pierde el equilibrio a causa de mareos, o alguna vez ha perdido el conocimiento?</p>
+              <div class="yn">
+                <label><input type="radio" name="parq4" value="Sí" required /> Sí</label>
+                <label><input type="radio" name="parq4" value="No" /> No</label>
+              </div>
+            </div>
+            <div class="parq-q">
+              <p><span class="qn">5.</span>¿Tiene algún problema óseo o articular que pudiera empeorar con un cambio en su actividad física?</p>
+              <div class="yn">
+                <label><input type="radio" name="parq5" value="Sí" required /> Sí</label>
+                <label><input type="radio" name="parq5" value="No" /> No</label>
+              </div>
+            </div>
+            <div class="parq-q">
+              <p><span class="qn">6.</span>¿Actualmente toma medicamentos para la presión arterial o para una afección cardíaca?</p>
+              <div class="yn">
+                <label><input type="radio" name="parq6" value="Sí" required /> Sí</label>
+                <label><input type="radio" name="parq6" value="No" /> No</label>
+              </div>
+            </div>
+            <div class="parq-q">
+              <p><span class="qn">7.</span>¿Su médico le ha recomendado hacer actividad física únicamente bajo supervisión, o conoce alguna otra razón por la que no debería participar en un programa de actividad física?</p>
+              <div class="yn">
+                <label><input type="radio" name="parq7" value="Sí" required /> Sí</label>
+                <label><input type="radio" name="parq7" value="No" /> No</label>
+              </div>
+            </div>
+
+            <div class="parq-alert" id="parq-alert" role="alert">
+              <strong>Atención — autorización médica requerida.</strong> Respondiste «Sí» a una o más preguntas del PAR-Q. Conforme al protocolo ISSA, antes de tu primera sesión necesitarás la <strong>carta de autorización de tu médico</strong> que te declare apto para entrenar. Puedes enviar este formulario ahora; tu entrenador te indicará cómo entregar la carta (en persona o por WhatsApp/correo) y tu programa empezará en cuanto la tengamos.
+            </div>
+            <div class="parq-ok" id="parq-ok">
+              Respondiste «No» a todas las preguntas: puedes comenzar gradualmente tu programa de actividad física. Si tu estado de salud cambia y alguna respuesta pasara a ser «Sí», avísale a tu entrenador antes de la siguiente sesión.
+            </div>
+          </div>
+
+          <!-- ── 4 · ANTECEDENTES DE SALUD ────────────── -->
+          <div class="fcard">
+            <h2><span class="num">Parte 4</span> Antecedentes de salud</h2>
+            <p class="fsub">Marca toda afección que tengas o hayas tenido. Esta información define qué ejercicios son seguros para ti y cuáles adaptamos.</p>
+            <div class="check-grid" id="antecedentes-grid">
+              <label class="check-item"><input type="checkbox" name="antecedentes" value="Dolor o presión en el pecho" /> Dolor o presión en el pecho</label>
+              <label class="check-item"><input type="checkbox" name="antecedentes" value="Diabetes" /> Diabetes</label>
+              <label class="check-item"><input type="checkbox" name="antecedentes" value="Presión arterial alta (hipertensión)" /> Presión arterial alta (hipertensión)</label>
+              <label class="check-item"><input type="checkbox" name="antecedentes" value="Latidos irregulares / arritmia" /> Latidos irregulares / arritmia</label>
+              <label class="check-item"><input type="checkbox" name="antecedentes" value="Colesterol alto" /> Colesterol alto</label>
+              <label class="check-item"><input type="checkbox" name="antecedentes" value="Asma u otra afección respiratoria" /> Asma u otra afección respiratoria</label>
+              <label class="check-item"><input type="checkbox" name="antecedentes" value="Lesión ósea, articular o muscular" /> Lesión ósea, articular o muscular</label>
+              <label class="check-item"><input type="checkbox" name="antecedentes" value="Cirugía en los últimos 12 meses" /> Cirugía en los últimos 12 meses</label>
+              <label class="check-item"><input type="checkbox" name="antecedentes" value="Epilepsia o convulsiones" /> Epilepsia o convulsiones</label>
+              <label class="check-item"><input type="checkbox" name="antecedentes" value="Embarazo (actual o en los últimos 3 meses)" /> Embarazo (actual o en los últimos 3 meses)</label>
+              <label class="check-item"><input type="checkbox" name="antecedentes" value="Ninguna de las anteriores" /> Ninguna de las anteriores</label>
+            </div>
+            <div class="fgrid" style="margin-top:20px;">
+              <div class="ffield full">
+                <label for="f-antecedente-otra">Otra afección no listada</label>
+                <input type="text" id="f-antecedente-otra" name="antecedente_otra" />
+              </div>
+              <div class="ffield full">
+                <label for="f-medicamentos">Medicamentos que tomas actualmente <span class="hint">(nombre y dosis si los conoces; si no tomas ninguno, escribe «Ninguno»)</span></label>
+                <textarea id="f-medicamentos" name="medicamentos" style="min-height:64px;"></textarea>
+              </div>
+              <div class="ffield">
+                <label for="f-actividad">Tu nivel de actividad física actual</label>
+                <select id="f-actividad" name="nivel_actividad">
+                  <option value="Sedentario (poco o ningún ejercicio)">Sedentario (poco o ningún ejercicio)</option>
+                  <option value="Ligero (ejercicio ligero 1–3 días/semana)">Ligero (1–3 días/semana)</option>
+                  <option value="Moderado (ejercicio moderado 3–5 días/semana)">Moderado (3–5 días/semana)</option>
+                  <option value="Alto (ejercicio intenso 6–7 días/semana)">Alto (6–7 días/semana)</option>
+                  <option value="Muy alto (trabajo físico o doble sesión)">Muy alto (trabajo físico o doble sesión)</option>
+                </select>
+              </div>
+              <div class="ffield">
+                <label for="f-tabaco">Uso de tabaco</label>
+                <select id="f-tabaco" name="tabaco">
+                  <option value="No fumo">No fumo</option>
+                  <option value="Fumo ocasionalmente">Fumo ocasionalmente</option>
+                  <option value="Fumo a diario">Fumo a diario</option>
+                  <option value="Lo dejé">Lo dejé</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── 5 · REGISTRO NUTRICIONAL ─────────────── -->
+          <div class="fcard">
+            <h2><span class="num">Parte 5</span> Registro nutricional de tres días</h2>
+            <p class="fsub">El paquete inicial incluye un registro de lo que comes durante tres días: no para juzgarte — aquí <strong>nadie regaña</strong> — sino porque comes lo que hay, y trabajamos desde tu realidad. En InverIQfitness ese registro se hace <strong>por fotos</strong>: fotografías lo que comes durante el día, tal cual, y queda registrado junto a tu formulario.</p>
+            <div class="photo-upload">
+              <p class="pu-title">📷 Sube fotos de tus comidas del día</p>
+              <p class="pu-sub"><strong>Sube fotos de tus comidas del día — tu coach las revisa y reconoce sus nutrientes.</strong> Puedes adjuntar varias (desayuno, comida, cena y snacks); llegarán como archivos adjuntos junto con tu formulario. Durante tu programa repetirás este registro tres días, directamente en la app.</p>
+              <input type="file" id="f-fotos" name="fotos_comida" accept="image/*" multiple />
+              <p class="pu-list" id="fotos-list">Ninguna foto seleccionada todavía (opcional en este primer envío). Cada foto pasa un <strong>filtro de calidad</strong>: si sale borrosa o muy oscura, te pediremos otra — tu coach necesita ver bien tu plato.</p>
+              <ul class="pu-status" id="fotos-status"></ul>
+            </div>
+            <div class="fgrid">
+              <div class="ffield full">
+                <label for="f-nutricion-nota">Si quieres, cuéntanos brevemente cómo comes en un día típico <span class="hint">(opcional)</span></label>
+                <textarea id="f-nutricion-nota" name="nutricion_dia_tipico" placeholder="Ej.: desayuno café y pan, como en fonda a las 3, ceno tacos; casi no tomo agua."></textarea>
+              </div>
+              <div class="ffield full">
+                <label class="accept-item" style="margin-bottom:0;">
+                  <input type="checkbox" id="f-nutricion-fotos" name="nutricion_fotos" value="Acepto" />
+                  <span>Acepto hacer mi registro nutricional de tres días con fotos de mis comidas en la app de InverIQfitness cuando inicie mi programa.</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── 6 · DESCARGO ─────────────────────────── -->
+          <div class="fcard">
+            <h2><span class="num">Parte 6</span> Descargo de responsabilidad</h2>
+            <p class="fsub">Léelo completo. Tu firma es tu nombre completo y la fecha de hoy, al final de esta parte.</p>
+            <div class="waiver-text">
+              <p><strong>Reconocimiento y aceptación de riesgos.</strong> Entiendo y reconozco que la participación en un programa de acondicionamiento físico —incluyendo, sin limitarse a, entrenamiento de resistencia, ejercicio cardiovascular, flexibilidad y cualquier actividad física dirigida por InverIQfitness— conlleva riesgos inherentes, entre ellos: lesiones musculares, articulares u óseas; esguinces y distensiones; fatiga anormal; cambios en la presión arterial; mareos o desmayos; y, en casos excepcionales, eventos cardiovasculares graves o la muerte.</p>
+              <p><strong>Participación voluntaria.</strong> Declaro que participo de manera voluntaria, que la información de salud que proporcioné en este formulario es verdadera y completa según mi mejor conocimiento, y que me comprometo a informar a mi entrenador de cualquier cambio en mi estado de salud, así como a detener el ejercicio y avisar de inmediato si siento dolor en el pecho, mareo, falta de aire inusual o cualquier molestia anormal.</p>
+              <p><strong>Autorización médica.</strong> Si respondí «Sí» a una o más preguntas del cuestionario PAR-Q (Parte 3), entiendo que deberé entregar la carta de autorización de mi médico antes de iniciar el programa, y que InverIQfitness podrá posponer el inicio de mis sesiones hasta recibirla.</p>
+              <p><strong>Liberación.</strong> En la medida permitida por la ley aplicable, libero a InverIQfitness / INVERIQOPTIONS CONSULTING y a su personal de la responsabilidad derivada de los riesgos inherentes a la actividad física que aquí reconozco, siempre que el programa se haya impartido conforme a los estándares profesionales aplicables. Este descargo no sustituye el Aviso de Privacidad ni limita los derechos que la ley me otorga como consumidor.</p>
+              <p><strong>Datos personales.</strong> Autorizo el tratamiento de los datos personales y de salud contenidos en este formulario exclusivamente para la evaluación, el diseño y el seguimiento de mi programa de entrenamiento, conforme al <a href="privacidad.html" target="_blank" rel="noopener">Aviso de Privacidad</a> de este sitio.</p>
+            </div>
+            <label class="accept-item">
+              <input type="checkbox" id="f-acepto" required />
+              <span>He leído y acepto el descargo de responsabilidad anterior y confirmo que mis respuestas son verdaderas. <span class="req" style="color:var(--red);">*</span></span>
+            </label>
+            <div class="fgrid">
+              <div class="ffield">
+                <label for="f-firma">Firma · tu nombre completo <span class="req">*</span></label>
+                <input type="text" id="f-firma" name="firma" required />
+              </div>
+              <div class="ffield">
+                <label for="f-fecha">Fecha <span class="req">*</span></label>
+                <input type="date" id="f-fecha" name="fecha_firma" required />
+              </div>
+            </div>
+          </div>
+
+          <!-- Honeypot antispam (no llenar) -->
+          <input type="text" id="f-website" name="website" style="display:none;" tabindex="-1" autocomplete="off" />
+
+          <button type="submit" class="btn btn-primary" id="adm-submit" style="width:100%; justify-content:center; padding:17px 30px; font-size:1rem;">
+            <span>Enviar mi formulario de admisión</span>
+          </button>
+          <div class="form-status" id="adm-status" role="alert"></div>
+          <p class="form-privacy">Al enviar, tu formulario llega por correo al equipo de InverIQfitness. Tus datos se tratan conforme al <a href="privacidad.html">Aviso de Privacidad</a>. Nunca vendemos tu información.</p>
+
+        </form>
+
+        <!-- ── CONFIRMACIÓN ─────────────────────────── -->
+        <div class="success-panel" id="adm-success">
+          <div class="ok-ring">✓</div>
+          <h2>¡Formulario recibido!</h2>
+          <p>Gracias, <strong id="ok-nombre">cliente</strong>. Tu paquete de entrevista inicial llegó correctamente al equipo de <strong>InverIQfitness</strong>.</p>
+          <p id="ok-parq" style="display:none;">Como marcaste «Sí» en el PAR-Q, recuerda: antes de tu primera sesión necesitarás la <strong>carta de autorización de tu médico</strong>. Tu entrenador te dirá cómo entregarla.</p>
+          <p>Te contactaremos por WhatsApp o correo para agendar tu primera sesión. Mientras tanto, puedes conocer la serie de estudio en la página de <a href="fitness.html" style="color:var(--navy); font-weight:600;">InverIQfitness</a>.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <img src="images/logo.png.png" alt="InveriQOptions" class="logo-img" style="max-width:130px;" />
+          </a>
+          <p>Firma especializada en consultoría contable, asesoría financiera y herramientas de gestión para PYMES. Tu éxito es nuestra misión.</p>
+          <div class="footer-socials">
+            <a href="https://www.linkedin.com/company/inveriqoptions-consulting" class="social-btn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+            <a href="https://wa.me/525539595584" class="social-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h5>Servicios</h5>
+          <ul class="footer-links">
+            <li><a href="index.html#servicios">Consultoría Contable</a></li>
+            <li><a href="index.html#servicios">Asesoría Financiera</a></li>
+            <li><a href="plantillas.html">Plantillas Excel Pro</a></li>
+            <li><a href="mercado.html#blog">Blog de Recursos</a></li>
+            <li><a href="fitness.html">InverIQfitness</a></li>
+            <li><a href="index.html#contacto">Consultoría Gratuita</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Empresa</h5>
+          <ul class="footer-links">
+            <li><a href="index.html#nosotros">Quiénes somos</a></li>
+            <li><a href="index.html#servicios-precios">Planes y precios</a></li>
+            <li><a href="index.html#faq">Preguntas frecuentes</a></li>
+            <li><a href="privacidad.html">Aviso de Privacidad</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contacto</h5>
+          <ul class="footer-contact-list">
+            <li><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012.18 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.91 7.09a16 16 0 006 6l.56-.56a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><span>55 2685 5030</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>inveriqoptionsspv@gmail.com</span></li>
+            <li><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Lago Gran Oso 234, Miguel Hidalgo, CDMX 11430</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2025 InveriQOptions. Todos los derechos reservados.</span>
+        <span>Diseñado para <a href="index.html">PYMES que crecen</a></span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  var form = document.getElementById('adm-form');
+  var statusEl = document.getElementById('adm-status');
+  var btn = document.getElementById('adm-submit');
+  var alertEl = document.getElementById('parq-alert');
+  var okEl = document.getElementById('parq-ok');
+  var fecha = document.getElementById('f-fecha');
+
+  /* Fecha de firma: hoy por defecto */
+  try {
+    var hoy = new Date();
+    var iso = hoy.getFullYear() + '-' + String(hoy.getMonth() + 1).padStart(2, '0') + '-' + String(hoy.getDate()).padStart(2, '0');
+    if (fecha && !fecha.value) fecha.value = iso;
+  } catch (e) {}
+
+  function parqState() {
+    var answered = 0, yes = 0;
+    for (var i = 1; i <= 7; i++) {
+      var sel = form.querySelector('input[name="parq' + i + '"]:checked');
+      if (sel) { answered++; if (sel.value === 'Sí') yes++; }
+    }
+    return { answered: answered, yes: yes };
+  }
+
+  function refreshParq() {
+    var s = parqState();
+    alertEl.classList.toggle('show', s.yes > 0);
+    okEl.classList.toggle('show', s.answered === 7 && s.yes === 0);
+  }
+  form.addEventListener('change', function (e) {
+    if (e.target && /^parq[1-7]$/.test(e.target.name || '')) refreshParq();
+  });
+
+  /* ── Filtro de calidad de fotos ──────────────────────────────
+     Antes de aceptar cada foto se valida en el navegador:
+     (a) luz: brillo promedio (luminancia media) y
+     (b) nitidez: varianza del Laplaciano sobre canvas.
+     Solo las fotos que pasan el filtro quedan adjuntas al envío. */
+  var fotosInput = document.getElementById('f-fotos');
+  var fotosList = document.getElementById('fotos-list');
+  var fotosStatus = document.getElementById('fotos-status');
+  var BRILLO_MIN = 55;   /* luminancia media mínima (0–255) */
+  var NITIDEZ_MIN = 80;  /* varianza del Laplaciano mínima */
+
+  function analizarFoto(file) {
+    return new Promise(function (resolve) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var MAX = 480;
+          var esc = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+          var w = Math.max(8, Math.round(img.naturalWidth * esc));
+          var h = Math.max(8, Math.round(img.naturalHeight * esc));
+          var cv = document.createElement('canvas');
+          cv.width = w; cv.height = h;
+          var ctx = cv.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(img, 0, 0, w, h);
+          URL.revokeObjectURL(url);
+          var data = ctx.getImageData(0, 0, w, h).data;
+          var gris = new Float32Array(w * h);
+          var suma = 0;
+          for (var i = 0, p = 0; i < data.length; i += 4, p++) {
+            var lum = 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
+            gris[p] = lum; suma += lum;
+          }
+          var brillo = suma / (w * h);
+          /* Laplaciano 3×3 (0 1 0 / 1 −4 1 / 0 1 0) y su varianza */
+          var n = 0, media = 0;
+          var lap = new Float32Array(w * h);
+          for (var y = 1; y < h - 1; y++) {
+            for (var x = 1; x < w - 1; x++) {
+              var idx = y * w + x;
+              var v = gris[idx - w] + gris[idx + w] + gris[idx - 1] + gris[idx + 1] - 4 * gris[idx];
+              lap[idx] = v; media += v; n++;
+            }
+          }
+          media /= n;
+          var varianza = 0;
+          for (var y2 = 1; y2 < h - 1; y2++) {
+            for (var x2 = 1; x2 < w - 1; x2++) {
+              var d = lap[y2 * w + x2] - media;
+              varianza += d * d;
+            }
+          }
+          varianza /= n;
+          if (brillo < BRILLO_MIN) resolve({ ok: false, motivo: 'oscura', brillo: brillo, nitidez: varianza });
+          else if (varianza < NITIDEZ_MIN) resolve({ ok: false, motivo: 'borrosa', brillo: brillo, nitidez: varianza });
+          else resolve({ ok: true, brillo: brillo, nitidez: varianza });
+        } catch (e) {
+          /* Si el navegador no puede analizarla (p. ej. formato HEIC), no bloqueamos al cliente */
+          resolve({ ok: true, sinAnalisis: true });
+        }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); resolve({ ok: true, sinAnalisis: true }); };
+      img.src = url;
+    });
+  }
+
+  if (fotosInput) fotosInput.addEventListener('change', function () {
+    var files = Array.prototype.slice.call(fotosInput.files || []);
+    fotosStatus.innerHTML = '';
+    if (!files.length) {
+      fotosList.textContent = 'Ninguna foto seleccionada todavía (opcional en este primer envío).';
+      return;
+    }
+    fotosList.textContent = 'Revisando la calidad de tus fotos…';
+    var aceptadas = [];
+    var rechazadas = 0;
+    var cadena = Promise.resolve();
+    files.forEach(function (file) {
+      cadena = cadena.then(function () {
+        var li = document.createElement('li');
+        li.className = 'checking';
+        li.innerHTML = '<span class="fname"></span> — revisando luz y nitidez…';
+        li.querySelector('.fname').textContent = file.name;
+        fotosStatus.appendChild(li);
+        return analizarFoto(file).then(function (r) {
+          if (r.ok) {
+            aceptadas.push(file);
+            li.className = 'ok';
+            li.innerHTML = '<span class="fname"></span> — lista para enviar. Tu coach la verá perfecta.';
+            li.querySelector('.fname').textContent = file.name;
+          } else {
+            rechazadas++;
+            li.className = 'bad';
+            li.innerHTML = '<span class="fname"></span> — ' + (r.motivo === 'oscura'
+              ? 'esa foto salió <strong>muy oscura</strong> — tu coach necesita ver bien tu plato; toma otra con mejor luz, por favor.'
+              : 'esa foto salió <strong>borrosa</strong> — tu coach necesita ver bien tu plato; toma otra con el teléfono firme y mejor luz.');
+            li.querySelector('.fname').textContent = file.name;
+          }
+        });
+      });
+    });
+    cadena.then(function () {
+      /* Solo las fotos que pasaron el filtro quedan adjuntas al envío */
+      try {
+        var dt = new DataTransfer();
+        aceptadas.forEach(function (f) { dt.items.add(f); });
+        fotosInput.files = dt.files;
+      } catch (e) {}
+      fotosList.textContent = aceptadas.length + ' foto(s) lista(s) para enviar' +
+        (rechazadas ? ' · ' + rechazadas + ' rechazada(s) por el filtro de calidad: sube otra versión de esa(s) foto(s), por favor.' : '') + '.';
+    });
+  });
+
+  /* Confirmación al volver del envío (FormSubmit redirige con ?enviado=1) */
+  try {
+    if (new URLSearchParams(window.location.search).get('enviado') === '1') {
+      form.style.display = 'none';
+      var intro = document.querySelector('.form-intro');
+      if (intro) intro.style.display = 'none';
+      var panel = document.getElementById('adm-success');
+      panel.classList.add('show');
+      panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  } catch (e) {}
+
+  function edadDesde(fechaNac) {
+    if (!fechaNac) return '';
+    var n = new Date(fechaNac + 'T00:00:00'), h = new Date();
+    var e = h.getFullYear() - n.getFullYear();
+    var m = h.getMonth() - n.getMonth();
+    if (m < 0 || (m === 0 && h.getDate() < n.getDate())) e--;
+    return (e >= 0 && e < 120) ? String(e) : '';
+  }
+
+  function fail(msg) {
+    statusEl.className = 'form-status err';
+    statusEl.textContent = msg;
+    statusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    btn.disabled = false;
+    btn.querySelector('span').textContent = 'Enviar mi formulario de admisión';
+  }
+
+  form.addEventListener('submit', function (ev) {
+    /* Honeypot: un bot que lo llena no envía nada */
+    if ((document.getElementById('f-website').value || '').trim()) { ev.preventDefault(); return false; }
+
+    var nombre = document.getElementById('f-nombre').value.trim();
+    var nacimiento = document.getElementById('f-nacimiento').value;
+    var telefono = document.getElementById('f-telefono').value.trim();
+    var email = document.getElementById('f-email').value.trim();
+    var emergNombre = document.getElementById('f-emergencia-nombre').value.trim();
+    var emergTel = document.getElementById('f-emergencia-tel').value.trim();
+    var objetivo = document.getElementById('f-objetivo').value;
+    var firma = document.getElementById('f-firma').value.trim();
+    var acepto = document.getElementById('f-acepto').checked;
+
+    function block(msg) { ev.preventDefault(); fail(msg); return false; }
+
+    if (!nombre || !nacimiento || !telefono || !email || !emergNombre || !emergTel || !objetivo) {
+      return block('Faltan campos obligatorios (marcados con *). Revisa las Partes 1 y 2, por favor.');
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return block('El correo electrónico no parece válido. Revísalo, por favor.');
+    }
+    var s = parqState();
+    if (s.answered < 7) {
+      ev.preventDefault();
+      fail('El PAR-Q (Parte 3) necesita respuesta en las 7 preguntas para poder evaluar tu aptitud.');
+      document.querySelector('.parq-q').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return false;
+    }
+    if (!acepto) {
+      return block('Para enviar, marca la casilla de aceptación del descargo de responsabilidad (Parte 6).');
+    }
+    if (!firma || !fecha.value) {
+      return block('Firma el formulario con tu nombre completo y la fecha (Parte 6).');
+    }
+
+    /* Resúmenes legibles para el correo (los campos crudos viajan también) */
+    var antecedentes = [];
+    form.querySelectorAll('input[name="antecedentes"]:checked').forEach(function (c) { antecedentes.push(c.value); });
+    var otra = document.getElementById('f-antecedente-otra').value.trim();
+    if (otra) antecedentes.push('Otra: ' + otra);
+    document.getElementById('h-antecedentes').value = antecedentes.length ? antecedentes.join('; ') : 'Sin marcas';
+
+    var parqDetalle = [];
+    for (var i = 1; i <= 7; i++) {
+      var sel = form.querySelector('input[name="parq' + i + '"]:checked');
+      parqDetalle.push('P' + i + ': ' + (sel ? sel.value : '—'));
+    }
+    document.getElementById('h-parq').value = parqDetalle.join(' · ') + ' || ' +
+      (s.yes > 0 ? ('CON SÍ (' + s.yes + ') — REQUIERE CARTA DE AUTORIZACIÓN MÉDICA') : 'Sin ningún Sí — apto para iniciar gradualmente');
+    document.getElementById('h-edad').value = edadDesde(nacimiento);
+
+    /* Envío clásico multipart a FormSubmit (así los adjuntos SÍ viajan al correo).
+       Sin preventDefault: el navegador envía y FormSubmit redirige a ?enviado=1. */
+    btn.disabled = true;
+    btn.querySelector('span').textContent = 'Enviando…';
+    statusEl.className = 'form-status';
+    statusEl.textContent = '';
+    return true;
+  });
+})();
+</script>
+
+</body>
+</html>
