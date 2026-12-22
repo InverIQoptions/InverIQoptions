@@ -503,9 +503,190 @@
             </div>
           </div>
 
-          <!-- ── 6 · DESCARGO ─────────────────────────── -->
+          <!-- ── 6 · DATOS PARA DISEÑAR TU PROGRAMA ──── -->
           <div class="fcard">
-            <h2><span class="num">Parte 6</span> Descargo de responsabilidad</h2>
+            <h2><span class="num">Parte 6</span> Datos para diseñar tu programa</h2>
+            <p class="fsub">Con esto tu coach diseña tu primera versión del programa. Lo que no sepas o no puedas medir hoy, déjalo en blanco: se completa en tu primera sesión.</p>
+            <div class="fgrid">
+              <div class="ffield full">
+                <label>¿Qué días puedes entrenar? <span class="hint">(marca todos los que apliquen)</span></label>
+                <div class="check-grid">
+                  <label class="accept-item"><input type="checkbox" name="disp_lunes" value="Sí" /><span>Lunes</span></label>
+                  <label class="accept-item"><input type="checkbox" name="disp_martes" value="Sí" /><span>Martes</span></label>
+                  <label class="accept-item"><input type="checkbox" name="disp_miercoles" value="Sí" /><span>Miércoles</span></label>
+                  <label class="accept-item"><input type="checkbox" name="disp_jueves" value="Sí" /><span>Jueves</span></label>
+                  <label class="accept-item"><input type="checkbox" name="disp_viernes" value="Sí" /><span>Viernes</span></label>
+                  <label class="accept-item"><input type="checkbox" name="disp_sabado" value="Sí" /><span>Sábado</span></label>
+                  <label class="accept-item"><input type="checkbox" name="disp_domingo" value="Sí" /><span>Domingo</span></label>
+                </div>
+              </div>
+              <div class="ffield">
+                <label for="f-horario">Horario preferido</label>
+                <select id="f-horario" name="horario_preferido">
+                  <option value="">Selecciona…</option>
+                  <option>Mañana (6–10)</option>
+                  <option>Mediodía (10–14)</option>
+                  <option>Tarde (14–18)</option>
+                  <option>Noche (18–22)</option>
+                  <option>Variable</option>
+                </select>
+              </div>
+              <div class="ffield">
+                <label for="f-lugar">¿Dónde entrenarás?</label>
+                <select id="f-lugar" name="lugar_entrenamiento">
+                  <option value="">Selecciona…</option>
+                  <option>Gimnasio completo</option>
+                  <option>Gimnasio de condominio / casa club</option>
+                  <option>En casa</option>
+                  <option>Parque / exterior</option>
+                  <option>Mixto</option>
+                </select>
+              </div>
+              <div class="ffield full">
+                <label>Equipo con el que cuentas <span class="hint">(marca todos los que apliquen)</span></label>
+                <div class="check-grid">
+                  <label class="accept-item"><input type="checkbox" name="equipo_mancuernas" value="Sí" /><span>Mancuernas</span></label>
+                  <label class="accept-item"><input type="checkbox" name="equipo_bandas" value="Sí" /><span>Bandas de resistencia</span></label>
+                  <label class="accept-item"><input type="checkbox" name="equipo_barra" value="Sí" /><span>Barra y discos</span></label>
+                  <label class="accept-item"><input type="checkbox" name="equipo_banca" value="Sí" /><span>Banca</span></label>
+                  <label class="accept-item"><input type="checkbox" name="equipo_maquinas" value="Sí" /><span>Máquinas / poleas</span></label>
+                  <label class="accept-item"><input type="checkbox" name="equipo_ninguno" value="Sí" /><span>Ninguno (peso corporal)</span></label>
+                </div>
+              </div>
+            </div>
+            <p class="fsub" style="margin-top:18px;"><strong>Medidas iniciales con cinta (cm)</strong> — opcionales hoy; son tu línea base para ver si el músculo crece. Mide a la misma hora, del mismo lado, con la cinta firme sin apretar, el músculo relajado y en frío (no después de entrenar); si puedes, mídelo dos veces y anota el promedio.</p>
+            <div class="fgrid">
+              <div class="ffield"><label for="f-m-cuello">Cuello (cm)</label><input type="number" step="0.1" min="0" id="f-m-cuello" name="medida_cuello" /></div>
+              <div class="ffield"><label for="f-m-pecho">Pecho / busto (cm)</label><input type="number" step="0.1" min="0" id="f-m-pecho" name="medida_pecho" /></div>
+              <div class="ffield"><label for="f-m-brazo">Brazo (cm)</label><input type="number" step="0.1" min="0" id="f-m-brazo" name="medida_brazo" /></div>
+              <div class="ffield"><label for="f-m-antebrazo">Antebrazo (cm)</label><input type="number" step="0.1" min="0" id="f-m-antebrazo" name="medida_antebrazo" /></div>
+              <div class="ffield"><label for="f-m-cintura">Cintura (cm)</label><input type="number" step="0.1" min="0" id="f-m-cintura" name="medida_cintura" /></div>
+              <div class="ffield"><label for="f-m-cadera">Cadera (cm)</label><input type="number" step="0.1" min="0" id="f-m-cadera" name="medida_cadera" /></div>
+              <div class="ffield"><label for="f-m-muslo">Muslo (cm)</label><input type="number" step="0.1" min="0" id="f-m-muslo" name="medida_muslo" /></div>
+              <div class="ffield"><label for="f-m-pantorrilla">Pantorrilla (cm)</label><input type="number" step="0.1" min="0" id="f-m-pantorrilla" name="medida_pantorrilla" /></div>
+              <div class="ffield"><label for="f-fc">Frecuencia cardíaca en reposo (lat/min) <span class="hint">(si la conoces)</span></label><input type="number" min="0" id="f-fc" name="fc_reposo" /></div>
+              <div class="ffield"><label for="f-presion">Presión arterial <span class="hint">(si la conoces, ej. 120/80)</span></label><input type="text" id="f-presion" name="presion_arterial" placeholder="120/80" /></div>
+            </div>
+          </div>
+
+          <!-- ── 7 · ENTREVISTA ──────────────────────── -->
+          <div class="fcard">
+            <h2><span class="num">Parte 7</span> Entrevista: propósito, preferencia y estado</h2>
+            <p class="fsub">El formulario dice qué quieres; esta entrevista dice <strong>por qué</strong>, <strong>cómo te gusta</strong> y <strong>cómo estás hoy</strong>. Es la base del Modelo de Entrenamiento con Propósito: sin ella, el programa sería una plantilla genérica.</p>
+            <div class="fgrid">
+              <div class="ffield full">
+                <label for="f-proposito">Propósito · ¿por qué quieres entrenar? ¿Qué quieres lograr? <span class="req">*</span></label>
+                <textarea id="f-proposito" name="entrevista_proposito" required placeholder="Ej.: quiero bajar 8 kg para la boda de mi hermana en junio y dejar de cansarme subiendo escaleras."></textarea>
+              </div>
+              <div class="ffield full">
+                <label for="f-meta">Tu meta en 3 meses, en una frase</label>
+                <input type="text" id="f-meta" name="entrevista_meta_3_meses" placeholder="Ej.: perder 4 kg y hacer 10 lagartijas seguidas." />
+              </div>
+              <div class="ffield full">
+                <label>Preferencia · ¿qué actividades disfrutas? <span class="hint">(marca todas las que apliquen)</span></label>
+                <div class="check-grid">
+                  <label class="accept-item"><input type="checkbox" name="pref_pesas" value="Sí" /><span>Pesas / fuerza</span></label>
+                  <label class="accept-item"><input type="checkbox" name="pref_cardio" value="Sí" /><span>Cardio (correr, bici)</span></label>
+                  <label class="accept-item"><input type="checkbox" name="pref_clases" value="Sí" /><span>Clases grupales</span></label>
+                  <label class="accept-item"><input type="checkbox" name="pref_deportes" value="Sí" /><span>Deportes</span></label>
+                  <label class="accept-item"><input type="checkbox" name="pref_caminar" value="Sí" /><span>Caminar</span></label>
+                  <label class="accept-item"><input type="checkbox" name="pref_nadar" value="Sí" /><span>Nadar</span></label>
+                </div>
+              </div>
+              <div class="ffield full">
+                <label for="f-no-gusta">¿Qué NO te gusta o no quieres hacer?</label>
+                <input type="text" id="f-no-gusta" name="entrevista_no_le_gusta" placeholder="Ej.: no corro, no me gustan las clases con mucha gente." />
+              </div>
+              <div class="ffield">
+                <label for="f-experiencia">Experiencia previa entrenando</label>
+                <select id="f-experiencia" name="entrevista_experiencia">
+                  <option value="">Selecciona…</option>
+                  <option>Nunca he entrenado</option>
+                  <option>Entrené antes y lo dejé</option>
+                  <option>Entreno por mi cuenta, sin programa</option>
+                  <option>Ya entrené con entrenador</option>
+                </select>
+              </div>
+              <div class="ffield">
+                <label for="f-funciono">¿Qué te funcionó antes — o por qué lo dejaste?</label>
+                <input type="text" id="f-funciono" name="entrevista_que_funciono" placeholder="Ej.: me funcionó entrenar en la mañana; lo dejé por trabajo." />
+              </div>
+              <div class="ffield">
+                <label for="f-sueno">Estado · ¿cuántas horas duermes por noche?</label>
+                <select id="f-sueno" name="estado_horas_sueno">
+                  <option value="">Selecciona…</option>
+                  <option>Menos de 5</option>
+                  <option>5 a 6</option>
+                  <option>7 a 8</option>
+                  <option>Más de 8</option>
+                </select>
+              </div>
+              <div class="ffield">
+                <label for="f-estres">Tu nivel de estrés hoy (1 = nada, 10 = al límite)</label>
+                <input type="number" min="1" max="10" id="f-estres" name="estado_nivel_estres" />
+              </div>
+              <div class="ffield">
+                <label for="f-sentado">¿Cuántas horas al día pasas sentado?</label>
+                <input type="number" min="0" max="24" id="f-sentado" name="estado_horas_sentado" />
+              </div>
+              <div class="ffield">
+                <label for="f-obstaculos">¿Qué obstáculo ves más grande para lograrlo?</label>
+                <input type="text" id="f-obstaculos" name="entrevista_obstaculos" placeholder="Ej.: tiempo, trabajo, cuidar a mis hijos, una lesión." />
+              </div>
+            </div>
+          </div>
+
+          <!-- ── 8 · EVALUACIÓN FÍSICA INICIAL ───────── -->
+          <div class="fcard">
+            <h2><span class="num">Parte 8</span> Evaluación física inicial</h2>
+            <p class="fsub">Tu línea base: desde dónde parte tu cuerpo hoy. Responde lo que sepas; las pruebas de postura y movimiento las hace tu coach contigo en la primera sesión, y todo se repite cada mes para medir tu progreso.</p>
+            <div class="fgrid">
+              <div class="ffield">
+                <label for="f-lagartijas">Lagartijas (push-ups) seguidas, tu máximo</label>
+                <input type="number" min="0" id="f-lagartijas" name="eval_lagartijas_max" />
+              </div>
+              <div class="ffield">
+                <label for="f-plancha">Plancha: segundos que aguantas</label>
+                <input type="number" min="0" id="f-plancha" name="eval_plancha_segundos" />
+              </div>
+              <div class="ffield">
+                <label for="f-sentadillas">Sentadillas en 1 minuto</label>
+                <input type="number" min="0" id="f-sentadillas" name="eval_sentadillas_1min" />
+              </div>
+              <div class="ffield">
+                <label for="f-flex">Flexibilidad: sentado, ¿hasta dónde llegas con las manos?</label>
+                <select id="f-flex" name="eval_flexibilidad">
+                  <option value="">Selecciona…</option>
+                  <option>No paso las rodillas</option>
+                  <option>Llego a las espinillas</option>
+                  <option>Toco la punta de los pies</option>
+                  <option>Pasando los pies</option>
+                </select>
+              </div>
+              <div class="ffield">
+                <label for="f-escaleras">Cardio: subir 3 pisos de escaleras…</label>
+                <select id="f-escaleras" name="eval_cardio_escaleras">
+                  <option value="">Selecciona…</option>
+                  <option>Sin problema, respiro normal</option>
+                  <option>Me agito un poco</option>
+                  <option>Me falta mucho el aire</option>
+                  <option>Tengo que parar a descansar</option>
+                </select>
+              </div>
+              <div class="ffield">
+                <label for="f-dolor">¿Te duele o te limita algo al moverte?</label>
+                <input type="text" id="f-dolor" name="eval_dolor_limitacion" placeholder="Ej.: rodilla derecha al bajar escaleras." />
+              </div>
+              <div class="ffield full">
+                <label for="f-eval-nota">¿Conoces algún resultado de una evaluación previa? <span class="hint">(opcional: % de grasa, VO₂, estudios, etc.)</span></label>
+                <textarea id="f-eval-nota" name="eval_resultados_previos" placeholder="Ej.: en mayo me dijeron 28% de grasa corporal."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── 9 · DESCARGO ─────────────────────────── -->
+          <div class="fcard">
+            <h2><span class="num">Parte 9</span> Descargo de responsabilidad</h2>
             <p class="fsub">Léelo completo. Tu firma es tu nombre completo y la fecha de hoy, al final de esta parte.</p>
             <div class="waiver-text">
               <p><strong>Reconocimiento y aceptación de riesgos.</strong> Entiendo y reconozco que la participación en un programa de acondicionamiento físico —incluyendo, sin limitarse a, entrenamiento de resistencia, ejercicio cardiovascular, flexibilidad y cualquier actividad física dirigida por InverIQfitness— conlleva riesgos inherentes, entre ellos: lesiones musculares, articulares u óseas; esguinces y distensiones; fatiga anormal; cambios en la presión arterial; mareos o desmayos; y, en casos excepcionales, eventos cardiovasculares graves o la muerte.</p>
@@ -810,10 +991,10 @@
       return false;
     }
     if (!acepto) {
-      return block('Para enviar, marca la casilla de aceptación del descargo de responsabilidad (Parte 6).');
+      return block('Para enviar, marca la casilla de aceptación del descargo de responsabilidad (Parte 9).');
     }
     if (!firma || !fecha.value) {
-      return block('Firma el formulario con tu nombre completo y la fecha (Parte 6).');
+      return block('Firma el formulario con tu nombre completo y la fecha (Parte 9).');
     }
 
     /* Resúmenes legibles para el correo (los campos crudos viajan también) */
