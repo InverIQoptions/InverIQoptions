@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generado": "2026-12-22T17:50:28-06:00",
- "fecha_corrida": "2026-12-22",
+ "generado": "2026-12-23T17:49:56-06:00",
+ "fecha_corrida": "2026-12-23",
  "motor": "MARK VI.1",
  "engine_version": "VI.1 + mejoras autorizadas 2026-12-19",
  "huella_raw": "c43e6a7e915ffb5c",
@@ -18,7 +18,7 @@
  "modo": "completo",
  "fuente": {
   "tipo": "workbook-registry",
-  "archivo": "DEC01B2E-10CD-4A99-BEF1-AE1D5442AC1E-XLF_MARK_VI_1_PASO_4_FORMULA_FIRST (2).xlsx",
+  "archivo": "XLF_MARK_VI_1_PASO_4_FORMULA_FIRST__2__0_c7an.xlsx",
   "descripcion": "Registry de 60 métricas del workbook MARK VI.1 de INVERIQ (ejemplar XLF / Financials)",
   "fecha_registry": "2026-09-01"
  },
